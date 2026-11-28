@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-mYERIX3d48sUeFtrH9MOy859u3+6r9cQQzbkS4q2nNo='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-wOtCCQiQe5shYjILjNN0gpN+9hPYWUmr929TDxTnN7w='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit Triathlon — suivi coach & athlètes</title>
@@ -933,6 +933,18 @@ table.st tr.stc td{padding:0 2px 4px;border-bottom:1px solid #eef2f5}
 body:has(.sfull){overflow:hidden}
 .zsess .zhead .sfbtn{margin-left:auto}
 @media (max-width:760px){.sfhead{padding:8px 10px;gap:6px}.sfhead .sft small{display:none}.sfbody{padding:8px 8px 90px}}
+
+.sfwin{flex:1;display:flex;flex-direction:column;min-height:0;background:#f4f7fa}
+@media (min-width:761px){
+  .sfull{background:rgba(22,32,43,.5);padding:3vh 3vw;align-items:center;justify-content:center;animation:sfin .15s ease-out}
+  .sfwin{flex:0 1 auto;width:min(1180px,100%);height:94vh;border-radius:16px;overflow:hidden;box-shadow:0 18px 50px rgba(10,25,40,.35)}
+  @keyframes sfin{from{opacity:0}to{opacity:1}}
+}
+.apdet{margin:6px 0}.apdet summary{cursor:pointer;font-size:.8rem;font-weight:600;color:#1769aa}
+.apick{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
+.apick label{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:.8rem;cursor:pointer;background:#fff}
+.apick label:has(input:checked){background:#e8f2fb;border-color:#1769aa;color:#0f4f80;font-weight:600}
+.apick input{width:auto!important;margin:0}
 </style>
 </head>
 <body>
@@ -2692,12 +2704,14 @@ function asHTML(s, ro){
 // Séance en plein écran : fenêtre qui recouvre toute la page (création ou bouton « Plein écran »)
 function sessFullHTML(s){
   const sp = SPORTS[s.sport];
-  return `<div class="sfull" role="dialog" aria-modal="true" aria-label="Séance">
+  return `<div class="sfull" role="dialog" aria-modal="true" aria-label="Séance"><div class="sfwin">
     <div class="sfhead" style="border-bottom-color:${sp.color}"><button class="btn" data-a="sfclose">← Semaine</button>
       <div class="sft">${icon(s.sport, 18)} <b>${esc(s.title || sp.label)}</b><small>${longDate(s.date)}</small></div>
       <button class="mx" data-a="sfclose" title="Fermer (Échap)">✕</button></div>
-    <div class="sfbody">${detailHTML(s)}</div></div>`;
+    <div class="sfbody">${detailHTML(s)}</div></div></div>`;
 }
+// clic sur le fond assombri (ordinateur) : ferme la fenêtre de séance
+document.addEventListener('mousedown', e => { if (e.target.classList && e.target.classList.contains('sfull')){ ui.sfull = false; render(); } });
 // Échap : ferme d'abord une fenêtre ouverte par-dessus, puis la séance en plein écran
 document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (document.querySelector('.modal-bg')){ closeModal(); return; } if (ui.sfull && document.querySelector('.sfull')){ ui.sfull = false; render(); } });
 function detailHTML(s){
@@ -2738,7 +2752,7 @@ function detailHTML(s){
         <span style="color:${sp.color}">${icon(s.sport, 20)}</span><select data-f="sport" style="color:${sp.color}" ${ro}>${SPORT_KEYS.map(k=>`<option value="${k}" ${k===s.sport?'selected':''}>${SPORTS[k].label}</option>`).join('')}</select>
         <input class="ti" placeholder="Titre de la séance" data-f="title" value="${esc(s.title)}" ${ro}>${oblSegHTML(s, ro)}
         <input type="date" data-f="date" value="${s.date}" ${ro}>
-        ${ro ? '' : `<span class="shic"><button class="ib" title="Déplacer au jour précédent" data-a="mvday" data-v="-1">◀</button><button class="ib" title="Déplacer au jour suivant" data-a="mvday" data-v="1">▶</button><button class="ib" title="Charger une séance type" data-a="loadtpl">📂</button><button class="ib" title="Dupliquer au lendemain" data-a="dupsess">⧉</button><button class="ib" title="Mode lecture" data-a="editmode">👁</button><button class="ib" title="Exporter vers montre GPS (.fit)" data-a="exportfit">⌚</button><button class="ib" title="Enregistrer comme séance type" data-a="savetpl">★</button><button class="ib red" title="Supprimer la séance" data-a="delsess">🗑</button></span>`}
+        ${ro ? '' : `<span class="shic"><button class="ib" title="Déplacer au jour précédent" data-a="mvday" data-v="-1">◀</button><button class="ib" title="Déplacer au jour suivant" data-a="mvday" data-v="1">▶</button><button class="ib" title="Charger une séance type" data-a="loadtpl">📂</button><button class="ib" title="Dupliquer au lendemain" data-a="dupsess">⧉</button><button class="ib" title="Mode lecture" data-a="editmode">👁</button><button class="ib" title="Exporter vers montre GPS (.fit)" data-a="exportfit">⌚</button><button class="ib" title="Enregistrer comme séance type" data-a="savetpl">★</button>${teamIds().filter(id => id !== s.athleteId).length ? '<button class="ib" title="Ajouter cette séance à d\'autres athlètes" data-a="sendto">👥</button>' : ''}<button class="ib red" title="Supprimer la séance" data-a="delsess">🗑</button></span>`}
       </div>
       ${sessOptsHTML(s, ro)}
       ${terrainHTML(s, ro)}
@@ -5082,7 +5096,7 @@ function libPlansView(aid){
     return `<div class="pcard"><b>${esc(p.title)}</b>${isUserPlan(p) ? '<span class="tag">perso</span>' : '<span class="tag iatag" title="Plan généré par IA : peut contenir des erreurs">🤖 IA</span>'}
       <div class="d">${p.weeks.length} sem. · ~${n} séances/sem. · <b class="pload2" title="Charge moyenne par semaine (semaine la plus chargée : ${fmtC(savedPlanLoad(p).max)})">⌀ ${fmtC(savedPlanLoad(p).avg)} / sem.</b>${p.desc ? ' — ' + esc(p.desc) : ''}</div>
       <div class="dots">${dots}</div>
-      <div class="act dense"><span class="ztxt">Début</span><input type="date" id="libd-${p.id}" value="${nextMonday()}"><button class="btn sm primary" data-a="applyplan" data-id="${p.id}">Appliquer</button>
+      ${teamIds().length > 1 ? `<details class="apdet"><summary>👥 Appliquer à plusieurs athlètes</summary>${athletePickHTML('plan-' + p.id, [curAid()])}</details>` : ''}<div class="act dense"><span class="ztxt">Début</span><input type="date" id="libd-${p.id}" value="${nextMonday()}"><button class="btn sm primary" data-a="applyplan" data-id="${p.id}">Appliquer</button>
         ${isUserPlan(p) && (!p.ownerId || p.ownerId === me.id) ? `<button class="ib red" title="Supprimer ce plan" data-a="plandel" data-id="${p.id}">✕</button>` : ''}</div>
     </div>`; }).join('');
   const iaWarn = '<div class="iawarn">🤖 <b>Plans IA</b> : ils sont générés par IA et peuvent contenir des erreurs. Vérifiez-les et adaptez-les à votre niveau avant de les appliquer.</div>';
@@ -5603,6 +5617,17 @@ document.addEventListener('click', e => {
       const t = document.querySelector('[data-f="title"]'); if (t) t.focus();
       break; }
     case 'mvday': moveSession(s, addDays(s.date, +el.dataset.v), false); break;
+    case 'sendto': if (s){
+      openModal(`<div class="mhead"><h3>👥 Ajouter la séance à d'autres athlètes</h3><button class="mx" data-a="mclose" title="Fermer">✕</button></div>
+        <p class="ztxt" style="margin:0 0 6px">« ${esc(s.title || SPORTS[s.sport].label)} » sera copiée (sans le bilan) dans l'agenda des athlètes cochés.</p>
+        <div class="field"><label>Date</label><input type="date" id="sendto-d" value="${s.date}"></div>
+        <div class="field"><label>Athlètes</label>${athletePickHTML('sendto', [], [s.athleteId])}</div>
+        <div class="mfoot"><button class="btn" data-a="mclose">Annuler</button><button class="btn primary" data-a="sendtook">Ajouter</button></div>`); } break;
+    case 'sendtook': if (s){
+      const aids = pickedAthletes('sendto'), d = (document.getElementById('sendto-d') || {}).value || s.date;
+      if (!aids.length){ toast('Cochez au moins un athlète'); break; }
+      aids.forEach(aid => copySessionTo(s, aid, d)); save(); closeModal(); render();
+      toast(`Séance ajoutée à ${aids.length} athlète${aids.length > 1 ? 's' : ''}`); } break;
     case 'dupsess': moveSession(s, addDays(s.date, 1), true); break;
     case 'libsport': ui.lf = ui.lf || {}; ui.lf.sport = el.dataset.v; ui.lf.cat = 'all'; render(); break;
     case 'pksport': ui.pf.sport = el.dataset.v; ui.pf.cat = 'all'; refreshPicker(); break;
@@ -5612,10 +5637,10 @@ document.addEventListener('click', e => {
       const d = document.getElementById('libd-'+t.id).value || todayStr();
       const ns = addFromTemplate(aid, t, d); save(); ui.sessionId = ns.id; ui.sfull = false; ui.week = mondayOf(d); ui.tab = 'agenda'; render(); toast('Séance ajoutée au ' + longDate(d)); break; }
     case 'applyplan': {
-      const aid = curAid(), p = state.library.plans.find(x => x.id === el.dataset.id);
+      const p = state.library.plans.find(x => x.id === el.dataset.id), sel = pickedAthletes('plan-' + p.id), aids = sel.length ? sel : [curAid()];
       const start = mondayOf(document.getElementById('libd-'+p.id).value || nextMonday()); let n = 0;
-      p.weeks.forEach((w, wi) => planItems(w).forEach((it, ii) => { state.sessions.push({id:(typeof newId === 'function' ? newId() : uid()), athleteId:aid, date:addDays(start, wi*7 + it.day), sport:it.sport, title:it.title, blocks:cloneBlocks(it.blocks), note:it.desc || it.note || '', bilan:emptyBilan(), optional:!!it.optional, chain:!!it.chain, ord:ii}); n++; }));
-      save(); ui.week = start; ui.tab = 'agenda'; ui.sessionId = null; render(); toast(`Plan appliqué : ${n} séances ajoutées`); break; }
+      aids.forEach(aid => p.weeks.forEach((w, wi) => planItems(w).forEach((it, ii) => { state.sessions.push({id:(typeof newId === 'function' ? newId() : uid()), athleteId:aid, date:addDays(start, wi*7 + it.day), sport:it.sport, title:it.title, blocks:cloneBlocks(it.blocks), note:it.desc || it.note || '', bilan:emptyBilan(), optional:!!it.optional, chain:!!it.chain, ord:ii}); n++; })));
+      save(); ui.week = start; ui.tab = 'agenda'; ui.sessionId = null; render(); toast(`Plan appliqué : ${n} séances ajoutées` + (aids.length > 1 ? ` pour ${aids.length} athlètes` : '')); break; }
     case 'libdel': { const t = state.library.sessions.find(x => x.id === el.dataset.id);
       confirmBox(`Retirer « ${t.title} » de la bibliothèque ?`, () => { state.library.sessions = state.library.sessions.filter(x => x !== t); save(); render(); }); break; }
     case 'savetpl': {
@@ -5883,6 +5908,23 @@ document.addEventListener('click', e => {
   }
 });
 
+// Athlètes auxquels le compte connecté peut ajouter des séances : ses adhérents suivis (coach), tous les utilisateurs (développeur), et lui-même
+function teamIds(){
+  const ids = me.role === 'developpeur' ? state.users.filter(u => u.role === 'utilisateur').map(u => u.id) : [me.id, ...followedIds()];
+  return [...new Set(ids)].filter(id => getUser(id));
+}
+// Cases à cocher des athlètes (pré-cochés : liste « on »)
+function athletePickHTML(key, on, exclude){
+  const ids = teamIds().filter(id => !(exclude || []).includes(id));
+  if (!ids.length) return '<div class="ztxt">Aucun autre athlète suivi.</div>';
+  return `<div class="apick" data-apk="${key}">${ids.map(id => `<label class="${on.includes(id) ? 'on' : ''}"><input type="checkbox" data-ap="${key}" value="${id}" ${on.includes(id) ? 'checked' : ''}> ${esc(getUser(id).name)}${id === me.id ? ' (moi)' : ''}</label>`).join('')}</div>`;
+}
+const pickedAthletes = key => [...document.querySelectorAll(`input[data-ap="${key}"]:checked`)].map(x => x.value);
+// Copie d'une séance (sans bilan) pour un athlète et une date
+function copySessionTo(s, aid, date){
+  const c = JSON.parse(JSON.stringify(s)); c.id = newId(); c.athleteId = aid; c.date = date; c.bilan = emptyBilan(); delete c.chain; delete c.ord; delete c.validated; delete c.stravaId;
+  c.blocks.forEach(b => { b.id = uid(); b.steps.forEach(x => x.id = uid()); }); state.sessions.push(c); return c;
+}
 function moveSession(s, date, copy){
   if (!s || !canEdit(s) || !date) return;
   if (!copy && s.date === date) return;
