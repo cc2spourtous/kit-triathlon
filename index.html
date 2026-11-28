@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-3NcowNNdXtqtPJ49JIgHm3qZV8PvmZFy4K9mwt/ZRSQ='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-mYERIX3d48sUeFtrH9MOy859u3+6r9cQQzbkS4q2nNo='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit Triathlon — suivi coach & athlètes</title>
@@ -902,6 +902,37 @@ table.st tr.stc td{padding:0 2px 4px;border-bottom:1px solid #eef2f5}
 .tsschart{margin-top:6px}.tsstabw{max-height:200px}
 
 .exgrp{margin:4px 0 8px;flex-wrap:wrap}.exgrp button small{opacity:.6;font-size:.7em}
+
+/* saisie de séance en onglets */
+.sparts{display:grid;grid-template-columns:180px minmax(0,1fr);gap:10px;margin-top:8px;align-items:start}
+.spnav{display:flex;flex-direction:column;gap:6px;position:sticky;top:8px}
+.spnav button{display:flex;align-items:center;gap:9px;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:9px 10px;cursor:pointer;font:inherit;color:var(--ink);transition:border-color .15s,background .15s}
+.spnav button:hover{border-color:#9fb8cf}
+.spnav button .spi{font-size:1.25rem;line-height:1}
+.spnav button b{display:block;font-size:.9rem}.spnav button small{display:block;font-size:.7rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:118px}
+.spnav button.on{border-color:var(--spc,#1769aa);background:#f3f8fd;box-shadow:inset 4px 0 0 var(--spc,#1769aa)}
+.spnav button.ok small{color:#2f9461;font-weight:600}.spnav button.hasm small{color:#1769aa;font-weight:600}
+.detail.one{grid-template-columns:minmax(0,1fr)!important;margin-top:0!important}
+@media (max-width:760px){.sparts{grid-template-columns:1fr}.spnav{flex-direction:row;position:static}.spnav button{flex:1 1 0;padding:7px 6px;gap:5px}.spnav button small{display:none}.spnav button b{font-size:.8rem}}
+
+.smat{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:5px 0}
+.smat .pnl{font-size:.74rem;font-weight:700;color:#3d4650;margin-right:4px}
+.smat button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:2px 9px;font-size:.74rem;cursor:pointer;color:#3d4650}
+.smat button.on{background:#e8f2fb;border-color:#1769aa;color:#0f4f80;font-weight:600}
+.matro{margin-top:4px}.tag.mattag{background:#f2f7ee;border-color:#cfe3c1;color:#3f6b25}
+.exmat .ztxt{margin-right:4px;font-weight:600}
+
+/* séance en plein écran */
+.modal-bg{z-index:1000!important}.toast{z-index:1100!important}
+.sfull{position:fixed;inset:0;z-index:900;background:#f4f7fa;display:flex;flex-direction:column}
+.sfhead{display:flex;align-items:center;gap:10px;padding:10px 16px;background:#fff;border-bottom:3px solid #1769aa;box-shadow:0 2px 8px rgba(20,40,60,.08)}
+.sfhead .sft{flex:1;min-width:0;display:flex;align-items:center;gap:8px;overflow:hidden}
+.sfhead .sft b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:1.05rem}.sfhead .sft small{color:var(--muted);white-space:nowrap}
+.sfbody{flex:1;overflow:auto;padding:12px 18px 40px;max-width:1280px;width:100%;margin:0 auto;box-sizing:border-box}
+.sfbody .sparts{margin-top:0}
+body:has(.sfull){overflow:hidden}
+.zsess .zhead .sfbtn{margin-left:auto}
+@media (max-width:760px){.sfhead{padding:8px 10px;gap:6px}.sfhead .sft small{display:none}.sfbody{padding:8px 8px 90px}}
 </style>
 </head>
 <body>
@@ -1500,7 +1531,7 @@ function setMods(pairs){
 function filterTpls(f){
   const q = noAcc(f.q || '');
   return state.library.sessions.filter(t => {
-    if (!has('library') && t.builtin && !FREE_TPL.has(t.id)) return false;
+    if (!has('library') && t.builtin) return false;
     if (t.builtin && !isDevUser() && !catalogVisible(tplKey(t))) return false;
     if (t.builtin && isDevUser() && f === ui.lf && ui.modf && ui.modf !== 'all' && (modOf(tplKey(t)) || 'pend') !== ui.modf) return false;
     if (t.builtin && isDevUser() && f !== ui.lf && modOf(tplKey(t)) === 'supprime') return false;
@@ -1568,8 +1599,8 @@ const J = o => JSON.stringify(o);
 
 const userFrom = r => ({id:r.id, name:r.name || 'Sans nom', role:r.role, approved:r.approved, strava:!!r.strava_id, hr:{z1:r.hr_z1, z2:r.hr_z2}, params:r.params || {}, lastSync:r.last_sync, license:r.license || 'basique', licenseUntil:r.license_until || null, trialUntil:r.trial_until || null, developer:r.role === 'developpeur', login:r.login || '', consentAt:r.consent_at || null, consentVersion:r.consent_version || null, pwTemp:!!r.pw_temp});
 const userTo = u => ({id:u.id, name:u.name, approved:u.approved, hr_z1:u.hr.z1, hr_z2:u.hr.z2, params:u.params || {}, license:u.license || 'basique', license_until:u.licenseUntil || null, trial_until:u.trialUntil || null});
-const sessFrom = r => ({id:r.id, athleteId:r.athlete_id, date:r.date, sport:r.sport, title:r.title, blocks:r.blocks || [], bilan:(r.bilan && r.bilan.zones) ? r.bilan : emptyBilan(), stravaId:r.strava_activity_id, optional:!!(r.opts && r.opts.optional), chain:!!(r.opts && r.opts.chain), note:(r.opts && r.opts.note) || '', terrain:(r.opts && r.opts.terrain) || null, ord:(r.opts && r.opts.ord != null) ? r.opts.ord : undefined});
-const sessTo = s => ({id:s.id, athlete_id:s.athleteId, date:s.date, sport:s.sport, title:s.title, blocks:s.blocks, bilan:s.bilan, opts:{optional:!!s.optional, chain:!!s.chain, ord:s.ord ?? null, note:s.note || '', terrain:s.terrain || null}});
+const sessFrom = r => ({id:r.id, athleteId:r.athlete_id, date:r.date, sport:r.sport, title:r.title, blocks:r.blocks || [], bilan:(r.bilan && r.bilan.zones) ? r.bilan : emptyBilan(), stravaId:r.strava_activity_id, optional:!!(r.opts && r.opts.optional), chain:!!(r.opts && r.opts.chain), note:(r.opts && r.opts.note) || '', terrain:(r.opts && r.opts.terrain) || null, mat:(r.opts && r.opts.mat) || [], ord:(r.opts && r.opts.ord != null) ? r.opts.ord : undefined});
+const sessTo = s => ({id:s.id, athlete_id:s.athleteId, date:s.date, sport:s.sport, title:s.title, blocks:s.blocks, bilan:s.bilan, opts:{optional:!!s.optional, chain:!!s.chain, ord:s.ord ?? null, note:s.note || '', terrain:s.terrain || null, mat:s.mat && s.mat.length ? s.mat : undefined}});
 const libSFrom = r => ({ownerId:r.owner_id, id:r.id, sport:r.sport, title:r.title, desc:r.descr, blocks:r.blocks, custom:r.custom, cat:r.cat || undefined, lvl:r.lvl || undefined});
 const libSTo = t => ({id:t.id, sport:t.sport, title:t.title, descr:t.desc || '', blocks:t.blocks, custom:!!t.custom, cat:t.cat || null, lvl:t.lvl || null});
 const libPFrom = r => ({ownerId:r.owner_id, id:r.id, title:r.title, desc:r.descr, weeks:r.weeks});
@@ -1903,19 +1934,19 @@ function subNav(key, opts){
 }
 
 /* ===================== Accès : Basic, Standard, Coach ===================== */
-// Basic (gratuit) : agenda, séances simples, bilans, statistiques, import, profil + 3 séances débutant par discipline, pas de plans.
+// Basic (gratuit) : agenda, séances simples, bilans, statistiques, import, profil et partage avec un coach ; pas de bibliothèques (séances types, plans, exercices).
 // Standard : toutes les séances types et tous les plans, sans créer ni personnaliser ses propres plans.
 // Coach : tout, y compris générer et enregistrer ses plans personnalisés.
 const PRICE = '15 €';  // tarifs (non affichés dans l'interface)
 const FEATURES = {
   agenda:'Agenda et séances', simple:'Séances simples (temps Z1, Z2, Z3)', bilan:'Bilans séance, semaine et mois', stats:'Statistiques et évolution', fileImport:'Import GPX / TCX', profil:'Profil et zones',
-  freeLib:'3 séances types débutant par discipline',
+  coachShare:'Partage avec un coach (abonné Coach)',
   detail:'Séances détaillées (blocs, intensités, graphique)', library:'Toute la bibliothèque de séances types', plans:'Tous les plans types (triathlon, CAP, trail, vélo, natation…)', plansTri:'Plans triathlon XS, S, M, L, XXL',
   customLib:'Enregistrer ses propres séances types', exercises:'Exercices animés', watch:'Export des séances vers montre GPS (.fit)', stravaAuto:'Connexion Strava automatique',
   customPlans:'Générer, personnaliser et enregistrer ses plans'
 };
 const TIER_FEATURES = {
-  gratuit: ['agenda','simple','bilan','stats','fileImport','profil','freeLib'],
+  gratuit: ['agenda','simple','bilan','stats','fileImport','profil','coachShare'],
   standard: Object.keys(FEATURES).filter(f => f !== 'customPlans'),
   coach: Object.keys(FEATURES)
 };
@@ -1940,7 +1971,7 @@ function subStatus(u){
 // Suivre l'entraînement d'un autre utilisateur : réservé à l'abonnement Coach (et au compte développeur)
 const isCoachTier = u => !!u && ['coach','admin'].includes(subStatus(u));
 // Partager son entraînement : abonnement Standard ou Coach (pas en Basic)
-const canShare = u => !!u && subStatus(u) !== 'gratuit';
+const canShare = u => !!u;   // toutes les offres, Basic compris, peuvent partager avec un coach
 const STATUS_LABEL = {admin:'Développeur', coach:'Coach', standard:'Standard', gratuit:'Basic'};
 const STATUS_COLOR = {admin:'#1f3f5f', coach:'#1f7fbf', standard:'#2f9461', gratuit:'#7d8b99'};
 const statusBadge = u => { const st = subStatus(u); return `<span class="stbadge" style="background:${STATUS_COLOR[st]}">${STATUS_LABEL[st]}</span>${false ? ' <span class="stbadge" style="background:#8e44ad">Partage</span>' : ''}`; };
@@ -2328,7 +2359,7 @@ function athleteView(){
     body = subNav('ssub', [['evol','Évolution'],['mois','Bilan du mois']]) + (ui.ssub === 'mois' ? monthBilanView(aid) : (has('stats') ? statsView(aid) : lockBox('stats')));
   } else if (ui.tab === 'biblio'){
     body = subNav('bsub', [['seances','Séances types'],['plans','Plans'],['exercices','Exercices'],['astuces','Astuces']]) +
-      (ui.bsub === 'astuces' ? tipsView() : ui.bsub === 'plans' ? (has('plans') ? libPlansView(aid) : lockBox('plans')) : ui.bsub === 'exercices' ? (has('exercises') ? exercisesView() : lockBox('exercises')) : (has('library') ? '' : lockBox('library', true)) + libSessionsView(aid));
+      (ui.bsub === 'astuces' ? tipsView() : ui.bsub === 'plans' ? (has('plans') ? libPlansView(aid) : lockBox('plans')) : ui.bsub === 'exercices' ? (has('exercises') ? exercisesView() : lockBox('exercises')) : (has('library') ? libSessionsView(aid) : lockBox('library')));
   } else if (ui.tab === 'param'){
     body = subNav('psub', [['profil','Profil & zones'],['strava','Strava'],['abo','Abonnement'],['partage','Partage'],['compte','Mon compte']]) + (ui.psub === 'partage' ? (aid === me.id ? shareView() : '<div class="pane dense"><p class="ztxt" style="margin:0">Le partage se règle depuis le compte de la personne.</p></div>') : (ui.psub === 'compte' ? (aid === me.id ? pwFormHTML() + myDataHTML() + installHTML() : '<div class="pane dense"><p class="ztxt" style="margin:0">Le mot de passe se change depuis le compte de la personne.</p></div>') : ui.psub === 'strava' ? (has('stravaAuto') ? stravaView(aid) : lockBox('stravaAuto')) : ui.psub === 'abo' ? aboView(aid) : profileView(aid)));
   } else body = weekPage(aid);
@@ -2439,6 +2470,14 @@ function terrainHTML(s, ro){
 function oblSegHTML(s, ro){
   return `<div class="seg obseg"><button class="${!s.optional ? 'on' : ''}" data-a="sopt" data-v="0" title="Séance obligatoire" ${ro}><span class="obl">★</span> Obligatoire</button><button class="${s.optional ? 'on' : ''}" data-a="sopt" data-v="1" title="Séance facultative" ${ro}><span class="fac">☆</span> Facultative</button></div>`;
 }
+// Matériel à prévoir pour la séance (natation et renfo), complété automatiquement quand on ajoute un exercice
+const SESS_MATS = {swim:['Pull-buoy','Palmes','Plaquettes','Planche','Tuba frontal','Élastique'], strength:['Tapis','Haltères','Élastique','Banc ou chaise','Marche ou step','Barre','Ballon']};
+function matHTML(s, ro){
+  const L = SESS_MATS[s.sport]; if (!L) return '';
+  const cur = s.mat || [], all = [...L, ...cur.filter(m => !L.includes(m))];
+  if (ro && !cur.length) return '';
+  return `<div class="smat"><span class="pnl">🎒 Matériel</span>${all.map(m => `<button class="${cur.includes(m) ? 'on' : ''}" data-a="smat" data-v="${esc(m)}" ${ro}>${esc(m)}</button>`).join('')}</div>`;
+}
 function sessOptsHTML(s, ro){
   const nx = nextInDay(s), pv = prevInDay(s), sib = dayList(s.athleteId, s.date).length > 1;
   const chainedFrom = pv && pv.chain;
@@ -2526,9 +2565,10 @@ function weekPage(aid){
       <div id="wkcheck">${weekCheckHTML(aid, ui.week)}</div>
       <div class="hint">Glissez une séance sur un autre jour pour la déplacer (Ctrl ou Alt enfoncé pour la copier).</div>
     </div></section>
-    <section class="zone zsess"><div class="zhead"><span class="ztitle">Séance</span></div><div class="zbody">
-      ${s ? detailHTML(s) : '<div class="pane empty">Aucune séance cette semaine. Utilisez « + » sur un jour pour en créer une.</div>'}
-    </div></section>`;
+    <section class="zone zsess"><div class="zhead"><span class="ztitle">Séance</span>${s && !ui.sfull ? '<button class="btn sm sfbtn" data-a="sfopen" title="Ouvrir la séance en plein écran">⤢ Plein écran</button>' : ''}</div><div class="zbody">
+      ${!s ? '<div class="pane empty">Aucune séance cette semaine. Utilisez « + » sur un jour pour en créer une.</div>' : ui.sfull ? '<div class="pane empty">Séance ouverte en plein écran.</div>' : detailHTML(s)}
+    </div></section>
+    ${s && ui.sfull ? sessFullHTML(s) : ''}`;
 }
 
 function weekBilanView(aid){
@@ -2611,6 +2651,7 @@ function readPlanHTML(s){
       ${canEdit(s) ? '<button class="btn sm" data-a="editmode" title="Passer en mode édition">✏️ Modifier</button>' : ''}</div>
     <div class="sgraph">${sessionGraph(s, 34, true)}</div>
     ${s.sport === 'bike' && s.terrain && s.terrain.lieu ? `<div class="terro">${esc(terrainTxt(s.terrain))}</div>` : ''}
+    ${s.mat && s.mat.length ? `<div class="terro matro">🎒 Matériel : ${s.mat.map(esc).join(', ')}</div>` : ''}
     ${s.note ? `<div class="pnote ro"><span class="pnl" title="Commentaire / consignes">💬</span><div class="pnt">${esc(s.note).replace(/\n/g, '<br>')}</div></div>` : ''}${rows || '<div class="empty">Aucun contenu prévu.</div>'}
     ${doneBtnHTML(s)}
   </div>`;
@@ -2648,6 +2689,17 @@ function asHTML(s, ro){
       ${ro || !rows.length ? '' : `<button class="ib red" title="Supprimer" data-a="asdel" data-i="${i}">✕</button>`}</div>`).join('')}
       ${ro ? '' : '<button class="lk" data-a="asadd">+ autre allure</button>'}</div></div>`;
 }
+// Séance en plein écran : fenêtre qui recouvre toute la page (création ou bouton « Plein écran »)
+function sessFullHTML(s){
+  const sp = SPORTS[s.sport];
+  return `<div class="sfull" role="dialog" aria-modal="true" aria-label="Séance">
+    <div class="sfhead" style="border-bottom-color:${sp.color}"><button class="btn" data-a="sfclose">← Semaine</button>
+      <div class="sft">${icon(s.sport, 18)} <b>${esc(s.title || sp.label)}</b><small>${longDate(s.date)}</small></div>
+      <button class="mx" data-a="sfclose" title="Fermer (Échap)">✕</button></div>
+    <div class="sfbody">${detailHTML(s)}</div></div>`;
+}
+// Échap : ferme d'abord une fenêtre ouverte par-dessus, puis la séance en plein écran
+document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (document.querySelector('.modal-bg')){ closeModal(); return; } if (ui.sfull && document.querySelector('.sfull')){ ui.sfull = false; render(); } });
 function detailHTML(s){
   const ro = canEdit(s) ? '' : 'disabled';
   if (canEdit(s) && (ensureInts(s) | ensurePrefill(s))) save();
@@ -2680,8 +2732,7 @@ function detailHTML(s){
       ${ro ? '' : `<button class="lk" data-a="sadd" data-b="${bi}">+ ligne</button><button class="lk" data-a="expick0" data-b="${bi}">+ exercice</button>`}
     </div>`).join('');
   const bl = s.bilan, rd = isReadMode(s);
-  return `<div class="detail dense">
-    ${rd ? readPlanHTML(s) : `<div class="pane planpane" style="--spc:${sp.color};--spb:${sp.bg}">
+  const planPart = rd ? readPlanHTML(s) : `<div class="pane planpane" style="--spc:${sp.color};--spb:${sp.bg}">
       <h4 class="pph">📋 Séance prévue</h4>
       <div class="shrow">
         <span style="color:${sp.color}">${icon(s.sport, 20)}</span><select data-f="sport" style="color:${sp.color}" ${ro}>${SPORT_KEYS.map(k=>`<option value="${k}" ${k===s.sport?'selected':''}>${SPORTS[k].label}</option>`).join('')}</select>
@@ -2691,6 +2742,7 @@ function detailHTML(s){
       </div>
       ${sessOptsHTML(s, ro)}
       ${terrainHTML(s, ro)}
+      ${matHTML(s, ro)}
       <div class="pnote"><span class="pnl" title="Commentaire / consignes">💬</span><textarea rows="1" data-f="note" placeholder="Commentaire : objectif, consignes, points d'attention…" ${ro}>${esc(s.note || '')}</textarea></div>
       <div class="sline" id="summary">${summaryHTML(s)}</div>
       <div class="sgraph" id="sgraph">${sessionGraph(s, 46, true)}</div>
@@ -2699,8 +2751,8 @@ function detailHTML(s){
       <datalist id="blk-titles">${['Échauffement','Éducatifs','Gammes','Corps de séance','Fractionné','Série','Récupération','Retour au calme'].map(t=>`<option value="${t}">`).join('')}</datalist>
       <span class="ztxt" style="font-size:.68rem;float:right;margin-top:3px">45 = 45 min · 3:30 = 3 min 30 s · 1:30:00 = 1 h 30</span>
       ${doneBtnHTML(s)}
-    </div>`}
-    ${!isDone(s) ? bilanWaitHTML(s, ro) : `<div class="pane bilanpane ok">
+    </div>`;
+  const bilanPart = !isDone(s) ? bilanWaitHTML(s, ro) : `<div class="pane bilanpane ok">
       <h4>📝 Bilan de la séance ${isDone(s) ? '<span class="done">✓ validée</span>' : ''}</h4>
       ${!isDone(s) && bl.prefilled && !bl.edited ? '<div class="pre">Prérempli avec le prévu : modifiez si besoin, puis validez.</div>' : ''}
       ${(() => { const v = intsView(bl), pt = intTimes(s), pl = s.sport === 'bike' ? 'PN' : 'Allure moy.', pu = s.sport === 'bike' ? 'W' : s.sport === 'run' ? '/km' : '/100 m';
@@ -2719,12 +2771,23 @@ function detailHTML(s){
       ${nutHTML(s, ro)}
       <div class="lab">Commentaire</div>
       <textarea rows="3" data-f="bcomment" placeholder="Sensations, remarques… (votre coach est prévenu)" ${ro}>${esc(bl.comment)}</textarea>
-      ${threadHTML(s)}
       ${ro ? '' : isDone(s)
         ? `<div class="vok"><span>✓ Séance réalisée${bl.validatedAt ? ' · validée le ' + new Date(bl.validatedAt).toLocaleDateString('fr-FR') : ''}</span><button data-a="validate" data-id="${s.id}">Annuler</button></div>`
         : `<button class="vbtn" data-a="validate" data-id="${s.id}">✓ Valider la séance réalisée</button>`}
-    </div>`}
-  </div>`;
+    </div>`;
+  return sessPartsHTML(s, planPart, bilanPart);
+}
+// Saisie d'une séance en onglets : boutons à gauche, seul l'onglet choisi est affiché dans le cadre
+function sessPartsHTML(s, planPart, bilanPart){
+  if (ui.dpartSid !== s.id){ ui.dpartSid = s.id; ui.dpart = 'prevu'; }
+  const P = ui.dpart || 'prevu', nMsg = msgsOf(s.id).filter(m => m.kind !== 'bilan').length, sp = SPORTS[s.sport];
+  const btn = (k, ic, lab, sub, cls) => `<button class="${P === k ? 'on' : ''} ${cls || ''}" data-a="dpart" data-v="${k}"><span class="spi">${ic}</span><span><b>${lab}</b><small>${sub}</small></span></button>`;
+  const body = P === 'bilan' ? bilanPart : P === 'msg' ? `<div class="pane msgpane"><h4>💬 Messages</h4>${threadHTML(s)}</div>` : planPart;
+  return `<div class="sparts" style="--spc:${sp.color}"><div class="spnav">
+      ${btn('prevu', '📋', 'Séance prévue', esc(s.title || sp.label))}
+      ${btn('bilan', '📝', 'Bilan', isDone(s) ? '✓ séance validée' : 'à remplir après la séance', isDone(s) ? 'ok' : '')}
+      ${btn('msg', '💬', 'Messages', nMsg ? nMsg + ' message' + (nMsg > 1 ? 's' : '') : 'échanger avec le coach', nMsg ? 'hasm' : '')}
+    </div><div class="detail dense one">${body}</div></div>`;
 }
 // Bouton « Séance faite » sous la séance prévue : ouvre le bilan (même effet que la case de l'agenda)
 function doneBtnHTML(s){
@@ -3404,12 +3467,17 @@ function figAnim(o){
   const balls = (o.balls || []).map(([k, r, col]) => dot(f => PT(f, k), r, col || '#e2654f')).join('');
   const dbs = o.db ? [dot(f => PT(f, 'na.h'), 5.4, '#3a4654'), dot(f => PT(f, 'na.h'), 2.2, '#8796a5')].join('') : '';
   const dbsFar = o.db ? dot(f => PT(f, 'fa.h'), 5, '#56626e') : '';
+  // natation : palmes, plaquettes, tuba frontal, bulles d'expiration
+  const fins = q => o.fins ? seg(f => f[q].A, f => along(f[q].A, f[q].T, 2.3), q === 'fl' ? '#1f5f8f' : '#2b7bb9', 5.5) : '';
+  const pads = q => o.paddles ? dot(f => PT(f, q + '.h'), q === 'fa' ? 5.6 : 6.4, q === 'fa' ? '#d96f2b' : '#ff8c42') : '';
+  const snork = o.snorkel ? seg(f => fadd(f.C, f.t - 70 * f.face, 9), f => fadd(fadd(f.C, f.t + 20 * f.face, 5), f.t + 90 * f.face, 21), '#2b7bb9', 3.2) : '';
+  const bub = o.bubbles ? [0, .5, 1].map(d => `<circle cx="${(F[0].C[0] + 4).toFixed(1)}" cy="${(F[0].C[1] + 8).toFixed(1)}" r="2.4" fill="#fff" opacity="0"><animate attributeName="cy" values="${(F[0].C[1] + 8).toFixed(1)};${(F[0].C[1] - 14).toFixed(1)}" dur="1.5s" begin="${d}s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.9;0" dur="1.5s" begin="${d}s" repeatCount="indefinite"/></circle>`).join('') : '';
   return `<svg viewBox="0 -22 200 232" role="img" aria-label="Animation : ${esc(o.label || '')}">${bg}${stat}
-    ${legG('fl', true)}${armG('fa', true)}${dbsFar}
+    ${legG('fl', true)}${fins('fl')}${armG('fa', true)}${dbsFar}${pads('fa')}
     ${seg(f => f.H, f => along(f.H, f.S, .25), '#2b3a4a', 17)}${seg(f => along(f.H, f.S, .18), f => f.S, '#0f5c8c', 17)}
     ${seg(f => f.S, f => along(f.S, f.C, .55), SKIN, 7)}
     ${water ? `${dot(f => f.C, 10, SKIN)}${dot(f => f.cap, 9.6, '#e2654f')}${dot(f => f.eye, 2.7, '#16202b')}${dot(f => f.eye2, 1.4, '#16202b')}` : `${dot(f => f.hair, 10.6, HAIR)}${dot(f => f.C, 10, SKIN)}`}
-    ${balls}${legG('nl')}${armG('na')}${board}${dbs}${links}
+    ${balls}${legG('nl')}${fins('nl')}${armG('na')}${pads('na')}${board}${dbs}${links}${snork}${bub}
     ${water ? `<rect x="0" y="${(o.wy || 96) + 1}" width="200" height="${209 - (o.wy || 96)}" fill="#3a9bd1" opacity=".18"/>` : ''}
   </svg>`;
 }
@@ -3494,10 +3562,14 @@ const svgSuperman = () => figAnim({label:'superman', dur:2.4, mat:true, pose:[
 /* ----- Éducatifs de natation (vue de côté, surface à y = 96) ----- */
 // 0-0,42 : bras allongé devant (glisse, attend le retour de l'autre bras → toujours un bras devant)
 // 0,42-0,74 : traction sous l'eau (avant → bas → arrière, coude haut) ; 0,74-1 : retour aérien coude haut
+// fin du retour aérien : l'avant-bras plonge devant le coude, la main entre dans l'eau la première (doigts en premier),
+// puis le bras s'allonge sous l'eau. k = avancement du retour (0 → 1), fa = angle d'avant-bras du retour coude haut
+const handFirst = (k, fa) => { const w = Math.min(1, Math.max(0, (k - 0.5) / 0.32)), e = w * w * (3 - 2 * w), entry = -40 + 130 * k;
+  return (fa + 720) % 360 * (1 - e) + entry * e; };
 const crawlArm = u => { u = ((u % 1) + 1) % 1;
   if (u < 0.42){ const k = u / 0.42; return [90 - 4 * k, 88 - 6 * k]; }
   if (u < 0.74){ const k = (u - 0.42) / 0.32, a = 86 - 176 * k; return [a, a - 34 * Math.sin(Math.PI * k)]; }
-  const k = (u - 0.74) / 0.26, a = -90 - 180 * k; return [a, a + 70 * Math.sin(Math.PI * k)]; };
+  const k = (u - 0.74) / 0.26, a = -90 - 180 * k; return [a, handFirst(k, a + 70 * Math.sin(Math.PI * k))]; };
 const flutter = (u, n, amp) => { const s = Math.sin(2 * Math.PI * n * u); return [[-90 + amp * s, -90 + amp * 1.6 * s, -60], [-90 - amp * s, -90 - amp * 1.6 * s, -60]]; };
 const swimPose = (u, arms, legs, extra) => Object.assign({H:[78,100], t:90, h:0, face:1, na:arms[0], fa:arms[1], nl:legs[0], fl:legs[1]}, extra || {});
 const svgRattrape = top => figAnim({top, label:'rattrapé', scene:'water', dur:3, n:48, pose:u => swimPose(u,
@@ -3894,7 +3966,7 @@ const dragArm = u => { u = ((u % 1) + 1) % 1;
 const svgDrag = top => figAnim({top, label:'doigts traînants', scene:'water', dur:2.2, n:44, pose:u => swimPose(u, [dragArm(u), dragArm(u + 0.5)], flutter(u, 3, 10))});
 const highArm = u => { u = ((u % 1) + 1) % 1;
   if (u < 0.74) return crawlArm(u);
-  const k = (u - 0.74) / 0.26, a = -90 - 180 * k; return [a, a + 105 * Math.sin(Math.PI * k)]; };
+  const k = (u - 0.74) / 0.26, a = -90 - 180 * k; return [a, handFirst(k, a + 105 * Math.sin(Math.PI * k))]; };
 const svgCoudeHaut = top => figAnim({top, label:'coude haut au retour', scene:'water', dur:2.2, n:44, pose:u => swimPose(u, [highArm(u), highArm(u + 0.5)], flutter(u, 3, 10))});
 const glideArm = u => { u = ((u % 1) + 1) % 1; return u < 0.6 ? [90, 88] : crawlArm(0.42 + (u - 0.6) / 0.4 * 0.58); };
 const svgGlisse = top => figAnim({top, label:'crawl glisse allongée', scene:'water', dur:3.4, n:60, pose:u => swimPose(u, [glideArm(u), glideArm(u + 0.5)], flutter(u, 6, 9))});
@@ -4225,6 +4297,349 @@ const EX_MORE = [
 ];
 EXERCISES.forEach(e => { if (EX_RECAT[e.id]) e.cat = EX_RECAT[e.id]; });
 EXERCISES.push(...EX_MORE);
+/* ===== Natation : 54 éducatifs supplémentaires ===== */
+const SW = (label, arms, o) => { o = o || {}; return top => figAnim(Object.assign({top, label, scene:'water', dur:o.dur || 2.2, n:o.n || 44,
+  pose:u => swimPose(u, arms(u), (o.legs || (v => flutter(v, 3, 10)))(u), typeof o.extra === 'function' ? o.extra(u) : o.extra)}, o.props || {})); };
+const PAIR = fn => u => [fn(u), fn(u + 0.5)];
+const BACKX = {face:-1, h:-8, H:[78,98]};
+const backArm = fn => v => { const a = fn(v); return [a[0], a[0]]; };
+const STILL = () => [[-90,-90,-60], [-91,-91,-60]];
+const dolphin = u => { const c = Math.cos(4 * Math.PI * u); return [[-90 + 12 * c, -90 + 24 * Math.cos(4 * Math.PI * u - 1), -60], [-92 + 12 * c, -92 + 24 * Math.cos(4 * Math.PI * u - 1), -60]]; };
+const recov = (u, fa) => { u = ((u % 1) + 1) % 1; if (u < 0.74) return crawlArm(u); const k = (u - 0.74) / 0.26, a = -90 - 180 * k; return [a, handFirst(k, fa(k, a))]; };
+const straightArm = u => { u = ((u % 1) + 1) % 1; if (u < 0.74) return crawlArm(u); const a = -90 - 180 * (u - 0.74) / 0.26; return [a, a]; };
+const headArm = u => recov(u, k => k < 0.3 ? -90 + 400 * k : 30);
+const tapArm = u => recov(u, k => k < 0.3 ? -90 + 300 * k : 0);
+const warp = (k, at, hold) => k < at ? k / at * 0.5 : k < at + hold ? 0.5 : 0.5 + (k - at - hold) / (1 - at - hold) * 0.5;
+const pauseArm = u => { u = ((u % 1) + 1) % 1; if (u < 0.6) return crawlArm(u * 0.74 / 0.6); const k = warp((u - 0.6) / 0.4, 0.3, 0.3); return crawlArm(0.74 + 0.26 * k); };
+const zipPause = u => { u = ((u % 1) + 1) % 1; if (u < 0.6) return zipArm(u * 0.74 / 0.6); const k = warp((u - 0.6) / 0.4, 0.3, 0.3); return zipArm(0.74 + 0.26 * k); };
+const dogArm = u => { u = ((u % 1) + 1) % 1; if (u < 0.74) return crawlArm(u); const k = (u - 0.74) / 0.26, a = -90 + 180 * k; return [a, a - 50 * Math.sin(Math.PI * k)]; };
+const SIDE = [-88, -86], FRONT = [90, 88];
+const respN = (N, label, extraProps) => top => figAnim(Object.assign({top, label, scene:'water', dur:2 * N, n:22 * N, pose:u => { const v = N * u, d = v % 1, s = 2 * Math.floor(v);
+  const turn = s % N === 0 && d > 0.7 && d < 0.98 ? Math.sin(Math.PI * (d - 0.7) / 0.28) : 0;
+  return swimPose(u, [crawlArm(v), crawlArm(v + 0.5)], flutter(u, 6 * N, 10), {turn, look:62 - 40 * turn}); }}, extraProps || {}));
+const papPose = u => { const a = crawlArm(u * 0.58 + 0.42), c = Math.cos(4 * Math.PI * u);
+  return {H:[80, 104 + 4 * c], t:90 - 6 * c, h:3 * c, face:1, na:a, fa:[a[0] + 2, a[1] + 2], nl:[-90 + 12 * c, -90 + 24 * Math.cos(4 * Math.PI * u - 1), -60], fl:[-92 + 12 * c, -92 + 24 * Math.cos(4 * Math.PI * u - 1), -60]}; };
+const BR_GLIDE = {H:[80,100], t:91, na:[92,90], fa:[94,92], nl:[-92,-92,-80], fl:[-94,-94,-80]};
+const BR_PULL = {H:[80,98], t:96, look:30, na:[46,-2], fa:[48,0], nl:[-92,-92,-80], fl:[-94,-94,-80]};
+const BR_REC = {H:[82,97], t:100, look:20, na:[10,120], fa:[12,122], nl:{ik:[60,96], bend:1, f:-40}, fl:{ik:[62,98], bend:1, f:-40}};
+const BR_KICK = {H:[80,100], t:92, na:[90,88], fa:[92,90], nl:[-100,-104,-20], fl:[-80,-84,-20]};
+// respiration
+const svgResp5 = respN(5, 'crawl respiration 5 temps');
+const svgResp2 = respN(2, 'crawl respiration 2 temps');
+const svgResp4 = respN(4, 'crawl respiration 4 temps');
+const svgHypo7 = respN(7, 'hypoxie 7 temps');
+const svgTubaCrawl = SW('crawl avec tuba frontal', PAIR(crawlArm), {props:{snorkel:true}});
+const svgBullesGlisse = SW('expiration en glisse', () => [FRONT, [92, 90]], {legs:STILL, dur:2.4, n:24, props:{bubbles:true}});
+const svgRattrapeResp = top => figAnim({top, label:'rattrapé avec respiration', scene:'water', dur:3, n:48, pose:u => { const d = u * 2 % 1, turn = u < 0.5 && d > 0.55 && d < 0.95 ? Math.sin(Math.PI * (d - 0.55) / 0.4) : 0;
+  return swimPose(u, [u < 0.5 ? crawlArm(u * 2) : FRONT, u >= 0.5 ? crawlArm((u - 0.5) * 2) : [88, 88]], flutter(u, 6, 10), {turn, look:62 - 40 * turn}); }});
+const svgBrasseResp = top => figAnim({top, label:'brasse respiration', scene:'water', dur:2.6, wideKick:true, pose:[BR_GLIDE, BR_GLIDE, Object.assign({}, BR_PULL, {look:0, H:[80,94]}), BR_REC, BR_KICK]});
+const svgDosResp = SW('dos respiration rythmée', u => [backArm(crawlArm)(u), backArm(crawlArm)(u + 0.5)], {extra:BACKX, props:{bubbles:true}});
+const svgPapResp = top => figAnim({top, label:'papillon respiration 1 sur 2', scene:'water', dur:3.2, n:60, pose:u => { const v = (2 * u) % 1, P = papPose(v);
+  if (u < 0.5 && v > 0.55 && v < 0.9){ const w = Math.sin(Math.PI * (v - 0.55) / 0.35); P.look = 62 - 60 * w; P.H = [80, P.H[1] - 4 * w]; } return P; }});
+const svgCoteRot = top => figAnim({top, label:'6 battements - 3 mouvements', scene:'water', dur:4, n:70, pose:u => {
+  const arms = u < 0.4 ? [FRONT, SIDE] : [crawlArm((u - 0.4) / 0.6 * 1.5 + 0.42), crawlArm((u - 0.4) / 0.6 * 1.5 + 0.92)];
+  return swimPose(u, arms, flutter(u, 10, 11), {look: u < 0.4 ? 40 : 62}); }});
+// alignement
+const svgFleche = SW('flèche ventrale', () => [[92, 92], [93, 93]], {legs:STILL, dur:2, n:20, extra:u => ({H:[78, 101 + Math.sin(2 * Math.PI * u)]})});
+const svgCouleeDos = SW('coulée dorsale', () => [[94, 94], [95, 95]], {legs:STILL, dur:2, n:20, extra:BACKX});
+const svgBatTuba = SW('battements avec tuba', () => [FRONT, [92, 90]], {legs:u => flutter(u, 2, 13), dur:1.2, n:30, props:{snorkel:true}});
+const svgBatPalmes = SW('battements avec palmes', () => [FRONT, [92, 90]], {legs:u => flutter(u, 2, 11), dur:1.4, n:30, props:{fins:true}});
+const svgBatPlancheVert = SW('battements planche verticale', () => [[110, 120], [112, 122]], {legs:u => flutter(u, 3, 14), dur:1.2, n:30, extra:{t:96, H:[80,104], look:20}, props:{board:true}});
+const svgBatCorps = SW('battements bras le long du corps', () => [SIDE, [-90, -88]], {legs:u => flutter(u, 2, 13), dur:1.2, n:30});
+const svgOndulDos = top => figAnim({top, label:'ondulations sur le dos', scene:'water', dur:1.4, n:36, pose:u => { const P = svgOndulPose(u); P.face = -1; P.na = [94, 94]; P.fa = [95, 95]; return P; }});
+const svgOndulCote = top => figAnim({top, label:'ondulations sur le côté', scene:'water', dur:1.4, n:36, pose:u => { const P = svgOndulPose(u); P.look = 40; P.fa = SIDE; return P; }});
+const svgOndulPose = u => { const s = Math.sin(2 * Math.PI * u), c = Math.cos(2 * Math.PI * u);
+  return {H:[80, 108 + 4 * s], t:90 - 8 * c, h:4 * c, face:1, na:[90 - 6 * c, 90 - 6 * c], fa:[92 - 6 * c, 92 - 6 * c], nl:[-90 + 14 * c, -90 + 26 * Math.cos(2 * Math.PI * u - 1), -60], fl:[-92 + 14 * c, -92 + 26 * Math.cos(2 * Math.PI * u - 1), -60]}; };
+const svgFlotteDos = SW('flottaison dorsale', () => [[98, 98], [-84, -84]], {legs:STILL, dur:3, n:24, extra:u => Object.assign({}, BACKX, {H:[78, 98 + Math.sin(2 * Math.PI * u)]})});
+const svgVrille = SW('vrille ventre-dos', () => [FRONT, [92, 90]], {dur:3, n:48, legs:u => flutter(u, 6, 11), extra:u => { const p = u < 0.5 ? u * 2 : 2 - u * 2;
+  return {turn: p < 0.5 ? 2 * p : 2 - 2 * p, look: p < 0.5 ? 62 : -118}; }});
+const svgElastChev = SW('crawl élastique aux chevilles', PAIR(crawlArm), {legs:STILL, props:{links:[['nl.A','fl.A','#d64545']], balls:[['nl.Hk', 6.5, '#ffd34d']]}});
+const svgBatDosPalmes = SW('battements sur le dos avec palmes', () => [[94, 94], [95, 95]], {legs:u => flutter(u, 2, 11), dur:1.4, n:30, extra:BACKX, props:{fins:true}});
+// allonge
+const svgRattrapePlanche = top => figAnim({top, label:'rattrapé avec planche', scene:'water', dur:3, n:48, board:true, pose:u => swimPose(u,
+  [u < 0.5 ? crawlArm(u * 2) : [90, 90], u >= 0.5 ? crawlArm((u - 0.5) * 2) : [88, 88]], flutter(u, 6, 10))});
+const svgCrawl3t = SW('crawl 3 battements de glisse', PAIR(glideArm), {dur:4, n:70, legs:u => flutter(u, 8, 10)});
+const svgUnBrasCorps = SW('crawl un bras, l\'autre le long du corps', u => [crawlArm(u), SIDE], {dur:2, n:40, extra:u => ({look:62 - 30 * Math.max(0, Math.sin(Math.PI * Math.min(1, Math.max(0, (u - 0.72) / 0.28))))})});
+const svgDosUnBras = SW('dos un bras', u => [backArm(crawlArm)(u), SIDE], {extra:BACKX});
+const svgSwolf = SW('crawl compte de mouvements', PAIR(crawlArm), {dur:2.4});
+const svgBrasseCoulee = top => figAnim({top, label:'brasse coulée longue', scene:'water', dur:3.4, wideKick:true, pose:[BR_GLIDE, BR_GLIDE, BR_GLIDE, BR_PULL, BR_REC, BR_KICK]});
+const svgDosRattrape = SW('dos rattrapé', u => [u < 0.5 ? backArm(crawlArm)(u * 2) : [94, 94], u >= 0.5 ? backArm(crawlArm)((u - 0.5) * 2) : [95, 95]], {dur:3, n:48, extra:BACKX});
+const svgSupermanGlisse = SW('superman glisse', u => { const v = u < 0.4 ? 0 : (u - 0.4) / 0.6; return u < 0.4 ? [FRONT, [92, 90]] : [crawlArm(v * 0.58 + 0.42), v < 0.5 ? [92, 90] : crawlArm((v - 0.5) * 1.16 + 0.42)]; }, {dur:3.6, n:60, legs:u => flutter(u, 8, 10)});
+const svgCrawlPalmes = SW('crawl avec palmes', PAIR(glideArm), {dur:3, n:56, legs:u => flutter(u, 6, 9), props:{fins:true}});
+const svgPullPlaq = SW('crawl pull-buoy et plaquettes', PAIR(crawlArm), {legs:STILL, props:{paddles:true, balls:[['nl.Hk', 6.5, '#ffd34d']]}});
+// catch et poussée
+const svgGodilleHanches = SW('godille aux hanches', u => { const s = Math.sin(2 * Math.PI * u); return [[-80, -70 + 30 * s], [-82, -72 + 30 * s]]; }, {legs:STILL, dur:1, n:24, extra:BACKX});
+const svgGodilleCoude = SW('godille coude haut', u => { const s = Math.sin(2 * Math.PI * u); return [[62, 14 + 22 * s], [64, 16 + 22 * s]]; }, {dur:1, n:24, legs:u => flutter(u, 1, 6)});
+const svgPoingsOuverts = SW('poings fermés puis mains ouvertes', PAIR(crawlArm), {props:{fist:true}});
+const svgPlaquettes = SW('crawl avec plaquettes', PAIR(crawlArm), {props:{paddles:true}});
+const svgPapUnBras = SW('papillon un bras', u => [crawlArm(u * 0.58 + 0.42), FRONT], {dur:1.6, n:40, legs:dolphin});
+const svgChien = SW('petit chien', PAIR(dogArm), {dur:1.8, n:40, extra:{t:96, look:20, H:[80,103]}});
+const svgEssuieGlace = SW('godille essuie-glace', u => { const s = Math.sin(2 * Math.PI * u); return [[86, 2 + 26 * s], [88, 4 + 26 * s]]; }, {dur:1, n:24, legs:u => flutter(u, 1, 6)});
+const svgRameur = () => figAnim({label:'rétropédalage', scene:'water', wy:72, dur:1.2, n:30, pose:u => { const s = Math.sin(2 * Math.PI * u), c = Math.cos(2 * Math.PI * u);
+  return {H:[96,134], t:178, face:1, look:90, na:[60 + 8 * s, 90 + 14 * s], fa:[-60 - 8 * s, -90 - 14 * s], nl:[80, 10 + 35 * s, -40], fl:[78, 10 - 35 * s, -40]}; }});
+const svgDosCoude = SW('dos traction coude fléchi', u => { const f = v => { const a = crawlArm(v); v = ((v % 1) + 1) % 1; return [a[0], v > 0.42 && v < 0.74 ? a[0] + 40 * Math.sin(Math.PI * (v - 0.42) / 0.32) : a[0]]; }; return [f(u), f(u + 0.5)]; }, {extra:BACKX});
+const svgBrasseBat = top => figAnim({top, label:'brasse bras, battements de crawl', scene:'water', dur:1.8, n:36, pose:u => { const k = u * 3 % 1, i = Math.floor(u * 3);
+  const A = [[92,90],[46,-2],[10,120]][i], B = [[46,-2],[10,120],[92,90]][i], e = k * k * (3 - 2 * k), lr = (x, y) => x + (y - x) * e;
+  return swimPose(u, [[lr(A[0], B[0]), lr(A[1], B[1])], [lr(A[0], B[0]) + 2, lr(A[1], B[1]) + 2]], flutter(u, 3, 10), {t: i === 2 ? 98 : 92}); }});
+const svgAccPoussee = SW('crawl accélération de la poussée', PAIR(crawlArm), {dur:1.9});
+// retour aérien
+const svgToucheTete = SW('crawl main sur la tête', PAIR(headArm), {dur:2.6});
+const svgTapeEpaule = SW('crawl tape épaule', PAIR(tapArm), {dur:2.6});
+const svgBrasTendu = SW('retour bras tendu', PAIR(straightArm));
+const svgPauseCoude = SW('crawl arrêt coude haut', PAIR(pauseArm), {dur:3, n:60});
+const svgDosPouce = SW('dos sortie pouce en premier', u => [backArm(crawlArm)(u), backArm(crawlArm)(u + 0.5)], {dur:2.6, extra:BACKX});
+const svgPapRetour = top => figAnim({top, label:'papillon retour relâché', scene:'water', dur:2, n:44, pose:papPose});
+const svgZipPause = SW('fermeture éclair avec arrêt', PAIR(zipPause), {dur:3, n:60});
+const svgDragResp = top => figAnim({top, label:'doigts traînants et respiration', scene:'water', dur:6, n:90, pose:u => { const v = 3 * u, d = v % 1;
+  const turn = v < 1 && d > 0.7 && d < 0.98 ? Math.sin(Math.PI * (d - 0.7) / 0.28) : 0;
+  return swimPose(u, [dragArm(v), dragArm(v + 0.5)], flutter(u, 18, 10), {turn, look:62 - 40 * turn}); }});
+const svgRattrapeCoude = top => figAnim({top, label:'rattrapé coude haut', scene:'water', dur:3, n:48, pose:u => swimPose(u,
+  [u < 0.5 ? highArm(u * 2) : FRONT, u >= 0.5 ? highArm((u - 0.5) * 2) : [88, 88]], flutter(u, 6, 10))});
+const svgRalenti = SW('crawl au ralenti', PAIR(crawlArm), {dur:4.4, n:70, legs:u => flutter(u, 6, 10)});
+/* ===== Natation : fiches des éducatifs supplémentaires ===== */
+const XS = (id, cat, lvl, title, svg, muscles, desc, steps, errors, variants, dose, mat, line, noTop) => Object.assign(XN(id, cat, lvl, title, svg, muscles, desc, steps, errors, variants, dose, line, noTop), {mat: mat || []});
+const EX_SWIM2 = [
+  /* --- Respiration --- */
+  XS('ex-resp5','Respiration','int','Crawl respiration 5 temps', svgResp5, 'Respiration · contrôle de l\'expiration',
+    'Crawl en respirant tous les 5 mouvements de bras, en alternant les côtés. Allonge l\'expiration et améliore la tolérance à l\'effort.',
+    ['Expirer lentement et en continu sous l\'eau','Respirer une fois à droite, une fois à gauche','Garder la tête dans l\'axe entre deux respirations'],
+    ['Bloquer l\'air puis souffler d\'un coup','Accélérer la nage pour « tenir »'], ['Alterner 3 et 5 temps par 50 m','Respiration 7 temps (hypoxie)'], '6 × 50 m · récup 30"', [], {dist:'50', unit:'m', int:'I2'}),
+  XS('ex-resp2','Respiration','deb','Crawl respiration 2 temps', svgResp2, 'Respiration latérale · rythme',
+    'Crawl en respirant tous les 2 mouvements, toujours du même côté. À travailler aussi sur le côté le moins à l\'aise.',
+    ['Inspirer dans le creux de la vague créée par la tête','Une lunette reste dans l\'eau','Ramener le visage vers le fond avant l\'entrée de la main'],
+    ['Soulever la tête vers l\'avant','Rester trop longtemps tourné'], ['Côté faible uniquement','2 temps à droite puis 2 temps à gauche par 25 m'], '8 × 25 m · récup 20"'),
+  XS('ex-resp4','Respiration','int','Crawl respiration 4 temps', svgResp4, 'Respiration · régularité',
+    'Respiration tous les 4 mouvements, toujours du même côté : un rythme intermédiaire très utilisé en eau libre.',
+    ['Expiration continue pendant les 4 mouvements','Rotation des épaules régulière','Respiration rapide et basse'],
+    ['Lever la tête','Couper les battements pendant la respiration'], ['Changer de côté à chaque longueur','Avec tuba pour comparer'], '6 × 50 m · récup 20"', [], {dist:'50', unit:'m', int:'I2'}),
+  XS('ex-hypo7','Respiration','av','Hypoxie 7 temps', svgHypo7, 'Respiration · gestion du manque d\'air',
+    'Crawl souple en respirant tous les 7 mouvements. À faire lentement et en sécurité, jamais en apnée prolongée.',
+    ['Nager lentement, sans forcer','Expirer progressivement','Revenir à 3 temps au moindre malaise'],
+    ['Nager vite en hypoxie','Faire l\'exercice seul sans surveillance'], ['5 temps pour débuter','Alterner 7 temps et 3 temps'], '4 × 50 m · récup 40"', [], {dist:'50', unit:'m', int:'I1'}),
+  XS('ex-tuba-crawl','Respiration','deb','Crawl avec tuba frontal', svgTubaCrawl, 'Position de tête · alignement · respiration',
+    'Crawl avec un tuba frontal : plus besoin de tourner la tête, on se concentre sur l\'alignement et la traction.',
+    ['Tête immobile, regard vers le fond','Respirer calmement par la bouche','Observer ses mains sous l\'eau'],
+    ['Lever la tête','Respirer trop vite'], ['Avec pull-buoy','Avec palmes'], '4 × 100 m · récup 20"', ['Tuba frontal'], {dist:'100', unit:'m', int:'I2'}),
+  XS('ex-bulles-glisse','Respiration','deb','Expiration en glisse', svgBullesGlisse, 'Expiration · relâchement',
+    'Après une poussée au mur, glisser bras tendus en soufflant toutes ses bulles par le nez et la bouche.',
+    ['Pousser au mur, corps en flèche','Souffler lentement jusqu\'à l\'arrêt','Remonter calmement'],
+    ['Garder l\'air','Lever la tête pendant la glisse'], ['Avec battements','En coulée dorsale (souffler par le nez)'], '8 glisses · récup 20"', [], {dist:'10', unit:'m', int:'I1'}),
+  XS('ex-rattrape-resp','Respiration','deb','Rattrapé avec respiration', svgRattrapeResp, 'Respiration · coordination',
+    'Rattrapé en respirant pendant le retour du bras : la tête tourne avec l\'épaule pendant que l\'autre bras reste devant.',
+    ['Le bras devant reste allongé','Tourner la tête avec le bras qui tire','Reposer le visage avant l\'entrée de la main'],
+    ['Appuyer sur le bras devant pour respirer','Lever la tête'], ['Côté faible','Avec planche tenue devant'], '8 × 25 m · récup 20"'),
+  XS('ex-brasse-resp','Respiration','int','Brasse respiration tardive', svgBrasseResp, 'Respiration · coordination brasse',
+    'Brasse en sortant la tête seulement pendant la fin de la traction, puis en replongeant le visage pour glisser.',
+    ['Visage dans l\'eau pendant la glisse','Inspirer à la fin de la traction des bras','Expirer pendant la glisse'],
+    ['Garder la tête hors de l\'eau','Respirer pendant le coup de jambes'], ['2 coups de jambes pour 1 respiration','Brasse coulée longue'], '8 × 25 m · récup 20"'),
+  XS('ex-dos-resp','Respiration','deb','Dos respiration rythmée', svgDosResp, 'Respiration · rythme en dos',
+    'En dos crawlé, inspirer pendant le retour d\'un bras et expirer pendant celui de l\'autre : un rythme régulier évite l\'essoufflement.',
+    ['Inspirer par la bouche sur un bras','Expirer par le nez sur l\'autre','Tête immobile, regard vers le plafond'],
+    ['Retenir sa respiration','Remonter la tête'], ['Avec palmes','Dos un bras'], '6 × 25 m · récup 20"'),
+  XS('ex-pap-resp','Respiration','av','Papillon respiration 1 sur 2', svgPapResp, 'Respiration · papillon',
+    'Papillon en respirant tous les deux cycles : le menton avance au ras de l\'eau pendant la poussée des bras.',
+    ['Menton qui glisse au ras de l\'eau','Respirer pendant la poussée','Visage qui replonge avant l\'entrée des bras'],
+    ['Lever la tête haut','Respirer à chaque cycle trop tôt'], ['Papillon un bras avec respiration latérale','Avec palmes'], '6 × 15 m · récup 30"', [], {dist:'15', unit:'m', int:'I4'}),
+  XS('ex-cote-rot','Respiration','int','6 battements - 3 mouvements', svgCoteRot, 'Respiration · roulis · équilibre',
+    '6 battements sur le côté, puis 3 mouvements de crawl pour se retrouver sur l\'autre côté. Travaille le roulis et la respiration latérale.',
+    ['Sur le côté : bras devant, l\'autre le long du corps','Respirer en tournant la tête','3 mouvements de bras pour changer de côté'],
+    ['Se retrouver à plat ventre','Lever la tête pour respirer'], ['Avec palmes','6 battements - 1 mouvement'], '8 × 25 m · récup 20"', ['Palmes']),
+  /* --- Alignement --- */
+  XS('ex-fleche','Alignement','deb','Flèche ventrale', svgFleche, 'Alignement · gainage',
+    'Poussée au mur et glisse corps tendu, bras serrés derrière la tête, sans battements. La base de toutes les nages.',
+    ['Mains l\'une sur l\'autre, bras serrant les oreilles','Ventre gainé, fesses serrées','Glisser le plus loin possible'],
+    ['Tête relevée','Bras écartés'], ['Avec battements de dauphin','Glisse sur le dos'], '8 glisses · récup 20"', [], {dist:'10', unit:'m', int:'I1'}),
+  XS('ex-coulee-dos','Alignement','deb','Coulée dorsale', svgCouleeDos, 'Alignement · gainage',
+    'Poussée au mur sur le dos, bras tendus derrière la tête, glisse en soufflant par le nez.',
+    ['Bras serrés derrière la tête','Souffler doucement par le nez','Bassin haut, tête dans l\'axe'],
+    ['Menton relevé','Bassin qui coule'], ['Avec ondulations','Avec battements'], '8 glisses · récup 20"', [], {dist:'10', unit:'m', int:'I1'}),
+  XS('ex-bat-tuba','Alignement','deb','Battements avec tuba', svgBatTuba, 'Jambes · alignement',
+    'Battements bras tendus devant avec un tuba frontal : la tête reste immobile, le corps bien horizontal.',
+    ['Bras tendus, regard vers le fond','Battements depuis la hanche','Respirer calmement'],
+    ['Plier les genoux','Lever la tête'], ['Avec palmes','Bras le long du corps'], '6 × 25 m · récup 20"', ['Tuba frontal']),
+  XS('ex-bat-palmes','Alignement','deb','Battements avec palmes', svgBatPalmes, 'Jambes · chevilles · alignement',
+    'Battements avec palmes courtes, bras devant : améliore la souplesse des chevilles et la position du corps.',
+    ['Chevilles souples, pointes tendues','Battements amples depuis la hanche','Bras tendus devant'],
+    ['Pédaler','Battements trop amples qui freinent'], ['Sur le dos','Sur le côté'], '6 × 25 m · récup 20"', ['Palmes']),
+  XS('ex-bat-planche-vert','Alignement','av','Battements planche verticale', svgBatPlancheVert, 'Jambes · force',
+    'Battements en tenant la planche à la verticale devant soi : la planche freine, les jambes travaillent plus fort.',
+    ['Planche tenue verticalement, à moitié dans l\'eau','Battements puissants depuis la hanche','Bassin haut'],
+    ['Bassin qui coule','Genoux qui sortent'], ['Planche à plat (plus facile)','Avec palmes'], '6 × 25 m · récup 30"', ['Planche'], {dist:'25', unit:'m', int:'I4'}),
+  XS('ex-bat-corps','Alignement','int','Battements bras le long du corps', svgBatCorps, 'Jambes · gainage · alignement',
+    'Battements sur le ventre, bras le long du corps, respiration en tournant la tête. Exige un vrai gainage.',
+    ['Bras collés au corps','Battements rapides et fins','Tourner la tête pour respirer'],
+    ['Bassin qui s\'enfonce','Lever la tête'], ['Avec tuba','Avec palmes'], '6 × 25 m · récup 20"'),
+  XS('ex-ondul-dos','Alignement','av','Ondulations sur le dos', svgOndulDos, 'Gainage · ondulation · jambes',
+    'Ondulations de dauphin sur le dos, bras tendus derrière la tête : le mouvement part de la poitrine.',
+    ['Bras serrés derrière la tête','Onduler depuis la poitrine','Expirer par le nez'],
+    ['Plier seulement les genoux','Menton relevé'], ['Avec palmes','Sous l\'eau après la poussée'], '6 × 15 m · récup 30"', [], {dist:'15', unit:'m', int:'I3'}),
+  XS('ex-ondul-cote','Alignement','av','Ondulations sur le côté', svgOndulCote, 'Gainage latéral · ondulation',
+    'Ondulations sur le côté, un bras devant, l\'autre le long du corps. Apprend à onduler sans s\'aider du sol de la piscine.',
+    ['Rester bien sur le côté','Ondulation fluide depuis la poitrine','Respirer en tournant la tête'],
+    ['Basculer sur le ventre','Mouvement saccadé'], ['Avec palmes','Changer de côté tous les 12,5 m'], '6 × 15 m · récup 30"', ['Palmes'], {dist:'15', unit:'m', int:'I3'}),
+  XS('ex-flotte-dos','Alignement','deb','Flottaison dorsale', svgFlotteDos, 'Aisance aquatique · alignement',
+    'Rester allongé sur le dos, bras et jambes écartés en étoile, en respirant calmement. Apprend à faire confiance à l\'eau.',
+    ['Tête posée dans l\'eau, oreilles immergées','Ventre vers le haut, bassin à la surface','Respirer lentement'],
+    ['Lever la tête','Se crisper'], ['Bras le long du corps','Passer de l\'étoile à la flèche'], '4 × 30" · récup 20"', [], {dur:'0:30', int:'I1'}),
+  XS('ex-vrille','Alignement','int','Vrille ventre-dos', svgVrille, 'Gainage · rotation · alignement',
+    'Battements bras devant en tournant d\'un bloc du ventre sur le dos puis du dos sur le ventre, tous les 6 battements.',
+    ['Tourner tout le corps d\'un bloc','Garder les bras devant','Battements continus'],
+    ['Tourner seulement les épaules','Couler pendant la rotation'], ['Avec palmes','Bras le long du corps'], '6 × 25 m · récup 20"', ['Palmes']),
+  XS('ex-elast-chev','Alignement','av','Crawl élastique aux chevilles', svgElastChev, 'Gainage · alignement · bras',
+    'Crawl bras seuls, chevilles attachées par un élastique : sans battements, le bassin doit rester haut grâce au gainage.',
+    ['Élastique autour des chevilles (et pull-buoy pour débuter)','Ventre et fessiers gainés','Fréquence de bras régulière'],
+    ['Bassin qui coule','Onduler pour compenser'], ['Avec pull-buoy','Sur 25 m seulement'], '4 × 50 m · récup 30"', ['Élastique','Pull-buoy'], {dist:'50', unit:'m', int:'I3'}),
+  XS('ex-bat-dos-palmes','Alignement','deb','Battements dos avec palmes', svgBatDosPalmes, 'Jambes · alignement',
+    'Battements sur le dos avec palmes, bras tendus derrière la tête : position horizontale et chevilles souples.',
+    ['Bras tendus, oreilles serrées','Bassin haut','Pieds qui frôlent la surface'],
+    ['Position assise','Genoux qui sortent'], ['Bras le long du corps','Sans palmes'], '6 × 25 m · récup 20"', ['Palmes']),
+  /* --- Allonge --- */
+  XS('ex-rattrape-planche','Allonge','deb','Rattrapé avec planche', svgRattrapePlanche, 'Allonge · coordination',
+    'Rattrapé en tenant une planche devant : chaque main revient se poser sur la planche avant que l\'autre ne tire.',
+    ['Planche tenue au bout des bras','Une main tire pendant que l\'autre tient la planche','Allonger le bras qui revient'],
+    ['Appuyer sur la planche','Tirer trop court'], ['Sans planche','Avec palmes'], '8 × 25 m · récup 20"', ['Planche']),
+  XS('ex-crawl3t','Allonge','int','Crawl 3 battements de glisse', svgCrawl3t, 'Allonge · glisse · équilibre',
+    'Après chaque entrée de main, glisser pendant 3 battements avant de tirer. Allonge le mouvement.',
+    ['Bras allongé devant, épaule vers l\'avant','Compter 3 battements','Tirer ensuite avec un coude haut'],
+    ['Bras qui s\'enfonce pendant la glisse','Couper les battements'], ['5 battements de glisse','Avec palmes'], '8 × 25 m · récup 20"'),
+  XS('ex-unbras-corps','Allonge','int','Crawl un bras, l\'autre le long du corps', svgUnBrasCorps, 'Allonge · roulis · respiration',
+    'Crawl avec un seul bras, l\'autre collé le long du corps. Respiration du côté du bras immobile : exigeant pour le roulis.',
+    ['Bras inactif le long de la cuisse','Respirer du côté du bras immobile','Roulis complet des épaules'],
+    ['Respirer du côté du bras qui nage','Tête qui se relève'], ['Bras inactif devant (plus facile)','Avec palmes'], '8 × 25 m · récup 20"', ['Palmes']),
+  XS('ex-dos-unbras','Allonge','deb','Dos un bras', svgDosUnBras, 'Allonge · roulis en dos',
+    'Dos crawlé avec un seul bras, l\'autre le long du corps : on soigne l\'entrée de la main dans l\'axe de l\'épaule.',
+    ['Bras tendu au retour, petit doigt qui entre en premier','Épaule qui roule vers le bras qui tire','Tête immobile'],
+    ['Entrée derrière la tête','Bassin qui coule'], ['Avec palmes','Alterner 4 mouvements par bras'], '8 × 25 m · récup 20"'),
+  XS('ex-swolf','Allonge','int','Crawl compte de mouvements', svgSwolf, 'Allonge · efficacité',
+    'Compter ses mouvements de bras par longueur et essayer d\'en faire 1 ou 2 de moins sans ralentir.',
+    ['Compter chaque entrée de main','Noter son temps et son nombre de mouvements','Réduire le nombre à vitesse égale'],
+    ['Glisser jusqu\'à s\'arrêter','Raccourcir la traction'], ['Calcul du SWOLF (temps + mouvements)','Alterner 2 longueurs normales et 2 longueurs allongées'], '8 × 25 m · récup 20"'),
+  XS('ex-brasse-coulee','Allonge','int','Brasse coulée longue', svgBrasseCoulee, 'Glisse · coordination brasse',
+    'Brasse avec une longue glisse bras tendus après chaque coup de jambes : 2 à 3 secondes, visage dans l\'eau.',
+    ['Coup de jambes puis glisse en flèche','Compter 2 secondes','Expirer pendant la glisse'],
+    ['Enchaîner sans glisser','Tête hors de l\'eau'], ['Compter ses cycles par longueur','2 coups de jambes pour 1 traction'], '8 × 25 m · récup 20"'),
+  XS('ex-dos-rattrape','Allonge','int','Dos rattrapé', svgDosRattrape, 'Allonge · coordination en dos',
+    'En dos, chaque bras attend au-dessus de la tête que l\'autre revienne avant de tirer.',
+    ['Un bras tendu derrière la tête attend','L\'autre bras tire puis revient','Tête immobile'],
+    ['Bras qui attend hors de l\'eau','Bassin qui coule'], ['Avec palmes','Dos un bras'], '8 × 25 m · récup 20"'),
+  XS('ex-superman-glisse','Allonge','int','Superman glisse', svgSupermanGlisse, 'Allonge · alignement',
+    'Glisse bras tendus devant pendant quelques battements, puis 2 mouvements de crawl, puis nouvelle glisse.',
+    ['Bras tendus largeur d\'épaules','Battements réguliers','2 mouvements amples puis glisse'],
+    ['Bras serrés devant la tête','Tête relevée'], ['Avec palmes','Avec tuba'], '8 × 25 m · récup 20"'),
+  XS('ex-crawl-palmes','Allonge','deb','Crawl avec palmes', svgCrawlPalmes, 'Allonge · vitesse · position',
+    'Crawl avec palmes courtes : la vitesse aide à sentir une nage allongée et une bonne position du corps.',
+    ['Chercher l\'allonge à chaque bras','Battements souples','Garder la même amplitude sans palmes ensuite'],
+    ['Battements trop forts','Nage précipitée'], ['Avec tuba','Alterner 50 avec et 50 sans palmes'], '4 × 100 m · récup 20"', ['Palmes'], {dist:'100', unit:'m', int:'I2'}),
+  XS('ex-pull-plaq','Allonge','int','Crawl pull-buoy et plaquettes', svgPullPlaq, 'Bras · allonge · force',
+    'Crawl bras seuls avec pull-buoy et plaquettes : chaque traction déplace plus d\'eau, on cherche l\'allonge.',
+    ['Pull-buoy entre les cuisses','Entrer la main dans l\'axe de l\'épaule','Traction complète jusqu\'à la cuisse'],
+    ['Forcer avec des plaquettes trop grandes','Douleur à l\'épaule : arrêter'], ['Plaquettes seules','Sans plaquettes'], '4 × 100 m · récup 30"', ['Pull-buoy','Plaquettes'], {dist:'100', unit:'m', int:'I3'}),
+  /* --- Catch et poussée --- */
+  XS('ex-godille-hanches','Catch et poussée','deb','Godille aux hanches', svgGodilleHanches, 'Appui de l\'eau · sensations',
+    'Sur le dos, mains près des hanches, petits mouvements de godille pour avancer tête la première.',
+    ['Mains au niveau des hanches','Paumes orientées vers les pieds, mouvements en « 8 »','Corps aligné, petits battements'],
+    ['Tirer vers l\'arrière','Bassin qui coule'], ['Pieds en avant (godille inversée)','Sans battements'], '6 × 15 m · récup 20"', [], {dist:'15', unit:'m', int:'I1'}),
+  XS('ex-godille-coude','Catch et poussée','int','Godille coude haut', svgGodilleCoude, 'Prise d\'eau (catch) · coude haut',
+    'Sur le ventre, coudes hauts et avant-bras vers le fond, petits mouvements de godille : c\'est la position de la prise d\'eau.',
+    ['Coudes près de la surface','Avant-bras et mains vers le fond','Petits mouvements latéraux des mains'],
+    ['Coudes qui tombent','Tirer au lieu de godiller'], ['Avec pull-buoy','Avec tuba'], '6 × 15 m · récup 20"', ['Pull-buoy','Tuba frontal'], {dist:'15', unit:'m', int:'I1'}),
+  XS('ex-poings-ouverts','Catch et poussée','int','Poings fermés puis mains ouvertes', svgPoingsOuverts, 'Prise d\'eau · avant-bras',
+    '12,5 m poings fermés puis 12,5 m mains ouvertes : on sent la différence et on apprend à tirer avec tout l\'avant-bras.',
+    ['Poings fermés : tirer avec l\'avant-bras','Mains ouvertes : garder la même sensation','Coude haut pendant la traction'],
+    ['Accélérer la fréquence poings fermés','Coude qui passe en premier'], ['50 m poings fermés','Avec pull-buoy'], '8 × 25 m · récup 20"'),
+  XS('ex-plaquettes','Catch et poussée','int','Crawl avec plaquettes', svgPlaquettes, 'Traction · force spécifique',
+    'Crawl avec plaquettes : elles amplifient les erreurs d\'appui et renforcent la traction.',
+    ['Entrée de main dans l\'axe','Appui immédiat, coude haut','Poussée jusqu\'à la cuisse'],
+    ['Plaquettes trop grandes','Épaule douloureuse : arrêter'], ['Avec pull-buoy','Plaquettes de doigts (plus petites)'], '4 × 100 m · récup 30"', ['Plaquettes'], {dist:'100', unit:'m', int:'I3'}),
+  XS('ex-pap-unbras','Catch et poussée','int','Papillon un bras', svgPapUnBras, 'Traction · poussée · ondulation',
+    'Papillon avec un seul bras, l\'autre devant, respiration sur le côté : on apprend le rythme sans s\'épuiser.',
+    ['Bras inactif tendu devant','Deux ondulations par mouvement','Respiration latérale'],
+    ['Pas d\'ondulation','Bras qui rentre trop tôt'], ['Avec palmes','2 un bras, 2 deux bras'], '8 × 25 m · récup 30"', ['Palmes']),
+  XS('ex-chien','Catch et poussée','deb','Petit chien', svgChien, 'Prise d\'eau · traction sous le corps',
+    'Crawl dont le bras revient sous l\'eau, tête légèrement relevée : on se concentre uniquement sur la traction.',
+    ['Mains qui tirent sous la poitrine','Retour des mains sous l\'eau','Petits battements'],
+    ['Mains qui tirent sur les côtés','Coude qui tombe'], ['Avec pull-buoy','Visage dans l\'eau avec tuba'], '6 × 15 m · récup 20"', [], {dist:'15', unit:'m', int:'I1'}),
+  XS('ex-essuieglace','Catch et poussée','int','Godille essuie-glace', svgEssuieGlace, 'Prise d\'eau · avant-bras vertical',
+    'Bras devant, avant-bras vertical vers le fond, balayage des mains comme un essuie-glace. Prépare l\'appui du catch.',
+    ['Coudes devant, près de la surface','Avant-bras vertical, paume vers l\'arrière','Balayer de l\'intérieur vers l\'extérieur'],
+    ['Avant-bras à plat','Épaules qui remontent'], ['Avec tuba','Avec pull-buoy'], '6 × 15 m · récup 20"', ['Tuba frontal'], {dist:'15', unit:'m', int:'I1'}),
+  XS('ex-rameur','Catch et poussée','av','Rétropédalage', svgRameur, 'Jambes · appuis · gainage',
+    'En eau profonde, maintenir la tête hors de l\'eau avec un mouvement circulaire alterné des jambes (comme en water-polo).',
+    ['Buste droit, cuisses à l\'horizontale','Jambes qui tournent alternativement','Mains qui godillent'],
+    ['Pédaler comme à vélo','Pencher le buste en arrière'], ['Bras hors de l\'eau','Déplacement latéral'], '6 × 20" · récup 20"', [], {dur:'0:20', int:'I3'}, true),
+  XS('ex-dos-coude','Catch et poussée','int','Dos traction coude fléchi', svgDosCoude, 'Traction en dos · prise d\'eau',
+    'En dos, plier le coude pendant la traction pour pousser l\'eau vers les pieds, puis tendre en fin de poussée.',
+    ['Entrée bras tendu, petit doigt en premier','Coude qui plie à 90° sous l\'eau','Poussée finale vers la cuisse'],
+    ['Bras tendu tout le long','Main qui ressort trop tôt'], ['Dos un bras','Avec plaquettes'], '8 × 25 m · récup 20"'),
+  XS('ex-brasse-bat','Catch et poussée','deb','Brasse bras, battements de crawl', svgBrasseBat, 'Traction de brasse · coordination',
+    'Bras de brasse avec battements de crawl : on isole la traction de brasse sans le coup de jambes.',
+    ['Mains qui s\'écartent, coudes hauts','Ramener les mains sous le menton','Battements continus'],
+    ['Tirer jusqu\'aux hanches','Arrêter les battements'], ['Avec pull-buoy','Avec palmes'], '6 × 25 m · récup 20"'),
+  XS('ex-acc-poussee','Catch et poussée','int','Crawl accélération de la poussée', svgAccPoussee, 'Poussée · vitesse de main',
+    'Crawl en accélérant volontairement la main de la poitrine jusqu\'à la cuisse, comme pour lancer l\'eau derrière soi.',
+    ['Prise d\'eau calme','Accélération progressive sous le corps','Sortie de la main à la cuisse'],
+    ['Sortir la main trop tôt','Accélérer dès l\'entrée'], ['Giclée','Avec plaquettes'], '8 × 25 m · récup 30"', [], {dist:'25', unit:'m', int:'I3'}),
+  /* --- Retour aérien --- */
+  XS('ex-touche-tete','Retour aérien','deb','Crawl main sur la tête', svgToucheTete, 'Retour aérien coude haut',
+    'Pendant le retour, toucher le sommet de la tête du bout des doigts avant de replonger la main devant.',
+    ['Coude haut, main proche du corps','Toucher la tête du bout des doigts','Entrée de la main devant l\'épaule'],
+    ['Lever la tête vers la main','Main qui passe loin'], ['Fermeture éclair','Tape épaule'], '8 × 25 m · récup 20"'),
+  XS('ex-tape-epaule','Retour aérien','deb','Crawl tape épaule', svgTapeEpaule, 'Retour aérien · relâchement',
+    'Pendant le retour, taper l\'épaule du même côté avec la main, puis allonger le bras devant.',
+    ['Main qui frôle l\'épaule','Coude au point le plus haut','Entrée souple devant'],
+    ['Bras tendu sur le côté','Retour précipité'], ['Arrêt d\'une seconde sur l\'épaule','Doigts traînants'], '8 × 25 m · récup 20"'),
+  XS('ex-bras-tendu','Retour aérien','int','Retour bras tendu', svgBrasTendu, 'Retour aérien · eau libre',
+    'Retour aérien bras tendu, utile en eau agitée (vagues, combinaison). À comparer avec le retour coude haut.',
+    ['Bras tendu, épaule souple','Main qui passe au-dessus des vagues','Entrée devant l\'épaule'],
+    ['Balayer très large sur le côté','Bloquer l\'épaule'], ['Alterner bras tendu et coude haut','En combinaison'], '6 × 25 m · récup 20"'),
+  XS('ex-pause-coude','Retour aérien','int','Crawl arrêt coude haut', svgPauseCoude, 'Retour aérien · équilibre',
+    'Arrêt d\'une seconde coude au point le plus haut du retour, avant-bras relâché, puis entrée de la main.',
+    ['Coude haut, avant-bras pendant','Tenir 1 seconde','Entrer la main en premier'],
+    ['Coude qui tombe pendant l\'arrêt','Couler pendant la pause'], ['Avec palmes','Sans arrêt ensuite'], '8 × 25 m · récup 20"', ['Palmes']),
+  XS('ex-dos-pouce','Retour aérien','deb','Dos sortie pouce en premier', svgDosPouce, 'Retour aérien en dos',
+    'En dos, la main sort de l\'eau pouce en premier, bras tendu à la verticale, puis entre petit doigt en premier.',
+    ['Sortie pouce en premier près de la cuisse','Bras tendu, passe à la verticale','Rotation de la main, entrée petit doigt en premier'],
+    ['Bras plié au retour','Entrée dos de la main en premier'], ['Avec un gobelet d\'eau sur le front','Dos un bras'], '8 × 25 m · récup 20"'),
+  XS('ex-pap-retour','Retour aérien','av','Papillon retour relâché', svgPapRetour, 'Retour aérien papillon',
+    'Papillon en lançant les bras relâchés au ras de l\'eau pendant le retour, pouces vers le bas.',
+    ['Bras qui sortent ensemble à la hanche','Retour bas et relâché','Entrée des mains largeur d\'épaules'],
+    ['Bras qui traînent dans l\'eau','Retour trop haut'], ['Papillon un bras','Avec palmes'], '6 × 15 m · récup 30"', ['Palmes'], {dist:'15', unit:'m', int:'I4'}),
+  XS('ex-zip-pause','Retour aérien','int','Fermeture éclair avec arrêt', svgZipPause, 'Retour aérien coude haut',
+    'Fermeture éclair avec un arrêt d\'une seconde quand la main arrive sous l\'aisselle.',
+    ['Pouce le long du flanc','Arrêt sous l\'aisselle','Entrée de la main devant l\'épaule'],
+    ['Coude qui tombe pendant l\'arrêt','Main loin du corps'], ['Sans arrêt','Avec palmes'], '8 × 25 m · récup 20"'),
+  XS('ex-drag-resp','Retour aérien','int','Doigts traînants et respiration', svgDragResp, 'Retour aérien · respiration',
+    'Doigts traînants en respirant tous les 3 mouvements : le retour reste bas même pendant la respiration.',
+    ['Doigts qui frôlent l\'eau','Respirer avec le roulis','Garder le coude haut pendant la respiration'],
+    ['Bras qui balaie pendant la respiration','Lever la tête'], ['Respiration 2 temps','Avec palmes'], '8 × 25 m · récup 20"'),
+  XS('ex-rattrape-coude','Retour aérien','int','Rattrapé coude haut', svgRattrapeCoude, 'Retour aérien · allonge',
+    'Rattrapé en exagérant le coude haut pendant le retour : on combine allonge et retour relâché.',
+    ['Un bras attend devant','Retour coude haut, main près du corps','La main entre devant l\'épaule et rejoint l\'autre'],
+    ['Bras tendu au retour','Bras devant qui s\'enfonce'], ['Avec planche','Avec palmes'], '8 × 25 m · récup 20"'),
+  XS('ex-ralenti','Retour aérien','deb','Crawl au ralenti', svgRalenti, 'Placement · relâchement',
+    'Crawl très lent, en décomposant chaque phase du bras : prise d\'eau, traction, poussée, sortie, retour, entrée.',
+    ['Nager le plus lentement possible sans couler','Sentir chaque phase','Entrée de la main en premier'],
+    ['Accélérer sans s\'en rendre compte','Jambes qui coulent'], ['Avec palmes','Avec tuba'], '4 × 25 m · récup 20"', [], {dist:'25', unit:'m', int:'I1'})
+];
+EXERCISES.push(...EX_SWIM2);
+// Matériel des exercices existants (les nouveaux le précisent dans leur fiche)
+const EX_MAT = {
+  'ex-planche':['Planche'], 'ex-brasse':['Planche'], 'ex-pullbuoy':['Pull-buoy'], 'ex-tuba-crawl':['Tuba frontal'],
+  'ex-cote':['Palmes'], 'ex-papillon':['Palmes'], 'ex-ondul':['Palmes'], 'ex-brasse-bras':['Pull-buoy'], 'ex-godille':['Pull-buoy'],
+  'ex-gainage':['Tapis'], 'ex-gainlat':['Tapis'], 'ex-pont':['Tapis'], 'ex-pompes':['Tapis'], 'ex-climber':['Tapis'], 'ex-superman':['Tapis'], 'ex-chaise':['Mur'], 'ex-mollets':[],
+  'ex-mollet-uni':['Mur'], 'ex-mollet-marche':['Marche ou step'], 'ex-bulgare':['Banc ou chaise'], 'ex-stepup':['Banc ou chaise'], 'ex-extgenou':['Banc ou chaise'],
+  'ex-pont-uni':['Tapis'], 'ex-rdl':['Haltères'], 'ex-nordic':['Tapis'], 'ex-pont-chaise':['Tapis','Banc ou chaise'],
+  'ex-kickback':['Tapis'], 'ex-hipthrust':['Banc ou chaise'], 'ex-exthanche':['Mur'],
+  'ex-adduc-all':['Tapis'], 'ex-pont-ballon':['Tapis','Ballon'], 'ex-copenhague':['Tapis','Banc ou chaise'], 'ex-adduc-debout':['Élastique'],
+  'ex-abduc-all':['Tapis'], 'ex-marche-lat':['Élastique'], 'ex-gainlat-jambe':['Tapis'], 'ex-abduc-debout':['Mur'], 'ex-squat-elast':['Élastique'],
+  'ex-crunch':['Tapis'], 'ex-releves':['Tapis'], 'ex-velo-abdo':['Tapis'], 'ex-deadbug':['Tapis'], 'ex-hollow':['Tapis'], 'ex-russian':['Tapis','Haltères'], 'ex-birddog':['Tapis'], 'ex-touchepaule':['Tapis'],
+  'ex-pompes-genoux':['Tapis'], 'ex-pompes-inc':['Banc ou chaise'], 'ex-pompes-dec':['Banc ou chaise'], 'ex-devsol':['Tapis','Haltères'], 'ex-dips':['Banc ou chaise'],
+  'ex-tractions':['Barre'], 'ex-rowing':['Haltères','Banc ou chaise'], 'ex-rowinv':['Barre'], 'ex-tirage':['Élastique'], 'ex-pullover':['Tapis','Haltères'],
+  'ex-devmil':['Haltères'], 'ex-elevlat':['Haltères'], 'ex-elevfront':['Haltères'], 'ex-pike':['Tapis'], 'ex-yraise':['Tapis'],
+  'ex-thruster':['Haltères'], 'ex-swing':['Haltères'], 'ex-ours':['Tapis'], 'ex-inchworm':[]
+};
+EXERCISES.forEach(e => { if (!e.mat) e.mat = EX_MAT[e.id] || []; });
+const EX_MATS = ['Pull-buoy','Palmes','Plaquettes','Planche','Tuba frontal','Élastique','Tapis','Haltères','Banc ou chaise','Marche ou step','Barre','Ballon','Mur'];
 const EX_BY = Object.fromEntries(EXERCISES.map(e => [e.id, e]));
 // le titre d'exercice le plus long contenu dans le texte (« Squat sauté » plutôt que « Squat »)
 const exFor = txt => { const t = noAcc(txt || ''); return t ? EXERCISES.filter(e => t.includes(noAcc(e.title))).sort((a, b) => b.title.length - a.title.length)[0] || null : null; };
@@ -4233,7 +4648,7 @@ function exCardHTML(e, withAdd){
     <div class="exanim">${e.svg()}${e.svg2 ? '<div style="height:6px"></div>' + e.svg2() : ''}<button class="pp" data-a="expause" title="Pause / lecture">❚❚</button></div>
     <div>
       <h3><span style="color:${SPORTS[e.sport].color}">${icon(e.sport, 18)}</span>${esc(e.title)}</h3>
-      <div><span class="tag" style="margin:0">${esc(e.cat)}</span><span class="tag">${LVL_LABEL[e.lvl] || ''}</span><span class="tag">${esc(e.muscles)}</span></div>
+      <div><span class="tag" style="margin:0">${esc(e.cat)}</span><span class="tag">${LVL_LABEL[e.lvl] || ''}</span><span class="tag">${esc(e.muscles)}</span><span class="tag mattag">🎒 ${(e.mat || []).length ? e.mat.map(esc).join(', ') : 'sans matériel'}</span></div>
       <div class="d">${esc(e.desc)}</div>
       <h5>Consignes</h5><ul>${e.steps.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
       <h5>Erreurs fréquentes</h5><ul class="ko">${e.errors.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
@@ -4246,7 +4661,7 @@ function exCardHTML(e, withAdd){
 function exercisesView(){
   ui.xf = ui.xf || {sport:'strength', q:'', cat:'all'};
   const q = noAcc(ui.xf.q || ''), groups = EX_GROUPS[ui.xf.sport] || [], cat = groups.includes(ui.xf.cat) ? ui.xf.cat : 'all';
-  const list = EXERCISES.filter(e => (ui.xf.sport === 'all' || e.sport === ui.xf.sport) && (cat === 'all' || e.cat === cat) && (!q || noAcc(e.title + ' ' + e.cat + ' ' + e.desc + ' ' + e.muscles).includes(q)));
+  const list = EXERCISES.filter(e => (ui.xf.sport === 'all' || e.sport === ui.xf.sport) && (cat === 'all' || e.cat === cat) && (!ui.xf.mat || (ui.xf.mat === 'aucun' ? !(e.mat || []).length : (e.mat || []).includes(ui.xf.mat))) && (!q || noAcc(e.title + ' ' + e.cat + ' ' + e.desc + ' ' + e.muscles).includes(q)));
   const nOf = g => EXERCISES.filter(e => e.sport === ui.xf.sport && e.cat === g).length;
   const s = ui.sessionId ? getSession(ui.sessionId) : null;
   return `<div class="lfilt" style="margin-top:4px">
@@ -4254,6 +4669,7 @@ function exercisesView(){
       <span class="cnt">${list.length} exercice${list.length>1?'s':''} · ${s ? `ajout dans « ${esc(s.title || SPORTS[s.sport].label)} »` : 'ouvrez une séance dans l\'onglet Semaine pour y ajouter un exercice'}</span>
     </div>
     ${groups.length ? `<div class="filt exgrp"><button class="${cat === 'all' ? 'on' : ''}" data-a="excat" data-v="all">Tous les groupes</button>${groups.map(g => `<button class="${cat === g ? 'on' : ''}" data-a="excat" data-v="${esc(g)}">${esc(g)} <small>${nOf(g)}</small></button>`).join('')}</div>` : ''}
+    ${(() => { const ms = EX_MATS.filter(m => EXERCISES.some(e => (ui.xf.sport === 'all' || e.sport === ui.xf.sport) && (e.mat || []).includes(m))); return ms.length ? `<div class="filt exgrp exmat"><span class="ztxt">🎒 Matériel</span><button class="${!ui.xf.mat ? 'on' : ''}" data-a="exmat" data-v="">Tout</button><button class="${ui.xf.mat === 'aucun' ? 'on' : ''}" data-a="exmat" data-v="aucun">Sans matériel</button>${ms.map(m => `<button class="${ui.xf.mat === m ? 'on' : ''}" data-a="exmat" data-v="${esc(m)}">${esc(m)}</button>`).join('')}</div>` : ''; })()}
     <div class="exgrid">${list.map(e => exCardHTML(e, true)).join('') || '<div class="empty">Aucun exercice pour ce filtre (catalogue en construction).</div>'}</div>
     <div class="hint">Les exercices ajoutés à une séance affichent un bouton 🎬 qui rejoue l'animation.</div>`;
 }
@@ -5137,7 +5553,9 @@ document.addEventListener('click', e => {
     case 'mprev': ui.month = shiftMonth(ui.month, -1); render(); break;
     case 'mnext': ui.month = shiftMonth(ui.month, 1); render(); break;
     case 'mtoday': ui.month = currentMonth(); render(); break;
-    case 'open': ui.sessionId = el.dataset.id; markSeen(el.dataset.id); render(); break;
+    case 'open': ui.sessionId = el.dataset.id; ui.sfull = window.innerWidth < 760; markSeen(el.dataset.id); render(); break;
+    case 'sfopen': ui.sfull = true; render(); break;
+    case 'sfclose': ui.sfull = false; render(); { const c = ui.sessionId && document.getElementById('chip-' + ui.sessionId); if (c) c.focus(); } break;
     case 'notifs': openNotifs(); break;
     case 'gomsg': { const m = (state.messages || []).find(x => x.id === el.dataset.id); closeModal(); if (m) goToSession(m.sessionId); break; }
     case 'allseen': markSeen(null); closeModal(); render(); break;
@@ -5165,7 +5583,7 @@ document.addEventListener('click', e => {
         save(); closeModal(); render(); toast('Séance type chargée');
       } else {
         const aid = curAid(), ns = addFromTemplate(aid, t, pendingDate);
-        save(); closeModal(); ui.sessionId = ns.id; ui.tab = 'agenda'; ui.week = mondayOf(pendingDate); render();
+        save(); closeModal(); ui.sessionId = ns.id; ui.sfull = true; ui.tab = 'agenda'; ui.week = mondayOf(pendingDate); render();
       }
       break; }
     case 'pksp': ui.newSport = el.dataset.v; if (ui.pf){ ui.pf.sport = el.dataset.v; ui.pf.cat = 'all'; }
@@ -5174,14 +5592,14 @@ document.addEventListener('click', e => {
       const aid = curAid();
       const blocks = a === 'newsimple' ? [simpleBlock()] : [block('Échauffement', 1, [(() => { const st = step('10:00','Z1'); setStepInt(st, 'I2'); return st; })()])];
       const ns = {id:newId(), athleteId:aid, date:pendingDate, sport:ui.newSport || 'run', title:'', blocks, bilan:emptyBilan()};
-      state.sessions.push(ns); save(); closeModal(); ui.sessionId = ns.id; ui.tab = 'agenda'; ui.week = mondayOf(pendingDate); render();
+      state.sessions.push(ns); save(); closeModal(); ui.sessionId = ns.id; ui.sfull = true; ui.tab = 'agenda'; ui.week = mondayOf(pendingDate); render();
       const t = document.querySelector(a === 'newsimple' ? '[data-f="simple"]' : '[data-f="title"]'); if (t) t.focus();
       break; }
     case 'pick': {
       const aid = curAid();
       const ns = {id:newId(), athleteId:aid, date:pendingDate, sport:el.dataset.v, title:'', blocks:[block('Échauffement',1,[step('10:00','Z1')])], bilan:emptyBilan()};
       state.sessions.push(ns); save(); closeModal();
-      ui.sessionId = ns.id; ui.tab = 'agenda'; render();
+      ui.sessionId = ns.id; ui.sfull = true; ui.tab = 'agenda'; render();
       const t = document.querySelector('[data-f="title"]'); if (t) t.focus();
       break; }
     case 'mvday': moveSession(s, addDays(s.date, +el.dataset.v), false); break;
@@ -5192,7 +5610,7 @@ document.addEventListener('click', e => {
     case 'addtpl': {
       const aid = curAid(), t = state.library.sessions.find(x => x.id === el.dataset.id);
       const d = document.getElementById('libd-'+t.id).value || todayStr();
-      const ns = addFromTemplate(aid, t, d); save(); ui.sessionId = ns.id; ui.week = mondayOf(d); ui.tab = 'agenda'; render(); toast('Séance ajoutée au ' + longDate(d)); break; }
+      const ns = addFromTemplate(aid, t, d); save(); ui.sessionId = ns.id; ui.sfull = false; ui.week = mondayOf(d); ui.tab = 'agenda'; render(); toast('Séance ajoutée au ' + longDate(d)); break; }
     case 'applyplan': {
       const aid = curAid(), p = state.library.plans.find(x => x.id === el.dataset.id);
       const start = mondayOf(document.getElementById('libd-'+p.id).value || nextMonday()); let n = 0;
@@ -5305,6 +5723,7 @@ document.addEventListener('click', e => {
     case 'expick': {
       const ex = EX_BY[el.dataset.id], tg = ui.exTarget; if (!ex || !tg || !s) break;
       const b = s.blocks[tg.bi]; if (!b) break;
+      if (ex.mat && ex.mat.length) s.mat = [...new Set([...(s.mat || []), ...ex.mat])];
       if (tg.si === null){
         const st = step(ex.line.dur || '', 'Z1', {autre: ex.title}); setStepInt(st, ex.line.int);
         if (ex.line.dist){ st.mode = 'dist'; st.dist = ex.line.dist; st.unit = ex.line.unit; }
@@ -5315,7 +5734,9 @@ document.addEventListener('click', e => {
       }
       save(); closeModal(); render(); toast(`« ${ex.title} » ajouté`); break; }
     case 'pkind': ui.pkind = el.dataset.v; render(); break;
-    case 'exsport': ui.xf.sport = el.dataset.v; ui.xf.cat = 'all'; render(); break;
+    case 'exsport': ui.xf.sport = el.dataset.v; ui.xf.cat = 'all'; ui.xf.mat = ''; render(); break;
+    case 'dpart': ui.dpart = el.dataset.v; render(); break;
+    case 'exmat': ui.xf.mat = el.dataset.v; render(); break;
     case 'excat': ui.xf.cat = el.dataset.v; render(); break;
     case 'expause': { const svgs = el.closest('.exanim').querySelectorAll('svg'), paused = svgs[0].animationsPaused();
       svgs.forEach(s => paused ? s.unpauseAnimations() : s.pauseAnimations()); el.textContent = paused ? '❚❚' : '▶'; break; }
@@ -5324,11 +5745,13 @@ document.addEventListener('click', e => {
       const ex = EX_BY[el.dataset.id], t = ui.sessionId ? getSession(ui.sessionId) : null;
       if (!t){ toast('Ouvrez d\'abord une séance dans l\'onglet Semaine'); break; }
       if (!canEdit(t)) break;
+      if (ex.mat && ex.mat.length) t.mat = [...new Set([...(t.mat || []), ...ex.mat])];
       const st = step(ex.line.dur || '', 'Z1', {autre: ex.title}); setStepInt(st, ex.line.int);
       if (ex.line.dist){ st.mode = 'dist'; st.dist = ex.line.dist; st.unit = ex.line.unit; }
       if (!t.blocks.length) t.blocks.push(block('Corps de séance', 1, []));
       t.blocks[t.blocks.length - 1].steps.push(st); save(); toast(`« ${ex.title} » ajouté à la séance`); break; }
     case 'sub': ui[el.dataset.k] = el.dataset.v; render(); break;
+    case 'smat': if (s && canEdit(s)){ const m = el.dataset.v, l = s.mat || []; s.mat = l.includes(m) ? l.filter(x => x !== m) : [...l, m]; save(); render(); } break;
     case 'sopt': if (s && canEdit(s)){ s.optional = el.dataset.v === '1'; save(); render(); } break;
     case 'ordup': case 'orddown': if (s && canEdit(s)){
       fixOrd(s.athleteId, s.date); const l = dayList(s.athleteId, s.date), i = l.indexOf(s), j = a === 'ordup' ? i - 1 : i + 1;
@@ -5367,7 +5790,6 @@ document.addEventListener('click', e => {
       sb.rpc('share_with', {target:t.trim()}).then(async ({data, error}) => {
         if (error){ toast('Échec : ' + error.message); return; }
         if (data === 'introuvable') toast('Aucun compte avec cet e-mail ou cet identifiant');
-        else if (data === 'basic') toast('Le partage avec un coach nécessite l\'abonnement Standard ou Coach');
         else if (data === 'pascoach') toast('Ce compte n\'a pas l\'abonnement Coach : il ne peut pas suivre votre entraînement');
         else if (data === 'soi') toast('Indiquez le compte de votre coach, pas le vôtre');
         else { await loadAll(); render(); toast('Entraînement partagé avec ' + String(data).slice(3)); }
@@ -5442,7 +5864,7 @@ document.addEventListener('click', e => {
     case 'prefill': s.bilan.ints = plannedBilanInts(s); s.bilan.zones = zonesFromInts(s.bilan.ints); s.bilan.prefilled = true; s.bilan.edited = false; save(); render(); break;
     case 'validate': {
       const t = getSession(el.dataset.id); if (!t || !canEdit(t)) break;
-      const v = !isDone(t); setValidated(t, v); save(); render();
+      const v = !isDone(t); setValidated(t, v); if (v && t.id === ui.sessionId){ ui.dpartSid = t.id; ui.dpart = 'bilan'; } save(); render();
       toast(v ? 'Séance validée' + (sum(realZones(t)) ? ' : ' + fmtC(sum(realZones(t))) : '') : 'Validation annulée');
       break; }
     case 'rpe': s.bilan.rpe = s.bilan.rpe === el.dataset.v ? '' : el.dataset.v; save(); render(); break;
@@ -5505,7 +5927,7 @@ document.addEventListener('change', e => {
   if (el.id === 'newfile' && el.files.length){
     const aid = curAid(), file = el.files[0];
     const ns = {id:newId(), athleteId:aid, date:pendingDate, sport:ui.newSport || 'run', title:'', blocks:[], bilan:emptyBilan()};
-    state.sessions.push(ns); closeModal(); ui.sessionId = ns.id; ui.tab = 'agenda'; ui.week = mondayOf(pendingDate);
+    state.sessions.push(ns); closeModal(); ui.sessionId = ns.id; ui.sfull = true; ui.tab = 'agenda'; ui.week = mondayOf(pendingDate);
     importIntoSession(file, true).then(ok => { if (!ok){ state.sessions = state.sessions.filter(x => x !== ns); ui.sessionId = null; save(); render(); } });
   }
   if (el.id === 'defSport') ui.defSport = el.value;
