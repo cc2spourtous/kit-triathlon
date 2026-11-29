@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-YJwEJdwAqqjdluqxJC9PPkDGTbpfW2bXeKF53LzjHE0='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-k7/acAQd+XN2Jsz5DYWgep/SsA+HcjX32kYNbkFBjj4='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit Triathlon — suivi coach & athlètes</title>
@@ -804,6 +804,8 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);
 .bi7 .ilab{display:inline-block;font-size:.72rem;font-weight:700;border-radius:6px;padding:1px 6px}
 .bi7 .bipl{font-size:.68rem;color:#5b6573;margin-top:2px;line-height:1.3}
 .bi7 .bipv{color:#1d5f99;font-weight:700}
+.bi7 .biprev{width:11%!important;color:#1d5f99;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;background:#f3f8fd}
+.bi7 th.biprev{color:#1d5f99}
 .bi7 input{width:100%;min-width:0;background:#fff;padding:4px 6px}
 .bi7 td:not(:first-child){width:21%}
 .bi7 tfoot td{border-bottom:0;padding-top:5px;font-size:.85rem}
@@ -1055,6 +1057,9 @@ body:has(.sfull){overflow:hidden}
 .donebtn.savebtn{background:#1769aa!important;border-color:#1769aa!important}
 
 .brewbar{background:#fff7e0;border:1px solid #f1d998;border-radius:8px;padding:6px 10px;font-size:.8rem;color:#6b5200;margin:4px 0 6px}
+.brewfeel{margin-top:10px}
+.expopts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}@media (max-width:640px){.expopts{grid-template-columns:1fr}}
+.expopts .bo[disabled]{cursor:not-allowed}
 .brewact{display:flex;gap:8px;align-items:center;clear:both}.brewact .donebtn{flex:1}
 
 .sphist{margin-top:10px}.sphr{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:6px 0}
@@ -1321,7 +1326,7 @@ function addLibraryInts(list){
   return changed;
 }
 
-const TPL_CATS = [['endurance','Endurance'],['recup','Récupération'],['long','Sortie longue'],['technique','Technique / vélocité'],['tempo','Tempo'],['seuil','Seuil'],['vma','VMA / PMA / vitesse'],['cotes','Côtes / force'],['specifique','Allure spécifique'],['renfo','Renforcement'],['mobilite','Mobilité / gainage'],['mixte','Enchaînement / mixte'],['test','Tests']];
+const TPL_CATS = [['endurance','Endurance'],['recup','Récupération'],['long','Sortie longue'],['technique','Technique / vélocité'],['tempo','Tempo'],['seuil','Seuil'],['vma','VMA / PMA / vitesse'],['cotes','Côtes / force'],['specifique','Allure spécifique'],['renfo','Renforcement'],['mobilite','Mobilité / gainage'],['mixte','Enchaînements'],['test','Tests']];
 const TPL_LVLS = [['deb','Débutant'],['int','Intermédiaire'],['av','Avancé'],['perf','Performance']];
 const CAT_LABEL = Object.fromEntries(TPL_CATS), LVL_LABEL = Object.fromEntries(TPL_LVLS.concat([['all','Tous niveaux']]));
 let BUILTINS = null;
@@ -1676,7 +1681,7 @@ function filtersHTML(f, prefix, count){
   const cats = TPL_CATS.filter(([c]) => state.library.sessions.some(t => (f.sport === 'all' || !f.sport || (f.sport === 'mixte' ? !!t.parts : t.sport === f.sport && !t.parts)) && tplCat(t) === c));
   const opt = (arr, v) => arr.map(([k, l]) => `<option value="${k}" ${k === v ? 'selected' : ''}>${l}</option>`).join('');
   return `<div class="lfilt" id="${prefix}filt">
-    <div class="filt">${[['all','Tous']].concat(SPORT_KEYS.map(k => [k, SPORTS[k].label]), [['mixte','Mixte']]).map(([k,l]) => `<button class="${(f.sport||'all')===k?'on':''}" data-a="${prefix}sport" data-v="${k}">${k === 'all' ? '' : k === 'mixte' ? '⛓ ' : icon(k, 12)}${l}</button>`).join('')}</div>
+    <div class="filt">${[['all','Tous']].concat(SPORT_KEYS.map(k => [k, SPORTS[k].label]), [['mixte','Enchaînements']]).map(([k,l]) => `<button class="${(f.sport||'all')===k?'on':''}" data-a="${prefix}sport" data-v="${k}">${k === 'all' ? '' : k === 'mixte' ? '⛓ ' : icon(k, 12)}${l}</button>`).join('')}</div>
     <select data-lf="${prefix}" data-k="cat" title="Type de séance"><option value="all">Tous types</option>${opt(cats, f.cat)}</select>
     <select data-lf="${prefix}" data-k="int" title="Intensité"><option value="all">Toutes intensités</option>${opt(INTS.map(i => [i.k, i.k + ' · ' + i.n]), f.int)}</select>
     <select data-lf="${prefix}" data-k="lvl" title="Niveau"><option value="all">Tous niveaux</option>${opt(TPL_LVLS, f.lvl)}</select>
@@ -2286,7 +2291,7 @@ function lockBox(f, compact){
   return `<div class="lockbox${compact ? ' sm' : ''}"><b>🔒 ${esc(FEATURES[f] || f)}</b><span>Inclus dans la licence ${STATUS_LABEL[t]}.${me && me.role !== 'developpeur' ? ` <a href="#" data-a="upgrade" data-v="${t}">Passer en ${STATUS_LABEL[t]}</a>` : ''}</span></div>`;
 }
 const ACTION_FEAT = {newdetail:'detail', badd:'detail', todetail:'detail', dtype:'detail', dupsess:'duplicate', loadtpl:'library', newlib:'createLib', lockimport:'createImport', lockfile:'fileImport', sendto:'duplicate', savetpl:'customLib', saveplan:'customPlans',
-  applyplan:'plans', stravasync:'stravaAuto', stravalink:'stravaAuto', exportfit:'watch'};
+  applyplan:'plans', stravasync:'stravaAuto', stravalink:'stravaAuto', exportfit:'watch', exp_fit:'watch', exp_tcx:'watch', exp_gpx:'watch'};
 function markLocked(){
   document.querySelectorAll('[data-a]').forEach(el => {
     const f = ACTION_FEAT[el.dataset.a];
@@ -2429,6 +2434,63 @@ function fitWorkoutBytes(s){
   const crc = fitCrc(data, fitCrc(hdr));
   const file = new Uint8Array(14 + data.length + 2); file.set(hdr); file.set(data, 14); file.set(u16(crc), 14 + data.length);
   return file;
+}
+/* ---------- Exports d'une séance : FIT et TCX (entraînement structuré pour la montre), GPX (trace réalisée) ---------- */
+const expName = (s, ext) => `${s.date}-${(s.title || SPORTS[s.sport].label).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'seance'}.${ext}`;
+function dlFile(name, data, type){
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], {type})); a.download = name;
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+function openExport(s){
+  const tr = s.bilan && Array.isArray(s.bilan.track) && s.bilan.track.length > 1;
+  openModal(`<div class="mhead"><h3>⬇️ Exporter la séance</h3><button class="mx" data-a="mclose" title="Fermer">✕</button></div>
+    <div class="expopts">
+      <button class="bo" data-a="exp_fit"><span class="boi">⌚</span><b>FIT</b><small>entraînement pour la montre (Garmin, Coros, Suunto, Wahoo…)</small></button>
+      <button class="bo" data-a="exp_tcx"><span class="boi">📄</span><b>TCX</b><small>entraînement structuré (Garmin Connect, TrainingPeaks…)</small></button>
+      <button class="bo ${tr ? '' : 'bo-lock'}" data-a="exp_gpx" ${tr ? '' : 'disabled'}><span class="boi">🗺️</span><b>GPX</b><small>${tr ? 'trace GPS de la séance réalisée' : 'disponible pour une séance importée d\'un fichier de montre'}</small></button>
+    </div>
+    <p class="ztxt" style="margin:8px 0 0">FIT et TCX contiennent les blocs, répétitions et cibles (allure, FC). Le GPX contient le parcours réalisé (position, FC) : ce format ne sait pas décrire un entraînement.</p>`, true);
+}
+const xmlEsc = v => String(v == null ? '' : v).replace(/[<>&"']/g, c => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&apos;'}[c]));
+function tcxWorkout(s){
+  const u = ctxUser(s), sp = {run:'Running', bike:'Biking'}[s.sport] || 'Other'; let id = 0;
+  const isRest = st => st.int === 'I1' || /r[ée]cup|repos|marche/i.test(st.autre || '');
+  const stepX = (st, b) => {
+    const L = stepInfo(st, s), dist = st.mode === 'dist' ? distMeters(st) : 0, sec = st.mode === 'dist' ? 0 : parseMS(st.dur);
+    const dur = dist ? `<Duration xsi:type="Distance_t"><Meters>${Math.round(dist)}</Meters></Duration>` : sec ? `<Duration xsi:type="Time_t"><Seconds>${Math.round(sec)}</Seconds></Duration>` : `<Duration xsi:type="UserInitiated_t"/>`;
+    const [tt, lo, hi] = fitTarget(st, s, u);
+    const tg = tt === 0 && lo ? `<Target xsi:type="Speed_t"><SpeedZone xsi:type="CustomSpeedZone_t"><LowInMetersPerSecond>${(lo / 1000).toFixed(3)}</LowInMetersPerSecond><HighInMetersPerSecond>${(hi / 1000).toFixed(3)}</HighInMetersPerSecond></SpeedZone></Target>`
+      : tt === 1 && lo ? `<Target xsi:type="HeartRate_t"><HeartRateZone xsi:type="CustomHeartRateZone_t"><Low xsi:type="HeartRateInBeatsPerMinute_t"><Value>${lo - 100}</Value></Low><High xsi:type="HeartRateInBeatsPerMinute_t"><Value>${hi - 100}</Value></High></HeartRateZone></Target>`
+      : `<Target xsi:type="None_t"/>`;
+    const name = (isRest(st) ? 'Recup' : /échauff/i.test(b.title || '') ? 'Echauffement' : (INT_SHORT[L.k] || b.title || 'Etape')).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9 ]/g, '').trim().slice(0, 15) || 'Etape';
+    return `<StepId>${++id}</StepId><Name>${xmlEsc(name)}</Name>${dur}<Intensity>${isRest(st) && (b.steps.length > 1 || +b.reps > 1) ? 'Resting' : 'Active'}</Intensity>${tg}`;
+  };
+  const steps = s.blocks.map(b => { const n = Math.max(1, +b.reps || 1);
+    if (n > 1){ const rid = ++id; return `<Step xsi:type="Repeat_t"><StepId>${rid}</StepId><Repetitions>${n}</Repetitions>${b.steps.map(st => `<Child xsi:type="Step_t">${stepX(st, b)}</Child>`).join('')}</Step>`; }
+    return b.steps.map(st => `<Step xsi:type="Step_t">${stepX(st, b)}</Step>`).join(''); }).join('');
+  const nm = (s.title || SPORTS[s.sport].label).replace(/×/g, 'x').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9 ]/g, '').trim().slice(0, 15) || 'Seance';
+  const notes = s.blocks.map(b => `${b.title}${+b.reps > 1 ? ' x' + b.reps : ''} : ` + b.steps.map(st => { const L = stepInfo(st, s); return [st.mode === 'dist' && st.dist ? st.dist + ' ' + (st.unit || 'm') : st.dur, L.int, L.pace && L.pace !== '—' ? L.pace : '', st.autre].filter(Boolean).join(' '); }).join(' / ')).join('\n');
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<TrainingCenterDatabase xmlns="http://www.garmin.com/xmlschemas/TrainingCenterDatabase/v2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.garmin.com/xmlschemas/TrainingCenterDatabase/v2 http://www.garmin.com/xmlschemas/TrainingCenterDatabasev2.xsd">
+<Workouts><Workout Sport="${sp}"><Name>${xmlEsc(nm)}</Name>${steps}<ScheduledOn>${s.date}</ScheduledOn><Notes>${xmlEsc((s.note ? s.note + '\n' : '') + notes)}</Notes></Workout></Workouts>
+</TrainingCenterDatabase>`;
+}
+function gpxTrack(s){
+  const b = s.bilan, t0 = Date.parse(b.trackStart) || Date.parse(s.date + 'T08:00:00Z'), type = {run:'running', bike:'cycling', swim:'swimming'}[s.sport] || 'other';
+  const pts = b.track.filter(p => p[1] != null && p[2] != null).map(p => `<trkpt lat="${p[1]}" lon="${p[2]}"><time>${new Date(t0 + p[0] * 1000).toISOString()}</time>${p[3] || p[4] ? `<extensions>${p[4] ? `<power>${p[4]}</power>` : ''}${p[3] ? `<gpxtpx:TrackPointExtension><gpxtpx:hr>${p[3]}</gpxtpx:hr></gpxtpx:TrackPointExtension>` : ''}</extensions>` : ''}</trkpt>`).join('\n');
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="CC2S Kit Triathlon" xmlns="http://www.topografix.com/GPX/1/1" xmlns:gpxtpx="http://www.garmin.com/xmlschemas/TrackPointExtension/v1">
+<metadata><name>${xmlEsc(s.title || SPORTS[s.sport].label)}</name><time>${new Date(t0).toISOString()}</time></metadata>
+<trk><name>${xmlEsc(s.title || SPORTS[s.sport].label)}</name><type>${type}</type><trkseg>
+${pts}
+</trkseg></trk></gpx>`;
+}
+// Trace simplifiée gardée à l'import (un point toutes les 5 s environ, 3 000 points au plus) pour l'export GPX
+function keepTrack(pts){
+  if (!pts || pts.length < 2 || !pts.some(p => p.lat)) return null;
+  const t0 = pts[0].t, step = Math.max(5, Math.ceil((pts[pts.length - 1].t - t0) / 1000 / 3000)), out = []; let last = -1e9;
+  pts.forEach((p, i) => { const dt = (p.t - t0) / 1000; if (dt - last >= step || i === pts.length - 1){ last = dt; out.push([Math.round(dt), p.lat ? +p.lat.toFixed(6) : null, p.lon ? +p.lon.toFixed(6) : null, p.hr || 0, p.pw || 0]); } });
+  return {start:new Date(t0).toISOString(), pts:out};
 }
 function exportFit(s){
   const bytes = fitWorkoutBytes(s), name = `${s.date}-${(s.title || SPORTS[s.sport].label).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'seance'}.fit`;
@@ -2785,10 +2847,11 @@ function matHTML(s, ro){
 function sessOptsHTML(s, ro){
   const nx = nextInDay(s), pv = prevInDay(s), sib = dayList(s.athleteId, s.date).length > 1;
   const chainedFrom = pv && pv.chain;
-  if (!nx && !chainedFrom && !(sib && !ro)) return '';
+  if (!nx && !pv) return '';
   return `<div class="sopts">
     ${nx ? `<label class="chk"><input type="checkbox" data-o="chain" ${s.chain ? 'checked' : ''} ${ro}> ⛓ Enchaînée avec la suivante : <b style="color:${SPORTS[nx.sport].color}">${icon(nx.sport, 12)} ${esc(nx.title || SPORTS[nx.sport].label)}</b></label>`
-         : chainedFrom ? `<span class="ztxt">⛓ Enchaînée après ${esc(pv.title || SPORTS[pv.sport].label)}</span>` : ''}
+         : ''}
+    ${pv ? `<label class="chk"><input type="checkbox" data-o="chainprev" ${chainedFrom ? 'checked' : ''} ${ro}> ⛓ Enchaînée après : <b style="color:${SPORTS[pv.sport].color}">${icon(pv.sport, 12)} ${esc(pv.title || SPORTS[pv.sport].label)}</b></label>` : ''}
     ${sib && !ro ? `<span class="ztxt" style="margin-left:auto">Ordre dans la journée <button class="ib" title="Plus tôt" data-a="ordup">↑</button><button class="ib" title="Plus tard" data-a="orddown">↓</button></span>` : ''}
   </div>`;
 }
@@ -2937,7 +3000,7 @@ function summaryHTML(s){
   const t = intTimes(s), tot = Object.values(t).reduce((a, x) => a + x, 0);
   return `Prévu <b>${fmtC(tot)}</b><span class="ichips">${INTS.filter(it => t[it.k] > 0).map(it => `<span style="background:${it.c};${it.k >= 'I6' ? 'color:#fff' : ''}" title="${it.n}">${it.k} ${fmtC(t[it.k])}</span>`).join('')}</span>`;
 }
-function bilanTotals(s){ return `<td>Total</td><td colspan="3"><b>${fmtC(sum(realZones(s)))}</b>${sum(plannedZones(s)) ? ` <span class="ztxt">· prévu ${fmtC(sum(plannedZones(s)))}</span>` : ''} <span class="tssb">TSS ${isDone(s) ? sessTSS(s, 'realise') : '–'}${sessTSS(s, 'prevu') ? ` <span class="ztxt">(prévu ${sessTSS(s, 'prevu')})</span>` : ''}</span></td>`; }
+function bilanTotals(s){ return `<td>Total</td><td class="biprev">${sum(plannedZones(s)) ? fmtC(sum(plannedZones(s))) : '—'}</td><td colspan="3"><b>${fmtC(sum(realZones(s)))}</b> <span class="tssb">TSS ${isDone(s) ? sessTSS(s, 'realise') : '–'}${sessTSS(s, 'prevu') ? ` <span class="ztxt">(prévu ${sessTSS(s, 'prevu')})</span>` : ''}</span></td>`; }
 
 /* ---------- Séance en mode lecture ---------- */
 // Adhérent : lecture par défaut, crayon pour modifier. Coach : édition par défaut, œil pour la lecture.
@@ -2973,7 +3036,7 @@ function readPlanHTML(s){
     <div class="rhead"><span style="color:${sp.color}">${icon(s.sport, 22)}</span>
       <div class="rtt"><b>${esc(s.title || sp.label)} ${s.optional ? '<span class="obbdg fac">☆ facultative</span>' : '<span class="obbdg obl">★ obligatoire</span>'}</b><span class="ztxt">${longDate(s.date)}${s.chain && nx ? ' · ⛓ enchaînée avec ' + esc(nx.title || SPORTS[nx.sport].label) : ''}${pv && pv.chain ? ' · ⛓ après ' + esc(pv.title || SPORTS[pv.sport].label) : ''}</span></div>
       <span class="rtot">${fmtC(sum(plannedZones(s)))}</span>
-      <button class="ib" title="Exporter vers montre GPS (.fit)" data-a="exportfit">⌚</button>
+      <button class="ib" title="Exporter la séance (FIT, TCX, GPX)" data-a="exportfit">⬇️</button>
       ${canEdit(s) ? '<button class="btn sm" data-a="editmode" title="Passer en mode édition">✏️ Modifier</button>' : ''}</div>
     <div class="sgframe"><div class="sgraph">${sessionGraph(s, 34, true)}</div></div>
     ${s.sport === 'bike' && s.terrain && s.terrain.lieu ? `<div class="terro">${esc(terrainTxt(s.terrain))}</div>` : ''}
@@ -3125,12 +3188,12 @@ function detailHTML(s, mode){   // mode : 'read' (page principale) ou 'edit' (fe
   const blocks = blockTabsHTML(s, blockArr, ro);
   const bl = s.bilan, rd = mode === 'read' ? true : mode === 'edit' ? !canEdit(s) : isReadMode(s);
   const planPart = rd ? readPlanHTML(s) : `<div class="pane planpane" style="--spc:${sp.color};--spb:${sp.bg}">
-      ${ui.brew === s.id ? '<h4 class="pph">✏️ Séance réalisée</h4><div class="brewbar">Modifiez les blocs comme à la création, puis validez : la séance réalisée <b>remplacera la séance prévue</b>.</div>' : '<h4 class="pph">📋 Séance prévue</h4>'}
+      ${ui.brew === s.id ? '<h4 class="pph">✏️ Séance réalisée</h4><div class="brewbar">Modifiez les blocs comme à la création ; en validant, la séance réalisée <b>remplacera la séance prévue</b>.</div>' : '<h4 class="pph">📋 Séance prévue</h4>'}
       <div class="shrow">
         <span style="color:${sp.color}">${icon(s.sport, 20)}</span><select data-f="sport" style="color:${sp.color}" ${ro}>${SPORT_KEYS.map(k=>`<option value="${k}" ${k===s.sport?'selected':''}>${SPORTS[k].label}</option>`).join('')}</select>
         <input class="ti" placeholder="Titre de la séance" data-f="title" value="${esc(s.title)}" ${ro}>${oblSegHTML(s, ro)}
         <input type="date" data-f="date" value="${s.date}" ${ro}>
-        ${ro ? '' : `<span class="shic"><button class="ib" title="Déplacer au jour précédent" data-a="mvday" data-v="-1">◀</button><button class="ib" title="Déplacer au jour suivant" data-a="mvday" data-v="1">▶</button><button class="ib" title="Charger une séance type" data-a="loadtpl">📂</button><button class="ib" title="Dupliquer au lendemain" data-a="dupsess">⧉</button><button class="ib" title="Mode lecture" data-a="editmode">👁</button><button class="ib" title="Exporter vers montre GPS (.fit)" data-a="exportfit">⌚</button><button class="ib" title="Enregistrer comme séance type" data-a="savetpl">★</button>${teamIds().filter(id => id !== s.athleteId).length ? '<button class="ib" title="Ajouter cette séance à d\'autres athlètes" data-a="sendto">👥</button>' : ''}<button class="ib red" title="Supprimer la séance" data-a="delsess">🗑</button></span>`}
+        ${ro ? '' : `<span class="shic"><button class="ib" title="Déplacer au jour précédent" data-a="mvday" data-v="-1">◀</button><button class="ib" title="Déplacer au jour suivant" data-a="mvday" data-v="1">▶</button><button class="ib" title="Charger une séance type" data-a="loadtpl">📂</button><button class="ib" title="Dupliquer au lendemain" data-a="dupsess">⧉</button><button class="ib" title="Mode lecture" data-a="editmode">👁</button><button class="ib" title="Exporter la séance (FIT, TCX, GPX)" data-a="exportfit">⬇️</button><button class="ib" title="Enregistrer comme séance type" data-a="savetpl">★</button>${teamIds().filter(id => id !== s.athleteId).length ? '<button class="ib" title="Ajouter cette séance à d\'autres athlètes" data-a="sendto">👥</button>' : ''}<button class="ib red" title="Supprimer la séance" data-a="delsess">🗑</button></span>`}
       </div>
       ${sessOptsHTML(s, ro)}
       ${terrainHTML(s, ro)}
@@ -3144,17 +3207,20 @@ function detailHTML(s, mode){   // mode : 'read' (page principale) ou 'edit' (fe
       ${isSimple(s) ? simpleEditorHTML(s, ro) : blocks}
       <datalist id="blk-titles">${['Échauffement','Éducatifs','Gammes','Corps de séance','Fractionné','Série','Récupération','Retour au calme'].map(t=>`<option value="${t}">`).join('')}</datalist>
       <span class="ztxt" style="font-size:.68rem;float:right;margin-top:3px">45 = 45 min · 3:30 = 3 min 30 s · 1:30:00 = 1 h 30</span>
-      ${ui.brew === s.id ? '<div class="brewact"><button class="donebtn" data-a="brewok">✓ Valider la séance réalisée</button><button class="btn" data-a="brewcancel">Annuler</button></div>' : mode === 'edit' ? (canEdit(s) ? '<button class="donebtn savebtn" data-a="sfsave">💾 Enregistrer</button>' : '') : doneBtnHTML(s)}
+      ${ui.brew === s.id ? '' : mode === 'edit' ? (canEdit(s) ? '<button class="donebtn savebtn" data-a="sfsave">💾 Enregistrer</button>' : '') : doneBtnHTML(s)}
     </div>`;
   const fullBilan = isDone(s) && bl.how === 'full';
-  const bilanPart = !fullBilan ? bilanLinesHTML(s, ro) : `<div class="pane bilanpane ok">
+  const bilanPart = ui.brew === s.id ? `${planPart}<div class="pane bilanpane brewfeel"><h4>📝 Ressenti</h4>${bilanFeelHTML(s, ro)}
+      <div class="brewact"><button class="donebtn" data-a="brewok">✓ Valider la séance réalisée</button><button class="btn" data-a="brewcancel">Annuler</button></div></div>`
+    : !fullBilan ? bilanLinesHTML(s, ro) : `<div class="pane bilanpane ok">
       <h4>📝 Bilan de la séance ${isDone(s) ? '<span class="done">✓ validée</span>' : ''} ${ro ? '' : '<button class="lk" data-a="blinesmode" style="margin-left:auto">↩ Revenir au prévu ligne par ligne</button>'}</h4>
       ${!isDone(s) && bl.prefilled && !bl.edited ? '<div class="pre">Prérempli avec le prévu : modifiez si besoin, puis validez.</div>' : ''}
       ${(() => { const v = intsView(bl), pt = intTimes(s), pl = s.sport === 'bike' ? 'PN' : 'Allure moy.', pu = s.sport === 'bike' ? 'W' : s.sport === 'run' ? '/km' : '/100 m';
-        return `<table class="bi7"><thead><tr><th>Intensité · plage</th><th>Durée</th>${s.sport === 'strength' ? '' : `<th>${pl} <small>${pu}</small></th>`}<th>FC moy.</th></tr></thead>
+        return `<table class="bi7"><thead><tr><th>Intensité · plage</th><th class="biprev">Prévu</th><th>Durée réalisée</th>${s.sport === 'strength' ? '' : `<th>${pl} <small>${pu}</small></th>`}<th>FC moy.</th></tr></thead>
         <tbody>${INTS.map(it => { const x = v[it.k], on = parseHM(x.time) > 0 || pt[it.k] > 0;
           return `<tr class="${on ? 'on' : ''}"><td><span class="ilab" style="background:${it.c};${it.k >= 'I6' ? 'color:#fff' : ''}">${it.k} · ${INT_SHORT[it.k]}</span>
-            <div class="bipl">${esc(intRangeTxt(s, it.k)) || '<span class="ztxt">plages : renseignez votre profil</span>'}${pt[it.k] > 0 ? ` <b class="bipv">prévu ${fmtC(pt[it.k])}</b>` : ''}</div></td>
+            <div class="bipl">${esc(intRangeTxt(s, it.k)) || '<span class="ztxt">plages : renseignez votre profil</span>'}</div></td>
+          <td class="biprev">${pt[it.k] > 0 ? fmtC(pt[it.k]) : '<span class="ztxt">—</span>'}</td>
           <td><input placeholder="h:mm" data-f="bi" data-i="${it.k}" data-k="time" value="${esc(x.time)}" ${ro}></td>
           ${s.sport === 'strength' ? '' : `<td><input placeholder="${s.sport === 'bike' ? 'watts' : 'm:ss'}" data-f="bi" data-i="${it.k}" data-k="pace" value="${esc(x.pace)}" ${ro}></td>`}
           <td><input placeholder="bpm" data-f="bi" data-i="${it.k}" data-k="fc" value="${esc(x.fc)}" ${ro}></td></tr>`; }).join('')}</tbody>
@@ -3168,19 +3234,33 @@ function detailHTML(s, mode){   // mode : 'read' (page principale) ou 'edit' (fe
       <textarea rows="3" data-f="bcomment" placeholder="Sensations, remarques… (votre coach est prévenu)" ${ro}>${esc(bl.comment)}</textarea>
       ${ro ? '' : isDone(s)
         ? `<div class="vok"><span>✓ Séance réalisée${bl.validatedAt ? ' · validée le ' + new Date(bl.validatedAt).toLocaleDateString('fr-FR') : ''}</span><button data-a="validate" data-id="${s.id}">Annuler</button></div>`
-        : `<button class="vbtn" data-a="validate" data-id="${s.id}">✓ Valider la séance réalisée</button>`}
+        : `<button class="vbtn" data-a="validate" data-id="${s.id}">✓ Valider le bilan</button>`}
     </div>`;
   return sessPartsHTML(s, planPart, bilanPart);
+}
+// RPE, nutrition et commentaire du bilan (repris tels quels pendant la modification de la séance)
+function brewPlanRead(s){
+  const o = JSON.parse(ui.brewSnap || '{}'), cur = {blocks:s.blocks, simpleForm:s.simpleForm};
+  if (o.blocks){ s.blocks = o.blocks; if (o.simpleForm) s.simpleForm = o.simpleForm; else delete s.simpleForm; }
+  try { return readPlanHTML(s); } finally { s.blocks = cur.blocks; if (cur.simpleForm) s.simpleForm = cur.simpleForm; else delete s.simpleForm; }
+}
+function bilanFeelHTML(s, ro){
+  const bl = s.bilan;
+  return `<div class="lab">RPE</div>
+      <div class="rp10">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<button class="${String(bl.rpe)===String(n)?'on':''}" data-a="rpe" data-v="${n}" ${ro}>${n}</button>`).join('')}</div>
+      ${nutHTML(s, ro)}
+      <div class="lab">Commentaire</div>
+      <textarea rows="3" data-f="bcomment" placeholder="Sensations, remarques… (votre coach est prévenu)" ${ro}>${esc(bl.comment)}</textarea>`;
 }
 // Saisie d'une séance en onglets : boutons à gauche, seul l'onglet choisi est affiché dans le cadre
 function sessPartsHTML(s, planPart, bilanPart){
   if (ui.dpartSid !== s.id){ ui.dpartSid = s.id; ui.dpart = 'prevu'; }
   const P = ui.dpart || 'prevu', nMsg = msgsOf(s.id).filter(m => m.kind !== 'bilan').length, sp = SPORTS[s.sport];
   const btn = (k, ic, lab, sub, cls) => `<button class="${P === k ? 'on' : ''} ${cls || ''}" data-a="dpart" data-v="${k}"><span class="spi">${ic}</span><span><b>${lab}</b><small>${sub}</small></span></button>`;
-  const body = P === 'bilan' ? bilanPart : P === 'msg' ? `<div class="pane msgpane"><h4>💬 Messages</h4>${threadHTML(s)}</div>` : planPart;
+  const body = P === 'bilan' ? bilanPart : P === 'prevu' && ui.brew === s.id ? brewPlanRead(s) : P === 'msg' ? `<div class="pane msgpane"><h4>💬 Messages</h4>${threadHTML(s)}</div>` : planPart;
   return `<div class="sparts" style="--spc:${sp.color}"><div class="spnav">
-      ${btn('prevu', ui.brew === s.id ? '✏️' : '📋', ui.brew === s.id ? 'Séance réalisée' : 'Séance prévue', ui.brew === s.id ? 'en cours de modification' : esc(s.title || sp.label))}
-      ${btn('bilan', '📝', 'Bilan', isDone(s) ? '✓ séance validée' : 'à remplir après la séance', isDone(s) ? 'ok' : '')}
+      ${btn('prevu', '📋', 'Séance prévue', esc(s.title || sp.label))}
+      ${btn('bilan', ui.brew === s.id ? '✏️' : '📝', 'Bilan', ui.brew === s.id ? 'séance réalisée en cours de modification' : isDone(s) ? '✓ séance validée' : 'à remplir après la séance', isDone(s) && ui.brew !== s.id ? 'ok' : '')}
       ${btn('msg', '💬', 'Messages', nMsg ? nMsg + ' message' + (nMsg > 1 ? 's' : '') : 'échanger avec le coach', nMsg ? 'hasm' : '')}
     </div><div class="detail dense one">${body}</div></div>`;
 }
@@ -3193,7 +3273,7 @@ function doneBtnHTML(s){
 }
 // Bilan par défaut : le prévu en lecture ; valider tel quel, corriger une ligne, ou modifier toute la séance (saisie par intensité)
 function bilanLinesHTML(s, ro){
-  const bl = s.bilan, done = isDone(s), R = bl.real || {}, u = ctxUser(s), edit = ui.blinesOn === s.id || Object.keys(R).length;
+  const bl = s.bilan, done = isDone(s), R = bl.real || {}, u = ctxUser(s), edit = Object.keys(R).length;
   const lab = st => st.mode === 'dist' && st.dist ? `${st.dist} ${st.unit || 'm'}` : (st.dur || '—');
   const ichip = k => { const it = INTS.find(x => x.k === k) || INTS[0]; return `<span class="ichip" style="background:${it.c};${it.k >= 'I6' ? 'color:#fff' : ''}">${it.k}</span>`; };
   const rows = s.blocks.map((b, bi) => { const [bk] = blkKind(b.title);
@@ -3203,15 +3283,14 @@ function bilanLinesHTML(s, ro){
         <td><input id="bl-dur" value="${esc(o ? o.dur : mmss(stepSec(st, s.sport, u)))}" placeholder="m:ss" style="width:70px!important"> <select id="bl-int" style="width:auto!important">${INTS.map(it => `<option ${((o && o.int) || k) === it.k ? 'selected' : ''}>${it.k}</option>`).join('')}</select></td>
         <td><button class="btn sm primary" data-a="blineok" data-id="${st.id}">OK</button><button class="ib" data-a="bline" data-id="" title="Annuler">✕</button></td></tr>`;
       return `<tr class="${o ? 'mod' : ''}"><td>${esc(st.autre || '')}</td><td>${lab(st)} ${ichip(k)}</td>
-        <td>${o ? `<b>${esc(o.dur || lab(st))}</b> ${ichip(o.int || k)} <span class="modtag">modifié</span>` : done ? '<span class="ztxt">= prévu</span>' : ''}</td>
+        <td>${o ? `<b>${esc(o.dur || lab(st))}</b> ${ichip(o.int || k)} <span class="modtag">modifié</span>` : done ? (bl.src === 'fichier' ? '' : '<span class="ztxt">= prévu</span>') : ''}</td>
         <td>${ro ? '' : o ? `<button class="ib" data-a="bline" data-id="${st.id}" title="Modifier la ligne">✏️</button><button class="ib" data-a="blinereset" data-id="${st.id}" title="Revenir au prévu">↺</button>` : edit ? `<button class="ib" data-a="bline" data-id="${st.id}" title="Modifier la ligne">✏️</button>` : ''}</td></tr>`; }).join(''); }).join('');
   return `<div class="pane bilanpane ${done ? 'ok' : ''}">
     <h4>📝 Bilan de la séance ${done ? '<span class="done">✓ validée</span>' : ''}</h4>
-    ${(isSimple(s) && simpleLegacy(s)) || !s.blocks.length ? '' : `<p class="ztxt" style="margin:0 0 6px">${done ? 'Réalisé : le prévu, avec vos lignes modifiées.' : 'Voici ce qui était prévu. Validez la séance telle quelle, modifiez une ligne, ou modifiez toute la séance.'}</p>
-    <table class="bll"><thead><tr><th>Consigne</th><th>Prévu</th><th>Réalisé</th><th></th></tr></thead><tbody>${rows}</tbody></table>`}
+    ${(isSimple(s) && simpleLegacy(s)) || !s.blocks.length ? '' : `<p class="ztxt" style="margin:0 0 6px">${done ? (bl.src === 'fichier' ? 'Séance réalisée, reconstruite à partir du fichier de la montre.' : 'Réalisé : le prévu, avec vos lignes modifiées.') : 'Voici ce qui était prévu. Validez la séance telle quelle, ou modifiez la séance.'}</p>
+    <table class="bll"><thead><tr><th>${bl.src === 'fichier' ? 'Détail' : 'Consigne'}</th><th>${bl.src === 'fichier' ? 'Réalisé' : 'Prévu'}</th><th>${bl.src === 'fichier' ? '' : 'Réalisé'}</th><th></th></tr></thead><tbody>${rows}</tbody></table>`}
     ${ro ? '' : `<div class="bacts">
       ${done ? '' : `<button class="btn primary" data-a="validate" data-id="${s.id}">✓ Valider la séance telle quelle</button>`}
-      ${(isSimple(s) && simpleLegacy(s)) || !s.blocks.length ? '' : `<button class="btn ${edit ? 'on' : ''}" data-a="blines">✏️ Modifier une ligne</button>`}
       <button class="btn" data-a="bfull">📝 Modifier la séance</button>
       ${has('fileImport') ? `<label class="lk" style="cursor:pointer" title="Remplit le bilan à partir d'un fichier de montre">📂 Importer GPX / TCX<input type="file" id="bilanfile" accept=".gpx,.tcx" style="display:none"></label>` : `<button class="lk bo-lock" style="" data-a="lockfile">📂 Importer GPX / TCX <small>(Standard)</small></button>`}</div>`}
     ${done ? `<div class="lab">RPE</div>
@@ -5866,7 +5945,7 @@ function parseTrack(xml, kind, u, defSport, force){
   }
   const date = ymd(new Date(pts[0].t));
   if (!name || /^\d{4}-\d{2}-\d{2}T/.test(name)) name = SPORTS[sport].label + ' ' + longDate(date);
-  return [{name, date, sport, dur, z, noHr: noHr > dur*0.5, detected}];
+  return [{name, date, sport, dur, z, noHr: noHr > dur*0.5, detected, pts}];
 }
 function parseCSV(text){
   const rows = []; let row = [], f = '', q = false;
@@ -5900,6 +5979,82 @@ function parseStravaCSV(text, u){
     return {name: r[iN] || '', date: toYmd(r[iD]), sport: stravaSport(r[iT]), rawType: r[iT], dur, hr: +r[iH] || 0, pw: +r[iW] || 0, dist: spd ? spd*dur : 0};
   });
 }
+/* ---------- Import d'un fichier : la séance réalisée est reconstruite en blocs et lignes (comme à la création) ----------
+   Intensité de chaque passage d'après l'allure (CAP, % VMA), la puissance (vélo, % FTP), sinon la FC (% FC seuil).
+   Les passages courts sont fusionnés ; les répétitions (effort + récupération) sont regroupées en un bloc « n × ». */
+function intOfPct(sport, pct, key){
+  for (let i = INTS.length - 1; i >= 0; i--){ const r = INTS[i][key || sport]; if (r && pct >= (r[0] || 0)) return i + 1; }
+  return 1;
+}
+function blocksFromTrack(pts, sport, u){
+  if (!pts || pts.length < 2 || sport === 'strength') return null;
+  const ref = refOf(u, sport), fs = fcSeuil(u, sport);
+  // temps en mouvement (pauses > 30 s retirées), distance cumulée
+  const P = []; let t = 0, D = 0;
+  for (let i = 0; i < pts.length; i++){
+    const a = pts[i];
+    if (i > 0){ const b = pts[i-1], dt = (a.t - b.t) / 1000; if (dt > 0 && dt <= 30){ t += dt;
+      D += (a.d != null && b.d != null) ? Math.max(0, a.d - b.d) : (a.lat && b.lat ? hav(b, a) : 0); } }
+    P.push({t, D, hr:a.hr || 0, pw:a.pw || 0});
+  }
+  const total = t; if (total < 120) return null;
+  const hasDist = D > 100 && sport !== 'swim', hasPw = sport === 'bike' && P.some(p => p.pw > 0), hasHr = P.some(p => p.hr > 0);
+  // intensité sur une fenêtre glissante de 30 s centrée sur chaque point
+  const lv = new Array(P.length).fill(2); let j = 0, h = 0;
+  for (let i = 0; i < P.length; i++){
+    while (j < P.length - 1 && P[j].t < P[i].t + 15) j++;
+    while (h < i && P[h].t < P[i].t - 15) h++;
+    const dt = P[j].t - P[h].t; if (dt <= 0){ lv[i] = i ? lv[i-1] : 2; continue; }
+    let n = 0, hr = 0, pw = 0; for (let k = h; k <= j; k++){ if (P[k].hr){ hr += P[k].hr; n++; } pw += P[k].pw; }
+    if (sport === 'run' && ref && hasDist) lv[i] = intOfPct('run', (P[j].D - P[h].D) / dt * 3.6 / ref * 100);
+    else if (sport === 'bike' && ref && hasPw) lv[i] = intOfPct('bike', pw / (j - h + 1) / ref * 100);
+    else if (fs && hasHr && n) lv[i] = intOfPct(sport, hr / n / fs.v * 100, 'hr');
+    else lv[i] = 2;
+  }
+  // passages de même intensité, puis fusion des passages trop courts
+  let S = []; for (let i = 0; i < P.length - 1; i++){ const d = P[i+1].t - P[i].t; if (d <= 0) continue;
+    const L = S[S.length - 1]; if (L && L.lv === lv[i]) { L.b = i + 1; } else S.push({lv:lv[i], a:i, b:i + 1}); }
+  const dur = x => P[x.b].t - P[x.a].t;
+  const merge = minS => { let ch = true; while (ch){ ch = false;
+    for (let k = 0; k < S.length; k++){ if (dur(S[k]) >= minS || S.length < 2) continue;
+      const pv = S[k-1], nx = S[k+1], into = !pv ? nx : !nx ? pv : (dur(pv) >= dur(nx) ? pv : nx);
+      into.a = Math.min(into.a, S[k].a); into.b = Math.max(into.b, S[k].b); S.splice(k, 1); ch = true; break; }
+    for (let k = 1; k < S.length; k++) if (S[k].lv === S[k-1].lv){ S[k-1].b = S[k].b; S.splice(k, 1); ch = true; break; } } };
+  merge(45); if (S.length > 30) merge(90); if (S.length > 30) merge(180);
+  // valeurs moyennes de chaque passage
+  const segs = S.map(x => { let hr = 0, hn = 0, pw = 0, pn = 0; for (let k = x.a; k < x.b; k++){ const w = P[k+1].t - P[k].t; if (P[k].hr){ hr += P[k].hr * w; hn += w; } if (P[k].pw){ pw += P[k].pw * w; pn += w; } }
+    const sec = dur(x), dist = P[x.b].D - P[x.a].D;
+    return {k:'I' + x.lv, lv:x.lv, sec, dist, hr:hn ? Math.round(hr / hn) : 0, pw:pn ? Math.round(pw / pn) : 0}; });
+  const info = g => [sport === 'bike' && g.pw ? g.pw + ' W' : hasDist && g.dist > 50 ? paceTxt(sport, g.sec, g.dist) : '', hasDist && g.dist > 50 ? (g.dist >= 1000 ? (g.dist / 1000).toFixed(2).replace('.', ',') + ' km' : Math.round(g.dist) + ' m') : '', g.hr ? 'FC ' + g.hr : ''].filter(Boolean).join(' · ');
+  const mk = g => { const st = step(mmss(Math.round(g.sec / 5) * 5), 'Z1', {autre:info(g)}); setStepInt(st, g.k); return st; };
+  const avg = (L, f) => L.reduce((a, g) => a + f(g), 0) / L.length;
+  const meanSeg = L => ({k:L[0].k, lv:L[0].lv, sec:Math.round(avg(L, g => g.sec)), dist:avg(L, g => g.dist), hr:Math.round(avg(L, g => g.hr)), pw:Math.round(avg(L, g => g.pw))});
+  const firstW = segs.findIndex(g => g.lv >= 3), lastW = segs.length - 1 - segs.slice().reverse().findIndex(g => g.lv >= 3);
+  const B = [];
+  if (firstW < 0){ B.push(block(sport === 'swim' ? 'Nage continue' : 'Endurance', 1, segs.map(mk))); }
+  else {
+    if (firstW > 0) B.push(block('Échauffement', 1, segs.slice(0, firstW).map(mk)));
+    const mid = segs.slice(firstW, lastW + 1), loose = [];
+    const flush = () => { if (loose.length){ B.push(block('Corps de séance', 1, loose.map(mk))); loose.length = 0; } };
+    const near = (x, y) => x.k === y.k && Math.abs(x.sec - y.sec) <= Math.max(20, 0.2 * Math.max(x.sec, y.sec));
+    for (let p = 0; p < mid.length;){
+      let n = 1; while (p + 2 * n + 1 < mid.length + 1 && mid[p + 2 * n] && near(mid[p], mid[p + 2 * n]) && (!mid[p + 2 * n - 1] || !mid[p + 1] || near(mid[p + 1], mid[p + 2 * n - 1]))) n++;
+      if (n >= 2 && mid[p + 1] && mid[p].lv > mid[p + 1].lv){
+        flush(); const W = [], R = []; for (let q = 0; q < n; q++){ W.push(mid[p + 2 * q]); if (mid[p + 2 * q + 1] && q < n - 1) R.push(mid[p + 2 * q + 1]); }
+        if (mid[p + 2 * n - 1] && near(mid[p + 1], mid[p + 2 * n - 1])) R.push(mid[p + 2 * n - 1]);
+        B.push(block('Corps de séance', n, R.length ? [mk(meanSeg(W)), mk(meanSeg(R))] : [mk(meanSeg(W))]));
+        p += 2 * n - (R.length < n ? 1 : 0);
+      } else { loose.push(mid[p]); p++; }
+    }
+    flush();
+    if (lastW < segs.length - 1) B.push(block('Récupération', 1, segs.slice(lastW + 1).map(mk)));
+  }
+  // bilan par intensité, calculé sur les vrais passages
+  const ints = emptyInts(), acc = {};
+  segs.forEach(g => { const a = acc[g.k] = acc[g.k] || {sec:0, dist:0, hr:0, hn:0, pw:0, pn:0}; a.sec += g.sec; a.dist += g.dist; if (g.hr){ a.hr += g.hr * g.sec; a.hn += g.sec; } if (g.pw){ a.pw += g.pw * g.sec; a.pn += g.sec; } });
+  Object.entries(acc).forEach(([k, a]) => { ints[k] = {time:hmStr(a.sec) || '0:01', pace:sport === 'bike' ? (a.pn ? String(Math.round(a.pw / a.pn)) : '') : (hasDist && a.dist > 50 ? String(paceTxt(sport, a.sec, a.dist)).replace(/\s*(\/km|\/100 m)$/, '') : ''), fc:a.hn ? String(Math.round(a.hr / a.hn)) : ''}; });
+  return {blocks:B, ints};
+}
 function bilanFromAct(act){
   const bilan = emptyBilan(); bilan.validated = true; bilan.validatedAt = new Date().toISOString();
   ZONES.forEach(k => { const a = act.z[k]; if (!a.t) return;
@@ -5931,7 +6086,15 @@ async function importIntoSession(file, adopt){
     const dist = ZONES.reduce((a, k) => a + (act.z[k].dist || 0), 0);
     const note = `Fichier ${file.name} : ${fmtC(act.dur)}${dist ? ' · ' + (dist >= 1000 ? (dist/1000).toFixed(2).replace('.', ',') + ' km' : Math.round(dist) + ' m') : ''}${act.noHr ? ' (FC absente : temps placé en Z1)' : ''}`;
     b.rpe = keep.rpe; b.comment = [keep.comment, note].filter(Boolean).join('\n');
-    b.how = 'full'; s.bilan = b; save(); render();
+    // séance réalisée reconstruite en blocs et lignes ; elle remplace la séance prévue (comme « Modifier la séance »)
+    const R = blocksFromTrack(act.pts, s.sport, u);
+    if (R && R.blocks.length){
+      s.blocks = R.blocks; delete s.simpleForm; delete s.dtype; delete s.dsig;
+      b.ints = R.ints; b.zones = zonesFromInts(b.ints); b.real = {}; b.how = 'lines'; b.src = 'fichier'; b.prefilled = false; b.edited = true;
+      if (adopt || !s.title || s.title === s.autoT){ s.title = ''; s.autoT = ''; syncAutoTitle(s); if (!s.title) s.title = act.name || 'Séance importée'; }
+    } else b.how = 'full';
+    const K = keepTrack(act.pts); if (K){ b.track = K.pts; b.trackStart = K.start; }
+    s.bilan = b; save(); render();
     const warn = [];
     if (act.date && act.date !== s.date) warn.push('date du fichier : ' + longDate(act.date));
     if (!adopt && detected && detected !== s.sport) warn.push('sport du fichier : ' + SPORTS[detected].label);
@@ -6035,7 +6198,21 @@ function devFormHTML(){
 }
 async function devCall(body){
   const { data, error } = await sb.functions.invoke('strava', { body });
-  if (error) throw error;
+  if (error){
+    // message précis renvoyé par la fonction serveur (sinon : fonction absente, session expirée…)
+    let m = error.message || String(error); const r = error.context;
+    try {
+      if (r && typeof r.status === 'number'){
+        const j = await r.clone().json().catch(() => null);
+        if (j && j.error) m = j.error;
+        else if (r.status === 404) m = 'la fonction serveur « strava » n\'est pas déployée dans Supabase (Edge Functions)';
+        else if (r.status === 401) m = 'session refusée par la fonction serveur : déconnectez-vous puis reconnectez-vous';
+        else if (r.status >= 500) m = 'erreur de la fonction serveur « strava » (code ' + r.status + ') : voir Supabase → Edge Functions → strava → Logs';
+        else m += ' (code ' + r.status + ')';
+      }
+    } catch(_){}
+    throw new Error(m);
+  }
   if (data && data.error) throw new Error(data.error);
   return data;
 }
@@ -6235,9 +6412,11 @@ async function authSubmit(mode){
 }
 
 document.addEventListener('change', e => {
-  if (e.target.dataset.o !== 'chain' || !ui.sessionId) return;
+  const o = e.target.dataset.o; if ((o !== 'chain' && o !== 'chainprev') || !ui.sessionId) return;
   const s = getSession(ui.sessionId); if (!s || !canEdit(s)) return;
-  fixOrd(s.athleteId, s.date); s.chain = e.target.checked; save(); render();
+  fixOrd(s.athleteId, s.date);
+  if (o === 'chain') s.chain = e.target.checked; else { const pv = prevInDay(s); if (pv) pv.chain = e.target.checked; }
+  save(); render();
 });
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-a]'); if (!el || el.disabled) return;
@@ -6290,7 +6469,7 @@ document.addEventListener('click', e => {
         s.sport = p0.sport; s.title = p0.title; s.blocks = cloneBlocks(p0.blocks); s.note = p0.desc || t.desc || ''; s.chain = true; if (!isDone(s)) s.bilan = emptyBilan();
         t.parts.slice(1).forEach((p, i) => state.sessions.push({id:newId(), athleteId:s.athleteId, date:s.date, sport:p.sport, title:p.title, blocks:cloneBlocks(p.blocks), bilan:emptyBilan(), chain:i < t.parts.length - 2, ord:s.ord + 1 + i}));
         rest.forEach(x => x.ord += t.parts.length - 1);
-        save(); closeModal(); render(); toast('Séance mixte chargée : ' + t.parts.length + ' séances enchaînées');
+        save(); closeModal(); render(); toast('Enchaînement chargé : ' + t.parts.length + ' séances enchaînées');
       } else if (ui.pickMode === 'replace' && s){
         s.sport = t.sport; s.title = t.title.replace(/^[^—]+—\s*/, ''); s.blocks = cloneBlocks(t.blocks); s.note = t.desc || ''; s.terrain = t.terrain ? Object.assign({}, t.terrain) : null;
         if (!isDone(s)) s.bilan = emptyBilan();
@@ -6480,7 +6659,7 @@ document.addEventListener('click', e => {
       if (isDone(s) && b.how !== 'full'){ b.ints = plannedBilanInts(s); b.zones = zonesFromInts(b.ints); }
       ui.bline = null; save(); render(); } break;
     // « Modifier la séance » (bilan) : mêmes blocs qu'à la création ; la validation remplace la séance prévue
-    case 'bfull': if (s && canEdit(s)){ ui.brew = s.id; ui.brewSnap = JSON.stringify({blocks:s.blocks, simpleForm:s.simpleForm || null}); ui.sfull = true; ui.dpartSid = s.id; ui.dpart = 'prevu'; ui.btab = 'main'; render(); } break;
+    case 'bfull': if (s && canEdit(s)){ ui.brew = s.id; ui.brewSnap = JSON.stringify({blocks:s.blocks, simpleForm:s.simpleForm || null}); ui.sfull = true; ui.dpartSid = s.id; ui.dpart = 'bilan'; ui.btab = 'main'; render(); } break;
     case 'brewcancel': if (s && ui.brew === s.id){ const o = JSON.parse(ui.brewSnap || '{}'); if (o.blocks){ s.blocks = o.blocks; if (o.simpleForm) s.simpleForm = o.simpleForm; else delete s.simpleForm; } ui.brew = null; ui.dpart = 'bilan'; save(); render(); } break;
     case 'brewok': if (s && ui.brew === s.id){ const b = s.bilan; b.real = {}; b.ints = plannedBilanInts(s); b.zones = zonesFromInts(b.ints); b.how = 'lines'; b.prefilled = false; b.edited = true;
       b.validated = true; b.validatedAt = new Date().toISOString(); ui.brew = null; ui.dpart = 'bilan'; save(); render(); toast('Séance réalisée validée : elle remplace la séance prévue'); } break;
@@ -6574,7 +6753,10 @@ document.addEventListener('click', e => {
       sb.from('infos').upsert(row).then(({error}) => { if (error) toast('Échec : ' + error.message); else { state.info = row; render(); toast('Info publiée pour tous les utilisateurs'); } }); break; }
     case 'infodel': sb.from('infos').delete().eq('id', 'main').then(({error}) => { if (error) toast('Échec : ' + error.message); else { state.info = null; render(); toast('Info retirée'); } }); break;
     case 'viewas': ui.viewAs = el.dataset.id; ui.sessionId = null; render(); break;
-    case 'exportfit': if (s) exportFit(s); break;
+    case 'exportfit': if (s) openExport(s); break;
+    case 'exp_fit': if (s){ closeModal(); exportFit(s); } break;
+    case 'exp_tcx': if (s){ dlFile(expName(s, 'tcx'), tcxWorkout(s), 'application/vnd.garmin.tcx+xml'); closeModal(); toast('Fichier ' + expName(s, 'tcx') + ' téléchargé'); } break;
+    case 'exp_gpx': if (s && s.bilan.track && s.bilan.track.length > 1){ dlFile(expName(s, 'gpx'), gpxTrack(s), 'application/gpx+xml'); closeModal(); toast('Fichier ' + expName(s, 'gpx') + ' téléchargé'); } break;
     case 'profsport': ui.profSport = el.dataset.v; render(); break;
     case 'genapply': {
       if (!planFull(genDefaults().type)){ lockedModal(genDefaults().type === 'tri' ? 'plansTri' : 'plans'); break; }
