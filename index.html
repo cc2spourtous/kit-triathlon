@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-WxHnRX7JJXL/WjtlhBO9dyvJ6h2aJ9TRegx/5plCkq8='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-gsGzPojpsc3AlSyNmsKM90LjpErgDCf7e2pBW2x6LSw='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit Triathlon — suivi coach & athlètes</title>
@@ -1146,6 +1146,7 @@ input.inval-soft{border-color:#e9a23b!important}
 .bfeel{margin-top:8px}.bmsg{margin-top:6px}.bmsg .thread{max-height:160px;overflow:auto}
 .brep{width:46px!important;padding:1px 4px!important;text-align:center}.ri-t{width:58px!important}.swt{color:#1f5f99}
 @media (max-width:420px){.sfrep{flex-wrap:wrap;white-space:normal;overflow-x:visible;min-width:0;max-width:100%}.sfrep .sinfo{white-space:normal}}
+.filt .pfperso,.lfilt .pfperso{border:1px solid #c9b6e8;background:#f6f1fd;color:#4b2a85;border-radius:16px;padding:3px 10px;font-size:.82rem;cursor:pointer}.lfilt .pfperso.on{background:#5b3394;color:#fff;border-color:#5b3394}.lfilt .pfperso small{opacity:.75}
 </style>
 </head>
 <body>
@@ -1800,6 +1801,7 @@ function filterTpls(f){
     if (t.builtin && !isDevUser() && !catalogVisible(tplKey(t))) return false;
     if (t.builtin && isDevUser() && f === ui.lf && ui.modf && ui.modf !== 'all' && (modOf(tplKey(t)) || 'pend') !== ui.modf) return false;
     if (t.builtin && isDevUser() && f !== ui.lf && modOf(tplKey(t)) === 'supprime') return false;
+    if (f.perso && t.builtin) return false;
     if (f.sport === 'mixte'){ if (!t.parts) return false; }
     else if (f.sport && f.sport !== 'all' && (t.parts || t.sport !== f.sport)) return false;
     if (f.int && f.int !== 'all' && tplInt(t) !== f.int) return false;
@@ -1815,6 +1817,7 @@ function filtersHTML(f, prefix, count){
   const opt = (arr, v) => arr.map(([k, l]) => `<option value="${k}" ${k === v ? 'selected' : ''}>${l}</option>`).join('');
   return `<div class="lfilt" id="${prefix}filt">
     <div class="filt">${[['all','Tous']].concat(SPORT_KEYS.map(k => [k, SPORTS[k].label]), [['mixte','Enchaînements']]).map(([k,l]) => `<button class="${(f.sport||'all')===k?'on':''}" data-a="${prefix}sport" data-v="${k}">${k === 'all' ? '' : k === 'mixte' ? '⛓ ' : icon(k, 12)}${l}</button>`).join('')}</div>
+    <button class="pfperso ${f.perso ? 'on' : ''}" data-a="lfperso" data-p="${prefix}" title="N'afficher que vos séances types personnelles (créées ou enregistrées par vous)">👤 Perso <small>${persoTplCount()}</small></button>
     <select data-lf="${prefix}" data-k="cat" title="Type de séance"><option value="all">Tous types</option>${opt(cats, f.cat)}</select>
     <select data-lf="${prefix}" data-k="int" title="Intensité"><option value="all">Toutes intensités</option>${opt(INTS.map(i => [i.k, i.k + ' · ' + i.n]), f.int)}</select>
     <select data-lf="${prefix}" data-k="lvl" title="Niveau"><option value="all">Tous niveaux</option>${opt(TPL_LVLS, f.lvl)}</select>
@@ -2359,7 +2362,7 @@ function render(){
 const pendingCount = () => state ? state.users.filter(u => u.role === 'utilisateur' && !u.approved).length : 0;
 // Date et heure de la version (mise à jour à chaque livraison)
 const APP_VERSION = '1.0';
-const APP_BUILD = '29/11/2026 à 20:44';
+const APP_BUILD = '29/11/2026 à 23:07';
 function loginView(){
   const m = ui.authMode || 'login';
   const f = m === 'signup' ? `
@@ -5976,7 +5979,7 @@ function libPlansView(aid){
       if (!isDevUser() && !catalogVisible(pk)) return `<td><span class="pmxna">—</span></td>`;
       return `<td><button class="${on ? 'on' : ''} ${ok ? '' : 'plock'} ${isDevUser() ? 'mod-' + (mst || 'pend') : ''}" data-a="preset" data-t="${D}" data-o="${obj}" data-l="${lv}"><b>${ok ? '' : '🔒 '}${P.w[i]} sem.</b><span class="pper" title="${P.per[i]} séances par semaine">${P.per[i]}×/sem.</span><span class="pload" title="Charge moyenne par semaine">⌀ ${fmtC(planLoad({type:D, obj, level:lv, weeks:P.w[i], per:P.per[i]}).avg)}</span></button></td>`; }).join('')}</tr>`).join('')}
   </tbody></table>`;
-  const K = ui.pkind === 'perso' ? 'perso' : 'ia';
+  const K = ['perso','tous'].includes(ui.pkind) ? ui.pkind : 'ia';
   const plans = state.library.plans.filter(p => K === 'tous' || (K === 'perso') === isUserPlan(p)).map(p => {
     const items = planItems(p.weeks[0]), n = p.weeks.length ? Math.round(p.weeks.reduce((a, w) => a + planItems(w).length, 0) / p.weeks.length) : 0;
     const dots = [0,1,2,3,4,5,6].map(d => { const it = items.find(x => x.day === d); return `<span title="${DAYS[d]}${it ? ' : ' + esc(it.title) : ''}" style="${it ? 'background:' + SPORTS[it.sport].color : ''}"></span>`; }).join('');
@@ -5987,7 +5990,7 @@ function libPlansView(aid){
         ${isUserPlan(p) && (!p.ownerId || p.ownerId === me.id) ? `<button class="ib red" title="Supprimer ce plan" data-a="plandel" data-id="${p.id}">✕</button>` : ''}</div>
     </div>`; }).join('');
   const iaWarn = '<div class="iawarn">🤖 <b>Plans IA</b> : ils sont générés par IA et peuvent contenir des erreurs. Vérifiez-les et adaptez-les à votre niveau avant de les appliquer.</div>';
-  const kindBar = `<div class="pkind"><div class="seg">${[['ia','🤖 Plans IA'],['perso','👤 Plans persos']].map(([k, l]) => `<button class="${K === k ? 'on' : ''}" data-a="pkind" data-v="${k}">${l}</button>`).join('')}</div>${K !== 'perso' ? iaWarn : ''}</div>`;
+  const kindBar = `<div class="pkind"><div class="seg">${[['tous','Tous'],['ia','🤖 Plans IA'],['perso','👤 Perso']].map(([k, l]) => `<button class="${K === k ? 'on' : ''}" data-a="pkind" data-v="${k}">${l} <small>${state.library.plans.filter(p => k === 'tous' || (k === 'perso') === isUserPlan(p)).length}</small></button>`).join('')}</div>${K !== 'perso' ? iaWarn : ''}</div>`;
   const persoZone = `<section class="zone zrecap"><div class="zhead"><span class="ztitle">${K === 'perso' ? 'Mes plans persos' : K === 'ia' ? 'Plans IA prêts à l\'emploi' : 'Plans enregistrés'}</span></div><div class="zbody">
       <div class="ztxt" style="margin:2px 0 4px">${K === 'perso' ? 'Plans que vous avez créés depuis un agenda (le vôtre ou, pour un coach, celui d\'un adhérent). Ils sont rattachés à votre compte : un coach les retrouve quel que soit l\'adhérent sélectionné et peut les appliquer à chacun.' : K === 'ia' ? 'Plans types proposés par l\'application.' : 'Plans types proposés par l\'application (🤖 IA) et vos propres plans (👤 perso), copiés depuis l\'agenda. Vos plans persos ne sont visibles que par vous.'}</div>
       <div class="pcards">${plans || `<div class="empty">${K === 'perso' ? 'Aucun plan perso enregistré.' : 'Aucun plan.'}</div>`}</div>
@@ -6769,6 +6772,7 @@ document.addEventListener('click', e => {
       aids.forEach(aid => copySessionTo(s, aid, d)); save(); closeModal(); render();
       toast(`Séance ajoutée à ${aids.length} athlète${aids.length > 1 ? 's' : ''}`); } break;
     case 'dupsess': moveSession(s, addDays(s.date, 1), true); break;
+    case 'lfperso': { const F = el.dataset.p === 'lib' ? (ui.lf = ui.lf || {sport:'all', cat:'all', int:'all', lvl:'all', dur:'all', q:''}) : (ui.pf = ui.pf || {sport:'all', cat:'all', int:'all', lvl:'all', dur:'all', q:''}); F.perso = !F.perso; render(); break; }
     case 'libsport': ui.lf = ui.lf || {}; ui.lf.sport = el.dataset.v; ui.lf.cat = 'all'; render(); break;
     case 'pksport': ui.pf.sport = el.dataset.v; ui.pf.cat = 'all'; refreshPicker(); break;
     case 'libopen': ui.libOpen = ui.libOpen === el.dataset.id ? null : el.dataset.id; render(); break;
@@ -7573,6 +7577,9 @@ function shareDiag(){
   const miss = mine.filter(x => !getUser(x.viewerId));
   return miss.length ? 'profil du coach non lisible (règle « profil: lire »)' : 'cause inconnue';
 }
+
+// Nombre de séances types personnelles de l'utilisateur (filtre « Perso »)
+function persoTplCount(){ return state.library.sessions.filter(t => !t.builtin && (!t.ownerId || t.ownerId === me.id)).length; }
 </script>
 </body>
 </html>
