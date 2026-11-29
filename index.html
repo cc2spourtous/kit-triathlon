@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-XzoluULaaox8wL/e5GZhy00ZNx4o7GKUUAo/Ea22dnk='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-EIVbMS5LLlrwL2Y43qWSTnknoQc5TQvzQz66x09iC+o='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit Triathlon — suivi coach & athlètes</title>
@@ -1058,6 +1058,11 @@ body:has(.sfull){overflow:hidden}
 
 .brewbar{background:#fff7e0;border:1px solid #f1d998;border-radius:8px;padding:6px 10px;font-size:.8rem;color:#6b5200;margin:4px 0 6px}
 .brewfeel{margin-top:10px}
+.sfrep{font-size:.78rem;color:#4a5563;margin-top:4px;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+.realin{display:inline-flex;flex-wrap:wrap;gap:4px 10px;align-items:center;background:#fff7e6;border:1px dashed #f0c27a;border-radius:8px;padding:3px 8px;font-size:.78rem}
+.realin .rl{font-weight:700;color:#b26a00}.realin input{padding:2px 5px!important;font-size:.8rem}
+tr.streal td{padding:2px 6px 6px!important}
+.rtx{color:#1d6b46;font-weight:600}
 .expopts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}@media (max-width:640px){.expopts{grid-template-columns:1fr}}
 .expopts .bo[disabled]{cursor:not-allowed}
 .brewact{display:flex;gap:8px;align-items:center;clear:both}.brewact .donebtn{flex:1}
@@ -1065,6 +1070,26 @@ body:has(.sfull){overflow:hidden}
 .sphist{margin-top:10px}.sphr{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:6px 0}
 .sphr>b{min-width:210px;font-size:.84rem}.sphr small{font-weight:400;color:var(--muted)}
 .sphr label{display:inline-flex;align-items:center;gap:5px;font-size:.8rem;font-weight:600}
+/* ===== Recette : affichage tablette et petits écrans ===== */
+@media (max-width:1180px){ .agrow{grid-template-columns:1fr!important} .agrow .wside{flex-direction:row;flex-wrap:wrap;gap:4px 14px} .ag{grid-template-columns:repeat(7,minmax(78px,1fr))} }
+@media (min-width:761px) and (max-width:1024px){ .wrap.shell{grid-template-columns:190px minmax(0,1fr);gap:12px} }
+@media (max-width:900px){ .lrow .lgraph{display:none} .lrow > div{min-width:0} .lrow .tt{white-space:normal;overflow-wrap:anywhere} .lrow .ds{overflow:hidden;text-overflow:ellipsis;white-space:nowrap} }
+@media (max-width:760px){ .subnav{display:flex;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;flex-wrap:nowrap} .subnav::-webkit-scrollbar{display:none} .subnav button{flex:0 0 auto;white-space:nowrap}
+  .pmx{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch} select,input,textarea{max-width:100%} label{min-width:0} .gen{grid-template-columns:repeat(2,minmax(0,1fr))!important} .gen > div{min-width:0} .gen select{width:100%} }
+
+/* ===== Recette : écrans plus compacts ===== */
+
+.lgbtn .lgi{display:none}
+@media (max-width:600px){ .topbar .wrap{flex-wrap:nowrap!important} .lgbtn .lgt{display:none} .lgbtn .lgi{display:inline} .lgbtn{padding:5px 9px} .brand{white-space:nowrap} }
+@media (max-width:760px){ .cwt{display:none} .spt{display:none} .ag .d2{min-height:96px}
+  .weeknav{display:flex!important;flex-wrap:wrap;gap:6px;align-items:center} .weeknav::before{content:'';order:4;flex-basis:100%;height:0}
+  .weeknav .agvseg{order:1;margin-right:auto} .weeknav [data-a="saveplan"]{order:2;margin-left:0!important} .weeknav [data-a="clearweek"]{order:3}
+  .weeknav [data-a="wprev"]{order:5} .weeknav .label{order:6;flex:1 1 0;min-width:0;font-size:.86rem;text-align:center;line-height:1.2} .weeknav [data-a="wnext"]{order:7} .weeknav [data-a="wtoday"]{order:8}
+  [data-a="wtoday"] .spt{display:inline!important;font-size:0} [data-a="wtoday"] .spt::after{content:'.';font-size:.8rem}
+  .infobar:not(.open) .itx{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .infobar:not(.open) .imore{display:none} .infobar{cursor:pointer;padding-top:6px;padding-bottom:6px} }
+
+.chk2{display:block!important;position:relative;padding-left:26px}.chk2 input{position:absolute;left:0;top:1px;margin:0!important}
 </style>
 </head>
 <body>
@@ -1255,6 +1280,7 @@ function stepInfo(st, s){
   out.rpe = c === 'rpe' && v > 0 ? String(v) : (RPE_OF[k] || '—');
   out.fc = c === 'fc' && v > 0 ? `${Math.round(v)} bpm` : hrTxt(f, it && it.hr);
   out.missingFc = c === 'fc' && v > 0 && !f;
+  out.fcpct = c === 'fc' && v > 0 ? (f ? Math.round(v / f.v * 100) + ' %' : '') : (it && it.hr ? pctTxt(it.hr) : '');
   return out;
 }
 const labCell = (txt, hl, id) => `<span class="slab ${!txt ? 'na' : ''} ${hl ? 'hl' : ''}" ${id ? `id="${id}"` : ''}>${txt ? esc(txt) : '—'}</span>`;
@@ -1274,7 +1300,8 @@ function stepInfoText(st, s){
   if (i.c !== 'int') parts.push(`<span class="ilab" style="background:${it ? it.c : '#eee'};${i.k >= 'I6' ? 'color:#fff' : ''}" title="${it ? esc(it.n) : ''}">${esc(i.int)}</span>`);
   if (s.sport !== 'strength' && i.c !== 'pct' && v(i.pct)) parts.push(`${esc(i.pct.replace(/\s*%$/, ''))} ${PCT_LAB[s.sport]}`);
   if (i.c !== 'rpe' && v(i.rpe)) parts.push(`RPE ${esc(i.rpe)}`);
-  if (i.c !== 'fc' && v(i.fc)) parts.push(`FC ${esc(i.fc)}${/bpm/.test(i.fc) ? '' : ' bpm'}`);
+  if (i.c !== 'fc' && v(i.fc)) parts.push(`FC ${esc(i.fc)}${/bpm/.test(i.fc) ? '' : ' bpm'}${i.fcpct ? ` <small>(${esc(i.fcpct)} FC seuil)</small>` : ''}`);
+  else if (i.fcpct && s.sport !== 'strength') parts.push(`${esc(i.fcpct)} FC seuil`);
   if (s.sport !== 'strength' && v(i.pace)) parts.push(`<b>${esc(i.pace)}</b>`);
   if (i.missingFc) parts.push('<span class="slab na" title="Renseignez la FC seuil ou la FC max dans le profil">profil ?</span>');
   return `<span class="sinfo">${parts.map(x => `<span class="nw">${x}</span>`).join(' <i>·</i> ') || '<span class="slab na">—</span>'}</span>`;
@@ -1947,7 +1974,8 @@ const sfDefault = (sport, type) => { const T = SF_TYPES[sport] || SF_TYPES.run, 
 // Renfo simple : 2 échauffements de 5 min, 5 exercices (séries × durée), récupération mobilité
 const sfRenfo = () => ({type:'Renfo', wu1:'5:00', wu1Note:'Alternance talons-fesses, squats, montées de genoux…', wu2:'5:00', wu2Note:'Exercices cardio', rec:'0:30', cd:'5:00', cdNote:'Mobilité',
   ex:['Squat', 'Pompes', 'Gainage ventral', 'Fente avant', 'Pont fessier'].map(t => ({t, sets:4, dur:'0:30'}))});
-function sfBlocks(s){
+function sfBlocks(s){ const B = sfBlocks0(s); applySfReal(s, B); return B; }
+function sfBlocks0(s){
   const F = s.simpleForm, st = (d, i, x) => { const y = step(d, 'Z1', x || {}); setStepInt(y, i); return y; };
   if (F.type === 'Renfo'){
     const B = [block('Échauffement', 1, [st(F.wu1 || '5:00', 'I2', {autre:F.wu1Note || ''})]), block('Échauffement cardio', 1, [st(F.wu2 || '5:00', 'I3', {autre:F.wu2Note || ''})])];
@@ -1995,7 +2023,7 @@ function dtypeHTML(s){
 function sfRenfoHTML(s, ro){
   const F = s.simpleForm, inp = (k, v, ph, w) => `<input data-f="sf" data-k="${k}" value="${esc(String(v ?? ''))}" placeholder="${ph}" style="width:${w || 64}px!important" ${ro}>`;
   const ich = k => { const it = INTS.find(x => x.k === k) || INTS[0]; return `<span class="ichip" style="background:${it.c};${it.k >= 'I6' ? 'color:#fff' : ''}">${it.k}</span>`; };
-  const part = (cls, ic, lab, body) => `<div class="sf blk-${cls}"><div class="sfl"><span>${ic}</span><b>${lab}</b></div><div class="sfb">${body}</div></div>`;
+  const part = (cls, ic, lab, body) => `<div class="sf blk-${cls}"><div class="sfl"><span>${ic}</span><b>${lab}</b></div><div class="sfb">${body}${sfRepHTML(s, cls)}</div></div>`;
   const titles = EXERCISES.filter(e => e.sport === 'strength' && (has('exercises') || FREE_EX.has(e.id))).map(e => e.title);
   const sel = (i, v) => `<select data-f="sf" data-k="ex${i}.t" ${ro} style="width:auto!important;max-width:230px"><option value="">— aucun —</option>${[...new Set([v, ...titles].filter(Boolean))].map(x => `<option ${x === v ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select>`;
   return `<div class="sfwrap">
@@ -2008,12 +2036,48 @@ function sfRenfoHTML(s, ro){
   <div class="row" style="justify-content:space-between"><span class="ztxt" style="font-size:.72rem">« 30 » = 30 s pour un exercice ; « 5 » = 5 min pour l'échauffement et la récupération.</span>
     ${ro ? '' : '<button class="lk" data-a="todetail">Passer en séance détaillée (blocs)</button>'}</div>`;
 }
+/* ---------- Repères d'une ligne (allure / puissance, % FC, RPE) et valeurs réalisées saisies dans le bilan ---------- */
+const REAL_LAB = {run:['Allure', 'm:ss /km'], bike:['Puissance', 'W'], swim:['Allure', 'm:ss /100 m'], strength:['Charge', 'kg']};
+function realInputs(st, s, attrs){
+  const i = stepInfo(st, s), r = st.real || {}, L = REAL_LAB[s.sport] || REAL_LAB.run;
+  const ph = (i.pace && i.pace !== '—' ? i.pace : L[1]).replace(/\s*(\/km|\/100 m|W)$/, '');
+  const fcPh = (i.fc || 'bpm').replace(/\s*bpm$/, ''), rpePh = i.rpe && i.rpe !== '—' ? i.rpe : '1-10';
+  return `<span class="realin"><span class="rl">Réalisé</span>
+    <label>${L[0]} <input ${attrs} data-k="pace" value="${esc(r.pace || '')}" placeholder="${esc(ph)}" style="width:74px!important"> <small>${L[1].replace(/^m:ss\s*/, '')}</small></label>
+    <label>FC moy. <input ${attrs} data-k="fc" inputmode="numeric" value="${esc(r.fc || '')}" placeholder="${esc(fcPh)}" style="width:66px!important"> <small>bpm</small></label>
+    <label>RPE <input ${attrs} data-k="rpe" inputmode="numeric" value="${esc(r.rpe || '')}" placeholder="${esc(rpePh)}" style="width:46px!important"></label></span>`;
+}
+function realTxt(st, s){
+  const r = st.real || {}, u = {run:'/km', bike:' W', swim:'/100 m', strength:' kg'}[s.sport] || '';
+  return [r.pace ? r.pace + (/[a-z]/i.test(r.pace) ? '' : u) : '', r.fc ? 'FC ' + r.fc : '', r.rpe ? 'RPE ' + r.rpe : ''].filter(Boolean).join(' · ');
+}
+// Lignes de la séance simple correspondant à chaque partie (échauffement, effort, récupération, retour au calme)
+function sfPartSteps(B){
+  const P = {wu:[], main:[], rec:[], cd:[]}; if (!B || !B.length) return P;
+  const first = /échauff/i.test(B[0].title || '') ? B[0] : null, last = B.length > 1 && /récup|calme/i.test(B[B.length - 1].title || '') ? B[B.length - 1] : null;
+  if (first) P.wu = first.steps.slice(); if (last) P.cd = last.steps.slice();
+  const mids = B.filter(b => b !== first && b !== last && !/pause/i.test(b.title || '')), lv = st => parseInt(String(st.int || 'I2').slice(1)) || 2;
+  const all = mids.flatMap(b => b.steps), top = Math.max(0, ...all.map(lv));
+  all.forEach(st => { if (lv(st) === top) P.main.push(st); else if (lv(st) === 1) P.rec.push(st); });
+  return P;
+}
+function applySfReal(s, B){
+  const R = (s.simpleForm && s.simpleForm.real) || {}, P = sfPartSteps(B);
+  Object.keys(P).forEach(k => { if (R[k] && Object.values(R[k]).some(Boolean)) P[k].forEach(st => { st.real = Object.assign({}, R[k]); }); });
+}
+function sfRepHTML(s, cls){
+  const P = sfPartSteps(s.blocks), brew = ui.brew === s.id;
+  const one = (k, lab) => { const st = P[k][0]; if (!st) return '';
+    const fake = Object.assign({}, st, {real:(s.simpleForm.real || {})[k]});
+    return `<div class="sfrep">${lab ? `<span class="ztxt">${lab}</span> ` : ''}${stepInfoText(st, s)}${brew ? realInputs(fake, s, `data-f="sfreal" data-rp="${k}"`) : ''}</div>`; };
+  return cls === 'main' ? one('main', P.rec.length ? 'Effort :' : '') + one('rec', 'Récup :') : one(cls, '');
+}
 function sfEditorHTML(s, ro){
   if (s.simpleForm.type === 'Renfo') return sfRenfoHTML(s, ro);
   const F = s.simpleForm, T = SF_TYPES[s.sport] || SF_TYPES.run, D = T[F.type] || {};
   const inp = (k, v, ph, w) => `<input data-f="sf" data-k="${k}" value="${esc(String(v ?? ''))}" placeholder="${ph}" style="width:${w || 64}px!important" ${ro}>`;
   const ich = k => { const it = INTS.find(x => x.k === k) || INTS[0]; return `<span class="ichip" style="background:${it.c};${it.k >= 'I6' ? 'color:#fff' : ''}">${it.k}</span>`; };
-  const part = (cls, ic, lab, body) => `<div class="sf blk-${cls}"><div class="sfl"><span>${ic}</span><b>${lab}</b></div><div class="sfb">${body}</div></div>`;
+  const part = (cls, ic, lab, body) => `<div class="sf blk-${cls}"><div class="sfl"><span>${ic}</span><b>${lab}</b></div><div class="sfb">${body}${sfRepHTML(s, cls)}</div></div>`;
   const types = `<div class="sftype"><span class="ztxt">Type de séance</span><div class="seg">${Object.keys(T).map(k => `<button class="${F.type === k ? 'on' : ''}" data-a="sftype" data-v="${k}" ${ro}>${k}</button>`).join('')}</div></div>`;
   let body;
   if (s.sport === 'swim' && F.accReps !== undefined && F.type !== 'EF'){
@@ -2143,8 +2207,15 @@ function realIntTimes(s){
   return t;
 }
 function plannedBilanInts(s){
-  const t = realIntTimes(s), o = emptyInts();
-  INTS.forEach(it => { if (!(t[it.k] > 0)) return; const tg = intTarget(s, it.k); o[it.k] = {time:hmStr(t[it.k]), pace:tg.pace, fc:tg.fc}; });
+  const t = realIntTimes(s), o = emptyInts(), u = ctxUser(s), acc = {};
+  const ps = v => { const x = parseMS(String(v).replace(/[^\d:]/g, '')); return x > 0 ? x : 0; };
+  s.blocks.forEach(b => { const n = Math.max(0, parseInt(b.reps) || 0); b.steps.forEach(st => { const r = st.real; if (!r) return; const k = st.int || defaultInt(st, b), sec = n * stepSec(st, s.sport, u); if (!sec) return;
+    const a = acc[k] = acc[k] || {p:0, pn:0, f:0, fn:0};
+    const pv = s.sport === 'bike' ? parseFloat(r.pace) : ps(r.pace); if (pv > 0){ a.p += pv * sec; a.pn += sec; }
+    if (+r.fc > 0){ a.f += +r.fc * sec; a.fn += sec; } }); });
+  INTS.forEach(it => { if (!(t[it.k] > 0)) return; const tg = intTarget(s, it.k), a = acc[it.k];
+    const pace = a && a.pn ? (s.sport === 'bike' ? String(Math.round(a.p / a.pn)) : mmss(a.p / a.pn)) : tg.pace, fc = a && a.fn ? String(Math.round(a.f / a.fn)) : tg.fc;
+    o[it.k] = {time:hmStr(t[it.k]), pace, fc}; });
   return o;
 }
 // Allures moyennes des statistiques : saisies d'avant (bilan.as) + course à pied par intensité
@@ -2209,7 +2280,7 @@ function render(){
     ${isStandalone() ? '' : '<button class="btn dark sm instl" data-a="installinfo" title="Installer l\'application sur votre smartphone">📲 <span>App</span></button>'}
     <button class="btn dark sm bell" id="bell" data-a="notifs" title="Notifications">${bellHTML()}</button>
     <div class="who">${esc(me.name)} · ${me.role === 'developpeur' ? 'Développeur' : 'Utilisateur'}</div>
-    <button class="btn dark sm" data-a="logout">Déconnexion</button>
+    <button class="btn dark sm lgbtn" data-a="logout" title="Se déconnecter"><span class="lgi">⏻</span><span class="lgt">Déconnexion</span></button>
   </div></div>
   ${actAsBar()}
   <div class="wrap shell">
@@ -2274,9 +2345,9 @@ function weekNav(){
     <button class="btn sm" data-a="wprev">◀</button>
     <div class="label">${weekLabel(ui.week)}</div>
     <button class="btn sm" data-a="wnext">▶</button>
-    <button class="btn sm ghost" data-a="wtoday">Cette semaine</button>
-    ${me && (me.role !== 'developpeur' || ui.view === 'athlete') && ui.tab === 'agenda' ? '<button class="btn sm" style="margin-left:auto" data-a="saveplan">★ Enregistrer comme plan type</button>' : ''}
-    ${me && (me.role !== 'developpeur' || ui.view === 'athlete') && ui.tab === 'agenda' ? '<button class="btn sm danger-ghost" data-a="clearweek" title="Supprimer toutes les séances de cette semaine">🗑 Supprimer les séances de la semaine</button>' : ''}
+    <button class="btn sm ghost" data-a="wtoday">Auj<span class="spt">ourd'hui</span></button>
+    ${me && (me.role !== 'developpeur' || ui.view === 'athlete') && ui.tab === 'agenda' ? '<button class="btn sm" style="margin-left:auto" data-a="saveplan">★ <span class="spt">Enregistrer comme </span>plan type</button>' : ''}
+    ${me && (me.role !== 'developpeur' || ui.view === 'athlete') && ui.tab === 'agenda' ? '<button class="btn sm danger-ghost" data-a="clearweek" title="Supprimer toutes les séances de cette semaine">🗑<span class="cwt"> Vider la semaine</span></button>' : ''}
   </div>`;
 }
 
@@ -2683,7 +2754,7 @@ function infoOfDay(){
 function infoBarHTML(){
   if (ui.infoHidden === todayYmd()) return '';
   const i = infoOfDay();
-  return `<div class="infobar mobonly k-${i.kind}"><span class="iic">${i.kind === 'info' ? '📣' : '💡'}</span>
+  return `<div class="infobar mobonly k-${i.kind} ${ui.infoOpen ? 'open' : ''}" data-a="infotog" title="Toucher pour lire en entier"><span class="iic">${i.kind === 'info' ? '📣' : '💡'}</span>
     <div class="itx"><b>${esc(i.title)}</b> ${esc(i.body)}${i.link ? ` <a href="${esc(i.link)}" target="_blank" rel="noopener">En savoir plus</a>` : ''}</div>
     <a class="imore" data-a="tipsgo">Toutes les astuces ›</a><button class="ib" title="Masquer pour aujourd'hui" data-a="infohide">✕</button></div>`;
 }
@@ -3232,7 +3303,7 @@ function detailHTML(s, mode){   // mode : 'read' (page principale) ou 'edit' (fe
               : `<input class="cv" inputmode="decimal" data-f="step" data-b="${bi}" data-s="${si}" data-k="cval" value="${esc(st.cval || '')}" placeholder="${c === 'fc' ? 'bpm' : '%'}" ${ro}><span class="cu">${c === 'fc' ? 'bpm' : '%'}</span>`}</div></td>
           <td id="lx-${bi}-${si}">${stepInfoText(st, s)}</td>
           <td>${ro ? '' : `<button class="ib red" title="Supprimer la ligne" data-a="sdel" data-b="${bi}" data-s="${si}">✕</button>`}</td>
-        </tr><tr class="stc"><td colspan="4"><div class="stcin"><span class="stcl">↳</span><input data-f="step" data-b="${bi}" data-s="${si}" data-k="autre" value="${esc(st.autre)}" placeholder="consigne ou exercice (facultatif)" ${ro}>${exFor(st.autre) ? `<button class="ib" title="Voir l'exercice animé" data-a="exshow" data-id="${exFor(st.autre).id}">🎬</button>` : ''}${ro ? '' : `<button class="ib" title="Choisir un exercice pour cette ligne" data-a="expick0" data-b="${bi}" data-s="${si}">🏋</button>`}</div></td></tr>`; }).join('')}</tbody>
+        </tr>${ui.brew === s.id ? `<tr class="streal"><td colspan="4">${realInputs(st, s, `data-f="sreal" data-b="${bi}" data-s="${si}"`)}</td></tr>` : ''}<tr class="stc"><td colspan="4"><div class="stcin"><span class="stcl">↳</span><input data-f="step" data-b="${bi}" data-s="${si}" data-k="autre" value="${esc(st.autre)}" placeholder="consigne ou exercice (facultatif)" ${ro}>${exFor(st.autre) ? `<button class="ib" title="Voir l'exercice animé" data-a="exshow" data-id="${exFor(st.autre).id}">🎬</button>` : ''}${ro ? '' : `<button class="ib" title="Choisir un exercice pour cette ligne" data-a="expick0" data-b="${bi}" data-s="${si}">🏋</button>`}</div></td></tr>`; }).join('')}</tbody>
       </table></div>
       ${ro ? '' : `<button class="lk" data-a="sadd" data-b="${bi}">+ ligne</button><button class="lk" data-a="expick0" data-b="${bi}">+ exercice</button>`}
     </div>`}; });
@@ -3334,7 +3405,7 @@ function bilanLinesHTML(s, ro){
         <td><input id="bl-dur" value="${esc(o ? o.dur : mmss(stepSec(st, s.sport, u)))}" placeholder="m:ss" style="width:70px!important"> <select id="bl-int" style="width:auto!important">${INTS.map(it => `<option ${((o && o.int) || k) === it.k ? 'selected' : ''}>${it.k}</option>`).join('')}</select></td>
         <td><button class="btn sm primary" data-a="blineok" data-id="${st.id}">OK</button><button class="ib" data-a="bline" data-id="" title="Annuler">✕</button></td></tr>`;
       return `<tr class="${o ? 'mod' : ''}"><td>${esc(st.autre || '')}</td><td>${lab(st)} ${ichip(k)}</td>
-        <td>${o ? `<b>${esc(o.dur || lab(st))}</b> ${ichip(o.int || k)} <span class="modtag">modifié</span>` : done ? (bl.src === 'fichier' ? '' : '<span class="ztxt">= prévu</span>') : ''}</td>
+        <td>${o ? `<b>${esc(o.dur || lab(st))}</b> ${ichip(o.int || k)} <span class="modtag">modifié</span>` : done ? (realTxt(st, s) ? `<span class="rtx">${esc(realTxt(st, s))}</span>` : bl.src === 'fichier' ? '' : '<span class="ztxt">= prévu</span>') : ''}</td>
         <td>${ro ? '' : o ? `<button class="ib" data-a="bline" data-id="${st.id}" title="Modifier la ligne">✏️</button><button class="ib" data-a="blinereset" data-id="${st.id}" title="Revenir au prévu">↺</button>` : edit ? `<button class="ib" data-a="bline" data-id="${st.id}" title="Modifier la ligne">✏️</button>` : ''}</td></tr>`; }).join(''); }).join('');
   return `<div class="pane bilanpane ${done ? 'ok' : ''}">
     <h4>📝 Bilan de la séance ${done ? '<span class="done">✓ validée</span>' : ''}</h4>
@@ -3365,7 +3436,7 @@ function bilanWaitHTML(s, ro){
 
 
 /* ===================== RGPD et sécurité ===================== */
-const PRIVACY_VERSION = '2026-11';
+const PRIVACY_VERSION = '2026-11b';
 // Mot de passe : 10 caractères minimum, avec au moins une lettre et un chiffre
 function pwProblem(p){
   if (!p || p.length < 10) return '10 caractères minimum';
@@ -3378,10 +3449,10 @@ function privacyHTML(){
   <div class="privacy">
     <p><b>Responsable du traitement</b> : ${esc(org)} · contact : <a href="mailto:${esc(mail)}">${esc(mail)}</a>.</p>
     <p><b>Finalité</b> : suivi de l'entraînement sportif (agenda, séances, bilans, statistiques) et échanges avec le coach choisi par l'utilisateur.</p>
-    <p><b>Données traitées</b> : nom, e-mail ou identifiant, séances, bilans (durées, allures, puissance, <b>fréquence cardiaque</b>, ressenti, nutrition), commentaires et messages, abonnement. Si vous reliez Strava : vos activités importées.</p>
+    <p><b>Données traitées</b> : nom, e-mail ou identifiant, séances, bilans (durées, allures, puissance, <b>fréquence cardiaque</b>, ressenti, nutrition), profil sportif (VMA, FTP, FC de repos et max, volumes d'entraînement), commentaires et messages, abonnement, date de dernière connexion. Si vous importez un fichier de montre (GPX, TCX) : la trace GPS simplifiée de la séance (positions et heures), utilisée seulement pour l'export GPX et supprimée avec la séance. Si vous reliez Strava : vos activités importées.</p>
     <p><b>Base légale</b> : votre consentement, recueilli à l'inscription. La fréquence cardiaque et le ressenti peuvent être des données de santé : ils ne sont traités qu'avec votre <b>consentement explicite</b>, que vous pouvez retirer en supprimant votre compte.</p>
-    <p><b>Qui y a accès</b> : vous ; la personne abonnée Coach avec qui <b>vous</b> choisissez de partager votre entraînement (partage retirable à tout moment) ; le responsable technique de l'application, uniquement pour l'administration. Aucune donnée n'est vendue ni utilisée à des fins publicitaires.</p>
-    <p><b>Hébergement et sous-traitants</b> : base de données Supabase (serveurs dans l'Union européenne) ; site hébergé par GitHub Pages ou Vercel ; bibliothèque technique chargée depuis jsDelivr ; Strava et Stripe seulement si vous utilisez ces services.</p>
+    <p><b>Qui y a accès</b> : vous ; la personne abonnée Coach avec qui <b>vous</b> choisissez de partager votre entraînement (partage retirable à tout moment) ; le responsable technique de l'application, uniquement pour l'administration (il voit aussi des statistiques d'usage par compte : dernière connexion et nombre de séances, sans leur contenu). Aucune donnée n'est vendue ni utilisée à des fins publicitaires.</p>
+    <p><b>Hébergement et sous-traitants</b> : base de données Supabase (serveurs dans l'Union européenne) ; site hébergé par GitHub Pages ou Vercel ; bibliothèque technique chargée depuis jsDelivr ; Strava et Stripe seulement si vous utilisez ces services. GitHub (États-Unis) et jsDelivr reçoivent l'adresse IP des visiteurs pour afficher le site ; ces transferts hors de l'Union européenne sont encadrés par le Data Privacy Framework et les clauses contractuelles types de la Commission européenne.</p>
     <p><b>Durée de conservation</b> : tant que le compte est actif ; un compte inactif depuis ${rule('rgpd_conservation').annees || 3} ans est supprimé avec toutes ses données.</p>
     <p><b>Cookies</b> : aucun cookie publicitaire ni de mesure d'audience. Le navigateur garde uniquement votre session de connexion, indispensable au service.</p>
     <p><b>Vos droits</b> : accès, rectification, effacement, portabilité, limitation et opposition. Dans <b>Paramétrage › Mon compte</b>, vous pouvez télécharger toutes vos données et supprimer votre compte. Pour toute demande : ${esc(mail)}. Vous pouvez aussi saisir la CNIL (cnil.fr).</p>
@@ -6410,6 +6481,8 @@ document.addEventListener('input', e => {
   else if (f === 'sf' && s.simpleForm){ const k = el.dataset.k, v = el.value.trim(), m = k.match(/^ex(\d)\.(\w+)$/);
     if (m){ const e = s.simpleForm.ex[+m[1]]; e[m[2]] = m[2] === 'dur' ? sfNorm('dur', v) : v; } else s.simpleForm[k] = sfNorm(k === 'wu1' || k === 'wu2' ? 'wu' : k, v);
     s.blocks = sfBlocks(s); if (m && m[2] === 't') render(); }
+  else if (f === 'sreal' && b){ const st = b.steps[+el.dataset.s]; st.real = Object.assign({}, st.real, {[el.dataset.k]:el.value.trim()}); }
+  else if (f === 'sfreal' && s.simpleForm){ const R = s.simpleForm.real = s.simpleForm.real || {}; R[el.dataset.rp] = Object.assign({}, R[el.dataset.rp], {[el.dataset.k]:el.value.trim()}); s.blocks = sfBlocks(s); }
   else if (f === 'simpleint'){ const st = s.blocks[0].steps[+el.dataset.i]; if (st) setStepInt(st, el.value); }
   else if (f === 'bz'){ s.bilan.zones[el.dataset.z][el.dataset.k] = el.value; s.bilan.edited = true; }
   else if (f === 'bi'){ if (!s.bilan.ints) s.bilan.ints = JSON.parse(JSON.stringify(intsView(s.bilan)));
@@ -6791,7 +6864,8 @@ document.addEventListener('click', e => {
     case 'install': if (_installEvt){ _installEvt.prompt(); _installEvt.userChoice.finally(() => { _installEvt = null; render(); }); } break;
     case 'installinfo': e.preventDefault(); installInfo(); break;
     case 'copyurl': navigator.clipboard && navigator.clipboard.writeText(location.href.split('#')[0]).then(() => toast('Adresse copiée')); break;
-    case 'infohide': ui.infoHidden = todayYmd(); render(); break;
+    case 'infohide': e.stopPropagation(); ui.infoHidden = todayYmd(); render(); break;
+    case 'infotog': if (!e.target.closest('[data-a="infohide"],[data-a="tipsgo"],a[href]')){ ui.infoOpen = !ui.infoOpen; render(); } break;
     case 'tipsgo': if (me.role === 'developpeur' && ui.view !== 'athlete'){ ui.view = 'athlete'; ui.athleteId = ui.athleteId || ((state.users.find(u => u.role === 'utilisateur') || me).id); } ui.tab = 'biblio'; ui.bsub = 'astuces'; render(); break;
     case 'tipnext': ui.tipOff = (ui.tipOff || 0) + 1; render(); break;
     case 'tipdisc': ui.tipDisc = el.dataset.id; { const sel = document.getElementById('tip-disc'); if (sel) sel.value = ui.tipDisc; } refreshTipList(); break;
@@ -7018,6 +7092,41 @@ async function handleStravaReturn(){
   if (ui.authMode === 'newpw'){ render(); return; }
   await startSession();
 })();
+
+/* ---------- Aides contextuelles au survol (infobulles) : ajoutées sur les boutons et champs qui n'en ont pas ---------- */
+const SFT_HELP = {EF:'Endurance fondamentale : allure facile, aisance respiratoire (I2)', VMA:'Fractionné à 100 % de la VMA (I5)', AS10:'Allure 10 km : 90 % de la VMA (I4)', AS21:'Allure semi-marathon : 85 % de la VMA (I4)', AS42:'Allure marathon : 75 % de la VMA (I2)',
+  PMA:'Puissance maximale aérobie : efforts courts et très intenses', 'Vélocité':'Pédalage rapide, cadence 100 tr/min, sans forcer', FTP:'Seuil : puissance tenable environ 1 h', Force:'Gros braquet, cadence 60 tr/min', Seuil:'Allure seuil (vitesse critique)', Vitesse:'Efforts courts et rapides', Technique:'Éducatifs de nage', Renfo:'Circuit de renforcement', Autre:'Partir d\'une séance vide'};
+const HELP = {
+  addtpl:'Ajouter cette séance type à l\'agenda, à la date choisie', agv:el => 'Afficher l\'agenda sur ' + el.textContent.trim().toLowerCase(), applyplan:'Ajouter ce plan à l\'agenda', bfull:'Corriger la séance réellement faite (blocs, allures, FC, RPE)',
+  brewcancel:'Abandonner les modifications', brewok:'Enregistrer la séance réalisée et son ressenti ; elle remplace la séance prévue', deleteme:'Supprimer définitivement votre compte et toutes vos données',
+  dpart:el => ({prevu:'Voir ou modifier la séance prévue', bilan:'Remplir le bilan après la séance', msg:'Échanger avec votre coach sur cette séance'})[el.dataset.v] || '', exadd:'Ajouter cet exercice à la séance ouverte',
+  excat:'Filtrer les exercices par groupe', exmat:'Filtrer par matériel nécessaire', exsport:'Filtrer les exercices par sport', exp_fit:'Fichier d\'entraînement à copier sur la montre (Garmin, Coros, Suunto, Wahoo…)',
+  exp_tcx:'Entraînement structuré pour Garmin Connect, TrainingPeaks…', exp_gpx:'Trace GPS de la séance réalisée', exportdata:'Télécharger toutes vos données (droit à la portabilité)', genapply:'Ajouter toutes les séances du plan à l\'agenda',
+  libsport:'Filtrer par sport', logout:'Se déconnecter', mnext:'Mois suivant', mprev:'Mois précédent', mtoday:'Revenir au mois en cours', mode:el => el.textContent.trim() === 'Prévu' ? 'Afficher les volumes prévus' : 'Afficher les volumes réalisés',
+  newdetail:'Séance construite en blocs : échauffement, corps de séance, récupération', newlib:'Partir d\'une séance type de la bibliothèque', newsimple:'Séance rapide à partir d\'un type (EF, VMA, AS10…)', lockimport:'Réservé à l\'offre Standard',
+  noteopen:'Ajouter une consigne ou un commentaire à la séance', pdisc:'Filtrer les plans par discipline', pkind:el => /IA/.test(el.textContent) ? 'Plans générés automatiquement (peuvent contenir des erreurs)' : 'Plans créés par vous ou votre coach',
+  pksp:'Filtrer par sport', preset:'Ouvrir ce plan pour l\'ajuster puis l\'appliquer', privacy:'Lire la politique de confidentialité', profsport:'Profil et zones de ce sport', rpe:el => 'Ressenti de l\'effort : ' + el.textContent.trim() + ' sur 10 (1 très facile, 10 maximal)',
+  saveplan:'Enregistrer les séances de la semaine comme plan réutilisable', sendmsg:'Envoyer le message', sfmode:el => el.dataset.v === 'dist' ? 'Répétitions à la distance' : 'Répétitions au temps', sfsave:'Enregistrer et revenir à l\'agenda',
+  sftype:el => SFT_HELP[el.dataset.v] || 'Type de séance : ' + el.dataset.v, dtype:el => SFT_HELP[el.dataset.v] || 'Modèle : ' + el.dataset.v, mclose:'Fermer', sfclose:'Fermer et revenir à l\'agenda', open:'Ouvrir la séance', upgrade:'Passer à l\'offre supérieure', shareadd:'Partager votre entraînement avec un coach (identifiant ou e-mail)', smat:'Matériel nécessaire pour cette séance',
+  statn:'Période affichée', statnext:'Période suivante', statprev:'Période précédente', statweek:'Voir le détail de cette semaine', sub:el => el.textContent.trim(), tab:el => el.textContent.replace(/\s+/g, ' ').trim(),
+  tipdisc:'Astuces de cette discipline', tipsgo:'Voir toutes les astuces', todetail:'Transformer en séance détaillée pour modifier chaque ligne', wnext:'Semaine suivante', wprev:'Semaine précédente', wtoday:'Revenir à la semaine en cours',
+  validate:'Valider la séance comme réalisée', new:'Ajouter une séance ce jour-là', actas:'Ouvrir ce compte de test sans se reconnecter', actback:'Revenir au compte développeur', usagerefresh:'Recharger les statistiques'};
+const FHELP = {wu:'Durée de l\'échauffement (m:ss, « 20 » = 20 min)', cd:'Durée du retour au calme', reps:'Nombre de répétitions', dur:'Durée de chaque répétition (« 30 » = 30 s, « 4 » = 4 min)', rec:'Récupération entre les répétitions',
+  sets:'Nombre de séries', setRec:'Récupération entre les séries', dist:'Distance de chaque répétition (m)', ef:'Durée totale (h:mm)', cad:'Cadence de pédalage', wuDist:'Distance d\'échauffement (m)', cdDist:'Distance de retour au calme (m)',
+  pace:'Allure ou puissance réellement tenue', fc:'Fréquence cardiaque moyenne réellement mesurée', rpe:'Ressenti réel de l\'effort, de 1 à 10', cval:'Valeur du critère choisi', autre:'Consigne ou nom de l\'exercice'};
+function addHelp(root){
+  (root || document).querySelectorAll('[data-a]:not([title]), [data-f]:not([title]), .ichip:not([title]), .ilab:not([title])').forEach(el => {
+    let h = '';
+    if (el.dataset.a && HELP[el.dataset.a]) h = typeof HELP[el.dataset.a] === 'function' ? HELP[el.dataset.a](el) : HELP[el.dataset.a];
+    else if (el.dataset.f && el.dataset.k && FHELP[el.dataset.k]) h = FHELP[el.dataset.k];
+    else if (el.classList.contains('ichip') || el.classList.contains('ilab')){ const k = (el.textContent.match(/I\d/) || [])[0], it = k && INT_BY[k]; if (it) h = `${k} · ${it.n}`; }
+    if (el.classList.contains('bo-lock') && !h.includes('Standard')) h = (h ? h + ' — ' : '') + 'réservé à l\'offre Standard';
+    if (h) el.title = h;
+  });
+}
+(() => { let q = false; const mo = new MutationObserver(() => { if (q) return; q = true; requestAnimationFrame(() => { q = false; addHelp(); }); });
+  const go = () => { mo.observe(document.body, {childList:true, subtree:true}); addHelp(); };
+  if (document.body) go(); else document.addEventListener('DOMContentLoaded', go); })();
 </script>
 </body>
 </html>
