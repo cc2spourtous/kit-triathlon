@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-smaelHn0oCvk9as1Ov6RDcJLywPcDJ0FsVbpFPGUL4g='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-YJwEJdwAqqjdluqxJC9PPkDGTbpfW2bXeKF53LzjHE0='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit Triathlon — suivi coach & athlètes</title>
@@ -213,7 +213,7 @@ h2{font-size:1.25rem}
 .d2 .h button:hover{background:#eef2f5;color:var(--accent)}
 .d2 .b{padding:4px;display:flex;flex-direction:column;gap:3px}
 .c2{border:0;border-left:4px solid;border-radius:5px;padding:3px 5px;text-align:left;font-size:.75rem;line-height:1.25;width:100%}
-.c2 .t{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c2 .t{font-weight:600;white-space:normal;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.2;overflow-wrap:anywhere}
 .c2 .m{display:flex;justify-content:space-between;color:var(--muted);font-size:.7rem}
 .c2.sel{outline:2px solid var(--ink);outline-offset:-1px}
 .c2{cursor:pointer;position:relative}
@@ -750,6 +750,8 @@ input,select,textarea{border-radius:9px}
 .bo-lib{border-color:#7a4bb3;background:#f5effc;color:#5b3394}
 .bo-file{border-color:#d9822b;background:#fff5ea;color:#a35a12}
 .lpromo .lptop{display:flex;gap:14px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.actas{position:sticky;top:0;z-index:40;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;background:#fff4d6;border-bottom:1px solid #f0d58a;padding:6px 10px;font-size:.82rem}
+.actas>span{margin-right:6px}
 .ustiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:8px 0 2px}
 .ustile{border:1px solid #e3e8ef;border-radius:9px;padding:7px 9px;background:#fff}.ustile b{display:block;font-size:1.25rem;color:#1f5fa8}.ustile span{font-size:.74rem;color:#6b7684}
 .ustab td,.ustab th{white-space:nowrap}
@@ -1724,8 +1726,8 @@ const J = o => JSON.stringify(o);
 
 const userFrom = r => ({id:r.id, name:r.name || 'Sans nom', role:r.role, approved:r.approved, strava:!!r.strava_id, hr:{z1:r.hr_z1, z2:r.hr_z2}, params:r.params || {}, lastSync:r.last_sync, license:r.license || 'basique', licenseUntil:r.license_until || null, trialUntil:r.trial_until || null, developer:r.role === 'developpeur', login:r.login || '', consentAt:r.consent_at || null, consentVersion:r.consent_version || null, pwTemp:!!r.pw_temp});
 const userTo = u => ({id:u.id, name:u.name, approved:u.approved, hr_z1:u.hr.z1, hr_z2:u.hr.z2, params:u.params || {}, license:u.license || 'basique', license_until:u.licenseUntil || null, trial_until:u.trialUntil || null});
-const sessFrom = r => ({id:r.id, athleteId:r.athlete_id, date:r.date, sport:r.sport, title:r.title, blocks:r.blocks || [], bilan:(r.bilan && r.bilan.zones) ? r.bilan : emptyBilan(), stravaId:r.strava_activity_id, optional:!!(r.opts && r.opts.optional), chain:!!(r.opts && r.opts.chain), note:(r.opts && r.opts.note) || '', terrain:(r.opts && r.opts.terrain) || null, mat:(r.opts && r.opts.mat) || [], simpleForm:(r.opts && r.opts.simpleForm) || undefined, ord:(r.opts && r.opts.ord != null) ? r.opts.ord : undefined});
-const sessTo = s => ({id:s.id, athlete_id:s.athleteId, date:s.date, sport:s.sport, title:s.title, blocks:s.blocks, bilan:s.bilan, opts:{optional:!!s.optional, chain:!!s.chain, ord:s.ord ?? null, note:s.note || '', terrain:s.terrain || null, mat:s.mat && s.mat.length ? s.mat : undefined, simpleForm:s.simpleForm || undefined}});
+const sessFrom = r => ({id:r.id, athleteId:r.athlete_id, date:r.date, sport:r.sport, title:r.title, blocks:r.blocks || [], bilan:(r.bilan && r.bilan.zones) ? r.bilan : emptyBilan(), stravaId:r.strava_activity_id, optional:!!(r.opts && r.opts.optional), chain:!!(r.opts && r.opts.chain), note:(r.opts && r.opts.note) || '', terrain:(r.opts && r.opts.terrain) || null, mat:(r.opts && r.opts.mat) || [], simpleForm:(r.opts && r.opts.simpleForm) || undefined, autoT:(r.opts && r.opts.autoT) || undefined, ord:(r.opts && r.opts.ord != null) ? r.opts.ord : undefined});
+const sessTo = s => ({id:s.id, athlete_id:s.athleteId, date:s.date, sport:s.sport, title:s.title, blocks:s.blocks, bilan:s.bilan, opts:{optional:!!s.optional, chain:!!s.chain, ord:s.ord ?? null, note:s.note || '', terrain:s.terrain || null, mat:s.mat && s.mat.length ? s.mat : undefined, simpleForm:s.simpleForm || undefined, autoT:s.autoT || undefined}});
 const libSFrom = r => ({ownerId:r.owner_id, id:r.id, sport:r.sport, title:r.title, desc:r.descr, blocks:r.blocks, custom:r.custom, cat:r.cat || undefined, lvl:r.lvl || undefined});
 const libSTo = t => ({id:t.id, sport:t.sport, title:t.title, descr:t.desc || '', blocks:t.blocks, custom:!!t.custom, cat:t.cat || null, lvl:t.lvl || null});
 const libPFrom = r => ({ownerId:r.owner_id, id:r.id, title:r.title, desc:r.descr, weeks:r.weeks});
@@ -1750,9 +1752,10 @@ async function loadAll(){
   try { const tp = await sb.from('tips').select('*').order('id'); state.tips = tp.error ? null : tp.data; } catch(e){ state.tips = null; }
   try { const inf = await sb.from('infos').select('*').eq('id', 'main').maybeSingle(); state.info = inf.error ? null : inf.data; } catch(e){ state.info = null; }
   try { const mg = await sb.from('messages').select('*'); state.messages = mg.error ? [] : (mg.data || []).map(msgFrom); } catch(e){ state.messages = []; }
-  if (me && me.role === 'developpeur') await loadUsage();
+  if ((realMe || me) && (realMe || me).role === 'developpeur') await loadUsage();
   try { const sh = await sb.from('shares').select('*'); state.shares = sh.error ? [] : (sh.data || []).map(r => ({ownerId:r.owner_id, viewerId:r.viewer_id})); } catch(e){ state.shares = []; }
   me = getUser(me.id) || me;
+  if (realMe) realMe = getUser(realMe.id) || realMe;
   // le catalogue est intégré au site : les anciennes copies en base sont retirées, les séances perso gardées
   const stale = state.library.sessions.filter(t => builtinIds().has(t.id) && !t.custom).map(t => t.id);
   mergeLibrary(state.library);
@@ -1777,7 +1780,7 @@ async function diffSync(list, map, toRow, table){
   return cur;
 }
 let saveTimer = null, saving = false, saveAgain = false, dirty = false;
-function save(){ dirty = true; clearTimeout(saveTimer); saveTimer = setTimeout(flush, 600); setStatus('Enregistrement…'); }
+function save(){ syncCurTitle(); dirty = true; clearTimeout(saveTimer); saveTimer = setTimeout(flush, 600); setStatus('Enregistrement…'); }
 async function flush(){
   if (saving){ saveAgain = true; return; }
   saving = true;
@@ -1840,6 +1843,37 @@ const fmtEst = sec => { sec = Math.round(sec); return sec >= 3600 ? Math.floor(s
 const SIMPLE_INT = {Z1:'I2', Z2:'I4', Z3:'I5'};
 const isSimple = s => !!s.simpleForm || (s.blocks.length === 1 && s.blocks[0].simple === true);
 // Séance simple : échauffement, corps de séance et récupération, chacun avec une durée et une intensité
+/* Titre court automatique pour l'agenda : « VMA - 2×10×30'' », « AS10 - 5×1000 m », « EF - 45' ».
+   Il suit les modifications de la séance tant que l'utilisateur n'a pas écrit son propre titre. */
+const tDur = v => { const x = typeof v === 'number' ? Math.round(v) : parseMS(v); if (!x) return '';
+  if (x >= 3600){ const h = Math.floor(x / 3600), m = Math.round(x % 3600 / 60); return h + 'h' + (m ? String(m).padStart(2, '0') : ''); }
+  const m = Math.floor(x / 60), r = x % 60; return m && r ? m + "'" + String(r).padStart(2, '0') : m ? m + "'" : r + "''"; };
+const tDist = d => { const m = parseFloat(String(d || '').replace(',', '.')); return !m ? '' : m >= 1000 && m % 500 === 0 ? String(m / 1000).replace('.', ',') + ' km' : Math.round(m) + ' m'; };
+function autoTitle(s){
+  const F = s.simpleForm;
+  if (F){
+    if (F.type === 'Renfo'){ const n = (F.ex || []).filter(e => e.t && parseInt(e.sets)).length; return 'Renfo - ' + n + ' exercice' + (n > 1 ? 's' : ''); }
+    if (F.type === 'EF') return 'EF - ' + tDur(F.ef || '45:00');
+    const w = F.mode === 'dist' && F.dist ? tDist(F.dist) : tDur(F.dur), n = parseInt(F.sets) || 1, r = parseInt(F.reps) || 1;
+    return F.type + (w ? ' - ' + (n > 1 ? n + '×' : '') + (r > 1 ? r + '×' : '') + w : '');
+  }
+  // séance détaillée : partie principale = l'effort le plus intense hors échauffement, récupération et pauses
+  const main = (s.blocks || []).filter(b => !/échauff|r[ée]cup|retour au calme|pause/i.test(b.title || '') && (b.steps || []).length);
+  let best = null, bv = -1;
+  main.forEach(b => b.steps.forEach(st => { const v = parseInt(String(st.int || 'I2').slice(1)) || 0; if (v > bv && (parseMS(st.dur) || distMeters(st))){ best = {b, st}; bv = v; } }));
+  if (!best) return '';
+  const lab = s.dtype && s.dtype !== 'Autre' ? s.dtype : (INT_SHORT[best.st.int] || SPORTS[s.sport].label);
+  const w = best.st.mode === 'dist' && distMeters(best.st) ? tDist(distMeters(best.st)) : tDur(best.st.dur);
+  const sets = main.filter(b => b.steps.some(x => x.int === best.st.int && x.dur === best.st.dur && x.dist === best.st.dist)).length, reps = +best.b.reps || 1;
+  return lab + (w ? ' - ' + (sets > 1 ? sets + '×' : '') + (reps > 1 ? reps + '×' : '') + w : '');
+}
+function syncAutoTitle(s){
+  if (!s || (s.title && s.title !== s.autoT)) return;
+  const t = autoTitle(s); if (!t || t === s.title) return;
+  s.title = t; s.autoT = t;
+  const inp = document.querySelector('[data-f="title"]'); if (inp && document.activeElement !== inp) inp.value = t;
+}
+function syncCurTitle(){ try { const s = ui.sessionId && state && getSession(ui.sessionId); if (s && canEdit(s)) syncAutoTitle(s); } catch(e){} }
 const SIMPLE_PARTS = [['Échauffement', 'I2', '🔥', 'wu'], ['Corps de séance', 'I3', '💪', 'main'], ['Récupération', 'I1', '🧘', 'cd']];
 function simpleBlock(){ return Object.assign(block('Séance simple', 1, SIMPLE_PARTS.map(([l, i]) => { const st = step('', 'Z1', {autre:l}); setStepInt(st, i); return st; })), {simple:true}); }
 // Séance simple : choix du type de séance, puis quelques valeurs (répétitions, durée ou distance, récupération)
@@ -2103,7 +2137,7 @@ function render(){
   if (!me){ $app.innerHTML = loginView(); return; }
   if (!state){ $app.innerHTML = '<div class="loading">Chargement…</div>'; return; }
   if (me.role !== 'developpeur' && !me.approved){ $app.innerHTML = pendingView(); return; }
-  if (me.pwTemp){ $app.innerHTML = pwTempView(); return; }
+  if (me.pwTemp && !realMe){ $app.innerHTML = pwTempView(); return; }
   if (needsConsent()){ $app.innerHTML = consentView(); return; }
   if (needsSportProfile()){ $app.innerHTML = sportProfileView(); return; }
   armIdle();
@@ -2122,6 +2156,7 @@ function render(){
     <div class="who">${esc(me.name)} · ${me.role === 'developpeur' ? 'Développeur' : 'Utilisateur'}</div>
     <button class="btn dark sm" data-a="logout">Déconnexion</button>
   </div></div>
+  ${actAsBar()}
   <div class="wrap shell">
     <aside class="side">${sideNav()}</aside>
     <main class="main">${trialBar()}${body}</main>
@@ -2477,11 +2512,11 @@ document.addEventListener('change', e => {
 
 const msgFrom = r => ({id:r.id, sessionId:r.session_id, athleteId:r.athlete_id, authorId:r.author_id, kind:r.kind, body:r.body, seen:!!r.seen, createdAt:r.created_at});
 const msgTo = m => ({id:m.id, session_id:m.sessionId, athlete_id:m.athleteId, author_id:m.authorId, kind:m.kind, body:m.body, seen:!!m.seen, created_at:m.createdAt});
-function persistMsg(m){ sb.from('messages').upsert(msgTo(m)).then(({error}) => { if (error) toast('Message non enregistré : ' + error.message); }); }
+function persistMsg(m){ if (realMe){ toast('Message non envoyé : les messages restent désactivés quand un compte de test est ouvert'); return; } sb.from('messages').upsert(msgTo(m)).then(({error}) => { if (error) toast('Message non enregistré : ' + error.message); }); }
 function persistMsgDelete(m){ sb.from('messages').delete().eq('id', m.id).then(() => {}); }
 function markSeen(sid){
   const ids = ((state && state.messages) || []).filter(m => (!sid || m.sessionId === sid) && !m.seen && iAmRecipient(m)).map(m => { m.seen = true; return m.id; });
-  if (ids.length) sb.from('messages').update({seen:true}).in('id', ids).then(() => {});
+  if (ids.length && !realMe) sb.from('messages').update({seen:true}).in('id', ids).then(() => {});
 }
 // relève des nouveaux messages toutes les minutes
 async function refreshMsgs(){
@@ -3223,7 +3258,7 @@ function privacyHTML(){
     <p class="ztxt">Version ${PRIVACY_VERSION}.</p>
   </div><div class="mfoot"><button class="btn primary" data-a="mclose">Fermer</button></div>`;
 }
-const needsConsent = () => me && me.role !== 'developpeur' && me.consentVersion !== PRIVACY_VERSION;
+const needsConsent = () => !realMe && me && me.role !== 'developpeur' && me.consentVersion !== PRIVACY_VERSION;
 // Profil sportif demandé à la création du compte (une seule fois, modifiable ensuite dans Paramétrage > Profil & zones)
 const SP_FIELDS = {
   run:  [['vma','VMA','km/h','ex. 15,5'], ['vc','Vitesse critique','km/h','ex. 13,8'], ['rec10k','Record 10 km','min:s','ex. 42:30'], ['fcmin','FC min (repos)','bpm','ex. 50'], ['fcmax','FC max','bpm','ex. 190']],
@@ -3231,7 +3266,7 @@ const SP_FIELDS = {
   swim: [['t400','Temps au 400 m','min:s','ex. 7:10']]
 };
 // comptes déjà renseignés (VMA, FTP ou allure seuil) : pas de question
-const needsSportProfile = () => { if (!me || me.role !== 'utilisateur') return false; const P = getParams(me); return !P.profilAt && !(P.run.vma || P.bike.ftp || P.swim.css); };
+const needsSportProfile = () => { if (realMe || !me || me.role !== 'utilisateur') return false; const P = getParams(me); return !P.profilAt && !(P.run.vma || P.bike.ftp || P.swim.css); };
 function sportProfileView(){
   const P = getParams(me), sec = (sp, lab) => `<div class="spcard" style="--spc:${SPORTS[sp].color}"><h3>${icon(sp, 18)} ${lab}</h3>
     ${SP_FIELDS[sp].map(([k, l, u, ph]) => `<label class="spf"><span>${l}<small>${u}</small></span><input data-sp="${sp}.${k}" value="${esc(P[sp][k] || '')}" placeholder="${ph}" inputmode="${u === 'min:s' ? 'text' : 'decimal'}"></label>`).join('')}</div>`;
@@ -6041,9 +6076,38 @@ function usageAdminHTML(){
     <p class="ztxt" style="margin:6px 0 0;font-size:.74rem">Dernière connexion : la plus récente entre la connexion et l'ouverture de l'appli. Chiffres seulement : le contenu des séances, bilans et messages n'est pas affiché ici.</p>
   </div>`;
 }
+/* ---------- Comptes de test : le développeur les ouvre sans se reconnecter ----------
+   L'appli s'affiche comme pour l'utilisateur (son offre, ses écrans) ; les écritures passent par la session développeur. */
+let realMe = null;
+const TEST_LOGINS = (CFG.comptesTest || ['cc2sbasique', 'cc2sstandard', 'cc2scoach']).map(x => String(x).toLowerCase());
+const isTestAcc = u => !!u && TEST_LOGINS.includes((u.login || '').toLowerCase());
+function actAs(id){
+  const dev = realMe || me, u = getUser(id);
+  if (!u || !dev || dev.role !== 'developpeur' || !isTestAcc(u)) return;
+  realMe = dev; me = u; Object.assign(ui, {view:'athlete', athleteId:u.id, tab:'agenda', sessionId:null, sfull:false, viewAs:null}); closeModal(); render();
+  toast('Compte ' + (u.login || u.name) + ' ouvert');
+}
+function actBack(){
+  if (!realMe) return;
+  me = getUser(realMe.id) || realMe; realMe = null; Object.assign(ui, {view:'accounts', athleteId:null, sessionId:null, sfull:false, viewAs:null}); render();
+}
+function actAsBar(){
+  if (!realMe) return '';
+  const L = {basique:'Basic', standard:'Standard', coach:'Coach'}, others = state.users.filter(u => isTestAcc(u) && u.id !== me.id);
+  return `<div class="actas"><span>👁 Compte <b>${esc(me.login || me.name)}</b> · offre ${L[me.license] || 'Basic'} — ouvert depuis le compte développeur</span>
+    ${others.map(u => `<button class="btn sm" data-a="actas" data-id="${u.id}">${esc(u.login)}</button>`).join('')}<button class="btn sm primary" data-a="actback">↩ Revenir au compte développeur</button></div>`;
+}
+function testAccountsHTML(){
+  const T = state.users.filter(isTestAcc), L = {basique:'Basic', standard:'Standard', coach:'Coach'};
+  if (!T.length) return `<div class="pane dense" style="margin-top:8px"><h4>🧪 Comptes de test</h4><p class="ztxt" style="margin:0">Aucun compte de test : exécutez <b>comptes-test.sql</b> dans Supabase (SQL Editor), puis rechargez la page.</p></div>`;
+  return `<div class="pane dense" style="margin-top:8px"><h4>🧪 Comptes de test</h4>
+    <p class="ztxt" style="margin:0 0 6px">Ouvrez un compte pour voir l'appli exactement comme l'utilisateur, sans vous reconnecter. Vous êtes aussi leur coach : depuis « Utilisateurs », vous pouvez modifier leurs séances.</p>
+    <div class="row" style="gap:6px;flex-wrap:wrap">${T.map(u => `<button class="btn sm" data-a="actas" data-id="${u.id}">👁 ${esc(u.login)} <small class="ztxt">(${L[u.license] || 'Basic'})</small></button>`).join('')}</div></div>`;
+}
 function accountsView(){
   const others = state.users.filter(u => u.id !== me.id).sort((a,b) => (a.approved - b.approved) || a.name.localeCompare(b.name));
   return `<h2 style="margin-top:6px">Comptes</h2>
+  ${testAccountsHTML()}
   ${usageAdminHTML()}
   ${infoAdminHTML()}
   ${rulesAdminHTML()}
@@ -6181,7 +6245,9 @@ document.addEventListener('click', e => {
   if (ACTION_FEAT[a] && !has(ACTION_FEAT[a])){ e.preventDefault(); lockedModal(ACTION_FEAT[a]); return; }
   const bi = el.dataset.b !== undefined ? +el.dataset.b : null;
   switch (a){
-    case 'logout': sb.auth.signOut().then(() => { me = null; state = null; ui.view = 'home'; ui.athleteId = null; render(); }); break;
+    case 'actas': actAs(el.dataset.id); break;
+    case 'actback': actBack(); break;
+    case 'logout': realMe = null; sb.auth.signOut().then(() => { me = null; state = null; ui.view = 'home'; ui.athleteId = null; render(); }); break;
     case 'home': ui.view = 'home'; ui.athleteId = null; ui.sessionId = null; render(); break;
     case 'usort': e.preventDefault(); ui.usort = el.dataset.v; render(); break;
     case 'usagerefresh': loadUsage().then(render); break;
@@ -6242,6 +6308,7 @@ document.addEventListener('click', e => {
       const ns = {id:newId(), athleteId:aid, date:pendingDate, sport, title:'', blocks:[], bilan:emptyBilan()};
       if (sform){ ns.simpleForm = sform; ns.blocks = sfBlocks(ns); } else ns.blocks = a === 'newsimple' ? [simpleBlock()] : defaultBlocks();
       if (a === 'newdetail'){ ns.dtype = 'Autre'; ns.dsig = JSON.stringify(ns.blocks.map(b => [b.title, b.reps, b.steps.map(x => [x.dur, x.dist, x.int])])); }
+      syncAutoTitle(ns);
       state.sessions.push(ns); save(); closeModal(); ui.sessionId = ns.id; ui.sfull = true; ui.tab = 'agenda'; ui.week = mondayOf(pendingDate); render();
       const t = document.querySelector(a === 'newsimple' ? '[data-f="simple"], [data-f="sf"]' : '[data-f="title"]'); if (t) t.focus();
       break; }
@@ -6470,6 +6537,7 @@ document.addEventListener('click', e => {
       break; }
     case 'shareadd': {
       const t = (document.getElementById('shareTarget') || {}).value || ''; if (!t.trim()) break;
+      if (realMe){ toast('Partage indisponible quand un compte de test est ouvert : connectez-vous avec ce compte'); break; }
       sb.rpc('share_with', {target:t.trim()}).then(async ({data, error}) => {
         if (error){ toast('Échec : ' + error.message); return; }
         if (data === 'introuvable') toast('Aucun compte avec cet e-mail ou cet identifiant');
