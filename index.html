@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-rGrwfv0zdzZdYe7iXBaXO1el0ZngWn0YdyWsPqOzoa0='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-gP96io7bjyeIFj64Jgrjm/zQlJHjrkWnJMn8K+2tiqQ='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit Triathlon — suivi coach & athlètes</title>
@@ -1142,6 +1142,8 @@ input.inval-soft{border-color:#e9a23b!important}
 
 .rb .rbs .rline{display:block;padding:1px 0}
 .rbt .rx{display:block;font-weight:700;color:#1d5f99;font-size:.78rem}
+.apbox{margin-top:8px;padding:8px 10px;border:1px solid #cfe3d6;background:#f3faf5;border-radius:10px;font-size:.84rem}.apbox h4{margin:0 0 4px;font-size:.88rem}.aprow{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;padding:2px 0}.aprow .ztxt{font-size:.76rem}.apbox.prop{background:#fff8ec;border-color:#f0d9b0}
+.bfeel{margin-top:8px}.bmsg{margin-top:6px}.bmsg .thread{max-height:160px;overflow:auto}
 </style>
 </head>
 <body>
@@ -1889,6 +1891,7 @@ async function loadAll(){
   try { const sh = await sb.from('shares').select('*'); state.shares = sh.error ? [] : (sh.data || []).map(r => ({ownerId:r.owner_id, viewerId:r.viewer_id})); } catch(e){ state.shares = []; }
   me = getUser(me.id) || me;
   if (realMe) realMe = getUser(realMe.id) || realMe;
+  autoParamsSoon();
   // le catalogue est intégré au site : les anciennes copies en base sont retirées, les séances perso gardées
   const stale = state.library.sessions.filter(t => builtinIds().has(t.id) && !t.custom).map(t => t.id);
   mergeLibrary(state.library);
@@ -1913,7 +1916,7 @@ async function diffSync(list, map, toRow, table){
   return cur;
 }
 let saveTimer = null, saving = false, saveAgain = false, dirty = false;
-function save(){ syncCurTitle(); dirty = true; clearTimeout(saveTimer); saveTimer = setTimeout(flush, 600); setStatus('Enregistrement…'); }
+function save(){ syncCurTitle(); autoParamsSoon(); dirty = true; clearTimeout(saveTimer); saveTimer = setTimeout(flush, 600); setStatus('Enregistrement…'); }
 async function flush(){
   if (saving){ saveAgain = true; return; }
   saving = true;
@@ -2350,7 +2353,7 @@ function render(){
 
 const pendingCount = () => state ? state.users.filter(u => u.role === 'utilisateur' && !u.approved).length : 0;
 // Date et heure de la version (mise à jour à chaque livraison)
-const APP_BUILD = '29/11/2026 à 17:45';
+const APP_BUILD = '29/11/2026 à 18:16';
 function loginView(){
   const m = ui.authMode || 'login';
   const f = m === 'signup' ? `
@@ -3393,7 +3396,7 @@ function detailHTML(s, mode){   // mode : 'read' (page principale) ou 'edit' (fe
       ${ui.brew === s.id ? '' : mode === 'edit' ? (canEdit(s) ? '<button class="donebtn savebtn" data-a="sfsave">💾 Enregistrer</button>' : '') : doneBtnHTML(s)}
     </div>`;
   const fullBilan = isDone(s) && bl.how === 'full';
-  const bilanPart = ui.brew === s.id ? `${planPart}<div class="pane bilanpane brewfeel"><h4>📝 Ressenti</h4>${bilanFeelHTML(s, ro)}
+  const bilanPart = ui.brew === s.id ? `${planPart}<div class="pane bilanpane brewfeel"><h4>📝 Ressenti</h4>${bilanFeelHTML(s, ro)}${bilanMsgHTML(s)}
       <div class="brewact"><button class="donebtn" data-a="brewok">✓ Valider la séance réalisée</button><button class="btn" data-a="brewcancel">Annuler</button></div></div>`
     : !fullBilan ? bilanLinesHTML(s, ro) : `<div class="pane bilanpane ok">
       <h4>📝 Bilan de la séance ${isDone(s) ? '<span class="done">✓ validée</span>' : ''} ${ro ? '' : '<button class="lk" data-a="blinesmode" style="margin-left:auto">↩ Revenir au prévu ligne par ligne</button>'}</h4>
@@ -3418,6 +3421,7 @@ function detailHTML(s, mode){   // mode : 'read' (page principale) ou 'edit' (fe
       ${ro ? '' : isDone(s)
         ? `<div class="vok"><span>✓ Séance réalisée${bl.validatedAt ? ' · validée le ' + new Date(bl.validatedAt).toLocaleDateString('fr-FR') : ''}</span><button data-a="validate" data-id="${s.id}">Annuler</button></div>`
         : `<button class="vbtn" data-a="validate" data-id="${s.id}">✓ Valider le bilan</button>`}
+      ${bilanMsgHTML(s)}
     </div>`;
   return sessPartsHTML(s, planPart, bilanPart);
 }
@@ -3472,16 +3476,13 @@ function bilanLinesHTML(s, ro){
     <h4>📝 Bilan de la séance ${done ? '<span class="done">✓ validée</span>' : ''}</h4>
     ${(isSimple(s) && simpleLegacy(s)) || !s.blocks.length ? '' : `<p class="ztxt" style="margin:0 0 6px">${done ? (bl.src === 'fichier' ? 'Séance réalisée, reconstruite à partir du fichier de la montre.' : 'Réalisé : le prévu, avec vos lignes modifiées.') : 'Voici ce qui était prévu. Validez la séance telle quelle, ou modifiez la séance.'}</p>
     <table class="bll"><thead><tr><th>${bl.src === 'fichier' ? 'Détail' : 'Consigne'}</th><th>${bl.src === 'fichier' ? 'Réalisé' : 'Prévu'}</th><th>${bl.src === 'fichier' ? '' : 'Réalisé <span class="rlh">· allure · FC · RPE</span>'}</th><th></th></tr></thead><tbody>${rows}</tbody></table>`}
+    <div class="bfeel">${bilanFeelHTML(s, ro)}</div>
+    ${bilanMsgHTML(s)}
     ${ro ? '' : `<div class="bacts">
       ${done ? '' : `<button class="btn primary" data-a="validate" data-id="${s.id}">✓ Valider la séance telle quelle</button>`}
       <button class="btn" data-a="bfull">📝 Modifier la séance</button>
       ${has('fileImport') ? `<label class="lk" style="cursor:pointer" title="Remplit le bilan à partir d'un fichier de montre">📂 Importer GPX / TCX<input type="file" id="bilanfile" accept=".gpx,.tcx" style="display:none"></label>` : `<button class="lk bo-lock" style="" data-a="lockfile">📂 Importer GPX / TCX <small>(Standard)</small></button>`}</div>`}
-    ${done ? `<div class="lab">RPE</div>
-      <div class="rp10">${[1,2,3,4,5,6,7,8,9,10].map(n => `<button class="${String(bl.rpe) === String(n) ? 'on' : ''}" data-a="rpe" data-v="${n}" ${ro}>${n}</button>`).join('')}</div>
-      ${nutHTML(s, ro)}
-      <div class="lab">Commentaire</div>
-      <textarea rows="2" data-f="bcomment" placeholder="Sensations, remarques… (votre coach est prévenu)" ${ro}>${esc(bl.comment)}</textarea>
-      ${ro ? '' : `<div class="vok"><span>✓ Séance réalisée${bl.validatedAt ? ' · validée le ' + new Date(bl.validatedAt).toLocaleDateString('fr-FR') : ''}</span><button data-a="validate" data-id="${s.id}">Annuler</button></div>`}` : ''}
+    ${done ? `${ro ? '' : `<div class="vok"><span>✓ Séance réalisée${bl.validatedAt ? ' · validée le ' + new Date(bl.validatedAt).toLocaleDateString('fr-FR') : ''}</span><button data-a="validate" data-id="${s.id}">Annuler</button></div>`}` : ''}
   </div>`;
 }
 // Tant que la séance n'est pas cochée comme réalisée : pas de bilan, seulement l'invitation à la cocher (et les messages)
@@ -3544,7 +3545,7 @@ function sportProfileView(){
 // Entraînement actuel : dernière sortie longue et volume hebdomadaire moyen des 3 derniers mois (aide à bâtir un plan réaliste)
 function histFormHTML(P, attr, ro){
   const H = P.hist || {}, i = (k, ph, w, type) => `<input ${type ? `type="${type}"` : ''} data-${attr}="hist.${k}" value="${esc(H[k] || '')}" placeholder="${ph}" style="width:${w}px!important" ${ro || ''}>`;
-  return `<div class="spcard sphist" style="--spc:#5b3394"><h3>📅 Votre entraînement actuel</h3>
+  return `<div class="spcard sphist" style="--spc:#5b3394"><h3>📅 Votre entraînement actuel${P.histAt ? ` <small class="ztxt" style="font-weight:400">· calculé automatiquement d'après vos séances réalisées (${frDate(P.histAt)})</small>` : ''}</h3>
     <div class="sphr"><b>Dernière sortie longue</b>
       <select data-${attr}="hist.slSport" style="width:auto!important" ${ro || ''}>${['run','bike','swim'].map(k => `<option value="${k}" ${(H.slSport || 'run') === k ? 'selected' : ''}>${SPORTS[k].label}</option>`).join('')}</select>
       <label>le ${i('slDate', '', 150, 'date')}</label><label>durée ${i('slDur', 'h:mm', 70)}</label><label>distance ${i('slDist', 'km', 60)} km</label></div>
@@ -5575,6 +5576,7 @@ function profileView(aid){
       ${card('bike','Vélo',['FTP','watts','ftp','ex. 230'])}
       ${card('swim','Natation',['Allure seuil (CSS)','min/100 m','css','ex. 1:45'])}
     </div>
+    ${autoParamsHTML(u, ro)}
     <div style="margin-top:8px">${histFormHTML(P, 'p', ro)}</div>
     <div class="row" style="margin:12px 0 6px;gap:8px">
       <div class="sect" style="margin:0">Zones et intensités</div>
@@ -6245,6 +6247,8 @@ function bilanFromAct(act){
     bilan.zones[k].fc = a.hrN ? String(Math.round(a.hr/a.hrN)) : '';
     bilan.zones[k].pw = act.sport === 'bike' && a.pwN ? Math.round(a.pw/a.pwN) + ' W' : paceTxt(act.sport, a.t, a.dist);
   });
+  const dist = ZONES.reduce((a, k) => a + (act.z[k].dist || 0), 0); if (dist > 0) bilan.dist = Math.round(dist);
+  const hm = trackHrMax(act.pts); if (hm) bilan.hrMax = hm;
   return bilan;
 }
 // Import d'un fichier GPX / TCX directement dans le bilan de la séance ouverte
@@ -6902,7 +6906,7 @@ document.addEventListener('click', e => {
     case 'bfull': if (s && canEdit(s)){ ui.brew = s.id; ui.brewSnap = JSON.stringify({blocks:s.blocks, simpleForm:s.simpleForm || null}); ui.sfull = true; ui.dpartSid = s.id; ui.dpart = 'bilan'; ui.btab = 'main'; render(); } break;
     case 'brewcancel': if (s && ui.brew === s.id){ const o = JSON.parse(ui.brewSnap || '{}'); if (o.blocks){ s.blocks = o.blocks; if (o.simpleForm) s.simpleForm = o.simpleForm; else delete s.simpleForm; } ui.brew = null; ui.dpart = 'bilan'; save(); render(); } break;
     case 'brewok': if (s && ui.brew === s.id){ const b = s.bilan; b.real = {}; b.ints = plannedBilanInts(s); b.zones = zonesFromInts(b.ints); b.how = 'lines'; b.prefilled = false; b.edited = true;
-      b.validated = true; b.validatedAt = new Date().toISOString(); ui.brew = null; ui.dpart = 'bilan'; save(); render(); toast('Séance réalisée validée : elle remplace la séance prévue'); } break;
+      b.validated = true; b.validatedAt = new Date().toISOString(); ui.brew = null; ui.brewSnap = null; ui.sfull = false; ui.sessionId = null; save(); render(); toast('Séance réalisée validée : elle remplace la séance prévue'); } break;
     case 'blinesmode': if (s && canEdit(s)){ s.bilan.how = 'lines'; s.bilan.ints = plannedBilanInts(s); s.bilan.zones = zonesFromInts(s.bilan.ints); save(); render(); } break;
     case 'dpart': ui.dpart = el.dataset.v; render(); break;
     case 'exmat': ui.xf.mat = el.dataset.v; render(); break;
@@ -6955,6 +6959,9 @@ document.addEventListener('click', e => {
       if (!url){ toast('Pour l\'instant, le changement de formule se fait auprès de l\'administrateur' + (CFG.contactRgpd ? ' (' + CFG.contactRgpd + ')' : '') + '. Le paiement en ligne arrivera bientôt.'); break; }
       location.href = url + (url.includes('?') ? '&' : '?') + 'client_reference_id=' + encodeURIComponent(me.id);
       break; }
+    case 'apundo': { const u = getUser(el.dataset.id); if (u && apUndo(u, +el.dataset.i)){ save(); render(); toast('Valeur précédente rétablie'); } break; }
+    case 'apply': { const u = getUser(el.dataset.id); if (u && apApply(u, +el.dataset.i)){ save(); render(); toast('Valeur mise à jour'); } break; }
+    case 'apnot': { const u = getUser(el.dataset.id); if (u){ const A = apState(u), p = A.prop[+el.dataset.i]; if (p){ A.ign[p.k] = p.nw; A.prop.splice(+el.dataset.i, 1); save(); render(); } } break; }
     case 'shareadd': {
       const t = (document.getElementById('shareTarget') || {}).value || ''; if (!t.trim()) break;
       if (realMe){ toast('Partage indisponible quand un compte de test est ouvert : connectez-vous avec ce compte'); break; }
@@ -6963,7 +6970,8 @@ document.addEventListener('click', e => {
         if (data === 'introuvable') toast('Aucun compte avec cet e-mail ou cet identifiant');
         else if (data === 'pascoach') toast('Ce compte n\'a pas l\'abonnement Coach : il ne peut pas suivre votre entraînement');
         else if (data === 'soi') toast('Indiquez le compte de votre coach, pas le vôtre');
-        else { await loadAll(); render(); toast('Entraînement partagé avec ' + String(data).slice(3)); }
+        else { await loadAll(); render(); const nm = String(data).slice(3) || t.trim();
+          toast(myViewers().length ? `✓ Partage actif avec ${nm} : votre coach voit maintenant votre agenda (il doit recharger sa page s'il est déjà connecté)` : `Partage enregistré avec ${nm}, mais il n'apparaît pas encore : rechargez la page`); }
       }); break; }
     case 'unshare': {
       const other = el.dataset.id;
@@ -7058,7 +7066,8 @@ document.addEventListener('click', e => {
       const t = getSession(el.dataset.id); if (!t || !canEdit(t)) break;
       // « Séance faite » depuis l'agenda ou la séance en lecture : fenêtre du bilan par-dessus l'agenda, prérempli avec le prévu
       if (!isDone(t) && !el.closest('.sfull') && !el.closest('.bilanpane')){ ensurePrefill(t); ui.sessionId = t.id; ui.sfull = true; ui.dpartSid = t.id; ui.dpart = 'bilan'; save(); render(); break; }
-      const v = !isDone(t); setValidated(t, v); if (v && t.id === ui.sessionId){ ui.dpartSid = t.id; ui.dpart = 'bilan'; } save(); render();
+      const v = !isDone(t); setValidated(t, v);
+      if (v){ brewAbort(); ui.sfull = false; ui.sessionId = null; ui.bline = null; } save(); render();
       toast(v ? 'Séance validée' + (sum(realZones(t)) ? ' : ' + fmtC(sum(realZones(t))) : '') : 'Validation annulée');
       break; }
     case 'rpe': s.bilan.rpe = s.bilan.rpe === el.dataset.v ? '' : el.dataset.v; save(); render(); break;
@@ -7337,6 +7346,133 @@ document.addEventListener('change', e => {
   vMark(el, '');
   setTimeout(() => { const w = vCoherence(el); if (w.length) toast('⚠ À vérifier : ' + w.join(' ; ')); }, 0);
 }, true);
+
+// Partages : vérification régulière (toutes les 45 s, page visible) pour que le coach voie un nouvel athlète sans recharger
+let _shKey = null;
+const shareKey = L => (L || []).map(x => x.ownerId + '>' + x.viewerId).sort().join(',');
+async function pollShares(){
+  if (!me || !state || saving || dirty || realMe || document.visibilityState !== 'visible') return;
+  if (!(me.role === 'developpeur' || me.approved)) return;
+  try {
+    const r = await sb.from('shares').select('*'); if (r.error) return;
+    const L = (r.data || []).map(x => ({ownerId:x.owner_id, viewerId:x.viewer_id})), k = shareKey(L);
+    if (_shKey === null){ _shKey = shareKey(state.shares); }
+    if (k === _shKey) return;
+    const before = new Set((state.shares || []).filter(x => x.viewerId === me.id).map(x => x.ownerId));
+    const busy = document.activeElement && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
+    if (busy || (document.getElementById('modal') && document.getElementById('modal').innerHTML.trim())) return;   // on réessaiera au prochain passage
+    await loadAll(); _shKey = shareKey(state.shares); render();
+    const nouveaux = L.filter(x => x.viewerId === me.id && !before.has(x.ownerId)).map(x => getUser(x.ownerId)).filter(Boolean);
+    if (nouveaux.length) toast(`👤 ${nouveaux.map(u => u.name).join(', ')} partage son entraînement avec vous : choisissez-le dans « Entraînement affiché »`);
+  } catch(_){}
+}
+setInterval(pollShares, 45000);
+
+/* ===================== Paramétrage mis à jour d'après les séances réalisées ===================== */
+// FC max d'un fichier : plus haute valeur tenue sur 5 points consécutifs (les pics isolés du capteur sont écartés)
+function trackHrMax(pts){
+  if (!pts || pts.length < 5) return 0; let m = 0;
+  for (let i = 0; i + 4 < pts.length; i++){ let lo = 999; for (let j = i; j < i + 5; j++) lo = Math.min(lo, pts[j].hr || 0); if (lo > m) m = lo; }
+  return m >= 100 && m <= 220 ? m : 0;
+}
+const apNum = v => +String(v == null ? '' : v).replace(',', '.').replace(/[^\d.]/g, '') || 0;
+const apR1 = v => String(Math.round(v * 10) / 10).replace('.', ',');
+const AP_LAB = {'run.vma':'VMA (km/h)', 'bike.ftp':'FTP (W)', 'swim.css':'Allure seuil natation (/100 m)', 'run.fcmax':'FC max CAP', 'bike.fcmax':'FC max vélo', 'swim.fcmax':'FC max natation'};
+function apState(u){ const P = getParams(u); P.auto = P.auto || {}; P.auto.log = P.auto.log || []; P.auto.prop = P.auto.prop || []; P.auto.ign = P.auto.ign || {}; return P.auto; }
+function apInts(s){ try { return s.bilan.ints || intsView(s.bilan) || {}; } catch(_){ return s.bilan.ints || {}; } }
+// Valeurs constatées : meilleures valeurs des 90 derniers jours (VMA, FTP, allure seuil) et FC la plus haute observée
+function observedParams(u){
+  const from90 = addDays(todayStr(), -90), to = todayStr();
+  const done = state.sessions.filter(s => s.athleteId === u.id && s.date <= to && isDone(s));
+  const recent = done.filter(s => s.date >= from90), out = {};
+  // VMA : mêmes règles que les prédictions (temps de travail suffisant à l'intensité de référence)
+  try { const pr = predictions(u.id)[0]; const m = predictions(u.id).find(p => p.m);
+    if (m){ const sp = pr.speed; if (sp > 6 && sp < 30) out['run.vma'] = {v: Math.round(sp * 10) / 10, date: m.m.date, n: recent.filter(s => s.sport === 'run').length}; } } catch(_){}
+  // FTP : puissance tenue en I4 (seuil) au moins 20 min ; 95 % si moins de 40 min
+  let ftp = null, css = null;
+  recent.forEach(s => { const I = apInts(s);
+    if (s.sport === 'bike') ['I4','I5'].forEach(k => { const v = I[k]; if (!v) return; const sec = parseHM(v.time), w = apNum(v.pace);
+      if (w >= 60 && w <= 600 && sec >= 20 * 60){ const c = Math.round(w * (sec >= 40 * 60 ? 1 : 0.95)); if (!ftp || c > ftp.v) ftp = {v:c, date:s.date}; } });
+    if (s.sport === 'swim') ['I4','I5'].forEach(k => { const v = I[k]; if (!v) return; const sec = parseHM(v.time), p = parseMS(v.pace);
+      if (p >= 50 && p <= 240 && sec >= 10 * 60 && (!css || p < css.v)) css = {v:p, date:s.date}; }); });
+  if (ftp) out['bike.ftp'] = {...ftp, n: recent.filter(s => s.sport === 'bike').length};
+  if (css) out['swim.css'] = {...css, n: recent.filter(s => s.sport === 'swim').length};
+  // FC max : FC la plus haute vue dans les bilans (fichiers importés, moyennes saisies) sur 12 mois
+  const from365 = addDays(todayStr(), -365);
+  done.filter(s => s.date >= from365 && ['run','bike','swim'].includes(s.sport)).forEach(s => {
+    const vals = [s.bilan.hrMax || 0];
+    Object.values(apInts(s)).forEach(v => vals.push(apNum(v && v.fc)));
+    Object.values(s.bilan.zones || {}).forEach(v => vals.push(apNum(v && v.fc)));
+    Object.values(s.bilan.real || {}).forEach(v => vals.push(apNum(v && v.fc)));
+    const m = Math.max(...vals.filter(x => x >= 100 && x <= 220), 0), k = s.sport + '.fcmax';
+    if (m && (!out[k] || m > out[k].v)) out[k] = {v:m, date:s.date};
+  });
+  return out;
+}
+const apGet = (P, k) => { const [sp, f] = k.split('.'); return P[sp][f]; };
+const apSet = (P, k, v) => { const [sp, f] = k.split('.'); P[sp][f] = v; };
+const apFmt = (k, v) => v === '' || v == null ? '—' : k === 'swim.css' ? (typeof v === 'number' ? mmss(v) : v) : k === 'run.vma' ? (typeof v === 'number' ? apR1(v) : v) : String(v);
+// Entraînement actuel : dernière sortie longue et volume hebdomadaire moyen des 13 dernières semaines
+const AP_LONG = {run:75 * 60, bike:120 * 60, swim:50 * 60};
+function histFromSessions(u){
+  const to = todayStr(), from = addDays(to, -91);
+  const done = state.sessions.filter(s => s.athleteId === u.id && s.date <= to && isDone(s));
+  const recent = done.filter(s => s.date >= from); if (!done.length) return null;
+  const H = {}, dur = s => sum(realZones(s));
+  ['run','bike','swim','strength'].forEach(k => { const t = recent.filter(s => s.sport === k).reduce((a, s) => a + dur(s), 0); H['vol_' + k] = t ? hmStr(Math.round(t / 13)) : ''; });
+  const longs = done.filter(s => AP_LONG[s.sport] && dur(s) >= AP_LONG[s.sport] && s.date >= addDays(to, -365)).sort((a, b) => b.date.localeCompare(a.date));
+  if (longs.length){ const L = longs[0]; H.slSport = L.sport; H.slDate = L.date; H.slDur = hmStr(dur(L));
+    H.slDist = L.bilan.dist ? String(Math.round(L.bilan.dist / 100) / 10).replace('.', ',') : ''; }
+  return H;
+}
+function autoParams(u){
+  if (!u || !state || !state.sessions) return false;
+  const P = getParams(u), A = apState(u), O = observedParams(u); let ch = false; const today = todayStr();
+  Object.entries(O).forEach(([k, o]) => {
+    const cur = apGet(P, k), lower = k === 'swim.css', curN = lower ? parseMS(cur) : apNum(cur);
+    const nv = k === 'swim.css' ? mmss(o.v) : k === 'run.vma' ? apR1(o.v) : String(o.v);
+    const ign = A.ign[k]; if (ign != null && (lower ? parseMS(ign) <= o.v : apNum(ign) >= o.v)) return;   // valeur refusée ou annulée
+    const better = !curN || (lower ? o.v < curN - 1 : o.v > curN * (k.endsWith('fcmax') ? 1 : 1.01));
+    if (better){ A.log.unshift({k, old: cur || '', nw: nv, date: today, from: o.date}); A.log = A.log.slice(0, 12); apSet(P, k, nv); ch = true;
+      A.prop = A.prop.filter(p => p.k !== k); return; }
+    // nette baisse sur 3 mois (au moins 3 séances du sport) : proposée, jamais appliquée d'office
+    const worse = curN && !k.endsWith('fcmax') && (o.n || 0) >= 3 && (lower ? o.v > curN * 1.05 : o.v < curN * 0.95);
+    const pi = A.prop.findIndex(p => p.k === k);
+    if (worse){ if (pi < 0 || A.prop[pi].nw !== nv){ if (pi >= 0) A.prop.splice(pi, 1); A.prop.push({k, cur: cur, nw: nv, from: o.date}); ch = true; } }
+    else if (pi >= 0){ A.prop.splice(pi, 1); ch = true; }
+  });
+  const H = histFromSessions(u);
+  if (H){ const sig = JSON.stringify(H);
+    if (sig !== P.histSig){ Object.assign(P.hist, H); if (!H.slDate) ['slSport','slDate','slDur','slDist'].forEach(x => delete P.hist[x]); P.histSig = sig; P.histAt = today; ch = true; } }
+  return ch;
+}
+function apUndo(u, i){ const A = apState(u), e = A.log[i]; if (!e) return false; const P = getParams(u); apSet(P, e.k, e.old); A.ign[e.k] = e.nw; A.log.splice(i, 1); return true; }
+function apApply(u, i){ const A = apState(u), p = A.prop[i]; if (!p) return false; const P = getParams(u);
+  A.log.unshift({k:p.k, old:apGet(P, p.k) || '', nw:p.nw, date:todayStr(), from:p.from}); apSet(P, p.k, p.nw); A.prop.splice(i, 1); delete A.ign[p.k]; return true; }
+function autoParamsHTML(u, ro){
+  const A = getParams(u).auto; if (!A || (!(A.log || []).length && !(A.prop || []).length)) return '';
+  const log = (A.log || []).slice(0, 5), prop = A.prop || [];
+  return `${log.length ? `<div class="apbox"><h4>🔄 Mis à jour d'après vos séances réalisées</h4>${log.map((e, i) => `<div class="aprow"><b>${AP_LAB[e.k] || e.k}</b> ${esc(apFmt(e.k, e.old))} → <b>${esc(e.nw)}</b> <span class="ztxt">le ${frDate(e.date)} · séance du ${frDate(e.from)}</span>${ro ? '' : `<button class="ib" data-a="apundo" data-id="${u.id}" data-i="${i}" title="Annuler et rétablir la valeur précédente">↩</button>`}</div>`).join('')}</div>` : ''}
+    ${prop.length ? `<div class="apbox prop"><h4>💡 Valeurs plus basses constatées sur 3 mois</h4>${prop.map((p, i) => `<div class="aprow"><b>${AP_LAB[p.k] || p.k}</b> ${esc(apFmt(p.k, p.cur))} → <b>${esc(p.nw)}</b> <span class="ztxt">meilleure valeur des 90 derniers jours</span>${ro ? '' : `<button class="btn sm" data-a="apply" data-id="${u.id}" data-i="${i}">Appliquer</button><button class="btn sm" data-a="apnot" data-id="${u.id}" data-i="${i}">Garder</button>`}</div>`).join('')}</div>` : ''}`;
+}
+// Lancée après chaque enregistrement : seulement pour son propre profil (le développeur : aussi pour l'athlète affiché)
+let _apT = null, _apBusy = false;
+function autoParamsSoon(){ if (_apBusy) return; clearTimeout(_apT); _apT = setTimeout(autoParamsRun, 900); }
+function autoParamsRun(){
+  if (!me || !state || !state.users) return;
+  const ids = [me.id]; if (me.role === 'developpeur' && typeof curAid === 'function' && curAid() && curAid() !== me.id) ids.push(curAid());
+  let msgs = [];
+  ids.forEach(id => { const u = getUser(id); if (!u) return; const n0 = (apState(u).log || []).length, nowLog = apState(u).log;
+    const before = nowLog[0]; if (autoParams(u)){ const A = apState(u); A.log.slice(0, A.log.indexOf(before) < 0 ? A.log.length : A.log.indexOf(before)).forEach(e => msgs.push(`${AP_LAB[e.k]} ${e.nw}`)); u._apCh = true; } });
+  const changed = ids.some(id => { const u = getUser(id); const c = u && u._apCh; if (u) delete u._apCh; return c; });
+  if (changed){ _apBusy = true; try { save(); } finally { _apBusy = false; } clearTimeout(_apT);
+    if (msgs.length) toast('Paramétrage mis à jour d\'après vos séances : ' + msgs.join(' · ') + ' (détail dans Paramétrage › Profil)');
+    if (ui.tab === 'param') render(); }
+}
+setTimeout(autoParamsSoon, 2500);
+
+// Messages dans la fenêtre du bilan (même fil que l'onglet Messages)
+function bilanMsgHTML(s){ if (ui.dpart === 'msg') return ''; return `<div class="bmsg">${threadHTML(s)}</div>`; }
 </script>
 </body>
 </html>
