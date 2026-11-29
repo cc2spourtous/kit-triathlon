@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-g0UQ0fltrdg7OG6UU9x3+zsg5D5+kbwGLB+4XZTha9w='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-m0/IJC7x4J4YP/NhdNAvp0Ll/aX9Us36B7VpkclBA3c='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit Triathlon — suivi coach & athlètes</title>
@@ -1034,6 +1034,19 @@ body:has(.sfull){overflow:hidden}
 .sfrow{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;width:100%}.sfrow+.sfrow{margin-top:4px;padding-top:4px;border-top:1px dashed rgba(0,0,0,.08)}
 
 .sfb input[data-k$="Note"]{text-align:left}
+
+.sgframe{border:2px solid #cfdbe6;border-radius:12px;background:#fff;padding:6px 10px 8px;margin:8px 0;box-shadow:0 1px 3px rgba(20,40,60,.06)}
+.sgfh{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#5a6b7b;margin-bottom:2px}
+.sgframe .sgraph{margin-bottom:0}
+
+.donebtn.savebtn{background:#1769aa!important;border-color:#1769aa!important}
+
+.brewbar{background:#fff7e0;border:1px solid #f1d998;border-radius:8px;padding:6px 10px;font-size:.8rem;color:#6b5200;margin:4px 0 6px}
+.brewact{display:flex;gap:8px;align-items:center;clear:both}.brewact .donebtn{flex:1}
+
+.sphist{margin-top:10px}.sphr{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:6px 0}
+.sphr>b{min-width:210px;font-size:.84rem}.sphr small{font-weight:400;color:var(--muted)}
+.sphr label{display:inline-flex;align-items:center;gap:5px;font-size:.8rem;font-weight:600}
 </style>
 </head>
 <body>
@@ -1132,7 +1145,7 @@ const mmss = sec => { sec = Math.round(sec); return Math.floor(sec/60) + ':' + S
 function getParams(u){
   if (!u) return {};
   u.params = u.params || {};
-  ['run','bike','swim'].forEach(k => u.params[k] = u.params[k] || {});
+  ['run','bike','swim','hist'].forEach(k => u.params[k] = u.params[k] || {});
   return u.params;
 }
 // FC seuil de référence d'un sport (saisie, sinon estimée à 90 % de la FC max)
@@ -1852,7 +1865,7 @@ function sfBlocks(s){
     const n = Math.max(1, parseInt(F.sets) || 1), r = Math.max(1, parseInt(F.reps) || 1), work = () => F.mode === 'dist' && F.dist ? m(F.dist, F.int, 'Effort ' + F.type) : st(F.dur, F.int, {autre:'Effort ' + F.type});
     for (let i = 1; i <= n; i++){
       B.push(block(`Corps de séance · ${F.type}${n > 1 ? ` série ${i}/${n}` : ''}`, r, parseMS(F.rec) ? [work(), st(F.rec, 'I1', {autre:'Récupération'})] : [work()]));
-      if (i < n && parseMS(F.setRec)) B.push(block('Récup entre séries', 1, [st(F.setRec, 'I1')]));
+      if (i < n && parseMS(F.setRec)) B.push(block('Pause entre séries', 1, [st(F.setRec, 'I1', {autre:'récupération entre séries'})]));
     }
     B.push(block('Récupération', 1, [m(F.cdDist || 200, 'I1', 'souple')]));
     return B;
@@ -1862,10 +1875,20 @@ function sfBlocks(s){
   const n = Math.max(1, parseInt(F.sets) || 1), r = Math.max(1, parseInt(F.reps) || 1);
   for (let i = 1; i <= n; i++){
     B.push(block(`${F.type}${n > 1 ? ` série ${i}/${n}` : ''}`, r, parseMS(F.rec) ? [work(), st(F.rec, 'I1', {autre:'Récupération'})] : [work()]));
-    if (i < n && parseMS(F.setRec)) B.push(block('Récup entre séries', 1, [st(F.setRec, 'I1')]));
+    if (i < n && parseMS(F.setRec)) B.push(block('Pause entre séries', 1, [st(F.setRec, 'I1', {autre:'récupération entre séries'})]));
   }
   B.push(block('Récupération', 1, [st(F.cd || '10:00', 'I1')]));
   return B;
+}
+// Séance détaillée : modèles de départ identiques aux séances simples (VMA, AS10…), ou « Autre » (échauffement, corps de séance, récupération)
+const dtypeList = sport => [...(SF_TYPES[sport] ? Object.keys(SF_TYPES[sport]) : sport === 'strength' ? ['Renfo'] : []), 'Autre'];
+function dtypeBlocks(sport, type){
+  if (type === 'Autre') return defaultBlocks();
+  const tmp = {sport, simpleForm: type === 'Renfo' ? sfRenfo() : sfDefault(sport, type)};
+  return sfBlocks(tmp);
+}
+function dtypeHTML(s){
+  return `<div class="sftype"><span class="ztxt">Modèle de séance</span><div class="seg">${dtypeList(s.sport).map(k => `<button class="${s.dtype === k ? 'on' : ''}" data-a="dtype" data-v="${k}">${k}</button>`).join('')}</div><span class="ztxt" style="font-size:.7rem">remplit les blocs avec les valeurs par défaut, modifiables ensuite</span></div>`;
 }
 function sfRenfoHTML(s, ro){
   const F = s.simpleForm, inp = (k, v, ph, w) => `<input data-f="sf" data-k="${k}" value="${esc(String(v ?? ''))}" placeholder="${ph}" style="width:${w || 64}px!important" ${ro}>`;
@@ -2899,7 +2922,7 @@ function readPlanHTML(s){
       <span class="rtot">${fmtC(sum(plannedZones(s)))}</span>
       <button class="ib" title="Exporter vers montre GPS (.fit)" data-a="exportfit">⌚</button>
       ${canEdit(s) ? '<button class="btn sm" data-a="editmode" title="Passer en mode édition">✏️ Modifier</button>' : ''}</div>
-    <div class="sgraph">${sessionGraph(s, 34, true)}</div>
+    <div class="sgframe"><div class="sgraph">${sessionGraph(s, 34, true)}</div></div>
     ${s.sport === 'bike' && s.terrain && s.terrain.lieu ? `<div class="terro">${esc(terrainTxt(s.terrain))}</div>` : ''}
     ${s.mat && s.mat.length ? `<div class="terro matro">🎒 Matériel : ${s.mat.map(esc).join(', ')}</div>` : ''}
     ${s.note ? `<div class="pnote ro"><span class="pnl" title="Commentaire / consignes">💬</span><div class="pnt">${esc(s.note).replace(/\n/g, '<br>')}</div></div>` : ''}${rows || '<div class="empty">Aucun contenu prévu.</div>'}
@@ -2949,7 +2972,9 @@ function sessFullHTML(s){
     <div class="sfbody">${detailHTML(s, 'edit')}</div></div></div>`;
 }
 // clic sur le fond assombri (ordinateur) : ferme la fenêtre de séance
-document.addEventListener('mousedown', e => { if (e.target.classList && e.target.classList.contains('sfull')){ ui.sfull = false; render(); } });
+// fermer la fenêtre pendant la modification d'une séance réalisée = annuler cette modification
+function brewAbort(){ if (!ui.brew) return; const s = getSession(ui.brew), o = JSON.parse(ui.brewSnap || '{}'); if (s && o.blocks){ s.blocks = o.blocks; if (o.simpleForm) s.simpleForm = o.simpleForm; else delete s.simpleForm; save(); } ui.brew = null; }
+document.addEventListener('mousedown', e => { if (e.target.classList && e.target.classList.contains('sfull')){ brewAbort(); ui.sfull = false; render(); } });
 
 // Bouton 👁 pour afficher ou masquer chaque champ mot de passe (connexion, création de compte, changement de mot de passe)
 function addPwEyes(){
@@ -2965,7 +2990,7 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
   i.type = show ? 'text' : 'password'; b.textContent = show ? '🙈' : '👁'; const l = show ? 'Masquer le mot de passe' : 'Afficher le mot de passe'; b.title = l; b.setAttribute('aria-label', l); i.focus(); }, true);
 new MutationObserver(() => addPwEyes()).observe(document.documentElement, {childList:true, subtree:true});
 // Échap : ferme d'abord une fenêtre ouverte par-dessus, puis la séance en plein écran
-document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (document.querySelector('.modal-bg')){ closeModal(); return; } if (ui.sfull && document.querySelector('.sfull')){ ui.sfull = false; render(); } });
+document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (document.querySelector('.modal-bg')){ closeModal(); return; } if (ui.sfull && document.querySelector('.sfull')){ brewAbort(); ui.sfull = false; render(); } });
 // Sélecteur d'exercice : filtres par type (groupe musculaire ou objectif de nage), matériel et recherche
 function exPickList(){
   const F = ui.epf, q = noAcc(F.q || '');
@@ -3047,7 +3072,7 @@ function detailHTML(s, mode){   // mode : 'read' (page principale) ou 'edit' (fe
   const blocks = blockTabsHTML(s, blockArr, ro);
   const bl = s.bilan, rd = mode === 'read' ? true : mode === 'edit' ? !canEdit(s) : isReadMode(s);
   const planPart = rd ? readPlanHTML(s) : `<div class="pane planpane" style="--spc:${sp.color};--spb:${sp.bg}">
-      <h4 class="pph">📋 Séance prévue</h4>
+      ${ui.brew === s.id ? '<h4 class="pph">✏️ Séance réalisée</h4><div class="brewbar">Modifiez les blocs comme à la création, puis validez : la séance réalisée <b>remplacera la séance prévue</b>.</div>' : '<h4 class="pph">📋 Séance prévue</h4>'}
       <div class="shrow">
         <span style="color:${sp.color}">${icon(s.sport, 20)}</span><select data-f="sport" style="color:${sp.color}" ${ro}>${SPORT_KEYS.map(k=>`<option value="${k}" ${k===s.sport?'selected':''}>${SPORTS[k].label}</option>`).join('')}</select>
         <input class="ti" placeholder="Titre de la séance" data-f="title" value="${esc(s.title)}" ${ro}>${oblSegHTML(s, ro)}
@@ -3059,12 +3084,14 @@ function detailHTML(s, mode){   // mode : 'read' (page principale) ou 'edit' (fe
       ${matHTML(s, ro)}
       ${(s.note || ui.noteOpen === s.id) ? `<div class="pnote"><span class="pnl" title="Commentaire / consignes">💬</span><textarea rows="1" data-f="note" placeholder="Commentaire : objectif, consignes, points d'attention…" ${ro}>${esc(s.note || '')}</textarea></div>`
         : ro ? '' : `<button class="addnote" data-a="noteopen">＋ 💬 Ajouter un commentaire</button>`}
+      <div class="sgframe"><div class="sgfh">📊 Profil de la séance</div>
       <div class="sline" id="summary">${summaryHTML(s)}</div>
-      <div class="sgraph" id="sgraph">${sessionGraph(s, 46, true)}</div>
+      <div class="sgraph" id="sgraph">${sessionGraph(s, 46, true)}</div></div>
+      ${!isSimple(s) && !ro ? dtypeHTML(s) : ''}
       ${isSimple(s) ? simpleEditorHTML(s, ro) : blocks}
       <datalist id="blk-titles">${['Échauffement','Éducatifs','Gammes','Corps de séance','Fractionné','Série','Récupération','Retour au calme'].map(t=>`<option value="${t}">`).join('')}</datalist>
       <span class="ztxt" style="font-size:.68rem;float:right;margin-top:3px">45 = 45 min · 3:30 = 3 min 30 s · 1:30:00 = 1 h 30</span>
-      ${doneBtnHTML(s)}
+      ${ui.brew === s.id ? '<div class="brewact"><button class="donebtn" data-a="brewok">✓ Valider la séance réalisée</button><button class="btn" data-a="brewcancel">Annuler</button></div>' : mode === 'edit' ? (canEdit(s) ? '<button class="donebtn savebtn" data-a="sfsave">💾 Enregistrer</button>' : '') : doneBtnHTML(s)}
     </div>`;
   const fullBilan = isDone(s) && bl.how === 'full';
   const bilanPart = !fullBilan ? bilanLinesHTML(s, ro) : `<div class="pane bilanpane ok">
@@ -3099,7 +3126,7 @@ function sessPartsHTML(s, planPart, bilanPart){
   const btn = (k, ic, lab, sub, cls) => `<button class="${P === k ? 'on' : ''} ${cls || ''}" data-a="dpart" data-v="${k}"><span class="spi">${ic}</span><span><b>${lab}</b><small>${sub}</small></span></button>`;
   const body = P === 'bilan' ? bilanPart : P === 'msg' ? `<div class="pane msgpane"><h4>💬 Messages</h4>${threadHTML(s)}</div>` : planPart;
   return `<div class="sparts" style="--spc:${sp.color}"><div class="spnav">
-      ${btn('prevu', '📋', 'Séance prévue', esc(s.title || sp.label))}
+      ${btn('prevu', ui.brew === s.id ? '✏️' : '📋', ui.brew === s.id ? 'Séance réalisée' : 'Séance prévue', ui.brew === s.id ? 'en cours de modification' : esc(s.title || sp.label))}
       ${btn('bilan', '📝', 'Bilan', isDone(s) ? '✓ séance validée' : 'à remplir après la séance', isDone(s) ? 'ok' : '')}
       ${btn('msg', '💬', 'Messages', nMsg ? nMsg + ' message' + (nMsg > 1 ? 's' : '') : 'échanger avec le coach', nMsg ? 'hasm' : '')}
     </div><div class="detail dense one">${body}</div></div>`;
@@ -3194,9 +3221,21 @@ function sportProfileView(){
     <h1>Votre profil sportif</h1>
     <p>Ces valeurs servent à calculer vos zones, vos allures et vos puissances d'entraînement. Remplissez ce que vous connaissez : le reste peut être ajouté plus tard dans <b>Paramétrage › Profil & zones</b>.</p>
     <div class="spgrid">${sec('run', 'Course à pied')}${sec('bike', 'Vélo')}${sec('swim', 'Natation')}</div>
+    ${histFormHTML(P, 'sp')}
     <p class="ztxt" style="margin:8px 0 0">Si une valeur manque, elle est estimée : VMA d'après le record 10 km, FTP d'après la puissance critique ou la PMA, allure seuil d'après le 400 m.</p>
     <div class="row" style="margin-top:14px"><button class="btn primary" data-a="spsave">Enregistrer</button><button class="btn" data-a="splater">Plus tard</button></div>
   </div></div>`;
+}
+// Entraînement actuel : dernière sortie longue et volume hebdomadaire moyen des 3 derniers mois (aide à bâtir un plan réaliste)
+function histFormHTML(P, attr, ro){
+  const H = P.hist || {}, i = (k, ph, w, type) => `<input ${type ? `type="${type}"` : ''} data-${attr}="hist.${k}" value="${esc(H[k] || '')}" placeholder="${ph}" style="width:${w}px!important" ${ro || ''}>`;
+  return `<div class="spcard sphist" style="--spc:#5b3394"><h3>📅 Votre entraînement actuel</h3>
+    <div class="sphr"><b>Dernière sortie longue</b>
+      <select data-${attr}="hist.slSport" style="width:auto!important" ${ro || ''}>${['run','bike','swim'].map(k => `<option value="${k}" ${(H.slSport || 'run') === k ? 'selected' : ''}>${SPORTS[k].label}</option>`).join('')}</select>
+      <label>le ${i('slDate', '', 150, 'date')}</label><label>durée ${i('slDur', 'h:mm', 70)}</label><label>distance ${i('slDist', 'km', 60)} km</label></div>
+    <div class="sphr"><b>Volume moyen par semaine <small>(3 derniers mois)</small></b>
+      ${[['run','CAP'],['bike','Vélo'],['swim','Natation'],['strength','Renfo']].map(([k, l]) => `<label>${icon(k, 14)} ${l} ${i('vol_' + k, 'h:mm', 64)}</label>`).join('')}</div>
+  </div>`;
 }
 // Valeurs déduites quand elles manquent
 function fillSportEstimates(P){
@@ -5221,6 +5260,7 @@ function profileView(aid){
       ${card('bike','Vélo',['FTP','watts','ftp','ex. 230'])}
       ${card('swim','Natation',['Allure seuil (CSS)','min/100 m','css','ex. 1:45'])}
     </div>
+    <div style="margin-top:8px">${histFormHTML(P, 'p', ro)}</div>
     <div class="row" style="margin:12px 0 6px;gap:8px">
       <div class="sect" style="margin:0">Zones et intensités</div>
       <div class="filt" style="margin:0">${SPORT3.map(([k,l])=>`<button class="${sel===k?'on':''}" data-a="profsport" data-v="${k}">${l}</button>`).join('')}</div>
@@ -6078,8 +6118,9 @@ document.addEventListener('click', e => {
     case 'mnext': ui.month = shiftMonth(ui.month, 1); render(); break;
     case 'mtoday': ui.month = currentMonth(); render(); break;
     case 'open': ui.sessionId = el.dataset.id; ui.sfull = false; markSeen(el.dataset.id); render(); if (window.innerWidth < 760){ const z = document.querySelector('.zsess'); if (z) z.scrollIntoView({behavior:'smooth', block:'start'}); } break;
+    case 'sfsave': if (s){ save(); ui.sfull = false; ui.sessionId = null; ui.tab = 'agenda'; render(); window.scrollTo({top:0, behavior:'smooth'}); toast('Séance enregistrée'); } break;   // retour à l'agenda, fenêtre fermée
     case 'sfopen': ui.sfull = true; ui.dpart = 'prevu'; render(); break;
-    case 'sfclose': ui.sfull = false; render(); { const c = ui.sessionId && document.getElementById('chip-' + ui.sessionId); if (c) c.focus(); } break;
+    case 'sfclose': brewAbort(); ui.sfull = false; render(); { const c = ui.sessionId && document.getElementById('chip-' + ui.sessionId); if (c) c.focus(); } break;
     case 'notifs': openNotifs(); break;
     case 'gomsg': { const m = (state.messages || []).find(x => x.id === el.dataset.id); closeModal(); if (m) goToSession(m.sessionId); break; }
     case 'allseen': markSeen(null); closeModal(); render(); break;
@@ -6117,6 +6158,7 @@ document.addEventListener('click', e => {
       const sport = ui.newSport || 'run', sform = a !== 'newsimple' ? null : SF_TYPES[sport] ? sfDefault(sport) : sport === 'strength' ? sfRenfo() : null;
       const ns = {id:newId(), athleteId:aid, date:pendingDate, sport, title:'', blocks:[], bilan:emptyBilan()};
       if (sform){ ns.simpleForm = sform; ns.blocks = sfBlocks(ns); } else ns.blocks = a === 'newsimple' ? [simpleBlock()] : defaultBlocks();
+      if (a === 'newdetail'){ ns.dtype = 'Autre'; ns.dsig = JSON.stringify(ns.blocks.map(b => [b.title, b.reps, b.steps.map(x => [x.dur, x.dist, x.int])])); }
       state.sessions.push(ns); save(); closeModal(); ui.sessionId = ns.id; ui.sfull = true; ui.tab = 'agenda'; ui.week = mondayOf(pendingDate); render();
       const t = document.querySelector(a === 'newsimple' ? '[data-f="simple"], [data-f="sf"]' : '[data-f="title"]'); if (t) t.focus();
       break; }
@@ -6219,7 +6261,7 @@ document.addEventListener('click', e => {
     case 'deleteme2': { if ((document.getElementById('delconf') || {}).value !== 'SUPPRIMER'){ toast('Tapez SUPPRIMER pour confirmer'); break; }
       sb.rpc('delete_my_account').then(({error}) => { if (error){ toast('Échec : ' + error.message); return; } closeModal(); sb.auth.signOut().finally(() => { me = null; state = null; render(); toast('Votre compte et vos données ont été supprimés'); }); }); break; }
     case 'spsave': case 'splater': { const P = getParams(me);
-      document.querySelectorAll('input[data-sp]').forEach(i => { const [sp, k] = i.dataset.sp.split('.'); P[sp][k] = i.value.trim(); });
+      document.querySelectorAll('input[data-sp], select[data-sp]').forEach(i => { const [sp, k] = i.dataset.sp.split('.'); (P[sp] = P[sp] || {})[k] = i.value.trim(); });
       fillSportEstimates(P); P.profilAt = new Date().toISOString().slice(0, 10); save(); render();
       toast(a === 'spsave' ? 'Profil enregistré : vos zones sont calculées' : 'Vous pourrez compléter votre profil dans Paramétrage'); break; }
     case 'consentok': { if (!document.getElementById('cs1').checked || !document.getElementById('cs2').checked){ toast('Les deux cases sont nécessaires pour utiliser l\'application'); break; }
@@ -6287,7 +6329,11 @@ document.addEventListener('click', e => {
       else delete b.real[el.dataset.id];
       if (isDone(s) && b.how !== 'full'){ b.ints = plannedBilanInts(s); b.zones = zonesFromInts(b.ints); }
       ui.bline = null; save(); render(); } break;
-    case 'bfull': if (s && canEdit(s)){ if (!isDone(s)) setValidated(s, true); s.bilan.how = 'full'; s.bilan.edited = true; save(); render(); } break;
+    // « Modifier la séance » (bilan) : mêmes blocs qu'à la création ; la validation remplace la séance prévue
+    case 'bfull': if (s && canEdit(s)){ ui.brew = s.id; ui.brewSnap = JSON.stringify({blocks:s.blocks, simpleForm:s.simpleForm || null}); ui.sfull = true; ui.dpartSid = s.id; ui.dpart = 'prevu'; ui.btab = 'main'; render(); } break;
+    case 'brewcancel': if (s && ui.brew === s.id){ const o = JSON.parse(ui.brewSnap || '{}'); if (o.blocks){ s.blocks = o.blocks; if (o.simpleForm) s.simpleForm = o.simpleForm; else delete s.simpleForm; } ui.brew = null; ui.dpart = 'bilan'; save(); render(); } break;
+    case 'brewok': if (s && ui.brew === s.id){ const b = s.bilan; b.real = {}; b.ints = plannedBilanInts(s); b.zones = zonesFromInts(b.ints); b.how = 'lines'; b.prefilled = false; b.edited = true;
+      b.validated = true; b.validatedAt = new Date().toISOString(); ui.brew = null; ui.dpart = 'bilan'; save(); render(); toast('Séance réalisée validée : elle remplace la séance prévue'); } break;
     case 'blinesmode': if (s && canEdit(s)){ s.bilan.how = 'lines'; s.bilan.ints = plannedBilanInts(s); s.bilan.zones = zonesFromInts(s.bilan.ints); save(); render(); } break;
     case 'dpart': ui.dpart = el.dataset.v; render(); break;
     case 'exmat': ui.xf.mat = el.dataset.v; render(); break;
@@ -6413,6 +6459,11 @@ document.addEventListener('click', e => {
     case 'bup': if (bi > 0){ [s.blocks[bi-1], s.blocks[bi]] = [s.blocks[bi], s.blocks[bi-1]]; save(); render(); } break;
     case 'bdown': if (bi < s.blocks.length-1){ [s.blocks[bi+1], s.blocks[bi]] = [s.blocks[bi], s.blocks[bi+1]]; save(); render(); } break;
     case 'bdup': { const c = JSON.parse(JSON.stringify(s.blocks[bi])); c.id = uid(); c.steps.forEach(x=>x.id=uid()); s.blocks.splice(bi+1,0,c); save(); render(); break; }
+    case 'dtype': if (s && canEdit(s)){
+      const sig = JSON.stringify(s.blocks.map(b => [b.title, b.reps, b.steps.map(x => [x.dur, x.dist, x.int])]));
+      if (s.dsig !== sig && !confirm(`Remplacer les blocs actuels par le modèle « ${el.dataset.v} » ?`)) break;
+      s.blocks = dtypeBlocks(s.sport, el.dataset.v); s.dtype = el.dataset.v;
+      s.dsig = JSON.stringify(s.blocks.map(b => [b.title, b.reps, b.steps.map(x => [x.dur, x.dist, x.int])])); ui.btab = 'main'; save(); render(); } break;
     case 'sftype': if (s && s.simpleForm && canEdit(s)){ s.simpleForm = sfDefault(s.sport, el.dataset.v); s.blocks = sfBlocks(s); save(); render(); } break;
     case 'sfmode': if (s && s.simpleForm && canEdit(s)){ s.simpleForm.mode = el.dataset.v; s.blocks = sfBlocks(s); save(); render(); } break;
     case 'todetail': if (s && s.simpleForm){ delete s.simpleForm; save(); render(); break; }
@@ -6428,6 +6479,8 @@ document.addEventListener('click', e => {
     case 'prefill': s.bilan.ints = plannedBilanInts(s); s.bilan.zones = zonesFromInts(s.bilan.ints); s.bilan.prefilled = true; s.bilan.edited = false; save(); render(); break;
     case 'validate': {
       const t = getSession(el.dataset.id); if (!t || !canEdit(t)) break;
+      // « Séance faite » depuis l'agenda ou la séance en lecture : fenêtre du bilan par-dessus l'agenda, prérempli avec le prévu
+      if (!isDone(t) && !el.closest('.sfull') && !el.closest('.bilanpane')){ ensurePrefill(t); ui.sessionId = t.id; ui.sfull = true; ui.dpartSid = t.id; ui.dpart = 'bilan'; save(); render(); break; }
       const v = !isDone(t); setValidated(t, v); if (v && t.id === ui.sessionId){ ui.dpartSid = t.id; ui.dpart = 'bilan'; } save(); render();
       toast(v ? 'Séance validée' + (sum(realZones(t)) ? ' : ' + fmtC(sum(realZones(t))) : '') : 'Validation annulée');
       break; }
