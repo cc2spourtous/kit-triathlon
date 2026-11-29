@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-YdkvWvoWPKNNknOkHGNEq39ZqgFHjxb4xKNGt3rX9+0='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-XzoluULaaox8wL/e5GZhy00ZNx4o7GKUUAo/Ea22dnk='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit Triathlon — suivi coach & athlètes</title>
@@ -2225,6 +2225,7 @@ function loginView(){
       <div class="field"><label for="su-name">Prénom et nom</label><input id="su-name" required></div>
       <div class="field"><label for="lg">E-mail</label><input id="lg" type="email" autocomplete="email" required></div>
       <div class="field"><label for="pw">Mot de passe (10 caractères minimum, lettres et chiffres)</label><input id="pw" type="password" minlength="10" autocomplete="new-password" required></div>
+      <div class="field"><label for="pw2">Confirmer le mot de passe</label><input id="pw2" type="password" minlength="10" autocomplete="new-password" required></div>
       <label class="chk2"><input type="checkbox" id="su-cgu" required> J'accepte la <a href="#" data-a="privacy">politique de confidentialité</a> et le traitement de mes données, y compris de santé (fréquence cardiaque, ressenti), pour le suivi de mon entraînement.</label>
       <button class="btn primary" style="width:100%;padding:10px">Créer mon compte</button>`
     : m === 'reset' ? `
@@ -6239,7 +6240,8 @@ function devFormHTML(){
     <div class="devgrid">
       <div><label>Prénom et nom</label><input id="dv-name"></div>
       <div><label>Identifiant</label><input id="dv-login" autocapitalize="none" placeholder="ex. julie.m"></div>
-      <div><label>Mot de passe provisoire</label><input id="dv-pw" placeholder="8 caractères min."></div>
+      <div><label>Mot de passe provisoire</label><input id="dv-pw" type="password" autocomplete="new-password" placeholder="10 caractères, lettres et chiffres"></div>
+      <div><label>Confirmer le mot de passe</label><input id="dv-pw2" type="password" autocomplete="new-password"></div>
       <div><label>Accès</label><select id="dv-lic"><option value="basique">Basic</option><option value="standard">Standard (offert)</option><option value="coach">Coach (offert)</option></select></div>
       <div><button class="btn primary" data-a="devcreate" ${ui.devBusy ? 'disabled' : ''}>${ui.devBusy ? 'Création…' : 'Créer le compte'}</button></div>
     </div>
@@ -6446,6 +6448,7 @@ async function authSubmit(mode){
       await startSession();
     } else if (mode === 'signup'){
       if (pwProblem(v('pw'))) throw new Error('Mot de passe : ' + pwProblem(v('pw')));
+      if (v('pw') !== v('pw2')) throw new Error('Les deux mots de passe sont différents.');
       if (!document.getElementById('su-cgu').checked) throw new Error('Merci d\'accepter la politique de confidentialité.');
       const { data, error } = await sb.auth.signUp({ email:v('lg').trim(), password:v('pw'), options:{ data:{ name:v('su-name').trim(), consent_at:new Date().toISOString(), consent_version:PRIVACY_VERSION }, emailRedirectTo:SITE_URL } });
       if (error) throw error;
@@ -6748,9 +6751,10 @@ document.addEventListener('click', e => {
       const g = id => document.getElementById(id).value.trim();
       const body = {action:'createuser', name:g('dv-name'), login:g('dv-login'), password:document.getElementById('dv-pw').value, license:g('dv-lic')};
       if (pwProblem(body.password)){ toast('Mot de passe provisoire : ' + pwProblem(body.password)); break; }
+      if (body.password !== document.getElementById('dv-pw2').value){ toast('Les deux mots de passe sont différents'); break; }
       ui.devBusy = true; render();
       devCall(body).then(async () => { ui.devBusy = false; await loadAll(); render(); toast(`Compte créé : identifiant « ${body.login.toLowerCase()} »`); })
-        .catch(err => { ui.devBusy = false; render(); ['dv-name','dv-login','dv-pw','dv-lic'].forEach(k => { const el = document.getElementById(k); if (el) el.value = k === 'dv-lic' ? body.license : k === 'dv-pw' ? body.password : body[k.slice(3)]; }); toast('Création impossible : ' + (err.message || err)); });
+        .catch(err => { ui.devBusy = false; render(); ['dv-name','dv-login','dv-pw','dv-pw2','dv-lic'].forEach(k => { const el = document.getElementById(k); if (el) el.value = k === 'dv-lic' ? body.license : (k === 'dv-pw' || k === 'dv-pw2') ? body.password : body[k.slice(3)]; }); toast('Création impossible : ' + (err.message || err)); });
       break; }
     case 'devpw': {
       const u = getUser(el.dataset.id);
