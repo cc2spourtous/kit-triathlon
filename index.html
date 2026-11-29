@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-/ToCcgJHwKIK/Iv6DV4DxeKri6zB5qRPvjZJ+zOQmRs='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-rGrwfv0zdzZdYe7iXBaXO1el0ZngWn0YdyWsPqOzoa0='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit Triathlon — suivi coach & athlètes</title>
@@ -752,6 +752,7 @@ input,select,textarea{border-radius:9px}
 .lpromo .lptop{display:flex;gap:14px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
 .actas{position:sticky;top:0;z-index:40;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;background:#fff4d6;border-bottom:1px solid #f0d58a;padding:6px 10px;font-size:.82rem}
 .actas>span{margin-right:6px}
+.bkapp{margin-top:8px;padding:7px 9px;border-radius:8px;background:#f4f7fb;font-size:.8rem;line-height:1.4}
 .ustiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:8px 0 2px}
 .ustile{border:1px solid #e3e8ef;border-radius:9px;padding:7px 9px;background:#fff}.ustile b{display:block;font-size:1.25rem;color:#1f5fa8}.ustile span{font-size:.74rem;color:#6b7684}
 .ustab td,.ustab th{white-space:nowrap}
@@ -1104,6 +1105,43 @@ tr.streal td{padding:2px 6px 6px!important}
 @media (max-width:760px){ .bll thead th:first-child,.bll tbody tr:not(.blr) > td:first-child{display:none} .bll .bcons{display:block;font-size:.72rem;color:#5b6573;font-style:italic}
   .bll .realin{gap:3px 6px;padding:3px 5px;font-size:.7rem} .bll .realin small{display:none} .bll .realin input{width:52px!important;font-size:.78rem}
   .bll .realin label:nth-child(3) input{width:44px!important} .bll .realin label:nth-child(4) input{width:34px!important} .bll .bpace{font-size:.68rem} }
+
+input.inval{border-color:#d33!important;background:#fff1f1!important;box-shadow:0 0 0 2px rgba(221,51,51,.18)!important}
+input.inval-soft{border-color:#e9a23b!important}
+
+/* Statistiques : tableaux resserrés */
+.tsstab,.predt{width:auto!important;max-width:100%} .tsstab th,.tsstab td{padding-left:12px!important;padding-right:12px!important;white-space:nowrap} .predt th,.predt td{padding-right:22px!important;white-space:nowrap}
+.tsstabw{overflow-x:auto;width:fit-content;max-width:100%} .pred{width:fit-content;max-width:100%}
+
+/* Bilan en lignes : une ligne par exercice */
+.bll td{padding-top:3px!important;padding-bottom:3px!important;vertical-align:middle}
+.bll tbody tr:not(.blr) > td:nth-child(2){white-space:nowrap}
+.bll .bpace{display:inline;margin:0 0 0 6px}
+.bll .realin{flex-wrap:nowrap;border:0;background:none;padding:0;gap:4px}
+.bll .realin .rlt,.bll .realin small{display:none}
+.bll .realin input{width:60px!important;padding:2px 4px!important;font-size:.78rem;background:#fffaf0}
+.bll .realin label:nth-child(3) input{width:46px!important} .bll .realin label:nth-child(4) input{width:38px!important}
+.rlh{font-weight:400;text-transform:none;letter-spacing:0;color:#8a94a3}
+.bll tr.blr td{padding-top:5px!important;padding-bottom:3px!important}
+@media (max-width:760px){ .bll .bcons{display:inline-block;max-width:86px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom;margin-right:4px} .bll tbody tr:not(.blr) > td:nth-child(2){white-space:nowrap}
+  .bll .bpace{display:none} .bll .realin input{width:48px!important} .bll .realin label:nth-child(3) input{width:38px!important} .bll .realin label:nth-child(4) input{width:30px!important} }
+
+@media (max-width:420px){ .bll{font-size:.78rem} .bll .bcons{max-width:58px} .bll td{padding-left:3px!important;padding-right:3px!important}
+  .bll .realin{gap:2px} .bll .realin input{width:46px!important;font-size:.7rem;padding:2px 2px!important} .bll .realin label:nth-child(3) input{width:32px!important} .bll .realin label:nth-child(4) input{width:28px!important} .rlh{display:none} }
+
+.realin input.ri-p{width:74px!important}.realin input.ri-f{width:66px!important}.realin input.ri-r{width:46px!important}
+.bll .realin input.ri-p{width:60px!important}.bll .realin input.ri-f{width:46px!important}.bll .realin input.ri-r{width:38px!important}
+@media (max-width:760px){.bll .realin input.ri-p{width:52px!important}.bll .realin input.ri-f{width:40px!important}.bll .realin input.ri-r{width:32px!important}}
+@media (max-width:420px){.bll .realin input.ri-p{width:46px!important}.bll .realin input.ri-f{width:34px!important}.bll .realin input.ri-r{width:28px!important}}
+
+.bll .bser{font-weight:700;color:#1d5f99}
+
+.sfrep{flex-wrap:nowrap;white-space:nowrap;overflow-x:auto}.sfrep .sinfo{white-space:nowrap}
+
+.sfrep.brw{flex-wrap:wrap;white-space:normal;overflow:visible}
+
+.rb .rbs .rline{display:block;padding:1px 0}
+.rbt .rx{display:block;font-weight:700;color:#1d5f99;font-size:.78rem}
 </style>
 </head>
 <body>
@@ -1310,13 +1348,12 @@ function stepLabelsHTML(st, s, bi, si){
 }
 // Repères d'une ligne en une seule phrase, sans répéter le critère saisi
 function stepInfoText(st, s){
+  // une ligne, sans pourcentage : allure ou puissance · FC · RPE
   const i = stepInfo(st, s), it = INT_BY[i.k], v = x => x && x !== '—', parts = [];
   if (i.c !== 'int') parts.push(`<span class="ilab" style="background:${it ? it.c : '#eee'};${i.k >= 'I6' ? 'color:#fff' : ''}" title="${it ? esc(it.n) : ''}">${esc(i.int)}</span>`);
-  if (s.sport !== 'strength' && i.c !== 'pct' && v(i.pct)) parts.push(`${esc(i.pct.replace(/\s*%$/, ''))} ${PCT_LAB[s.sport]}`);
-  if (i.c !== 'rpe' && v(i.rpe)) parts.push(`RPE ${esc(i.rpe)}`);
-  if (i.c !== 'fc' && v(i.fc)) parts.push(`FC ${esc(i.fc)}${/bpm/.test(i.fc) ? '' : ' bpm'}${i.fcpct ? ` <small>(${esc(i.fcpct)} FC seuil)</small>` : ''}`);
-  else if (i.fcpct && s.sport !== 'strength') parts.push(`${esc(i.fcpct)} FC seuil`);
   if (s.sport !== 'strength' && v(i.pace)) parts.push(`<b>${esc(i.pace)}</b>`);
+  if (v(i.fc)) parts.push(`${esc(i.fc)}${/bpm/.test(i.fc) ? '' : ' bpm'}`);
+  if (v(i.rpe)) parts.push(`RPE ${esc(i.rpe)}`);
   if (i.missingFc) parts.push('<span class="slab na" title="Renseignez la FC seuil ou la FC max dans le profil">profil ?</span>');
   return `<span class="sinfo">${parts.map(x => `<span class="nw">${x}</span>`).join(' <i>·</i> ') || '<span class="slab na">—</span>'}</span>`;
 }
@@ -1848,7 +1885,7 @@ async function loadAll(){
   try { const tp = await sb.from('tips').select('*').order('id'); state.tips = tp.error ? null : tp.data; } catch(e){ state.tips = null; }
   try { const inf = await sb.from('infos').select('*').eq('id', 'main').maybeSingle(); state.info = inf.error ? null : inf.data; } catch(e){ state.info = null; }
   try { const mg = await sb.from('messages').select('*'); state.messages = mg.error ? [] : (mg.data || []).map(msgFrom); } catch(e){ state.messages = []; }
-  if ((realMe || me) && (realMe || me).role === 'developpeur') await loadUsage();
+  if ((realMe || me) && (realMe || me).role === 'developpeur'){ await loadUsage(); await loadBackups(); }
   try { const sh = await sb.from('shares').select('*'); state.shares = sh.error ? [] : (sh.data || []).map(r => ({ownerId:r.owner_id, viewerId:r.viewer_id})); } catch(e){ state.shares = []; }
   me = getUser(me.id) || me;
   if (realMe) realMe = getUser(realMe.id) || realMe;
@@ -2058,9 +2095,13 @@ function realInputs(st, s, attrs){
   const ph = (i.pace && i.pace !== '—' ? i.pace : L[1]).replace(/\s*(\/km|\/100 m|W)$/, '');
   const fcPh = (i.fc || 'bpm').replace(/\s*bpm$/, ''), rpePh = i.rpe && i.rpe !== '—' ? i.rpe : '1-10';
   return `<span class="realin"><span class="rl">Réalisé</span>
-    <label>${L[0]} <input ${attrs} data-k="pace" value="${esc(r.pace || '')}" placeholder="${esc(ph)}" style="width:74px!important"> <small>${L[1].replace(/^m:ss\s*/, '')}</small></label>
-    <label>FC moy. <input ${attrs} data-k="fc" inputmode="numeric" value="${esc(r.fc || '')}" placeholder="${esc(fcPh)}" style="width:66px!important"> <small>bpm</small></label>
-    <label>RPE <input ${attrs} data-k="rpe" inputmode="numeric" value="${esc(r.rpe || '')}" placeholder="${esc(rpePh)}" style="width:46px!important"></label></span>`;
+    <label><span class="rlt">${L[0]} </span><input ${attrs} data-k="pace" title="${L[0]} réalisée (${L[1]}) — prévu ${esc(ph)}" value="${esc(r.pace || '')}" placeholder="${esc(ph)}" class="ri-p"> <small>${L[1].replace(/^m:ss\s*/, '')}</small></label>
+    <label><span class="rlt">FC moy. </span><input ${attrs} data-k="fc" title="FC moyenne réalisée (bpm) — prévu ${esc(fcPh)}" inputmode="numeric" value="${esc(r.fc || '')}" placeholder="${esc(fcPh)}" class="ri-f"> <small>bpm</small></label>
+    <label><span class="rlt">RPE </span><input ${attrs} data-k="rpe" title="RPE réalisé (1 à 10) — prévu ${esc(rpePh)}" inputmode="numeric" value="${esc(r.rpe || '')}" placeholder="${esc(rpePh)}" class="ri-r"></label></span>`;
+}
+function bilanTarget(st, s){
+  const i = stepInfo(st, s), v = x => x && x !== '—' ? x : '';
+  return [v(i.pace), v(i.fc) ? (/bpm/.test(i.fc) ? i.fc : i.fc + ' bpm') : '', v(i.rpe) ? 'RPE ' + i.rpe : ''].filter(Boolean).join(' · ');
 }
 function realTxt(st, s){
   const r = st.real || {}, u = {run:'/km', bike:' W', swim:'/100 m', strength:' kg'}[s.sport] || '';
@@ -2084,7 +2125,7 @@ function sfRepHTML(s, cls){
   const P = sfPartSteps(s.blocks), brew = ui.brew === s.id;
   const one = (k, lab) => { const st = P[k][0]; if (!st) return '';
     const fake = Object.assign({}, st, {real:(s.simpleForm.real || {})[k]});
-    return `<div class="sfrep">${lab ? `<span class="ztxt">${lab}</span> ` : ''}${stepInfoText(st, s)}${brew ? realInputs(fake, s, `data-f="sfreal" data-rp="${k}"`) : ''}</div>`; };
+    return `<div class="sfrep ${brew ? 'brw' : ''}">${lab ? `<span class="ztxt">${lab}</span> ` : ''}${brew ? `<span class="bpace">${esc(bilanTarget(st, s))}</span>` + realInputs(fake, s, `data-f="sfreal" data-rp="${k}"`) : stepInfoText(st, s)}</div>`; };
   return cls === 'main' ? one('main', P.rec.length ? 'Effort :' : '') + one('rec', 'Récup :') : one(cls, '');
 }
 function sfEditorHTML(s, ro){
@@ -2309,7 +2350,7 @@ function render(){
 
 const pendingCount = () => state ? state.users.filter(u => u.role === 'utilisateur' && !u.approved).length : 0;
 // Date et heure de la version (mise à jour à chaque livraison)
-const APP_BUILD = '29/11/2026 à 17:19';
+const APP_BUILD = '29/11/2026 à 17:45';
 function loginView(){
   const m = ui.authMode || 'login';
   const f = m === 'signup' ? `
@@ -3162,8 +3203,7 @@ function stepReadHTML(st, s){
   const i = stepInfo(st, s), it = INT_BY[i.k], v = x => x && x !== '—';
   const parts = [];
   if (s.sport !== 'strength' && v(i.pace)) parts.push(`<b class="rp">${esc(i.pace)}</b>`);
-  if (s.sport !== 'strength' && v(i.pct)) parts.push(`${esc(String(i.pct).replace(/\s*%$/, ''))} ${PCT_LAB[s.sport]}`);
-  if (v(i.fc)) parts.push(`FC ${esc(i.fc)}${/bpm/.test(i.fc) ? '' : ' bpm'}`);
+  if (v(i.fc)) parts.push(`${esc(i.fc)}${/bpm/.test(i.fc) ? '' : ' bpm'}`);
   if (v(i.rpe)) parts.push(`RPE ${esc(i.rpe)}`);
   return `<span class="rs"><span class="rd">${durReadTxt(st) || '–'}</span><span class="ilab" style="background:${it ? it.c : '#eee'};${i.k >= 'I6' ? 'color:#fff' : ''}" title="${it ? esc(it.n) : ''}">${esc(i.k || '')}</span>${parts.length ? ' <span class="ri">' + parts.join(' · ') + '</span>' : ''}${st.autre ? ` <i class="rc">${esc(st.autre)}</i>` : ''}</span>`;
 }
@@ -3171,8 +3211,8 @@ function readPlanHTML(s){
   const sp = SPORTS[s.sport], nx = nextInDay(s), pv = prevInDay(s);
   const rows = s.blocks.map((b, bi) => {
     const n = Math.max(1, +b.reps || 1), steps = b.steps.map(st => stepReadHTML(st, s));
-    return `<div class="rb"><span class="rbt">${esc(b.title || 'Bloc ' + (bi+1))}</span>
-      <span class="rbs">${n > 1 ? `<b class="rx">${n} ×</b> ( ${steps.join('<span class="rplus">+</span>')} )` : steps.join('<br>')}</span>
+    return `<div class="rb"><span class="rbt">${esc(b.title || 'Bloc ' + (bi+1))}${n > 1 ? `<small class="rx">${n} ${/série/i.test(b.title || '') ? 'répétitions' : 'séries'}</small>` : ''}</span>
+      <span class="rbs">${steps.map(x => `<span class="rline">${x}</span>`).join('')}</span>
       <span class="rdu">${fmtC(blockDur(b, s))}</span></div>`; }).join('');
   return `<div class="pane rview planpane" style="--spc:${sp.color};--spb:${sp.bg}">
     <h4 class="pph">📋 Séance prévue</h4>
@@ -3420,8 +3460,8 @@ function bilanLinesHTML(s, ro){
   const lab = st => st.mode === 'dist' && st.dist ? `${st.dist} ${st.unit || 'm'}` : (st.dur || '—');
   const ichip = k => { const it = INTS.find(x => x.k === k) || INTS[0]; return `<span class="ichip" style="background:${it.c};${it.k >= 'I6' ? 'color:#fff' : ''}">${it.k}</span>`; };
   const rows = s.blocks.map((b, bi) => { const [bk] = blkKind(b.title);
-    return `<tr class="blr blk-${bk}"><td colspan="4"><b>${esc(b.title || 'Bloc ' + (bi + 1))}</b>${+b.reps > 1 ? ` <span class="ztxt">× ${b.reps}</span>` : ''}</td></tr>` + b.steps.map((st, si) => {
-      const k = st.int || defaultInt(st, b), o = R[st.id], pi = stepInfo(st, s), pace = pi.pace && pi.pace !== '—' ? pi.pace : '';
+    return `<tr class="blr blk-${bk}"><td colspan="4"><b>${esc(b.title || 'Bloc ' + (bi + 1))}</b>${+b.reps > 1 ? ` · <span class="bser">${b.reps} ${/série/i.test(b.title || '') ? 'répétitions' : 'séries'}</span>` : ''}</td></tr>` + b.steps.map((st, si) => {
+      const k = st.int || defaultInt(st, b), o = R[st.id], pace = bilanTarget(st, s);
       if (ui.bline === st.id && !ro) return `<tr class="ble"><td>${esc(st.autre || '')}</td><td>${lab(st)} ${ichip(k)}</td>
         <td><input id="bl-dur" value="${esc(o ? o.dur : mmss(stepSec(st, s.sport, u)))}" placeholder="m:ss" style="width:70px!important"> <select id="bl-int" style="width:auto!important">${INTS.map(it => `<option ${((o && o.int) || k) === it.k ? 'selected' : ''}>${it.k}</option>`).join('')}</select></td>
         <td><button class="btn sm primary" data-a="blineok" data-id="${st.id}">OK</button><button class="ib" data-a="bline" data-id="" title="Annuler">✕</button></td></tr>`;
@@ -3431,7 +3471,7 @@ function bilanLinesHTML(s, ro){
   return `<div class="pane bilanpane ${done ? 'ok' : ''}">
     <h4>📝 Bilan de la séance ${done ? '<span class="done">✓ validée</span>' : ''}</h4>
     ${(isSimple(s) && simpleLegacy(s)) || !s.blocks.length ? '' : `<p class="ztxt" style="margin:0 0 6px">${done ? (bl.src === 'fichier' ? 'Séance réalisée, reconstruite à partir du fichier de la montre.' : 'Réalisé : le prévu, avec vos lignes modifiées.') : 'Voici ce qui était prévu. Validez la séance telle quelle, ou modifiez la séance.'}</p>
-    <table class="bll"><thead><tr><th>${bl.src === 'fichier' ? 'Détail' : 'Consigne'}</th><th>${bl.src === 'fichier' ? 'Réalisé' : 'Prévu'}</th><th>${bl.src === 'fichier' ? '' : 'Réalisé'}</th><th></th></tr></thead><tbody>${rows}</tbody></table>`}
+    <table class="bll"><thead><tr><th>${bl.src === 'fichier' ? 'Détail' : 'Consigne'}</th><th>${bl.src === 'fichier' ? 'Réalisé' : 'Prévu'}</th><th>${bl.src === 'fichier' ? '' : 'Réalisé <span class="rlh">· allure · FC · RPE</span>'}</th><th></th></tr></thead><tbody>${rows}</tbody></table>`}
     ${ro ? '' : `<div class="bacts">
       ${done ? '' : `<button class="btn primary" data-a="validate" data-id="${s.id}">✓ Valider la séance telle quelle</button>`}
       <button class="btn" data-a="bfull">📝 Modifier la séance</button>
@@ -3470,7 +3510,7 @@ function privacyHTML(){
   <div class="privacy">
     <p><b>Responsable du traitement</b> : ${esc(org)} · contact : <a href="mailto:${esc(mail)}">${esc(mail)}</a>.</p>
     <p><b>Finalité</b> : suivi de l'entraînement sportif (agenda, séances, bilans, statistiques) et échanges avec le coach choisi par l'utilisateur.</p>
-    <p><b>Données traitées</b> : nom, e-mail ou identifiant, séances, bilans (durées, allures, puissance, <b>fréquence cardiaque</b>, ressenti, nutrition), profil sportif (VMA, FTP, FC de repos et max, volumes d'entraînement), commentaires et messages, abonnement, date de dernière connexion. Si vous importez un fichier de montre (GPX, TCX) : la trace GPS simplifiée de la séance (positions et heures), utilisée seulement pour l'export GPX et supprimée avec la séance. Si vous reliez Strava : vos activités importées.</p>
+    <p><b>Données traitées</b> : nom, e-mail ou identifiant, séances, bilans (durées, allures, puissance, <b>fréquence cardiaque</b>, ressenti, nutrition), profil sportif (VMA, FTP, FC de repos et max, volumes d'entraînement), commentaires et messages, abonnement, date de dernière connexion. Si vous importez un fichier de montre (GPX, TCX) : la trace GPS simplifiée de la séance (positions et heures), utilisée seulement pour l'export GPX et supprimée avec la séance. Des copies de sauvegarde de la base sont conservées 30 jours au plus, pour pouvoir réparer une erreur ; elles ne sont accessibles qu'au responsable technique. Si vous reliez Strava : vos activités importées.</p>
     <p><b>Base légale</b> : votre consentement, recueilli à l'inscription. La fréquence cardiaque et le ressenti peuvent être des données de santé : ils ne sont traités qu'avec votre <b>consentement explicite</b>, que vous pouvez retirer en supprimant votre compte.</p>
     <p><b>Qui y a accès</b> : vous ; la personne abonnée Coach avec qui <b>vous</b> choisissez de partager votre entraînement (partage retirable à tout moment) ; le responsable technique de l'application, uniquement pour l'administration (il voit aussi des statistiques d'usage par compte : dernière connexion et nombre de séances, sans leur contenu). Aucune donnée n'est vendue ni utilisée à des fins publicitaires.</p>
     <p><b>Hébergement et sous-traitants</b> : base de données Supabase (serveurs dans l'Union européenne) ; site hébergé par GitHub Pages ou Vercel ; bibliothèque technique chargée depuis jsDelivr ; Strava et Stripe seulement si vous utilisez ces services. GitHub (États-Unis) et jsDelivr reçoivent l'adresse IP des visiteurs pour afficher le site ; ces transferts hors de l'Union européenne sont encadrés par le Data Privacy Framework et les clauses contractuelles types de la Commission européenne.</p>
@@ -6428,11 +6468,47 @@ function testAccountsHTML(){
     <p class="ztxt" style="margin:0 0 6px">Ouvrez un compte pour voir l'appli exactement comme l'utilisateur, sans vous reconnecter. Vous êtes aussi leur coach : depuis « Utilisateurs », vous pouvez modifier leurs séances.</p>
     <div class="row" style="gap:6px;flex-wrap:wrap">${T.map(u => `<button class="btn sm" data-a="actas" data-id="${u.id}">👁 ${esc(u.login)} <small class="ztxt">(${L[u.license] || 'Basic'})</small></button>`).join('')}</div></div>`;
 }
+/* ---------- Sauvegardes de la base et restauration (développeur) ---------- */
+async function loadBackups(){
+  try { const r = await sb.rpc('liste_sauvegardes'); state.backups = r.error ? {err:r.error.message} : (r.data || []); } catch(e){ state.backups = {err:String(e.message || e)}; }
+}
+const KIND_LAB = {auto:'🕒 Automatique', manuelle:'💾 Manuelle', 'avant restauration':'↺ Avant restauration'};
+function backupsHTML(){
+  const B = state.backups;
+  const appPart = `<div class="bkapp"><b>Appli</b> · version du ${APP_BUILD}. Le code est sauvegardé par l'historique GitHub : chaque dépôt du fichier zip crée une version.
+    Pour revenir en arrière, ouvrez l'<a href="https://github.com/cc2spourtous/kit-triathlon/commits" target="_blank" rel="noopener">historique du dépôt</a>, choisissez la version, puis « Browse files » et redéposez ses fichiers. Gardez aussi chaque <code>site-a-deposer.zip</code> reçu.</div>`;
+  if (!B) return '';
+  if (!Array.isArray(B)) return `<div class="pane dense" style="margin-top:8px"><h4>🛟 Sauvegardes</h4>${appPart}<p class="ztxt" style="margin:6px 0 0">Sauvegardes de la base indisponibles : exécutez une fois <b>sauvegardes.sql</b> dans Supabase (SQL Editor), puis rechargez la page.<br><small>${esc(B.err || '')}</small></p></div>`;
+  const ko = n => n >= 1048576 ? (n / 1048576).toFixed(1).replace('.', ',') + ' Mo' : Math.max(1, Math.round(n / 1024)) + ' Ko';
+  const det = L => L ? ['profiles', 'sessions', 'messages', 'library_sessions', 'library_plans'].map(k => `${{profiles:'comptes', sessions:'séances', messages:'messages', library_sessions:'séances types', library_plans:'plans'}[k]} ${L[k] || 0}`).join(' · ') : '';
+  const last = B.find(b => b.kind === 'auto');
+  return `<div class="pane dense" style="margin-top:8px">
+    <div class="row" style="justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap"><h4 style="margin:0">🛟 Sauvegardes</h4>
+      <div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn sm primary" data-a="bk_now" title="Enregistrer maintenant une copie complète de la base">💾 Sauvegarder maintenant</button>
+      <button class="btn sm" data-a="bk_dl" data-id="" title="Télécharger une copie de la base sur cet ordinateur (fichier .json)">⬇ Télécharger l'état actuel</button>
+      <label class="btn sm" title="Restaurer à partir d'un fichier .json téléchargé auparavant">📂 Restaurer un fichier<input type="file" id="bkfile" accept=".json,application/json" style="display:none"></label></div></div>
+    <p class="ztxt" style="margin:6px 0">Sauvegarde automatique chaque nuit (gardée 14 jours) ${last ? '· dernière : ' + new Date(last.created_at).toLocaleString('fr-FR') : '· <span class="warn">aucune pour l\'instant</span>'} ; sauvegardes manuelles gardées 30 jours. Une restauration remet les données sauvegardées (ajoutées ou remplacées) et garde ce qui a été créé depuis ; une copie est faite juste avant.</p>
+    <div style="overflow-x:auto"><table class="rep ustab"><thead><tr><th>Date</th><th>Type</th><th>Contenu</th><th>Taille</th><th></th></tr></thead><tbody>
+      ${B.map(b => `<tr><td><b>${new Date(b.created_at).toLocaleString('fr-FR')}</b></td><td>${KIND_LAB[b.kind] || esc(b.kind)}</td><td class="ztxt">${det(b.lignes)}</td><td>${ko(b.taille)}</td>
+        <td style="white-space:nowrap"><button class="ib" data-a="bk_dl" data-id="${b.id}" title="Télécharger cette sauvegarde">⬇</button><button class="ib" data-a="bk_restore" data-id="${b.id}" title="Restaurer cette sauvegarde">↺</button><button class="ib" data-a="bk_del" data-id="${b.id}" title="Supprimer cette sauvegarde">🗑</button></td></tr>`).join('') || '<tr><td colspan="5" class="ztxt">Aucune sauvegarde pour l\'instant.</td></tr>'}
+    </tbody></table></div>
+    ${appPart}
+    <p class="ztxt" style="margin:6px 0 0;font-size:.74rem">Les fichiers téléchargés contiennent les données personnelles de tous les comptes : rangez-les en lieu sûr. Les jetons Strava et les mots de passe ne sont pas sauvegardés.</p>
+  </div>`;
+}
+function bkConfirm(label, run){
+  openModal(`<div class="mhead"><h3>↺ Restaurer une sauvegarde</h3><button class="mx" data-a="mclose" title="Fermer">✕</button></div>
+    <p>Restaurer <b>${esc(label)}</b> ?</p><p class="ztxt">Les séances, bilans, messages et réglages sauvegardés seront remis tels qu'ils étaient ; ce qui a été créé depuis est gardé. Une copie de l'état actuel est faite juste avant.</p>
+    <div class="field"><label for="bkok">Tapez <b>RESTAURER</b> pour confirmer</label><input id="bkok" autocomplete="off"></div>
+    <div class="row" style="margin-top:10px"><button class="btn" data-a="mclose">Annuler</button><button class="btn primary" data-a="bk_go">Restaurer</button></div>`);
+  window.__bkRun = run;
+}
 function accountsView(){
   const others = state.users.filter(u => u.id !== me.id).sort((a,b) => (a.approved - b.approved) || a.name.localeCompare(b.name));
   return `<h2 style="margin-top:6px">Comptes</h2>
   ${testAccountsHTML()}
   ${usageAdminHTML()}
+  ${backupsHTML()}
   ${infoAdminHTML()}
   ${rulesAdminHTML()}
   ${rgpdAdminHTML()}
@@ -6579,6 +6655,19 @@ document.addEventListener('click', e => {
     case 'actback': actBack(); break;
     case 'logout': realMe = null; sb.auth.signOut().then(() => { me = null; state = null; ui.view = 'home'; ui.athleteId = null; render(); }); break;
     case 'home': ui.view = 'home'; ui.athleteId = null; ui.sessionId = null; render(); break;
+    case 'bk_now': sb.rpc('faire_sauvegarde', {p_kind:'manuelle'}).then(async r => { if (r.error) return toast('Sauvegarde impossible : ' + r.error.message); await loadBackups(); render(); toast('Sauvegarde enregistrée'); }); break;
+    case 'bk_dl': { const id = el.dataset.id;
+      const p = id ? sb.rpc('lire_sauvegarde', {p_id:+id}) : sb.rpc('faire_sauvegarde', {p_kind:'manuelle'}).then(r => r.error ? r : (loadBackups().then(render), sb.rpc('lire_sauvegarde', {p_id:r.data})));
+      p.then(r => { if (r.error || !r.data) return toast('Téléchargement impossible' + (r.error ? ' : ' + r.error.message : ''));
+        const d = new Date(r.data.created_at || Date.now()), nm = 'cc2s-sauvegarde-' + d.toISOString().slice(0, 16).replace(/[-:T]/g, '') + '.json';
+        dlFile(nm, JSON.stringify(r.data), 'application/json'); toast('Fichier ' + nm + ' téléchargé'); }); break; }
+    case 'bk_restore': { const b = (state.backups || []).find(x => String(x.id) === el.dataset.id); if (!b) break;
+      bkConfirm('la sauvegarde du ' + new Date(b.created_at).toLocaleString('fr-FR'), () => sb.rpc('restaurer_sauvegarde', {p_id:b.id, p_data:null})); break; }
+    case 'bk_go': { const v = (document.getElementById('bkok') || {}).value || ''; if (v.trim().toUpperCase() !== 'RESTAURER'){ toast('Tapez RESTAURER pour confirmer'); break; }
+      const run = window.__bkRun; window.__bkRun = null; closeModal(); if (!run) break; toast('Restauration en cours…');
+      run().then(async r => { if (r.error) return toast('Restauration impossible : ' + r.error.message);
+        const L = r.data || {}; await loadAll(); await loadBackups(); render(); toast(`Restauration terminée : ${L.sessions || 0} séances, ${L.messages || 0} messages, ${L.profiles || 0} comptes`); }); break; }
+    case 'bk_del': if (el.dataset.id) confirmBox('Supprimer définitivement cette sauvegarde ?', () => sb.rpc('supprimer_sauvegarde', {p_id:+el.dataset.id}).then(async r => { if (r.error) return toast(r.error.message); await loadBackups(); render(); toast('Sauvegarde supprimée'); })); break;
     case 'usort': e.preventDefault(); ui.usort = el.dataset.v; render(); break;
     case 'usagerefresh': loadUsage().then(render); break;
     case 'accounts': ui.view = 'accounts'; ui.sessionId = null; render(); break;
@@ -7048,6 +7137,11 @@ document.addEventListener('change', e => {
   if (el.id === 'stravaFile' && el.files.length) handleFiles(Array.from(el.files));
   if ((el.id === 'bilanfile' || el.id === 'bimport') && el.files.length && !has('fileImport')){ el.value = ''; lockedModal('fileImport'); return; }
   if (el.id === 'bilanfile' && el.files.length){ importIntoSession(el.files[0]); el.value = ''; }
+  if (el.id === 'bkfile' && el.files.length){ const fl = el.files[0]; el.value = '';
+    fl.text().then(txt => { let d; try { d = JSON.parse(txt); } catch(e){ return toast('Fichier illisible : ce n\'est pas une sauvegarde CC2S'); }
+      if (!d || d.format !== 'cc2s-sauvegarde') return toast('Ce fichier n\'est pas une sauvegarde CC2S');
+      bkConfirm('le fichier ' + fl.name + (d.created_at ? ' (sauvegarde du ' + new Date(d.created_at).toLocaleString('fr-FR') + ')' : ''), () => sb.rpc('restaurer_sauvegarde', {p_id:null, p_data:d})); });
+    return; }
   if (el.id === 'newfile' && el.files.length && !has('createImport')){ el.value = ''; lockedModal('createImport'); return; }
   if (el.id === 'newfile' && el.files.length){
     const aid = curAid(), file = el.files[0];
@@ -7135,7 +7229,7 @@ const HELP = {
   statn:'Période affichée', statnext:'Période suivante', statprev:'Période précédente', statweek:'Voir le détail de cette semaine', sub:el => el.textContent.trim(), tab:el => el.textContent.replace(/\s+/g, ' ').trim(),
   tipdisc:'Astuces de cette discipline', tipsgo:'Voir toutes les astuces', todetail:'Transformer en séance détaillée pour modifier chaque ligne', wnext:'Semaine suivante', wprev:'Semaine précédente', wtoday:'Revenir à la semaine en cours',
   validate:'Valider la séance comme réalisée', new:'Ajouter une séance ce jour-là', actas:'Ouvrir ce compte de test sans se reconnecter', actback:'Revenir au compte développeur', usagerefresh:'Recharger les statistiques'};
-const FHELP = {wu:'Durée de l\'échauffement (m:ss, « 20 » = 20 min)', cd:'Durée du retour au calme', reps:'Nombre de répétitions', dur:'Durée de chaque répétition (« 30 » = 30 s, « 4 » = 4 min)', rec:'Récupération entre les répétitions',
+const FHELP = {wu:'Durée de l\'échauffement (m:ss, « 20 » = 20 min)', cd:'Durée du retour au calme', reps:'Nombre de répétitions', dur:'Durée de chaque répétition (« 0:30 » = 30 s, « 4 » = 4 min)', rec:'Récupération entre les répétitions',
   sets:'Nombre de séries', setRec:'Récupération entre les séries', dist:'Distance de chaque répétition (m)', ef:'Durée totale (h:mm)', cad:'Cadence de pédalage', wuDist:'Distance d\'échauffement (m)', cdDist:'Distance de retour au calme (m)',
   pace:'Allure ou puissance réellement tenue', fc:'Fréquence cardiaque moyenne réellement mesurée', rpe:'Ressenti réel de l\'effort, de 1 à 10', cval:'Valeur du critère choisi', autre:'Consigne ou nom de l\'exercice'};
 function addHelp(root){
@@ -7151,6 +7245,98 @@ function addHelp(root){
 (() => { let q = false; const mo = new MutationObserver(() => { if (q) return; q = true; requestAnimationFrame(() => { q = false; addHelp(); }); });
   const go = () => { mo.observe(document.body, {childList:true, subtree:true}); addHelp(); };
   if (document.body) go(); else document.addEventListener('DOMContentLoaded', go); })();
+
+/* ---------- Contrôle des saisies : format des temps et distances, bornes plausibles, cohérence ---------- */
+const V_TIME = /^\s*(\d{1,3}([.,]\d+)?|\d{1,3}:[0-5]\d(:[0-5]\d)?)\s*$/;           // 45 · 4.5 · 4:30 · 1:15:00
+const V_HM = /^\s*(\d{1,3}|\d{1,2}\s*[:h]\s*([0-5]\d)?|\d{1,2}:[0-5]\d:[0-5]\d)\s*$/i;  // 90 · 1h30 · 1:30 · 1:30:00
+const V_INT = /^\s*\d{1,4}\s*$/, V_NUM = /^\s*\d{1,6}([.,]\d+)?\s*$/, V_PACE = /^\s*\d{1,2}:[0-5]\d\s*$/;
+const vNum = v => parseFloat(String(v).replace(',', '.'));
+const V_PACE_RANGE = {run:[150, 900, 'entre 2:30 et 15:00 /km'], swim:[50, 300, 'entre 0:50 et 5:00 /100 m']};
+// règle par nom de champ : [test du format, message, contrôle de la valeur (facultatif)]
+function vRule(key, sport){
+  const time = (max, lab) => [V_TIME, `${lab} : en minutes ou m:ss (ex. 45, 4:30, 1:15:00)`, v => parseMS(v) <= max || `${lab} : ${Math.round(max / 60)} min au plus`];
+  const dist = (max, lab) => [V_NUM, `${lab} : un nombre de mètres (ex. 400)`, v => (vNum(v) > 0 && vNum(v) <= max) || `${lab} : entre 1 et ${max} m`];
+  const cnt = (max, lab) => [V_INT, `${lab} : un nombre entier`, v => (+v >= 0 && +v <= max) || `${lab} : entre 0 et ${max}`];
+  const bpm = lab => [V_INT, `${lab} : un nombre de battements par minute`, v => (+v >= 30 && +v <= 220) || `${lab} : entre 30 et 220 bpm`];
+  const R = {
+    dur:time(6 * 3600, 'Durée'), rec:time(3600, 'Récupération'), setRec:time(3600, 'Récupération entre séries'), wu:time(3 * 3600, 'Échauffement'), cd:time(3 * 3600, 'Retour au calme'),
+    ef:[V_HM, 'Durée : en h:mm ou en minutes (ex. 1:30, 1h30, 90)', v => parseHM(v) <= 12 * 3600 || 'Durée : 12 h au plus'],
+    time:[V_HM, 'Temps : en h:mm ou en minutes (ex. 0:45, 1h30)', v => parseHM(v) <= 12 * 3600 || 'Temps : 12 h au plus'],
+    dist:dist(sport === 'swim' ? 10000 : sport === 'bike' ? 400000 : 100000, 'Distance'), wuDist:dist(5000, 'Distance d\'échauffement'), cdDist:dist(5000, 'Distance de retour au calme'),
+    accDist:dist(400, 'Distance d\'accélération'), relDist:dist(400, 'Distance relâchée'), eduDist:dist(1000, 'Distance d\'éducatif'), eduRec:dist(500, 'Distance de récupération'),
+    edu2Dist:dist(1000, 'Distance d\'éducatif'), edu2Rec:dist(500, 'Distance de récupération'),
+    reps:cnt(100, 'Répétitions'), sets:cnt(20, 'Séries'), accReps:cnt(30, 'Accélérations'), eduSets:cnt(20, 'Séries d\'éducatifs'), edu2Sets:cnt(20, 'Séries d\'éducatifs'),
+    cad:[V_INT, 'Cadence : un nombre entier', v => (+v >= 30 && +v <= 150) || 'Cadence : entre 30 et 150 tr/min'],
+    fc:bpm('FC'), fcmin:bpm('FC de repos'), fcmax:bpm('FC max'), fcs:bpm('FC seuil'), fcseuil:bpm('FC seuil'),
+    rpe:[/^\s*([1-9]|10)\s*$/, 'RPE : un nombre de 1 à 10'],
+    vma:[V_NUM, 'VMA : en km/h (ex. 16 ou 16,5)', v => (vNum(v) >= 6 && vNum(v) <= 28) || 'VMA : entre 6 et 28 km/h'],
+    vc:[V_NUM, 'Vitesse critique : en km/h', v => (vNum(v) >= 5 && vNum(v) <= 26) || 'Vitesse critique : entre 5 et 26 km/h'],
+    ftp:[V_INT, 'FTP : en watts (nombre entier)', v => (+v >= 50 && +v <= 600) || 'FTP : entre 50 et 600 W'],
+    pma:[V_INT, 'PMA : en watts (nombre entier)', v => (+v >= 80 && +v <= 800) || 'PMA : entre 80 et 800 W'],
+    pc:[V_INT, 'Puissance critique : en watts', v => (+v >= 50 && +v <= 700) || 'Puissance critique : entre 50 et 700 W'],
+    t400:[V_PACE, 'Temps au 400 m : en m:ss (ex. 7:30)', v => (parseMS(v) >= 240 && parseMS(v) <= 1200) || 'Temps au 400 m : entre 4:00 et 20:00'],
+    css:[V_PACE, 'Allure seuil : en m:ss /100 m (ex. 1:45)', v => (parseMS(v) >= 55 && parseMS(v) <= 300) || 'Allure seuil : entre 0:55 et 5:00 /100 m'],
+    rec10k:[V_TIME, 'Record 10 km : en m:ss ou h:mm:ss (ex. 45:30)', v => (parseMS(v) >= 26 * 60 && parseMS(v) <= 2 * 3600) || 'Record 10 km : entre 26 min et 2 h']};
+  if (key === 'pace'){
+    if (sport === 'bike') return [V_INT, 'Puissance : en watts (nombre entier)', v => (+v >= 20 && +v <= 2000) || 'Puissance : entre 20 et 2000 W'];
+    if (sport === 'strength') return [V_NUM, 'Charge : en kg', v => vNum(v) <= 500 || 'Charge : 500 kg au plus'];
+    const r = V_PACE_RANGE[sport] || V_PACE_RANGE.run;
+    return [V_PACE, `Allure : en m:ss (ex. ${sport === 'swim' ? '1:45' : '4:30'})`, v => (parseMS(v) >= r[0] && parseMS(v) <= r[1]) || `Allure : ${r[2]}`];
+  }
+  return R[key] || null;
+}
+function vSport(el){
+  const p = (el.dataset.p || el.dataset.sp || '').split('.');
+  if (p.length === 2 && SPORTS[p[0]]) return p[0];
+  try { const s = ui.sessionId && getSession(ui.sessionId); if (s) return s.sport; } catch(e){}
+  return 'run';
+}
+function vKey(el){ if (el.dataset.k) return el.dataset.k; const p = (el.dataset.p || el.dataset.sp || '').split('.'); return p.length === 2 ? p[1] : ''; }
+function vCheck(el){
+  const v = el.value; if (v == null || String(v).trim() === '') return '';
+  let key = vKey(el); const sport = vSport(el);
+  if (el.dataset.f === 'step' && key === 'dist'){ const st = (() => { try { const s = getSession(ui.sessionId); return s.blocks[+el.dataset.b].steps[+el.dataset.s]; } catch(e){ return null; } })();
+    if (st && st.unit === 'km') return V_NUM.test(v) && vNum(v) > 0 && vNum(v) <= 400 ? '' : 'Distance : un nombre de km (ex. 5 ou 2,5)'; }
+  const r = vRule(key, sport); if (!r) return '';
+  if (!r[0].test(v)) return r[1];
+  if (r[2]){ const ok = r[2](v); if (ok !== true) return ok; }
+  return '';
+}
+// Cohérence d'ensemble (avertissement, la saisie est gardée)
+function vCoherence(el){
+  const key = vKey(el), sport = vSport(el), w = [];
+  try {
+    const p = (el.dataset.p || '').split('.');
+    if (p.length === 2 && me){ const P = getParams(ctxUser(null) || me)[p[0]] || {};
+      if (P.fcmin && P.fcmax && +P.fcmin >= +P.fcmax) w.push('la FC de repos doit être plus basse que la FC max');
+      if (P.fcs && P.fcmax && +P.fcs > +P.fcmax) w.push('la FC seuil ne peut pas dépasser la FC max');
+      if (p[0] === 'run' && P.vma && P.rec10k && parseMS(P.rec10k) > 0 && 36000 / parseMS(P.rec10k) > vNum(P.vma)) w.push('le record 10 km correspond à une vitesse supérieure à la VMA');
+      if (p[0] === 'run' && P.vma && P.vc && vNum(P.vc) > vNum(P.vma)) w.push('la vitesse critique dépasse la VMA');
+      if (p[0] === 'bike' && P.ftp && P.pma && +P.ftp > +P.pma) w.push('la FTP dépasse la PMA'); }
+    const s = ui.sessionId && getSession(ui.sessionId);
+    if (s && /^(dur|rec|setRec|wu|cd|ef|reps|sets|dist|time|accReps|eduSets|edu2Sets)$/.test(key)){
+      const tot = s.blocks.reduce((a, b) => a + blockDur(b, s), 0), max = {run:5 * 3600, bike:10 * 3600, swim:3 * 3600, strength:3 * 3600}[s.sport] || 6 * 3600;
+      if (tot > max) w.push(`la séance dure ${fmtC(tot)}, ce qui est inhabituel en ${SPORTS[s.sport].label.toLowerCase()}`);
+      if (key === 'time' && isDone(s)){ const real = sum(realZones(s)), plan = sum(plannedZones(s)); if (plan && real && (real > 3 * plan || real < plan / 3)) w.push(`le temps réalisé (${fmtC(real)}) est très différent du prévu (${fmtC(plan)})`); } }
+  } catch(e){}
+  return w;
+}
+function vMark(el, msg){
+  el.classList.toggle('inval', !!msg);
+  if (msg){ el.setAttribute('aria-invalid', 'true'); el.title = msg; } else { el.removeAttribute('aria-invalid'); if (el.dataset.vtitle !== undefined) el.title = el.dataset.vtitle; }
+}
+document.addEventListener('focusin', e => { const el = e.target; if (!el.matches || !el.matches('input')) return; el.dataset.v0 = el.value; if (el.dataset.vtitle === undefined) el.dataset.vtitle = el.title || ''; }, true);
+document.addEventListener('input', e => { const el = e.target; if (!el.matches || !el.matches('input[data-k],input[data-p],input[data-sp]')) return;
+  const msg = vCheck(el); el.classList.toggle('inval-soft', !!msg); }, true);
+document.addEventListener('change', e => {
+  const el = e.target; if (!el.matches || !el.matches('input[data-k],input[data-p],input[data-sp]')) return;
+  el.classList.remove('inval-soft');
+  const msg = vCheck(el);
+  if (msg){ toast('⚠ ' + msg + ' — valeur précédente remise'); vMark(el, msg); setTimeout(() => vMark(el, ''), 4000);
+    el.value = el.dataset.v0 !== undefined ? el.dataset.v0 : ''; el.dispatchEvent(new Event('input', {bubbles:true})); return; }
+  vMark(el, '');
+  setTimeout(() => { const w = vCoherence(el); if (w.length) toast('⚠ À vérifier : ' + w.join(' ; ')); }, 0);
+}, true);
 </script>
 </body>
 </html>
