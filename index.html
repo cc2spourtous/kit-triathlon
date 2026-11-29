@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-EIVbMS5LLlrwL2Y43qWSTnknoQc5TQvzQz66x09iC+o='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-/ToCcgJHwKIK/Iv6DV4DxeKri6zB5qRPvjZJ+zOQmRs='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit Triathlon — suivi coach & athlètes</title>
@@ -1090,6 +1090,20 @@ tr.streal td{padding:2px 6px 6px!important}
   .infobar:not(.open) .imore{display:none} .infobar{cursor:pointer;padding-top:6px;padding-bottom:6px} }
 
 .chk2{display:block!important;position:relative;padding-left:26px}.chk2 input{position:absolute;left:0;top:1px;margin:0!important}
+
+.c2 .cdel{position:absolute;right:3px;bottom:2px;font-size:.72rem;line-height:1;padding:2px 3px;border-radius:4px;opacity:0;cursor:pointer;background:rgba(255,255,255,.85)}
+.c2:hover .cdel,.c2:focus-within .cdel,.c2.sel .cdel{opacity:1}.c2 .cdel:hover{background:#fde2e2}
+@media (hover:none){.c2 .cdel{opacity:.75}}
+
+.bll .bpace{font-size:.74rem;color:#1d5f99;font-weight:600;margin-top:2px}
+.bll .realin{margin:0}.bll .realin .rl{display:none}
+
+.buildv{margin-top:10px;text-align:center;font-size:.72rem;color:#8a94a3}
+
+.bll .bcons{display:none}
+@media (max-width:760px){ .bll thead th:first-child,.bll tbody tr:not(.blr) > td:first-child{display:none} .bll .bcons{display:block;font-size:.72rem;color:#5b6573;font-style:italic}
+  .bll .realin{gap:3px 6px;padding:3px 5px;font-size:.7rem} .bll .realin small{display:none} .bll .realin input{width:52px!important;font-size:.78rem}
+  .bll .realin label:nth-child(3) input{width:44px!important} .bll .realin label:nth-child(4) input{width:34px!important} .bll .bpace{font-size:.68rem} }
 </style>
 </head>
 <body>
@@ -1970,7 +1984,7 @@ const SF_TYPES = {
 const SF_WORK = SF_TYPES;   // sports qui ont une séance simple par type
 const sfDefault = (sport, type) => { const T = SF_TYPES[sport] || SF_TYPES.run, k = type && T[type] ? type : Object.keys(T)[0], d = T[k];
   // natation : échauffement en distance (500 m, 4 nages)
-  return Object.assign({type:k, wu:'20:00', cd:'10:00', mode:d.mode || 'dur'}, sport === 'swim' ? {wuDist:'500', wuNote:'3-4 nages', accReps:5, accDist:'25', relDist:'25', eduSets:2, eduDist:'150', eduNote:'Rattrapé', eduRec:'50', cdDist:'200'} : {}, JSON.parse(JSON.stringify(d))); };
+  return Object.assign({type:k, wu:'20:00', cd:'10:00', mode:d.mode || 'dur'}, sport === 'swim' ? {wuDist:'500', wuNote:'3-4 nages', accReps:5, accDist:'25', relDist:'25', eduSets:2, eduDist:'150', eduNote:'Rattrapé', eduRec:'50', edu2Sets:2, edu2Dist:'150', edu2Note:'Poings fermés', edu2Rec:'50', cdDist:'200'} : {}, JSON.parse(JSON.stringify(d))); };
 // Renfo simple : 2 échauffements de 5 min, 5 exercices (séries × durée), récupération mobilité
 const sfRenfo = () => ({type:'Renfo', wu1:'5:00', wu1Note:'Alternance talons-fesses, squats, montées de genoux…', wu2:'5:00', wu2Note:'Exercices cardio', rec:'0:30', cd:'5:00', cdNote:'Mobilité',
   ex:['Squat', 'Pompes', 'Gainage ventral', 'Fente avant', 'Pont fessier'].map(t => ({t, sets:4, dur:'0:30'}))});
@@ -1991,6 +2005,7 @@ function sfBlocks0(s){
     const B = [block('Échauffement', 1, [m(F.wuDist || 500, 'I2', F.wuNote)])];
     if ((parseInt(F.accReps) || 0) > 0) B.push(block('Échauffement · accélérations', parseInt(F.accReps), [m(F.accDist || 25, 'I4', 'accélération progressive'), m(F.relDist || 25, 'I1', 'relâché')]));
     if ((parseInt(F.eduSets) || 0) > 0) B.push(block('Corps de séance · technique', parseInt(F.eduSets), [m(F.eduDist || 150, 'I2', F.eduNote), m(F.eduRec || 50, 'I1', 'récupération')]));
+    if ((parseInt(F.edu2Sets) || 0) > 0) B.push(block('Corps de séance · technique 2', parseInt(F.edu2Sets), [m(F.edu2Dist || 150, 'I2', F.edu2Note), m(F.edu2Rec || 50, 'I1', 'récupération')]));
     const n = Math.max(1, parseInt(F.sets) || 1), r = Math.max(1, parseInt(F.reps) || 1), work = () => F.mode === 'dist' && F.dist ? m(F.dist, F.int, 'Effort ' + F.type) : st(F.dur, F.int, {autre:'Effort ' + F.type});
     for (let i = 1; i <= n; i++){
       B.push(block(`Corps de séance · ${F.type}${n > 1 ? ` série ${i}/${n}` : ''}`, r, parseMS(F.rec) ? [work(), st(F.rec, 'I1', {autre:'Récupération'})] : [work()]));
@@ -2082,10 +2097,13 @@ function sfEditorHTML(s, ro){
   let body;
   if (s.sport === 'swim' && F.accReps !== undefined && F.type !== 'EF'){
     const edus = EXERCISES.filter(e => e.sport === 'swim').map(e => e.title);
-    const eduSel = `<select data-f="sf" data-k="eduNote" ${ro} style="width:auto!important;max-width:220px">${[...new Set([F.eduNote, ...edus])].map(x => `<option ${x === F.eduNote ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select>`;
+    const eduSelK = (k, v) => `<select data-f="sf" data-k="${k}" ${ro} title="Éducatif de nage" style="width:auto!important;max-width:220px">${[...new Set([v, ...edus].filter(Boolean))].map(x => `<option ${x === v ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select>`;
+    const eduSel = eduSelK('eduNote', F.eduNote);
+    const edu2Row = `<div class="sfrow"><label>${inp('edu2Sets', F.edu2Sets, '0', 40)} séries ×</label><label>(${inp('edu2Dist', F.edu2Dist, 'm', 50)} m ${ich('I2')}</label>${eduSelK('edu2Note', F.edu2Note || 'Poings fermés')}<label>, ${inp('edu2Rec', F.edu2Rec, 'm', 44)} m ${ich('I1')} récup)</label></div>`;
     body = part('wu', '🔥', 'Échauffement', `<div class="sfrow">${ich('I2')}<label>${inp('wuDist', F.wuDist, 'm', 56)} m</label><label>Consigne ${inp('wuNote', F.wuNote, '3-4 nages', 120)}</label></div>
         <div class="sfrow"><label>${inp('accReps', F.accReps, '5', 40)} ×</label><label>(${inp('accDist', F.accDist, 'm', 44)} m ${ich('I4')} accélération progressive,</label><label>${inp('relDist', F.relDist, 'm', 44)} m ${ich('I1')} relâché)</label></div>`)
       + part('main', '💪', 'Corps de séance', `<div class="sfrow"><label>${inp('eduSets', F.eduSets, '2', 40)} séries ×</label><label>(${inp('eduDist', F.eduDist, 'm', 50)} m ${ich('I2')}</label>${eduSel}<label>, ${inp('eduRec', F.eduRec, 'm', 44)} m ${ich('I1')} récup)</label></div>
+        ${edu2Row}
         <div class="sfrow"><label>${inp('reps', F.reps, '5', 40)} ×</label><label>${inp('dist', F.dist, 'm', 50)} m ${ich(D.int || F.int)} ${esc(F.type)}</label><label>récup ${inp('rec', F.rec, 'm:ss')}</label>${D.sets ? `<label>· ${inp('sets', F.sets, '2', 40)} séries, récup ${inp('setRec', F.setRec, 'm:ss')}</label>` : ''}</div>`)
       + part('cd', '🧘', 'Récupération', `${ich('I1')}<label>${inp('cdDist', F.cdDist, 'm', 56)} m souple</label>`);
   }
@@ -2290,6 +2308,8 @@ function render(){
 }
 
 const pendingCount = () => state ? state.users.filter(u => u.role === 'utilisateur' && !u.approved).length : 0;
+// Date et heure de la version (mise à jour à chaque livraison)
+const APP_BUILD = '29/11/2026 à 17:19';
 function loginView(){
   const m = ui.authMode || 'login';
   const f = m === 'signup' ? `
@@ -2321,6 +2341,7 @@ function loginView(){
     <div class="msg" id="msg">${esc(ui.authMsg || '')}</div>
     <div class="pwrd"><a href="#" data-a="privacy">Confidentialité et données personnelles</a></div>
     ${isStandalone() ? '' : '<a href="#" class="instlink" data-a="installinfo">📲 Installer l\'application sur votre smartphone</a>'}
+    <div class="buildv" title="Date de mise en ligne de cette version">Version du ${APP_BUILD}</div>
   </form></div>`;
 }
 function pendingView(){
@@ -2980,7 +3001,7 @@ function sessOptsHTML(s, ro){
 function chipInner(s){
   const sp = SPORTS[s.sport], done = isDone(s);
   return `${canEdit(s) ? `<span class="vchk ${done?'on':''}" title="${done?'Séance validée — cliquer pour annuler':'Valider la séance réalisée'}" data-a="validate" data-id="${s.id}">✓</span>` : ''}<div class="t" style="color:${sp.color}">${icon(s.sport, 12)}${esc(s.title || sp.label)}</div>
-    <div class="m"><span>${s.optional ? '<span class="fac" title="Séance facultative">☆</span>' : '<span class="obl" title="Séance obligatoire">★</span>'} ${chipMsgIcon(s)}${fmtC(sum(plannedZones(s)))}</span>${done ? `<span class="done">✓ ${fmtC(sum(realZones(s)))}</span>` : ''}</div>`;
+    ${canEdit(s) ? `<span class="cdel" role="button" title="Supprimer cette séance" data-a="chipdel" data-id="${s.id}">🗑</span>` : ''}<div class="m"><span>${s.optional ? '<span class="fac" title="Séance facultative">☆</span>' : '<span class="obl" title="Séance obligatoire">★</span>'} ${chipMsgIcon(s)}${fmtC(sum(plannedZones(s)))}</span>${done ? `<span class="done">✓ ${fmtC(sum(realZones(s)))}</span>` : ''}</div>`;
 }
 // Totaux de la semaine affichés à droite de l'agenda (le graphique reste dans Statistiques)
 // Part du temps en endurance (I1-I2) : prévu d'après les blocs, réalisé d'après les bilans
@@ -3207,7 +3228,7 @@ function sessFullHTML(s){
     <div class="sfhead" style="border-bottom-color:${sp.color}"><button class="btn" data-a="sfclose">← Semaine</button>
       <div class="sft">${icon(s.sport, 18)} <b>${esc(s.title || sp.label)}</b><small>${longDate(s.date)}</small></div>
       <button class="mx" data-a="sfclose" title="Fermer (Échap)">✕</button></div>
-    <div class="sfbody">${detailHTML(s, 'edit')}</div></div></div>`;
+    <div class="sfbody">${detailHTML(s, ui.sfull === 'read' ? 'read' : 'edit')}</div></div></div>`;
 }
 // clic sur le fond assombri (ordinateur) : ferme la fenêtre de séance
 // fermer la fenêtre pendant la modification d'une séance réalisée = annuler cette modification
@@ -3399,13 +3420,13 @@ function bilanLinesHTML(s, ro){
   const lab = st => st.mode === 'dist' && st.dist ? `${st.dist} ${st.unit || 'm'}` : (st.dur || '—');
   const ichip = k => { const it = INTS.find(x => x.k === k) || INTS[0]; return `<span class="ichip" style="background:${it.c};${it.k >= 'I6' ? 'color:#fff' : ''}">${it.k}</span>`; };
   const rows = s.blocks.map((b, bi) => { const [bk] = blkKind(b.title);
-    return `<tr class="blr blk-${bk}"><td colspan="4"><b>${esc(b.title || 'Bloc ' + (bi + 1))}</b>${+b.reps > 1 ? ` <span class="ztxt">× ${b.reps}</span>` : ''}</td></tr>` + b.steps.map(st => {
-      const k = st.int || defaultInt(st, b), o = R[st.id];
+    return `<tr class="blr blk-${bk}"><td colspan="4"><b>${esc(b.title || 'Bloc ' + (bi + 1))}</b>${+b.reps > 1 ? ` <span class="ztxt">× ${b.reps}</span>` : ''}</td></tr>` + b.steps.map((st, si) => {
+      const k = st.int || defaultInt(st, b), o = R[st.id], pi = stepInfo(st, s), pace = pi.pace && pi.pace !== '—' ? pi.pace : '';
       if (ui.bline === st.id && !ro) return `<tr class="ble"><td>${esc(st.autre || '')}</td><td>${lab(st)} ${ichip(k)}</td>
         <td><input id="bl-dur" value="${esc(o ? o.dur : mmss(stepSec(st, s.sport, u)))}" placeholder="m:ss" style="width:70px!important"> <select id="bl-int" style="width:auto!important">${INTS.map(it => `<option ${((o && o.int) || k) === it.k ? 'selected' : ''}>${it.k}</option>`).join('')}</select></td>
         <td><button class="btn sm primary" data-a="blineok" data-id="${st.id}">OK</button><button class="ib" data-a="bline" data-id="" title="Annuler">✕</button></td></tr>`;
-      return `<tr class="${o ? 'mod' : ''}"><td>${esc(st.autre || '')}</td><td>${lab(st)} ${ichip(k)}</td>
-        <td>${o ? `<b>${esc(o.dur || lab(st))}</b> ${ichip(o.int || k)} <span class="modtag">modifié</span>` : done ? (realTxt(st, s) ? `<span class="rtx">${esc(realTxt(st, s))}</span>` : bl.src === 'fichier' ? '' : '<span class="ztxt">= prévu</span>') : ''}</td>
+      return `<tr class="${o ? 'mod' : ''}"><td>${esc(st.autre || '')}</td><td>${st.autre ? `<div class="bcons">${esc(st.autre)}</div>` : ''}${lab(st)} ${ichip(k)}${pace && bl.src !== 'fichier' ? `<div class="bpace">${esc(pace)}</div>` : ''}</td>
+        <td>${o ? `<b>${esc(o.dur || lab(st))}</b> ${ichip(o.int || k)} <span class="modtag">modifié</span>` : !ro && bl.src !== 'fichier' ? realInputs(st, s, `data-f="sreal" data-b="${bi}" data-s="${si}"`) : done ? (realTxt(st, s) ? `<span class="rtx">${esc(realTxt(st, s))}</span>` : bl.src === 'fichier' ? '' : '<span class="ztxt">= prévu</span>') : ''}</td>
         <td>${ro ? '' : o ? `<button class="ib" data-a="bline" data-id="${st.id}" title="Modifier la ligne">✏️</button><button class="ib" data-a="blinereset" data-id="${st.id}" title="Revenir au prévu">↺</button>` : edit ? `<button class="ib" data-a="bline" data-id="${st.id}" title="Modifier la ligne">✏️</button>` : ''}</td></tr>`; }).join(''); }).join('');
   return `<div class="pane bilanpane ${done ? 'ok' : ''}">
     <h4>📝 Bilan de la séance ${done ? '<span class="done">✓ validée</span>' : ''}</h4>
@@ -6481,7 +6502,8 @@ document.addEventListener('input', e => {
   else if (f === 'sf' && s.simpleForm){ const k = el.dataset.k, v = el.value.trim(), m = k.match(/^ex(\d)\.(\w+)$/);
     if (m){ const e = s.simpleForm.ex[+m[1]]; e[m[2]] = m[2] === 'dur' ? sfNorm('dur', v) : v; } else s.simpleForm[k] = sfNorm(k === 'wu1' || k === 'wu2' ? 'wu' : k, v);
     s.blocks = sfBlocks(s); if (m && m[2] === 't') render(); }
-  else if (f === 'sreal' && b){ const st = b.steps[+el.dataset.s]; st.real = Object.assign({}, st.real, {[el.dataset.k]:el.value.trim()}); }
+  else if (f === 'sreal' && b){ const st = b.steps[+el.dataset.s]; st.real = Object.assign({}, st.real, {[el.dataset.k]:el.value.trim()});
+    if (!ui.brew && s.bilan && s.bilan.how !== 'full'){ s.bilan.ints = plannedBilanInts(s); s.bilan.zones = zonesFromInts(s.bilan.ints); s.bilan.edited = true; } }
   else if (f === 'sfreal' && s.simpleForm){ const R = s.simpleForm.real = s.simpleForm.real || {}; R[el.dataset.rp] = Object.assign({}, R[el.dataset.rp], {[el.dataset.k]:el.value.trim()}); s.blocks = sfBlocks(s); }
   else if (f === 'simpleint'){ const st = s.blocks[0].steps[+el.dataset.i]; if (st) setStepInt(st, el.value); }
   else if (f === 'bz'){ s.bilan.zones[el.dataset.z][el.dataset.k] = el.value; s.bilan.edited = true; }
@@ -6574,7 +6596,7 @@ document.addEventListener('click', e => {
     case 'mprev': ui.month = shiftMonth(ui.month, -1); render(); break;
     case 'mnext': ui.month = shiftMonth(ui.month, 1); render(); break;
     case 'mtoday': ui.month = currentMonth(); render(); break;
-    case 'open': ui.sessionId = el.dataset.id; ui.sfull = false; markSeen(el.dataset.id); render(); if (window.innerWidth < 760){ const z = document.querySelector('.zsess'); if (z) z.scrollIntoView({behavior:'smooth', block:'start'}); } break;
+    case 'open': ui.sessionId = el.dataset.id; ui.sfull = 'read'; ui.dpartSid = el.dataset.id; ui.dpart = 'prevu'; markSeen(el.dataset.id); render(); break;   // la séance s'ouvre dans une fenêtre, en lecture
     case 'sfsave': if (s){ save(); ui.sfull = false; ui.sessionId = null; ui.tab = 'agenda'; render(); window.scrollTo({top:0, behavior:'smooth'}); toast('Séance enregistrée'); } break;   // retour à l'agenda, fenêtre fermée
     case 'sfopen': ui.sfull = true; ui.dpart = 'prevu'; render(); break;
     case 'sfclose': brewAbort(); ui.sfull = false; render(); { const c = ui.sessionId && document.getElementById('chip-' + ui.sessionId); if (c) c.focus(); } break;
@@ -6858,7 +6880,7 @@ document.addEventListener('click', e => {
       const other = el.dataset.id;
       sb.from('shares').delete().eq('owner_id', me.id).eq('viewer_id', other).then(async ({error}) => { if (error) toast('Échec : ' + error.message); else { await loadAll(); render(); toast('Accès retiré'); } });
       break; }
-    case 'editmode': if (s){ ui.sfull = !ui.sfull; ui.dpart = 'prevu'; render(); } break;   // ✏️ Modifier : ouvre la fenêtre de modification ; 👁 : revient à la lecture
+    case 'editmode': if (s){ ui.sfull = ui.sfull === true ? 'read' : true; ui.dpart = 'prevu'; render(); } break;   // ✏️ Modifier : ouvre la fenêtre de modification ; 👁 : revient à la lecture
     case 'asadd': if (s && canEdit(s)){ s.bilan.as = s.bilan.as || []; if (!s.bilan.as.length) s.bilan.as.push({t:'', dur:'', pace:''}); s.bilan.as.push({t:'', dur:'', pace:''}); save(); render(); } break;
     case 'asdel': if (s && canEdit(s)){ (s.bilan.as || []).splice(+el.dataset.i, 1); save(); render(); } break;
     case 'install': if (_installEvt){ _installEvt.prompt(); _installEvt.userChoice.finally(() => { _installEvt = null; render(); }); } break;
@@ -6907,6 +6929,8 @@ document.addEventListener('click', e => {
       confirmBox(`Supprimer définitivement les ${list.length} séance${list.length > 1 ? 's' : ''} de la semaine (${weekLabel(wk)})${done ? `, dont ${done} déjà réalisée${done > 1 ? 's' : ''} avec ${done > 1 ? 'leurs bilans' : 'son bilan'}` : ''} ?`, () => {
         const ids = new Set(list.map(x => x.id)); state.sessions = state.sessions.filter(x => !ids.has(x.id)); ui.sessionId = null; save(); render(); toast(`${list.length} séance${list.length > 1 ? 's supprimées' : ' supprimée'}`); });
       break; }
+    case 'chipdel': { e.stopPropagation(); const x = getSession(el.dataset.id); if (!x || !canEdit(x)) break;
+      confirmBox(`Supprimer la séance « ${esc(x.title || SPORTS[x.sport].label)} » et son bilan ?`, () => { state.sessions = state.sessions.filter(y => y !== x); if (ui.sessionId === x.id){ ui.sessionId = null; ui.sfull = false; } save(); render(); toast('Séance supprimée'); }); break; }
     case 'delsess': confirmBox('Supprimer définitivement cette séance et son bilan ?', () => { state.sessions = state.sessions.filter(x => x !== s); save(); ui.sessionId = null; render(); }); break;
     case 'btab': ui.btab = el.dataset.v; render(); break;
     case 'badd': if (el.dataset.k){   // ajout dans l'onglet courant, à sa place dans la séance
