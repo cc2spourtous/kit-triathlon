@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-k0drR1ygK/fTvmQY2l4ZjEIHuT613LoIkUwUqOj5M9U='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-MQ1jbQ96mqBvGCtvlgF7ecrylGV82J51HtdYBoi475w='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit Triathlon — suivi coach & athlètes</title>
@@ -1891,7 +1891,7 @@ async function loadAll(){
   try { const inf = await sb.from('infos').select('*').eq('id', 'main').maybeSingle(); state.info = inf.error ? null : inf.data; } catch(e){ state.info = null; }
   try { const mg = await sb.from('messages').select('*'); state.messages = mg.error ? [] : (mg.data || []).map(msgFrom); } catch(e){ state.messages = []; }
   if ((realMe || me) && (realMe || me).role === 'developpeur'){ await loadUsage(); await loadBackups(); }
-  try { const sh = await sb.from('shares').select('*'); state.shares = sh.error ? [] : (sh.data || []).map(r => ({ownerId:r.owner_id, viewerId:r.viewer_id})); } catch(e){ state.shares = []; }
+  try { const sh = await sb.from('shares').select('*'); state.sharesErr = sh.error ? sh.error.message : ''; state.shares = sh.error ? [] : (sh.data || []).map(r => ({ownerId:r.owner_id, viewerId:r.viewer_id})); } catch(e){ state.shares = []; state.sharesErr = String(e && e.message || e); }
   me = getUser(me.id) || me;
   if (realMe) realMe = getUser(realMe.id) || realMe;
   autoParamsSoon();
@@ -2358,7 +2358,8 @@ function render(){
 
 const pendingCount = () => state ? state.users.filter(u => u.role === 'utilisateur' && !u.approved).length : 0;
 // Date et heure de la version (mise à jour à chaque livraison)
-const APP_BUILD = '29/11/2026 à 18:43';
+const APP_VERSION = '1.0';
+const APP_BUILD = '29/11/2026 à 20:32';
 function loginView(){
   const m = ui.authMode || 'login';
   const f = m === 'signup' ? `
@@ -2390,7 +2391,7 @@ function loginView(){
     <div class="msg" id="msg">${esc(ui.authMsg || '')}</div>
     <div class="pwrd"><a href="#" data-a="privacy">Confidentialité et données personnelles</a></div>
     ${isStandalone() ? '' : '<a href="#" class="instlink" data-a="installinfo">📲 Installer l\'application sur votre smartphone</a>'}
-    <div class="buildv" title="Date de mise en ligne de cette version">Version du ${APP_BUILD}</div>
+    <div class="buildv" title="Date de mise en ligne de cette version">Version ${APP_VERSION} du ${APP_BUILD}</div>
   </form></div>`;
 }
 function pendingView(){
@@ -6486,7 +6487,7 @@ async function loadBackups(){
 const KIND_LAB = {auto:'🕒 Automatique', manuelle:'💾 Manuelle', 'avant restauration':'↺ Avant restauration'};
 function backupsHTML(){
   const B = state.backups;
-  const appPart = `<div class="bkapp"><b>Appli</b> · version du ${APP_BUILD}. Le code est sauvegardé par l'historique GitHub : chaque dépôt du fichier zip crée une version.
+  const appPart = `<div class="bkapp"><b>Appli</b> · version ${APP_VERSION} du ${APP_BUILD}. Le code est sauvegardé par l'historique GitHub : chaque dépôt du fichier zip crée une version.
     Pour revenir en arrière, ouvrez l'<a href="https://github.com/cc2spourtous/kit-triathlon/commits" target="_blank" rel="noopener">historique du dépôt</a>, choisissez la version, puis « Browse files » et redéposez ses fichiers. Gardez aussi chaque <code>site-a-deposer.zip</code> reçu.</div>`;
   if (!B) return '';
   if (!Array.isArray(B)) return `<div class="pane dense" style="margin-top:8px"><h4>🛟 Sauvegardes</h4>${appPart}<p class="ztxt" style="margin:6px 0 0">Sauvegardes de la base indisponibles : exécutez une fois <b>sauvegardes.sql</b> dans Supabase (SQL Editor), puis rechargez la page.<br><small>${esc(B.err || '')}</small></p></div>`;
@@ -6985,7 +6986,7 @@ document.addEventListener('click', e => {
         else if (data === 'pascoach') toast('Ce compte n\'a pas l\'abonnement Coach : il ne peut pas suivre votre entraînement');
         else if (data === 'soi') toast('Indiquez le compte de votre coach, pas le vôtre');
         else { await loadAll(); render(); const nm = String(data).slice(3) || t.trim();
-          toast(myViewers().length ? `✓ Partage actif avec ${nm} : votre coach voit maintenant votre agenda (il doit recharger sa page s'il est déjà connecté)` : `Partage enregistré avec ${nm}, mais il n'apparaît pas encore : rechargez la page`); }
+          toast(myViewers().length ? `✓ Partage actif avec ${nm} : votre coach voit maintenant votre agenda (il doit recharger sa page s'il est déjà connecté)` : `Partage enregistré avec ${nm}, mais il n'apparaît pas encore (${shareDiag()}) : rechargez la page`); }
       }); break; }
     case 'unshare': {
       const other = el.dataset.id;
@@ -7562,6 +7563,15 @@ async function pollNewAccounts(){
   } catch(_){}
 }
 setInterval(pollNewAccounts, 60000);
+
+// Diagnostic affiché si un partage enregistré n'est pas relu
+function shareDiag(){
+  if (state.sharesErr) return 'lecture des partages refusée : ' + state.sharesErr;
+  const mine = sharesOf().filter(x => x.ownerId === me.id);
+  if (!mine.length) return `aucun partage relu sur ${sharesOf().length} visible(s), compte ${me.id.slice(0, 8)}`;
+  const miss = mine.filter(x => !getUser(x.viewerId));
+  return miss.length ? 'profil du coach non lisible (règle « profil: lire »)' : 'cause inconnue';
+}
 </script>
 </body>
 </html>
