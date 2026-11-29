@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-MQ1jbQ96mqBvGCtvlgF7ecrylGV82J51HtdYBoi475w='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-WxHnRX7JJXL/WjtlhBO9dyvJ6h2aJ9TRegx/5plCkq8='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit Triathlon — suivi coach & athlètes</title>
@@ -2359,7 +2359,7 @@ function render(){
 const pendingCount = () => state ? state.users.filter(u => u.role === 'utilisateur' && !u.approved).length : 0;
 // Date et heure de la version (mise à jour à chaque livraison)
 const APP_VERSION = '1.0';
-const APP_BUILD = '29/11/2026 à 20:32';
+const APP_BUILD = '29/11/2026 à 20:44';
 function loginView(){
   const m = ui.authMode || 'login';
   const f = m === 'signup' ? `
@@ -6985,6 +6985,7 @@ document.addEventListener('click', e => {
         if (data === 'introuvable') toast('Aucun compte avec cet e-mail ou cet identifiant');
         else if (data === 'pascoach') toast('Ce compte n\'a pas l\'abonnement Coach : il ne peut pas suivre votre entraînement');
         else if (data === 'soi') toast('Indiquez le compte de votre coach, pas le vôtre');
+        else if (!/^ok:/.test(String(data))) toast(`Partage refusé par le serveur (réponse « ${String(data)} ») : la base n'est pas à jour, le développeur doit lancer reparer-partage.sql`);
         else { await loadAll(); render(); const nm = String(data).slice(3) || t.trim();
           toast(myViewers().length ? `✓ Partage actif avec ${nm} : votre coach voit maintenant votre agenda (il doit recharger sa page s'il est déjà connecté)` : `Partage enregistré avec ${nm}, mais il n'apparaît pas encore (${shareDiag()}) : rechargez la page`); }
       }); break; }
