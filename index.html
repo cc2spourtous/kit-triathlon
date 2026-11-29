@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-gP96io7bjyeIFj64Jgrjm/zQlJHjrkWnJMn8K+2tiqQ='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-k0drR1ygK/fTvmQY2l4ZjEIHuT613LoIkUwUqOj5M9U='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit Triathlon — suivi coach & athlètes</title>
@@ -1144,6 +1144,8 @@ input.inval-soft{border-color:#e9a23b!important}
 .rbt .rx{display:block;font-weight:700;color:#1d5f99;font-size:.78rem}
 .apbox{margin-top:8px;padding:8px 10px;border:1px solid #cfe3d6;background:#f3faf5;border-radius:10px;font-size:.84rem}.apbox h4{margin:0 0 4px;font-size:.88rem}.aprow{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;padding:2px 0}.aprow .ztxt{font-size:.76rem}.apbox.prop{background:#fff8ec;border-color:#f0d9b0}
 .bfeel{margin-top:8px}.bmsg{margin-top:6px}.bmsg .thread{max-height:160px;overflow:auto}
+.brep{width:46px!important;padding:1px 4px!important;text-align:center}.ri-t{width:58px!important}.swt{color:#1f5f99}
+@media (max-width:420px){.sfrep{flex-wrap:wrap;white-space:normal;overflow-x:visible;min-width:0;max-width:100%}.sfrep .sinfo{white-space:normal}}
 </style>
 </head>
 <body>
@@ -1354,6 +1356,7 @@ function stepInfoText(st, s){
   const i = stepInfo(st, s), it = INT_BY[i.k], v = x => x && x !== '—', parts = [];
   if (i.c !== 'int') parts.push(`<span class="ilab" style="background:${it ? it.c : '#eee'};${i.k >= 'I6' ? 'color:#fff' : ''}" title="${it ? esc(it.n) : ''}">${esc(i.int)}</span>`);
   if (s.sport !== 'strength' && v(i.pace)) parts.push(`<b>${esc(i.pace)}</b>`);
+  { const dt = swimDistTime(st, s, i.pace); if (dt) parts.push(`<b class="swt" title="Temps prévu pour la distance, d'après l'allure de l'intensité">${esc(dt)}</b>`); }
   if (v(i.fc)) parts.push(`${esc(i.fc)}${/bpm/.test(i.fc) ? '' : ' bpm'}`);
   if (v(i.rpe)) parts.push(`RPE ${esc(i.rpe)}`);
   if (i.missingFc) parts.push('<span class="slab na" title="Renseignez la FC seuil ou la FC max dans le profil">profil ?</span>');
@@ -2097,18 +2100,20 @@ function realInputs(st, s, attrs){
   const i = stepInfo(st, s), r = st.real || {}, L = REAL_LAB[s.sport] || REAL_LAB.run;
   const ph = (i.pace && i.pace !== '—' ? i.pace : L[1]).replace(/\s*(\/km|\/100 m|W)$/, '');
   const fcPh = (i.fc || 'bpm').replace(/\s*bpm$/, ''), rpePh = i.rpe && i.rpe !== '—' ? i.rpe : '1-10';
+  const sm = s.sport === 'swim' ? swimMeters(st) : 0, stPh = sm ? (swimDistTime(st, s, i.pace).replace(/^.* en\s*/, '').split('–').pop() || 'm:ss') : '';
   return `<span class="realin"><span class="rl">Réalisé</span>
+    ${sm ? `<label><span class="rlt">Temps </span><input ${attrs} data-k="stime" title="Temps réalisé sur ${sm} m (m:ss) — l'allure /100 m est calculée" value="${esc(r.stime || '')}" placeholder="${esc(stPh)}" class="ri-t"> <small>/${sm} m</small></label>` : ''}
     <label><span class="rlt">${L[0]} </span><input ${attrs} data-k="pace" title="${L[0]} réalisée (${L[1]}) — prévu ${esc(ph)}" value="${esc(r.pace || '')}" placeholder="${esc(ph)}" class="ri-p"> <small>${L[1].replace(/^m:ss\s*/, '')}</small></label>
     <label><span class="rlt">FC moy. </span><input ${attrs} data-k="fc" title="FC moyenne réalisée (bpm) — prévu ${esc(fcPh)}" inputmode="numeric" value="${esc(r.fc || '')}" placeholder="${esc(fcPh)}" class="ri-f"> <small>bpm</small></label>
     <label><span class="rlt">RPE </span><input ${attrs} data-k="rpe" title="RPE réalisé (1 à 10) — prévu ${esc(rpePh)}" inputmode="numeric" value="${esc(r.rpe || '')}" placeholder="${esc(rpePh)}" class="ri-r"></label></span>`;
 }
 function bilanTarget(st, s){
   const i = stepInfo(st, s), v = x => x && x !== '—' ? x : '';
-  return [v(i.pace), v(i.fc) ? (/bpm/.test(i.fc) ? i.fc : i.fc + ' bpm') : '', v(i.rpe) ? 'RPE ' + i.rpe : ''].filter(Boolean).join(' · ');
+  return [v(i.pace), swimDistTime(st, s, i.pace), v(i.fc) ? (/bpm/.test(i.fc) ? i.fc : i.fc + ' bpm') : '', v(i.rpe) ? 'RPE ' + i.rpe : ''].filter(Boolean).join(' · ');
 }
 function realTxt(st, s){
   const r = st.real || {}, u = {run:'/km', bike:' W', swim:'/100 m', strength:' kg'}[s.sport] || '';
-  return [r.pace ? r.pace + (/[a-z]/i.test(r.pace) ? '' : u) : '', r.fc ? 'FC ' + r.fc : '', r.rpe ? 'RPE ' + r.rpe : ''].filter(Boolean).join(' · ');
+  return [r.stime && swimMeters(st) ? swimMeters(st) + ' m en ' + r.stime : '', r.pace ? r.pace + (/[a-z]/i.test(r.pace) ? '' : u) : '', r.fc ? 'FC ' + r.fc : '', r.rpe ? 'RPE ' + r.rpe : ''].filter(Boolean).join(' · ');
 }
 // Lignes de la séance simple correspondant à chaque partie (échauffement, effort, récupération, retour au calme)
 function sfPartSteps(B){
@@ -2116,7 +2121,7 @@ function sfPartSteps(B){
   const first = /échauff/i.test(B[0].title || '') ? B[0] : null, last = B.length > 1 && /récup|calme/i.test(B[B.length - 1].title || '') ? B[B.length - 1] : null;
   if (first) P.wu = first.steps.slice(); if (last) P.cd = last.steps.slice();
   const mids = B.filter(b => b !== first && b !== last && !/pause/i.test(b.title || '')), lv = st => parseInt(String(st.int || 'I2').slice(1)) || 2;
-  const all = mids.flatMap(b => b.steps), top = Math.max(0, ...all.map(lv));
+  const core = mids.filter(b => !/échauff|éduc|gamme/i.test(b.title || '')), all = (core.length ? core : mids).flatMap(b => b.steps), top = Math.max(0, ...all.map(lv));
   all.forEach(st => { if (lv(st) === top) P.main.push(st); else if (lv(st) === 1) P.rec.push(st); });
   return P;
 }
@@ -2264,14 +2269,14 @@ function zonesFromInts(ints){
 // Temps par intensité du réalisé « ligne par ligne » : le prévu, avec les lignes corrigées par l'utilisateur (bilan.real)
 function realIntTimes(s){
   const u = ctxUser(s), t = {}, R = (s.bilan && s.bilan.real) || {};
-  s.blocks.forEach(b => { const r = Math.max(0, parseInt(b.reps) || 0);
+  s.blocks.forEach((b, bi) => { const r = repsDone(s, b, bi);
     b.steps.forEach(st => { const o = R[st.id], k = (o && o.int) || st.int || defaultInt(st, b), sec = o && parseMS(o.dur) > 0 ? parseMS(o.dur) : stepSec(st, s.sport, u); t[k] = (t[k] || 0) + r * sec; }); });
   return t;
 }
 function plannedBilanInts(s){
   const t = realIntTimes(s), o = emptyInts(), u = ctxUser(s), acc = {};
   const ps = v => { const x = parseMS(String(v).replace(/[^\d:]/g, '')); return x > 0 ? x : 0; };
-  s.blocks.forEach(b => { const n = Math.max(0, parseInt(b.reps) || 0); b.steps.forEach(st => { const r = st.real; if (!r) return; const k = st.int || defaultInt(st, b), sec = n * stepSec(st, s.sport, u); if (!sec) return;
+  s.blocks.forEach((b, bi) => { const n = repsDone(s, b, bi); b.steps.forEach(st => { const r = st.real; if (!r) return; const k = st.int || defaultInt(st, b), sec = n * stepSec(st, s.sport, u); if (!sec) return;
     const a = acc[k] = acc[k] || {p:0, pn:0, f:0, fn:0};
     const pv = s.sport === 'bike' ? parseFloat(r.pace) : ps(r.pace); if (pv > 0){ a.p += pv * sec; a.pn += sec; }
     if (+r.fc > 0){ a.f += +r.fc * sec; a.fn += sec; } }); });
@@ -2353,7 +2358,7 @@ function render(){
 
 const pendingCount = () => state ? state.users.filter(u => u.role === 'utilisateur' && !u.approved).length : 0;
 // Date et heure de la version (mise à jour à chaque livraison)
-const APP_BUILD = '29/11/2026 à 18:16';
+const APP_BUILD = '29/11/2026 à 18:43';
 function loginView(){
   const m = ui.authMode || 'login';
   const f = m === 'signup' ? `
@@ -2703,7 +2708,7 @@ function iAmRecipient(m){
 const unreadMsgs = () => ((state && state.messages) || []).filter(m => !m.seen && iAmRecipient(m) && getSession(m.sessionId))
   .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
 const hasUnread = sid => unreadMsgs().some(m => m.sessionId === sid);
-function bellHTML(){ const n = unreadMsgs().length; return `🔔${n ? `<span class="badge">${n}</span>` : ''}`; }
+function bellHTML(){ const n = unreadMsgs().length + newAccounts().length; return `🔔${n ? `<span class="badge">${n}</span>` : ''}`; }
 function chipMsgIcon(s){
   const l = msgsOf(s.id); if (!l.length) return '';
   return `<span class="mic ${hasUnread(s.id) ? 'new' : ''}" title="${l.length} message${l.length > 1 ? 's' : ''}${hasUnread(s.id) ? ' (non lu)' : ''}">💬</span>`;
@@ -2720,9 +2725,11 @@ function threadHTML(s){
 }
 // Liste des notifications
 function openNotifs(){
-  const l = unreadMsgs();
+  const l = unreadMsgs(), na = newAccounts();
   openModal(`<h3>🔔 Notifications</h3>
-    ${l.length ? `<div class="nlist">${l.map(m => { const s = getSession(m.sessionId), au = getUser(m.authorId);
+    ${newAccRows(na)}
+    ${!l.length && na.length ? `<div style="text-align:right;margin-top:8px"><button class="btn sm" data-a="allseen">Tout marquer comme lu</button> <button class="btn sm" data-a="mclose">Fermer</button></div>` : ''}
+    ${!l.length && na.length ? '' : l.length ? `<div class="nlist">${l.map(m => { const s = getSession(m.sessionId), au = getUser(m.authorId);
       return `<button class="nrow" data-a="gomsg" data-id="${m.id}">
         <span class="nicon" style="color:${SPORTS[s.sport].color}">${icon(s.sport, 16)}</span>
         <span class="ntxt"><b>${esc(au ? au.name : '?')}</b> ${m.kind === 'bilan' ? 'a commenté son bilan' : 'vous a écrit'} · <span class="ztxt">${esc(s.title || SPORTS[s.sport].label)}, ${longDate(s.date)}</span>
@@ -3464,7 +3471,7 @@ function bilanLinesHTML(s, ro){
   const lab = st => st.mode === 'dist' && st.dist ? `${st.dist} ${st.unit || 'm'}` : (st.dur || '—');
   const ichip = k => { const it = INTS.find(x => x.k === k) || INTS[0]; return `<span class="ichip" style="background:${it.c};${it.k >= 'I6' ? 'color:#fff' : ''}">${it.k}</span>`; };
   const rows = s.blocks.map((b, bi) => { const [bk] = blkKind(b.title);
-    return `<tr class="blr blk-${bk}"><td colspan="4"><b>${esc(b.title || 'Bloc ' + (bi + 1))}</b>${+b.reps > 1 ? ` · <span class="bser">${b.reps} ${/série/i.test(b.title || '') ? 'répétitions' : 'séries'}</span>` : ''}</td></tr>` + b.steps.map((st, si) => {
+    return `<tr class="blr blk-${bk}"><td colspan="4"><b>${esc(b.title || 'Bloc ' + (bi + 1))}</b>${+b.reps > 1 ? ` · <span class="bser">${repsCell(s, b, bi, ro)}</span>` : ''}</td></tr>` + b.steps.map((st, si) => {
       const k = st.int || defaultInt(st, b), o = R[st.id], pace = bilanTarget(st, s);
       if (ui.bline === st.id && !ro) return `<tr class="ble"><td>${esc(st.autre || '')}</td><td>${lab(st)} ${ichip(k)}</td>
         <td><input id="bl-dur" value="${esc(o ? o.dur : mmss(stepSec(st, s.sport, u)))}" placeholder="m:ss" style="width:70px!important"> <select id="bl-int" style="width:auto!important">${INTS.map(it => `<option ${((o && o.int) || k) === it.k ? 'selected' : ''}>${it.k}</option>`).join('')}</select></td>
@@ -6582,9 +6589,14 @@ document.addEventListener('input', e => {
   else if (f === 'sf' && s.simpleForm){ const k = el.dataset.k, v = el.value.trim(), m = k.match(/^ex(\d)\.(\w+)$/);
     if (m){ const e = s.simpleForm.ex[+m[1]]; e[m[2]] = m[2] === 'dur' ? sfNorm('dur', v) : v; } else s.simpleForm[k] = sfNorm(k === 'wu1' || k === 'wu2' ? 'wu' : k, v);
     s.blocks = sfBlocks(s); if (m && m[2] === 't') render(); }
+  else if (f === 'brdone' && b){ const n = parseInt(el.value), R = s.bilan.reps = s.bilan.reps || {}, bi = +el.dataset.b;
+    if (el.value.trim() === '' || isNaN(n) || n >= (parseInt(b.reps) || 0)) delete R[bi]; else R[bi] = Math.max(0, n);
+    if (s.bilan.how !== 'full'){ s.bilan.ints = plannedBilanInts(s); s.bilan.zones = zonesFromInts(s.bilan.ints); s.bilan.edited = true; } }
   else if (f === 'sreal' && b){ const st = b.steps[+el.dataset.s]; st.real = Object.assign({}, st.real, {[el.dataset.k]:el.value.trim()});
+    if (el.dataset.k === 'stime') swimPaceFromTime(st, st.real);
     if (!ui.brew && s.bilan && s.bilan.how !== 'full'){ s.bilan.ints = plannedBilanInts(s); s.bilan.zones = zonesFromInts(s.bilan.ints); s.bilan.edited = true; } }
-  else if (f === 'sfreal' && s.simpleForm){ const R = s.simpleForm.real = s.simpleForm.real || {}; R[el.dataset.rp] = Object.assign({}, R[el.dataset.rp], {[el.dataset.k]:el.value.trim()}); s.blocks = sfBlocks(s); }
+  else if (f === 'sfreal' && s.simpleForm){ const R = s.simpleForm.real = s.simpleForm.real || {}; R[el.dataset.rp] = Object.assign({}, R[el.dataset.rp], {[el.dataset.k]:el.value.trim()});
+    if (el.dataset.k === 'stime'){ const st0 = sfPartSteps(s.blocks)[el.dataset.rp][0]; if (st0) swimPaceFromTime(st0, R[el.dataset.rp]); } s.blocks = sfBlocks(s); }
   else if (f === 'simpleint'){ const st = s.blocks[0].steps[+el.dataset.i]; if (st) setStepInt(st, el.value); }
   else if (f === 'bz'){ s.bilan.zones[el.dataset.z][el.dataset.k] = el.value; s.bilan.edited = true; }
   else if (f === 'bi'){ if (!s.bilan.ints) s.bilan.ints = JSON.parse(JSON.stringify(intsView(s.bilan)));
@@ -6695,7 +6707,8 @@ document.addEventListener('click', e => {
     case 'sfclose': brewAbort(); ui.sfull = false; render(); { const c = ui.sessionId && document.getElementById('chip-' + ui.sessionId); if (c) c.focus(); } break;
     case 'notifs': openNotifs(); break;
     case 'gomsg': { const m = (state.messages || []).find(x => x.id === el.dataset.id); closeModal(); if (m) goToSession(m.sessionId); break; }
-    case 'allseen': markSeen(null); closeModal(); render(); break;
+    case 'allseen': markSeen(null); accSeenNow(); closeModal(); render(); break;
+    case 'goacc': accSeenNow(); closeModal(); ui.view = 'accounts'; ui.sessionId = null; render(); break;
     case 'sendmsg': {
       const t = ((document.getElementById('msgtxt') || {}).value || '').trim(); if (!t || !s) break;
       sendMsg(s, t); render(); toast('Message envoyé : ' + (s.athleteId === me.id ? 'votre coach' : getUser(s.athleteId).name) + ' sera notifié'); break; }
@@ -6834,6 +6847,7 @@ document.addEventListener('click', e => {
     case 'deleteme2': { if ((document.getElementById('delconf') || {}).value !== 'SUPPRIMER'){ toast('Tapez SUPPRIMER pour confirmer'); break; }
       sb.rpc('delete_my_account').then(({error}) => { if (error){ toast('Échec : ' + error.message); return; } closeModal(); sb.auth.signOut().finally(() => { me = null; state = null; render(); toast('Votre compte et vos données ont été supprimés'); }); }); break; }
     case 'spsave': case 'splater': { const P = getParams(me);
+      if (a === 'spsave'){ const bad = spErrors(); if (bad.length){ toast('⚠ À corriger avant d\'enregistrer : ' + bad.join(' · ')); break; } }
       document.querySelectorAll('input[data-sp], select[data-sp]').forEach(i => { const [sp, k] = i.dataset.sp.split('.'); (P[sp] = P[sp] || {})[k] = i.value.trim(); });
       fillSportEstimates(P); P.profilAt = new Date().toISOString().slice(0, 10); save(); render();
       toast(a === 'spsave' ? 'Profil enregistré : vos zones sont calculées' : 'Vous pourrez compléter votre profil dans Paramétrage'); break; }
@@ -7285,6 +7299,14 @@ function vRule(key, sport){
     pc:[V_INT, 'Puissance critique : en watts', v => (+v >= 50 && +v <= 700) || 'Puissance critique : entre 50 et 700 W'],
     t400:[V_PACE, 'Temps au 400 m : en m:ss (ex. 7:30)', v => (parseMS(v) >= 240 && parseMS(v) <= 1200) || 'Temps au 400 m : entre 4:00 et 20:00'],
     css:[V_PACE, 'Allure seuil : en m:ss /100 m (ex. 1:45)', v => (parseMS(v) >= 55 && parseMS(v) <= 300) || 'Allure seuil : entre 0:55 et 5:00 /100 m'],
+    slDur:[V_HM, 'Durée de la sortie longue : en h:mm ou en minutes (ex. 1:30, 1h30, 90)', v => (parseHM(v) >= 10 * 60 && parseHM(v) <= 15 * 3600) || 'Durée de la sortie longue : entre 10 min et 15 h'],
+    slDist:[V_NUM, 'Distance de la sortie longue : en km (ex. 18 ou 18,5)', v => (vNum(v) > 0 && vNum(v) <= (sport === 'swim' ? 15 : sport === 'bike' ? 400 : 100)) || `Distance de la sortie longue : entre 0 et ${sport === 'swim' ? 15 : sport === 'bike' ? 400 : 100} km`],
+    slDate:[/^\s*\d{4}-\d{2}-\d{2}\s*$/, 'Date : au format jj/mm/aaaa', v => (v <= todayStr() && v >= addDays(todayStr(), -730)) || 'Date de la sortie longue : dans les 2 dernières années, pas dans le futur'],
+    vol_run:[V_HM, 'Volume : en h:mm par semaine (ex. 3:30)', v => parseHM(v) <= 25 * 3600 || 'Volume CAP : 25 h par semaine au plus'],
+    vol_bike:[V_HM, 'Volume : en h:mm par semaine (ex. 6:00)', v => parseHM(v) <= 40 * 3600 || 'Volume vélo : 40 h par semaine au plus'],
+    vol_swim:[V_HM, 'Volume : en h:mm par semaine (ex. 2:00)', v => parseHM(v) <= 25 * 3600 || 'Volume natation : 25 h par semaine au plus'],
+    vol_strength:[V_HM, 'Volume : en h:mm par semaine (ex. 1:00)', v => parseHM(v) <= 20 * 3600 || 'Volume renfo : 20 h par semaine au plus'],
+    stime:[V_PACE, 'Temps : en m:ss (ex. 3:30)', v => (parseMS(v) >= 5 && parseMS(v) <= 3 * 3600) || 'Temps : entre 0:05 et 3 h'],
     rec10k:[V_TIME, 'Record 10 km : en m:ss ou h:mm:ss (ex. 45:30)', v => (parseMS(v) >= 26 * 60 && parseMS(v) <= 2 * 3600) || 'Record 10 km : entre 26 min et 2 h']};
   if (key === 'pace'){
     if (sport === 'bike') return [V_INT, 'Puissance : en watts (nombre entier)', v => (+v >= 20 && +v <= 2000) || 'Puissance : entre 20 et 2000 W'];
@@ -7297,6 +7319,7 @@ function vRule(key, sport){
 function vSport(el){
   const p = (el.dataset.p || el.dataset.sp || '').split('.');
   if (p.length === 2 && SPORTS[p[0]]) return p[0];
+  if (p[0] === 'hist'){ const se = document.querySelector('select[data-sp="hist.slSport"],select[data-p="hist.slSport"]'); return (se && se.value) || 'run'; }
   try { const s = ui.sessionId && getSession(ui.sessionId); if (s) return s.sport; } catch(e){}
   return 'run';
 }
@@ -7315,8 +7338,8 @@ function vCheck(el){
 function vCoherence(el){
   const key = vKey(el), sport = vSport(el), w = [];
   try {
-    const p = (el.dataset.p || '').split('.');
-    if (p.length === 2 && me){ const P = getParams(ctxUser(null) || me)[p[0]] || {};
+    const p = (el.dataset.p || el.dataset.sp || '').split('.');
+    if (p.length === 2 && me && p[0] !== 'hist'){ const P = el.dataset.sp ? spVals(p[0]) : getParams(ctxUser(null) || me)[p[0]] || {};
       if (P.fcmin && P.fcmax && +P.fcmin >= +P.fcmax) w.push('la FC de repos doit être plus basse que la FC max');
       if (P.fcs && P.fcmax && +P.fcs > +P.fcmax) w.push('la FC seuil ne peut pas dépasser la FC max');
       if (p[0] === 'run' && P.vma && P.rec10k && parseMS(P.rec10k) > 0 && 36000 / parseMS(P.rec10k) > vNum(P.vma)) w.push('le record 10 km correspond à une vitesse supérieure à la VMA');
@@ -7473,6 +7496,72 @@ setTimeout(autoParamsSoon, 2500);
 
 // Messages dans la fenêtre du bilan (même fil que l'onglet Messages)
 function bilanMsgHTML(s){ if (ui.dpart === 'msg') return ''; return `<div class="bmsg">${threadHTML(s)}</div>`; }
+
+// Questionnaire de profil : valeurs saisies d'un sport (lues dans le formulaire) et contrôle complet avant enregistrement
+function spVals(sp){ const o = {}; document.querySelectorAll(`[data-sp^="${sp}."]`).forEach(i => { o[i.dataset.sp.split('.')[1]] = i.value.trim(); }); return o; }
+function spErrors(){
+  const out = [];
+  document.querySelectorAll('input[data-sp]').forEach(el => { const m = vCheck(el); vMark(el, m); if (m) out.push(m); });
+  ['run','bike','swim'].forEach(sp => { const first = document.querySelector(`input[data-sp^="${sp}."]`); if (!first) return;
+    const w = vCoherence(first); if (w.length) out.push(SPORTS[sp].label + ' : ' + w.join(', ')); });
+  // distance de la sortie longue cohérente avec sa durée
+  const H = spVals('hist'), sec = parseHM(H.slDur), km = vNum(H.slDist), sp = H.slSport || 'run';
+  if (sec > 0 && km > 0){ const kmh = km / (sec / 3600), lim = {run:[4, 25], bike:[10, 50], swim:[1, 7]}[sp] || [1, 60];
+    if (kmh < lim[0] || kmh > lim[1]) out.push(`Sortie longue : ${km} km en ${hmStr(sec)} fait ${String(Math.round(kmh * 10) / 10).replace('.', ',')} km/h, ce qui est peu probable en ${({run:'course à pied', bike:'vélo', swim:'natation'})[sp] || 'sport'}`); }
+  return out;
+}
+
+// Nombre de séries réalisées (modifiable dans le bilan, le prévu reste inchangé)
+function repsDone(s, b, bi){ const R = (s.bilan && s.bilan.reps) || {}, p = Math.max(0, parseInt(b.reps) || 0); return R[bi] != null ? Math.max(0, +R[bi] || 0) : p; }
+function repsCell(s, b, bi, ro){
+  const lab = /série/i.test(b.title || '') ? 'répétitions' : 'séries', p = parseInt(b.reps) || 0, d = repsDone(s, b, bi);
+  if (ro || s.bilan.src === 'fichier') return d !== p ? `${d} / ${p} ${lab} réalisées` : `${p} ${lab}`;
+  return `<input class="brep" data-f="brdone" data-b="${bi}" data-k="reps" inputmode="numeric" value="${d}" title="Nombre de ${lab} réellement faites (prévu : ${p})"> / ${p} ${lab} réalisées`;
+}
+// Natation : distance d'une ligne en mètres, temps prévu pour cette distance, allure /100 m déduite du temps réalisé
+function swimMeters(st){ if (!st || st.mode !== 'dist') return 0; const d = vNum(st.dist); return d > 0 ? Math.round(st.unit === 'km' ? d * 1000 : d) : 0; }
+function swimDistTime(st, s, pace){
+  if (!s || s.sport !== 'swim') return ''; const m = swimMeters(st); if (!m || !pace || pace === '—') return '';
+  const pre = /^\s*[<>]/.test(pace) ? pace.trim()[0] + ' ' : '', xs = (String(pace).match(/\d{1,2}:[0-5]\d/g) || []).map(parseMS).filter(x => x > 0);
+  if (!xs.length) return '';
+  const t = xs.map(x => mmss(x * m / 100));
+  return `${m} m en ${pre}${t.join('–')}`;
+}
+function swimPaceFromTime(st, r){ const m = swimMeters(st), t = parseMS(r.stime); if (m && t > 0) r.pace = mmss(t / m * 100); }
+
+// Séries réalisées : pas plus que le prévu (au-delà, « Modifier la séance »)
+document.addEventListener('change', e => { const el = e.target; if (!el.classList || !el.classList.contains('brep')) return;
+  const s = getSession(ui.sessionId), b = s && s.blocks[+el.dataset.b]; if (!b) return; const p = parseInt(b.reps) || 0, n = parseInt(el.value);
+  if (el.value.trim() === '' || isNaN(n) || n > p){ el.value = repsDone(s, b, +el.dataset.b); toast(`⚠ Séries réalisées : entre 0 et ${p}. Pour en ajouter, utilisez « Modifier la séance »`); } });
+
+/* ===================== Compte développeur : notification des nouveaux comptes ===================== */
+// « Vu jusqu'au » enregistré dans le profil du développeur ; au premier passage, rien d'ancien n'est signalé
+function accSeen(){ const d = me; if (!d || d.role !== 'developpeur' || realMe) return null; const P = getParams(d);
+  if (!P.accSeen){ P.accSeen = new Date().toISOString(); save(); } return P.accSeen; }
+function newAccounts(){ const t = accSeen(); if (!t || !state || !state.users) return [];
+  return state.users.filter(u => u.role !== 'developpeur' && u.createdAt && u.createdAt > t).sort((a, b) => b.createdAt.localeCompare(a.createdAt)); }
+function accSeenNow(){ if (!me || me.role !== 'developpeur' || realMe) return; getParams(me).accSeen = new Date().toISOString(); save(); }
+function newAccRows(na){
+  if (!na.length) return '';
+  return `<div class="nlist">${na.map(u => `<button class="nrow" data-a="goacc"><span class="nicon">👤</span>
+    <span class="ntxt"><b>Nouveau compte : ${esc(u.name)}</b>${u.login ? ` <span class="ztxt">(${esc(u.login)})</span>` : ''} · <span class="ztxt">offre ${esc(STATUS_LABEL[subStatus(u)] || 'Basic')}, créé le ${new Date(u.createdAt).toLocaleString('fr-FR', {dateStyle:'short', timeStyle:'short'})}${u.approved ? '' : ' · à valider'}</span></span>
+    <span class="ngo">Comptes ›</span></button>`).join('')}</div>`;
+}
+// Vérification toutes les 60 s (page visible) : un nouveau compte apparaît sans recharger
+async function pollNewAccounts(){
+  if (!me || me.role !== 'developpeur' || realMe || !state || saving || dirty || document.visibilityState !== 'visible') return;
+  try {
+    const last = state.users.reduce((m, u) => u.createdAt && u.createdAt > m ? u.createdAt : m, '');
+    if (!last) return;
+    const r = await sb.from('profiles').select('id,name').gt('created_at', last).limit(10);
+    if (r.error || !(r.data || []).length) return;
+    const busy = document.activeElement && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
+    if (busy || (document.getElementById('modal') && document.getElementById('modal').innerHTML.trim())) return;
+    await loadAll(); render();
+    toast('👤 Nouveau compte : ' + r.data.map(x => x.name || 'sans nom').join(', ') + ' — voir 🔔');
+  } catch(_){}
+}
+setInterval(pollNewAccounts, 60000);
 </script>
 </body>
 </html>
