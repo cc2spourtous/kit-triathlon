@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-gsGzPojpsc3AlSyNmsKM90LjpErgDCf7e2pBW2x6LSw='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-7iM0JBb+ubW9wlOvgeojcMcDNS4xpJHhshpdgd/4Xjo='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit Triathlon — suivi coach & athlètes</title>
@@ -1147,6 +1147,8 @@ input.inval-soft{border-color:#e9a23b!important}
 .brep{width:46px!important;padding:1px 4px!important;text-align:center}.ri-t{width:58px!important}.swt{color:#1f5f99}
 @media (max-width:420px){.sfrep{flex-wrap:wrap;white-space:normal;overflow-x:visible;min-width:0;max-width:100%}.sfrep .sinfo{white-space:normal}}
 .filt .pfperso,.lfilt .pfperso{border:1px solid #c9b6e8;background:#f6f1fd;color:#4b2a85;border-radius:16px;padding:3px 10px;font-size:.82rem;cursor:pointer}.lfilt .pfperso.on{background:#5b3394;color:#fff;border-color:#5b3394}.lfilt .pfperso small{opacity:.75}
+.rep td.shcol{font-size:.82rem;max-width:200px}
+.acctab{overflow-x:auto;max-width:100%}
 </style>
 </head>
 <body>
@@ -2362,7 +2364,7 @@ function render(){
 const pendingCount = () => state ? state.users.filter(u => u.role === 'utilisateur' && !u.approved).length : 0;
 // Date et heure de la version (mise à jour à chaque livraison)
 const APP_VERSION = '1.0';
-const APP_BUILD = '29/11/2026 à 23:07';
+const APP_BUILD = '29/11/2026 à 23:21';
 function loginView(){
   const m = ui.authMode || 'login';
   const f = m === 'signup' ? `
@@ -6530,16 +6532,17 @@ function accountsView(){
   ${devFormHTML()}
   
   <p class="ztxt">Les utilisateurs créent leur compte eux-mêmes (e-mail ou identifiant), en offre Basic. Ici, vous changez leur formule (Basic, Standard, Coach) ; le paiement en ligne par Stripe viendra ensuite.</p>
-  <div class="pane dense" style="margin-top:8px"><table class="rep">
-    <thead><tr><th>Nom</th><th>Rôle</th><th>Abonnement</th>${STRAVA_ON() ? '<th>Strava</th>' : ''}<th>Statut</th><th></th></tr></thead>
+  <div class="pane dense acctab" style="margin-top:8px"><table class="rep">
+    <thead><tr><th>Nom</th><th>Rôle</th><th>Abonnement</th><th title="Coachs avec qui cet utilisateur partage son entraînement (et utilisateurs qui le partagent avec lui)">Partagé avec</th>${STRAVA_ON() ? '<th>Strava</th>' : ''}<th>Statut</th><th></th></tr></thead>
     <tbody>${others.map(u => `<tr>
       <td><b>${esc(u.name)}</b>${u.login ? `<div class="ztxt" style="font-size:.75rem">identifiant : ${esc(u.login)}</div>` : ''}</td><td>${u.role === 'developpeur' ? 'Développeur' : 'Utilisateur'}</td><td style="white-space:nowrap">${licSelectHTML(u)}</td>
+      <td class="shcol">${shareCellHTML(u)}</td>
       ${STRAVA_ON() ? `<td>${u.strava ? '<span class="strava">●</span> relié' : '—'}</td>` : ''}
       <td>${u.role === 'developpeur' || u.approved ? '<span class="ok">Validé</span>' : '<span class="warn">En attente</span>'}</td>
       <td style="text-align:right">${u.role === 'developpeur' ? '' : (u.approved
         ? `<button class="btn sm" data-a="unapprove" data-id="${u.id}">Suspendre</button>`
         : `<button class="btn sm primary" data-a="approve" data-id="${u.id}">Valider</button>`) + (me.developer && u.login ? ` <button class="btn sm" title="Nouveau mot de passe" data-a="devpw" data-id="${u.id}">🔑</button>` : '') + ` <button class="btn sm danger" data-a="deluser" data-id="${u.id}">Supprimer</button>`}</td>
-    </tr>`).join('') || '<tr><td colspan="6" class="ztxt">Aucun autre compte pour l\'instant.</td></tr>'}</tbody>
+    </tr>`).join('') || '<tr><td colspan="7" class="ztxt">Aucun autre compte pour l\'instant.</td></tr>'}</tbody>
   </table></div>
   ${STRAVA_ON() ? `<div class="pane dense" style="margin-top:8px"><h4>Mon compte</h4>
     ${me.strava ? '<span class="ok">✓ Strava relié</span>' : '<button class="btn sm" data-a="stravalink">Relier mon compte Strava</button>'}
@@ -7580,6 +7583,17 @@ function shareDiag(){
 
 // Nombre de séances types personnelles de l'utilisateur (filtre « Perso »)
 function persoTplCount(){ return state.library.sessions.filter(t => !t.builtin && (!t.ownerId || t.ownerId === me.id)).length; }
+
+// Liste des comptes : avec qui chaque utilisateur partage son entraînement (⚠ si le destinataire n'a plus l'offre Coach)
+function shareCellHTML(u){
+  const L = (state.shares || []);
+  const to = L.filter(x => x.ownerId === u.id).map(x => getUser(x.viewerId)).filter(Boolean);
+  const from = L.filter(x => x.viewerId === u.id).map(x => getUser(x.ownerId)).filter(Boolean);
+  const nm = v => `${esc(v.name)}${isCoachTier(v) || v.role === 'developpeur' ? '' : ' <span class="warn" title="N\'a plus l\'offre Coach : ne voit plus cet entraînement">⚠</span>'}`;
+  const a = to.length ? '→ ' + to.map(nm).join(', ') : '<span class="ztxt">—</span>';
+  const b = from.length ? `<div class="ztxt" style="font-size:.74rem" title="Utilisateurs qui partagent leur entraînement avec ce compte">suit : ${from.map(v => esc(v.name)).join(', ')}</div>` : '';
+  return a + b;
+}
 </script>
 </body>
 </html>
