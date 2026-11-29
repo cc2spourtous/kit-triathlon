@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-16COOsDpFceX4YdHTOOvdWbX4tk5h3vvJMX6ddoE57g='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-g0UQ0fltrdg7OG6UU9x3+zsg5D5+kbwGLB+4XZTha9w='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit Triathlon — suivi coach & athlètes</title>
@@ -967,6 +967,73 @@ body:has(.sfull){overflow:hidden}
 .btab.on small{color:var(--bkc)}
 .btabbody{padding:4px 0 2px}
 @media (max-width:760px){.btab{flex:1 1 0;flex-direction:column;gap:0;padding:5px 4px}.btab b{font-size:.72rem;text-align:center}}
+
+/* profil sportif à la création du compte */
+.spcardw{max-width:860px!important;width:100%}
+.spgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.spcard{border:2px solid var(--spc);border-radius:12px;padding:10px 12px;background:#fff}
+.spcard h3{margin:0 0 8px;font-size:1rem;color:var(--spc);display:flex;align-items:center;gap:6px}
+.spf{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:5px 0}
+.spf span{font-size:.84rem;font-weight:600}.spf small{display:block;font-weight:400;color:var(--muted);font-size:.7rem}
+.spf input{width:100px!important;text-align:right}
+@media (max-width:760px){.spgrid{grid-template-columns:1fr}}
+
+/* bilan : prévu en lecture, lignes modifiables */
+.bll{width:100%;border-collapse:collapse;font-size:.82rem;margin:4px 0 8px}
+.bll th{font-size:.66rem;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);text-align:left;padding:3px 6px;border-bottom:1px solid var(--line)}
+.bll td{padding:4px 6px;border-bottom:1px solid #f0f3f6;vertical-align:middle}
+.bll tr.blr td{background:var(--bkbg);color:var(--bkc);border-left:4px solid var(--bkc);padding:3px 8px}
+.bll tr.mod td{background:#fffbea}.bll .modtag{font-size:.66rem;background:#f6c344;color:#5a4300;border-radius:999px;padding:0 6px;margin-left:4px}
+.bll tr.ble td{background:#eef6ff}
+.bll .ichip{font-size:.66rem;padding:0 5px;border-radius:4px;font-weight:700}
+.bacts{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0}
+.bacts .btn.on{background:#e8f2fb;border-color:#1769aa;color:#0f4f80}
+
+/* agenda : choix semaine / mois / 2 mois */
+.agvseg{margin-right:6px}.agvseg button{padding:4px 10px}
+.agmgrid{display:grid;gap:14px}.agmgrid.two{grid-template-columns:repeat(auto-fit,minmax(520px,1fr))}
+.mmonth{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.mtitle{font-weight:700;padding:6px 10px;background:#f4f7fa;border-bottom:1px solid var(--line)}
+.mrow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr)) 74px}
+.mrow.agmhead div{font-size:.66rem;text-transform:uppercase;color:var(--muted);padding:3px 6px;text-align:center;border-bottom:1px solid var(--line)}
+.mcell{min-height:70px;border-right:1px solid #eef2f5;border-bottom:1px solid #eef2f5;padding:2px 3px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.mcell.out{background:#fafbfc;color:#b4bec8}.mcell.today{background:#fffbea}.mcell.over{outline:2px dashed #1769aa;outline-offset:-2px}
+.mch{display:flex;justify-content:space-between;align-items:center;font-size:.72rem;font-weight:600}
+.mch button{border:0;background:none;color:#1769aa;cursor:pointer;font-size:.9rem;line-height:1;padding:0 2px;opacity:.5}.mcell:hover .mch button{opacity:1}
+.mchip{display:flex;align-items:center;gap:3px;font-size:.68rem;background:var(--b);border-left:3px solid var(--c);border-radius:4px;padding:1px 4px;cursor:pointer;color:#26313b;min-width:0}
+.mchip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0}
+.mchip.done{opacity:.75}.mchip.opt{border-left-style:dashed}.mchip.sel{outline:2px solid var(--c)}
+.mtot{border:0;border-bottom:1px solid #eef2f5;background:#f7f9fb;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;font:inherit;font-size:.74rem}
+.mtot small{color:var(--muted);font-size:.66rem}.mtot:hover{background:#e8f2fb}
+.mtoth{font-size:.6rem!important}
+.zsess .zhead .mx{margin-left:6px}
+@media (max-width:760px){.mrow{grid-template-columns:repeat(7,minmax(0,1fr)) 46px}.mchip span{display:none}.mchip{justify-content:center}.mcell{min-height:52px}.agmgrid.two{grid-template-columns:1fr}.agvseg button{padding:3px 7px}}
+
+.pwwrap{position:relative;display:inline-block;vertical-align:middle}.field .pwwrap{display:block}.field .pwwrap input{width:100%}.pwwrap input{padding-right:36px!important}
+.pweye{position:absolute;right:4px;top:50%;transform:translateY(-50%);border:0;background:none;cursor:pointer;font-size:1rem;padding:4px 6px;line-height:1;opacity:.7}.pweye:hover{opacity:1}
+
+.simp3{display:grid;gap:6px;margin:6px 0}
+.sp3{display:grid;grid-template-columns:minmax(150px,1fr) 110px minmax(130px,170px);gap:8px;align-items:center;border:2px solid var(--bkc);border-left-width:6px;border-radius:10px;padding:6px 10px;background:var(--bkbg)}
+.sp3 label{display:flex;align-items:center;gap:6px;color:var(--bkc)}.sp3 label b{font-size:.9rem}
+.sp3 input,.sp3 select{background:#fff}
+@media (max-width:760px){.sp3{grid-template-columns:1fr 80px 1fr}}
+
+.sfwrap{display:grid;gap:6px;margin:6px 0}
+.sf{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px;align-items:center;border:2px solid var(--bkc);border-left-width:6px;border-radius:10px;padding:6px 10px;background:var(--bkbg)}
+.sfl{display:flex;align-items:center;gap:6px;color:var(--bkc)}.sfl b{font-size:.9rem}.sfl small{font-weight:600;opacity:.8}
+.sfb{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.sfb label{display:inline-flex;align-items:center;gap:5px;font-size:.78rem;font-weight:600;color:#3d4650}
+.sfb input,.sfb select{background:#fff;text-align:center}
+.sfsep{width:1px;height:22px;background:#e2c7a8}
+@media (max-width:760px){.sf{grid-template-columns:1fr}.sfsep{display:none}}
+
+.sftype{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0}.sftype .seg button{padding:5px 14px;font-weight:700}
+.sf .ichip,.sfb .ichip{font-size:.7rem;padding:1px 6px;border-radius:4px;font-weight:700}
+.sfmode button{padding:3px 9px}
+
+.sfrow{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;width:100%}.sfrow+.sfrow{margin-top:4px;padding-top:4px;border-top:1px dashed rgba(0,0,0,.08)}
+
+.sfb input[data-k$="Note"]{text-align:left}
 </style>
 </head>
 <body>
@@ -1633,8 +1700,8 @@ const J = o => JSON.stringify(o);
 
 const userFrom = r => ({id:r.id, name:r.name || 'Sans nom', role:r.role, approved:r.approved, strava:!!r.strava_id, hr:{z1:r.hr_z1, z2:r.hr_z2}, params:r.params || {}, lastSync:r.last_sync, license:r.license || 'basique', licenseUntil:r.license_until || null, trialUntil:r.trial_until || null, developer:r.role === 'developpeur', login:r.login || '', consentAt:r.consent_at || null, consentVersion:r.consent_version || null, pwTemp:!!r.pw_temp});
 const userTo = u => ({id:u.id, name:u.name, approved:u.approved, hr_z1:u.hr.z1, hr_z2:u.hr.z2, params:u.params || {}, license:u.license || 'basique', license_until:u.licenseUntil || null, trial_until:u.trialUntil || null});
-const sessFrom = r => ({id:r.id, athleteId:r.athlete_id, date:r.date, sport:r.sport, title:r.title, blocks:r.blocks || [], bilan:(r.bilan && r.bilan.zones) ? r.bilan : emptyBilan(), stravaId:r.strava_activity_id, optional:!!(r.opts && r.opts.optional), chain:!!(r.opts && r.opts.chain), note:(r.opts && r.opts.note) || '', terrain:(r.opts && r.opts.terrain) || null, mat:(r.opts && r.opts.mat) || [], ord:(r.opts && r.opts.ord != null) ? r.opts.ord : undefined});
-const sessTo = s => ({id:s.id, athlete_id:s.athleteId, date:s.date, sport:s.sport, title:s.title, blocks:s.blocks, bilan:s.bilan, opts:{optional:!!s.optional, chain:!!s.chain, ord:s.ord ?? null, note:s.note || '', terrain:s.terrain || null, mat:s.mat && s.mat.length ? s.mat : undefined}});
+const sessFrom = r => ({id:r.id, athleteId:r.athlete_id, date:r.date, sport:r.sport, title:r.title, blocks:r.blocks || [], bilan:(r.bilan && r.bilan.zones) ? r.bilan : emptyBilan(), stravaId:r.strava_activity_id, optional:!!(r.opts && r.opts.optional), chain:!!(r.opts && r.opts.chain), note:(r.opts && r.opts.note) || '', terrain:(r.opts && r.opts.terrain) || null, mat:(r.opts && r.opts.mat) || [], simpleForm:(r.opts && r.opts.simpleForm) || undefined, ord:(r.opts && r.opts.ord != null) ? r.opts.ord : undefined});
+const sessTo = s => ({id:s.id, athlete_id:s.athleteId, date:s.date, sport:s.sport, title:s.title, blocks:s.blocks, bilan:s.bilan, opts:{optional:!!s.optional, chain:!!s.chain, ord:s.ord ?? null, note:s.note || '', terrain:s.terrain || null, mat:s.mat && s.mat.length ? s.mat : undefined, simpleForm:s.simpleForm || undefined}});
 const libSFrom = r => ({ownerId:r.owner_id, id:r.id, sport:r.sport, title:r.title, desc:r.descr, blocks:r.blocks, custom:r.custom, cat:r.cat || undefined, lvl:r.lvl || undefined});
 const libSTo = t => ({id:t.id, sport:t.sport, title:t.title, descr:t.desc || '', blocks:t.blocks, custom:!!t.custom, cat:t.cat || null, lvl:t.lvl || null});
 const libPFrom = r => ({ownerId:r.owner_id, id:r.id, title:r.title, desc:r.descr, weeks:r.weeks});
@@ -1746,12 +1813,124 @@ const estTxt = (st, s) => { const d = stepSec(st, s.sport, ctxUser(s)); return d
 const fmtEst = sec => { sec = Math.round(sec); return sec >= 3600 ? Math.floor(sec/3600) + ':' + String(Math.floor(sec%3600/60)).padStart(2,'0') + ':' + String(sec%60).padStart(2,'0') : mmss(sec); };
 
 const SIMPLE_INT = {Z1:'I2', Z2:'I4', Z3:'I5'};
-const isSimple = s => s.blocks.length === 1 && s.blocks[0].simple === true;
-function simpleBlock(){ return Object.assign(block('Temps par zone', 1, ZONES.map(z => { const st = step('', z, {autre:'temps en ' + z}); setStepInt(st, SIMPLE_INT[z]); return st; })), {simple:true}); }
+const isSimple = s => !!s.simpleForm || (s.blocks.length === 1 && s.blocks[0].simple === true);
+// Séance simple : échauffement, corps de séance et récupération, chacun avec une durée et une intensité
+const SIMPLE_PARTS = [['Échauffement', 'I2', '🔥', 'wu'], ['Corps de séance', 'I3', '💪', 'main'], ['Récupération', 'I1', '🧘', 'cd']];
+function simpleBlock(){ return Object.assign(block('Séance simple', 1, SIMPLE_PARTS.map(([l, i]) => { const st = step('', 'Z1', {autre:l}); setStepInt(st, i); return st; })), {simple:true}); }
+// Séance simple : choix du type de séance, puis quelques valeurs (répétitions, durée ou distance, récupération)
+// sets / setRec : séries et récupération entre séries (VMA) ; dist : distance proposée (sinon durée seule)
+const SF_TYPES = {
+  run: {EF:{int:'I2', ef:'45:00'}, VMA:{int:'I6', sets:2, setRec:'3:00', reps:10, dur:'0:30', rec:'0:30'},
+        AS10:{int:'I5', reps:5, dur:'4:00', dist:'1000', rec:'2:00'}, AS21:{int:'I4', reps:3, dur:'10:00', dist:'2500', rec:'2:30'}, AS42:{int:'I3', reps:4, dur:'10:00', dist:'3000', rec:'2:30'}},
+  bike: {EF:{int:'I2', ef:'1:30:00'}, PMA:{int:'I6', sets:2, setRec:'3:00', reps:10, dur:'1:00', rec:'1:00'}, 'Vélocité':{int:'I3', sets:2, setRec:'3:00', reps:10, dur:'1:00', rec:'1:00', cad:'100'}, FTP:{int:'I4', reps:5, dur:'4:00', rec:'2:00'}, Force:{int:'I4', sets:2, setRec:'3:00', reps:5, dur:'2:00', rec:'1:00', cad:'60'}},
+  swim: {EF:{int:'I2', ef:'30:00'}, Vitesse:{int:'I6', sets:2, setRec:'2:00', reps:8, dur:'0:45', dist:'50', mode:'dist', rec:'0:30'},
+         Seuil:{int:'I4', reps:5, dur:'3:30', dist:'200', mode:'dist', rec:'0:20'}, Tempo:{int:'I3', reps:4, dur:'3:30', dist:'200', mode:'dist', rec:'0:30'}}
+};
+const SF_WORK = SF_TYPES;   // sports qui ont une séance simple par type
+const sfDefault = (sport, type) => { const T = SF_TYPES[sport] || SF_TYPES.run, k = type && T[type] ? type : Object.keys(T)[0], d = T[k];
+  // natation : échauffement en distance (500 m, 4 nages)
+  return Object.assign({type:k, wu:'20:00', cd:'10:00', mode:d.mode || 'dur'}, sport === 'swim' ? {wuDist:'500', wuNote:'3-4 nages', accReps:5, accDist:'25', relDist:'25', eduSets:2, eduDist:'150', eduNote:'Rattrapé', eduRec:'50', cdDist:'200'} : {}, JSON.parse(JSON.stringify(d))); };
+// Renfo simple : 2 échauffements de 5 min, 5 exercices (séries × durée), récupération mobilité
+const sfRenfo = () => ({type:'Renfo', wu1:'5:00', wu1Note:'Alternance talons-fesses, squats, montées de genoux…', wu2:'5:00', wu2Note:'Exercices cardio', rec:'0:30', cd:'5:00', cdNote:'Mobilité',
+  ex:['Squat', 'Pompes', 'Gainage ventral', 'Fente avant', 'Pont fessier'].map(t => ({t, sets:4, dur:'0:30'}))});
+function sfBlocks(s){
+  const F = s.simpleForm, st = (d, i, x) => { const y = step(d, 'Z1', x || {}); setStepInt(y, i); return y; };
+  if (F.type === 'Renfo'){
+    const B = [block('Échauffement', 1, [st(F.wu1 || '5:00', 'I2', {autre:F.wu1Note || ''})]), block('Échauffement cardio', 1, [st(F.wu2 || '5:00', 'I3', {autre:F.wu2Note || ''})])];
+    F.ex.forEach(e => { const n = parseInt(e.sets) || 0; if (!e.t || !n || !parseMS(e.dur)) return;
+      B.push(block(e.t, n, parseMS(F.rec) ? [st(e.dur, 'I4', {autre:e.t}), st(F.rec, 'I1', {autre:'récupération'})] : [st(e.dur, 'I4', {autre:e.t})])); });
+    B.push(block('Récupération', 1, [st(F.cd || '5:00', 'I1', {autre:F.cdNote || 'Mobilité'})]));
+    return B;
+  }
+  if (F.type === 'EF') return [block('Endurance fondamentale', 1, [st(F.ef || '45:00', F.int || 'I2')])];
+  if (F.mode !== 'dist' && s.sport === 'swim') F.mode = 'dist';
+  if (s.sport === 'swim' && F.accReps !== undefined){   // natation : échauffement en 2 lignes, éducatif, série principale, récupération
+    const m = (d, i, autre) => st('', i, {mode:'dist', dist:String(d), unit:'m', autre:autre || ''});
+    const B = [block('Échauffement', 1, [m(F.wuDist || 500, 'I2', F.wuNote)])];
+    if ((parseInt(F.accReps) || 0) > 0) B.push(block('Échauffement · accélérations', parseInt(F.accReps), [m(F.accDist || 25, 'I4', 'accélération progressive'), m(F.relDist || 25, 'I1', 'relâché')]));
+    if ((parseInt(F.eduSets) || 0) > 0) B.push(block('Corps de séance · technique', parseInt(F.eduSets), [m(F.eduDist || 150, 'I2', F.eduNote), m(F.eduRec || 50, 'I1', 'récupération')]));
+    const n = Math.max(1, parseInt(F.sets) || 1), r = Math.max(1, parseInt(F.reps) || 1), work = () => F.mode === 'dist' && F.dist ? m(F.dist, F.int, 'Effort ' + F.type) : st(F.dur, F.int, {autre:'Effort ' + F.type});
+    for (let i = 1; i <= n; i++){
+      B.push(block(`Corps de séance · ${F.type}${n > 1 ? ` série ${i}/${n}` : ''}`, r, parseMS(F.rec) ? [work(), st(F.rec, 'I1', {autre:'Récupération'})] : [work()]));
+      if (i < n && parseMS(F.setRec)) B.push(block('Récup entre séries', 1, [st(F.setRec, 'I1')]));
+    }
+    B.push(block('Récupération', 1, [m(F.cdDist || 200, 'I1', 'souple')]));
+    return B;
+  }
+  const B = [block('Échauffement', 1, [F.wuDist ? st('', 'I2', {mode:'dist', dist:String(F.wuDist), unit:'m', autre:F.wuNote || ''}) : st(F.wu || '20:00', 'I2', {autre:F.wuNote || ''})])];
+  const work = () => F.mode === 'dist' && F.dist ? st('', F.int, {mode:'dist', dist:String(F.dist), unit:'m', autre:'Effort ' + F.type}) : st(F.dur, F.int, {autre:'Effort ' + F.type + (F.cad ? ' · cadence ' + F.cad + ' tr/min' : '')});
+  const n = Math.max(1, parseInt(F.sets) || 1), r = Math.max(1, parseInt(F.reps) || 1);
+  for (let i = 1; i <= n; i++){
+    B.push(block(`${F.type}${n > 1 ? ` série ${i}/${n}` : ''}`, r, parseMS(F.rec) ? [work(), st(F.rec, 'I1', {autre:'Récupération'})] : [work()]));
+    if (i < n && parseMS(F.setRec)) B.push(block('Récup entre séries', 1, [st(F.setRec, 'I1')]));
+  }
+  B.push(block('Récupération', 1, [st(F.cd || '10:00', 'I1')]));
+  return B;
+}
+function sfRenfoHTML(s, ro){
+  const F = s.simpleForm, inp = (k, v, ph, w) => `<input data-f="sf" data-k="${k}" value="${esc(String(v ?? ''))}" placeholder="${ph}" style="width:${w || 64}px!important" ${ro}>`;
+  const ich = k => { const it = INTS.find(x => x.k === k) || INTS[0]; return `<span class="ichip" style="background:${it.c};${it.k >= 'I6' ? 'color:#fff' : ''}">${it.k}</span>`; };
+  const part = (cls, ic, lab, body) => `<div class="sf blk-${cls}"><div class="sfl"><span>${ic}</span><b>${lab}</b></div><div class="sfb">${body}</div></div>`;
+  const titles = EXERCISES.filter(e => e.sport === 'strength' && (has('exercises') || FREE_EX.has(e.id))).map(e => e.title);
+  const sel = (i, v) => `<select data-f="sf" data-k="ex${i}.t" ${ro} style="width:auto!important;max-width:230px"><option value="">— aucun —</option>${[...new Set([v, ...titles].filter(Boolean))].map(x => `<option ${x === v ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select>`;
+  return `<div class="sfwrap">
+    ${part('wu', '🔥', 'Échauffement', `<div class="sfrow">${ich('I2')}<label>${inp('wu1', F.wu1, 'm:ss')}</label><label>${inp('wu1Note', F.wu1Note, 'consigne', 330)}</label></div>
+      <div class="sfrow">${ich('I3')}<label>${inp('wu2', F.wu2, 'm:ss')}</label><label>${inp('wu2Note', F.wu2Note, 'consigne', 330)}</label></div>`)}
+    ${part('main', '💪', 'Corps de séance', F.ex.map((e, i) => `<div class="sfrow"><span class="ztxt" style="width:16px">${i + 1}</span>${sel(i, e.t)}<label>${inp(`ex${i}.sets`, e.sets, '4', 40)} ×</label><label>${inp(`ex${i}.dur`, e.dur, 'm:ss')}</label>${exFor(e.t) ? `<button class="ib" title="Voir l'exercice animé" data-a="exshow" data-id="${exFor(e.t).id}">🎬</button>` : ''}</div>`).join('')
+      + `<div class="sfrow"><label>Récup entre les séries ${inp('rec', F.rec, 'm:ss')}</label></div>`)}
+    ${part('cd', '🧘', 'Récupération', `${ich('I1')}<label>${inp('cd', F.cd, 'm:ss')}</label><label>${inp('cdNote', F.cdNote, 'Mobilité', 200)}</label>`)}
+  </div>
+  <div class="row" style="justify-content:space-between"><span class="ztxt" style="font-size:.72rem">« 30 » = 30 s pour un exercice ; « 5 » = 5 min pour l'échauffement et la récupération.</span>
+    ${ro ? '' : '<button class="lk" data-a="todetail">Passer en séance détaillée (blocs)</button>'}</div>`;
+}
+function sfEditorHTML(s, ro){
+  if (s.simpleForm.type === 'Renfo') return sfRenfoHTML(s, ro);
+  const F = s.simpleForm, T = SF_TYPES[s.sport] || SF_TYPES.run, D = T[F.type] || {};
+  const inp = (k, v, ph, w) => `<input data-f="sf" data-k="${k}" value="${esc(String(v ?? ''))}" placeholder="${ph}" style="width:${w || 64}px!important" ${ro}>`;
+  const ich = k => { const it = INTS.find(x => x.k === k) || INTS[0]; return `<span class="ichip" style="background:${it.c};${it.k >= 'I6' ? 'color:#fff' : ''}">${it.k}</span>`; };
+  const part = (cls, ic, lab, body) => `<div class="sf blk-${cls}"><div class="sfl"><span>${ic}</span><b>${lab}</b></div><div class="sfb">${body}</div></div>`;
+  const types = `<div class="sftype"><span class="ztxt">Type de séance</span><div class="seg">${Object.keys(T).map(k => `<button class="${F.type === k ? 'on' : ''}" data-a="sftype" data-v="${k}" ${ro}>${k}</button>`).join('')}</div></div>`;
+  let body;
+  if (s.sport === 'swim' && F.accReps !== undefined && F.type !== 'EF'){
+    const edus = EXERCISES.filter(e => e.sport === 'swim').map(e => e.title);
+    const eduSel = `<select data-f="sf" data-k="eduNote" ${ro} style="width:auto!important;max-width:220px">${[...new Set([F.eduNote, ...edus])].map(x => `<option ${x === F.eduNote ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select>`;
+    body = part('wu', '🔥', 'Échauffement', `<div class="sfrow">${ich('I2')}<label>${inp('wuDist', F.wuDist, 'm', 56)} m</label><label>Consigne ${inp('wuNote', F.wuNote, '3-4 nages', 120)}</label></div>
+        <div class="sfrow"><label>${inp('accReps', F.accReps, '5', 40)} ×</label><label>(${inp('accDist', F.accDist, 'm', 44)} m ${ich('I4')} accélération progressive,</label><label>${inp('relDist', F.relDist, 'm', 44)} m ${ich('I1')} relâché)</label></div>`)
+      + part('main', '💪', 'Corps de séance', `<div class="sfrow"><label>${inp('eduSets', F.eduSets, '2', 40)} séries ×</label><label>(${inp('eduDist', F.eduDist, 'm', 50)} m ${ich('I2')}</label>${eduSel}<label>, ${inp('eduRec', F.eduRec, 'm', 44)} m ${ich('I1')} récup)</label></div>
+        <div class="sfrow"><label>${inp('reps', F.reps, '5', 40)} ×</label><label>${inp('dist', F.dist, 'm', 50)} m ${ich(D.int || F.int)} ${esc(F.type)}</label><label>récup ${inp('rec', F.rec, 'm:ss')}</label>${D.sets ? `<label>· ${inp('sets', F.sets, '2', 40)} séries, récup ${inp('setRec', F.setRec, 'm:ss')}</label>` : ''}</div>`)
+      + part('cd', '🧘', 'Récupération', `${ich('I1')}<label>${inp('cdDist', F.cdDist, 'm', 56)} m souple</label>`);
+  }
+  else if (F.type === 'EF') body = part('main', '🫁', 'Endurance fondamentale', `${ich(F.int || 'I2')}<label>Durée ${inp('ef', F.ef, 'h:mm', 76)}</label>`);
+  else body = part('wu', '🔥', 'Échauffement', `${ich('I2')}${F.wuDist !== undefined ? `<label>Distance ${inp('wuDist', F.wuDist, 'm', 64)} m</label>` : `<label>Durée ${inp('wu', F.wu, 'm:ss')}</label>`}${F.wuNote !== undefined ? `<label>Consigne ${inp('wuNote', F.wuNote, '4 nages', 140)}</label>` : ''}`)
+    + part('main', '💪', `${F.type} <small>${D.int || F.int}</small>`, `<label>Répétitions ${inp('reps', F.reps, '10', 46)}</label>
+        ${D.dist ? `<div class="seg sfmode"><button class="${F.mode !== 'dist' ? 'on' : ''}" data-a="sfmode" data-v="dur" ${ro}>Durée</button><button class="${F.mode === 'dist' ? 'on' : ''}" data-a="sfmode" data-v="dist" ${ro}>Distance</button></div>` : ''}
+        ${F.mode === 'dist' && D.dist ? `<label>${inp('dist', F.dist, 'm', 64)} m</label>` : `<label>Durée ${inp('dur', F.dur, 'm:ss')}</label>`}
+        <label>Récup ${inp('rec', F.rec, 'm:ss')}</label>
+        ${D.cad ? `<label>Cadence ${inp('cad', F.cad, '60', 50)} tr/min</label>` : ''}
+        ${D.sets ? `<span class="sfsep"></span><label>Séries ${inp('sets', F.sets, '2', 46)}</label><label>Récup entre séries ${inp('setRec', F.setRec, 'm:ss')}</label>` : ''}`)
+    + part('cd', '🧘', 'Récupération', `${ich('I1')}<label>Durée ${inp('cd', F.cd, 'm:ss')}</label>`);
+  return `${types}<div class="sfwrap">${body}</div>
+  <div class="row" style="justify-content:space-between"><span class="ztxt" style="font-size:.72rem">Durées en minutes:secondes (« 0:30 » = 30 s ; « 20 » = 20 min).</span>
+    ${ro ? '' : '<button class="lk" data-a="todetail">Passer en séance détaillée (blocs)</button>'}</div>`;
+}
+// « 20 » = 20 min ; pour une répétition ou sa récup, « 30 » = 30 s et « 4 » = 4 min
+function sfNorm(k, v){
+  if (!['ef', 'wu', 'cd', 'dur', 'rec', 'setRec'].includes(k) || !/^\d+$/.test(v)) return v;
+  const n = +v; return (k === 'dur' || k === 'rec') && n >= 10 ? mmss(n) : n + ':00';
+}
+// anciennes séances simples (temps par zone Z1 / Z2 / Z3)
+const simpleLegacy = s => !s.simpleForm && /^temps en Z/.test((s.blocks[0].steps[0] || {}).autre || '');
 const secToDur = sec => { sec = Math.round(sec); if (!sec) return ''; const hh = Math.floor(sec/3600), mm = Math.floor(sec%3600/60), ss = sec%60;
   return hh ? hh + ':' + String(mm).padStart(2,'0') + ':' + String(ss).padStart(2,'0') : mm + ':' + String(ss).padStart(2,'0'); };
 function simpleEditorHTML(s, ro){
+  if (s.simpleForm) return sfEditorHTML(s, ro);
   const b = s.blocks[0];
+  if (!simpleLegacy(s)) return `<div class="simp3">${SIMPLE_PARTS.map(([l, i0, ic, k], i) => { const st = b.steps[i] || {}, sec = parseMS(st.dur), cur = st.int || i0;
+      return `<div class="sp3 blk-${k}"><label><span>${ic}</span><b>${l}</b></label>
+        <input placeholder="durée" data-f="simple" data-i="${i}" value="${sec ? hmStr(sec) : ''}" ${ro}>
+        <select data-f="simpleint" data-i="${i}" ${ro} title="Intensité">${INTS.map(it => `<option value="${it.k}" ${cur === it.k ? 'selected' : ''}>${it.k} · ${INT_SHORT[it.k]}</option>`).join('')}</select></div>`; }).join('')}</div>
+    <div class="row" style="justify-content:space-between"><span class="ztxt" style="font-size:.72rem">Saisissez la durée de chaque partie (« 15 » = 15 min, « 1:15 » = 1 h 15) et son intensité.</span>
+      ${ro ? '' : '<button class="lk" data-a="todetail">Passer en séance détaillée (blocs)</button>'}</div>`;
   return `<div class="simpz">${ZONES.map((z, i) => { const st = b.steps[i] || {}; const sec = parseMS(st.dur);
     return `<div class="zc"><label><span class="zchip z${z}">${z}</span><span>${{Z1:'endurance (I1–I2)', Z2:'tempo / seuil (I3–I4)', Z3:'au-dessus du seuil (I5–I7)'}[z]}</span></label>
       <input placeholder="h:mm" data-f="simple" data-i="${i}" value="${sec ? hmStr(sec) : ''}" ${ro}></div>`; }).join('')}</div>
@@ -1831,8 +2010,15 @@ function zonesFromInts(ints){
   });
   return z;
 }
+// Temps par intensité du réalisé « ligne par ligne » : le prévu, avec les lignes corrigées par l'utilisateur (bilan.real)
+function realIntTimes(s){
+  const u = ctxUser(s), t = {}, R = (s.bilan && s.bilan.real) || {};
+  s.blocks.forEach(b => { const r = Math.max(0, parseInt(b.reps) || 0);
+    b.steps.forEach(st => { const o = R[st.id], k = (o && o.int) || st.int || defaultInt(st, b), sec = o && parseMS(o.dur) > 0 ? parseMS(o.dur) : stepSec(st, s.sport, u); t[k] = (t[k] || 0) + r * sec; }); });
+  return t;
+}
 function plannedBilanInts(s){
-  const t = intTimes(s), o = emptyInts();
+  const t = realIntTimes(s), o = emptyInts();
   INTS.forEach(it => { if (!(t[it.k] > 0)) return; const tg = intTarget(s, it.k); o[it.k] = {time:hmStr(t[it.k]), pace:tg.pace, fc:tg.fc}; });
   return o;
 }
@@ -1881,6 +2067,7 @@ function render(){
   if (me.role !== 'developpeur' && !me.approved){ $app.innerHTML = pendingView(); return; }
   if (me.pwTemp){ $app.innerHTML = pwTempView(); return; }
   if (needsConsent()){ $app.innerHTML = consentView(); return; }
+  if (needsSportProfile()){ $app.innerHTML = sportProfileView(); return; }
   armIdle();
   let body = '';
   if (me.role === 'developpeur' && ui.view === 'home') body = coachHome();
@@ -1940,7 +2127,7 @@ function pendingView(){
   return `<div class="login"><div class="card">
     <h1>Bienvenue ${esc((me.name || '').split(' ')[0])}</h1>
     <p>Votre compte n'est pas actif pour le moment (en attente ou suspendu). Contactez votre coach.</p>
-    ${me.strava ? '<p class="ok">✓ Compte Strava relié : vos activités seront importées.</p>' : `<button class="sbtn" data-a="stravalink">Relier mon compte Strava dès maintenant</button>`}
+    ${!STRAVA_ON() ? '' : me.strava ? '<p class="ok">✓ Compte Strava relié : vos activités seront importées.</p>' : `<button class="sbtn" data-a="stravalink">Relier mon compte Strava dès maintenant</button>`}
     <div class="row" style="margin-top:14px"><button class="btn" data-a="refresh">Vérifier à nouveau</button><button class="btn ghost" data-a="logout">Déconnexion</button></div>
   </div></div>`;
 }
@@ -1950,8 +2137,11 @@ function stravaAuthorize(st){
   location.href = 'https://www.strava.com/oauth/authorize?' + q;
 }
 
+// Choix de l'affichage de l'agenda
+const agvSeg = () => `<div class="seg agvseg">${[['week','Semaine'],['month','Mois'],['2m','2 mois']].map(([k, l]) => `<button class="${(ui.agv || 'week') === k ? 'on' : ''}" data-a="agv" data-v="${k}">${l}</button>`).join('')}</div>`;
 function weekNav(){
   return `<div class="weeknav">
+    ${agvSeg()}
     <button class="btn sm" data-a="wprev">◀</button>
     <div class="label">${weekLabel(ui.week)}</div>
     <button class="btn sm" data-a="wnext">▶</button>
@@ -1989,7 +2179,7 @@ const TIER_FEATURES = {
 };
 const FREE_FEATURES = TIER_FEATURES.gratuit;
 // Basic : 3 séances types par discipline et 3 exercices par discipline
-const FREE_EX = new Set(['ex-squat','ex-gainage','ex-pompes', 'ex-planche','ex-rattrape','ex-resp3', 'ex-genoux','ex-talons','ex-bondissantes']);
+const FREE_EX = new Set(['ex-squat','ex-gainage','ex-pompes', 'ex-planche','ex-rattrape','ex-resp3', 'ex-genoux','ex-talons','ex-bondissantes', 'ex-velocite','ex-danseuse','ex-aero']);
 const FREE_TPL = new Set(['x-run-6','r-seuil-deb','r-3030', 'b-ef-1h','b-cadence','b-seuil-deb', 's-tech-deb','s-ef-2000','s-vit-deb', 'g-pdc','x-strength-111','x-strength-119']);
 function licFor(st, extra){ const tier = st === 'admin' ? 'coach' : (TIER_FEATURES[st] ? st : 'gratuit');
   return Object.assign({std: tier !== 'gratuit', tier, features:new Set(TIER_FEATURES[tier]), status:st, share:false}, extra || {}); }
@@ -2036,7 +2226,7 @@ const trialBar = () => '';
 // Comparatif Basic / Standard / Coach
 function offerTable(st){
   const cur = st === 'admin' ? 'coach' : st, cols = ['gratuit','standard','coach'];
-  const rows = Object.keys(FEATURES).map(f => `<tr><td>${esc(FEATURES[f])}</td>${cols.map(c => `<td style="text-align:center" class="${cur === c ? 'curcol' : ''}">${TIER_FEATURES[c].includes(f) ? '✓' : '—'}</td>`).join('')}</tr>`).join('');
+  const rows = Object.keys(FEATURES).filter(f => f !== 'stravaAuto' || STRAVA_ON()).map(f => `<tr><td>${esc(FEATURES[f])}</td>${cols.map(c => `<td style="text-align:center" class="${cur === c ? 'curcol' : ''}">${TIER_FEATURES[c].includes(f) ? '✓' : '—'}</td>`).join('')}</tr>`).join('');
   return `<table class="rep lictab"><thead><tr><th></th>${cols.map(c => `<th style="text-align:center" class="${cur === c ? 'curcol' : ''}">${STATUS_LABEL[c]}</th>`).join('')}</tr></thead><tbody>${rows}
     </tbody></table>`;
 }
@@ -2049,6 +2239,7 @@ function aboView(aid){
       ${mine && st !== 'coach' ? `<button class="btn ${st === 'gratuit' ? '' : 'primary'}" data-a="upgrade" data-v="coach">Passer en Coach</button>` : ''}
       ${mine && st !== 'gratuit' && CFG.portailAbonnement ? `<a class="btn" href="${esc(CFG.portailAbonnement)}" target="_blank" rel="noopener">Gérer ou résilier</a>` : ''}
       ${!mine && me.role === 'developpeur' && u.role !== 'developpeur' ? '<span class="ztxt">L\'accès se modifie dans l\'écran Comptes.</span>' : ''}</div>
+    ${mine && !CFG.paiementAbonnement && !CFG.paiementCoach ? `<p class="ztxt" style="margin:6px 0 0">ℹ️ Pour l'instant, le changement de formule se fait auprès de l'administrateur${CFG.contactRgpd ? ` (<a href="mailto:${esc(CFG.contactRgpd)}">${esc(CFG.contactRgpd)}</a>)` : ''}. Le paiement en ligne par carte (Stripe) arrivera bientôt.</p>` : ''}
     <div style="margin-top:8px">${offerTable(st)}</div>
   </div>`;
 }
@@ -2398,7 +2589,7 @@ function athleteView(){
     body = subNav('bsub', [['seances','Séances types'],['plans','Plans'],['exercices','Exercices'],['astuces','Astuces']]) +
       (ui.bsub === 'astuces' ? tipsView() : ui.bsub === 'plans' ? (has('plans') ? '' : '<div class="lockbox sm"><b>👀 Plans en consultation</b><span>Avec l\'offre Basic, vous pouvez consulter tous les plans proposés. Pour les ajouter à votre agenda, passez à l\'offre Standard. <a href="#" data-a="upgrade" data-v="standard">Passer en Standard</a></span></div>') + libPlansView(aid) : ui.bsub === 'exercices' ? (has('exercises') ? '' : lockBox('exercises', true)) + exercisesView() : (has('library') ? '' : lockBox('library', true)) + libSessionsView(aid));
   } else if (ui.tab === 'param'){
-    body = subNav('psub', [['profil','Profil & zones'],['strava','Strava'],['abo','Abonnement'],['partage','Partage'],['compte','Mon compte']]) + (ui.psub === 'partage' ? (aid === me.id ? shareView() : '<div class="pane dense"><p class="ztxt" style="margin:0">Le partage se règle depuis le compte de la personne.</p></div>') : (ui.psub === 'compte' ? (aid === me.id ? pwFormHTML() + myDataHTML() + installHTML() : '<div class="pane dense"><p class="ztxt" style="margin:0">Le mot de passe se change depuis le compte de la personne.</p></div>') : ui.psub === 'strava' ? (has('stravaAuto') ? stravaView(aid) : lockBox('stravaAuto')) : ui.psub === 'abo' ? aboView(aid) : profileView(aid)));
+    body = subNav('psub', [['profil','Profil & zones'],['strava','Import'],['abo','Abonnement'],['partage','Partage'],['compte','Mon compte']]) + (ui.psub === 'partage' ? (aid === me.id ? shareView() : '<div class="pane dense"><p class="ztxt" style="margin:0">Le partage se règle depuis le compte de la personne.</p></div>') : (ui.psub === 'compte' ? (aid === me.id ? pwFormHTML() + myDataHTML() + installHTML() : '<div class="pane dense"><p class="ztxt" style="margin:0">Le mot de passe se change depuis le compte de la personne.</p></div>') : ui.psub === 'strava' ? (has('stravaAuto') ? stravaView(aid) : lockBox('stravaAuto')) : ui.psub === 'abo' ? aboView(aid) : profileView(aid)));
   } else body = weekPage(aid);
   return `${head}
     ${body}
@@ -2582,11 +2773,9 @@ function weekMini(aid){
     </div>`;
 }
 function weekPage(aid){
+  if (ui.agv === 'month' || ui.agv === '2m') return monthPage(aid);
   const list = sessionsOf(aid, ui.week), today = todayStr();
-  if (!list.some(s => s.id === ui.sessionId)){
-    const pick = list.find(s => s.date === today) || list.find(s => s.date > today) || list[0];
-    ui.sessionId = pick ? pick.id : null;
-  }
+  if (ui.sessionId && !getSession(ui.sessionId)) ui.sessionId = null;   // aucune séance n'est choisie automatiquement
   let cols = '';
   for (let i = 0; i < 7; i++){
     const d = addDays(ui.week, i), ds = list.filter(s => s.date === d), dd = parseYmd(d);
@@ -2602,12 +2791,36 @@ function weekPage(aid){
       <div id="wkcheck">${weekCheckHTML(aid, ui.week)}</div>
       <div class="hint">Glissez une séance sur un autre jour pour la déplacer (Ctrl ou Alt enfoncé pour la copier).</div>
     </div></section>
-    <section class="zone zsess"><div class="zhead"><span class="ztitle">Séance</span>${s && !ui.sfull && canEdit(s) ? '<button class="btn sm sfbtn" data-a="sfopen" title="Modifier la séance">✏️ Modifier</button>' : ''}</div><div class="zbody">
-      ${!s ? '<div class="pane empty">Aucune séance cette semaine. Utilisez « + » sur un jour pour en créer une.</div>' : ui.sfull ? '<div class="pane empty">Séance ouverte en modification.</div>' : detailHTML(s, 'read')}
-    </div></section>
+    ${s && !ui.sfull ? `<section class="zone zsess"><div class="zhead"><span class="ztitle">Séance</span>${canEdit(s) ? '<button class="btn sm sfbtn" data-a="sfopen" title="Modifier la séance">✏️ Modifier</button>' : ''}<button class="mx" data-a="unsel" title="Fermer">✕</button></div><div class="zbody">
+      ${detailHTML(s, 'read')}
+    </div></section>` : ''}
     ${s && ui.sfull ? sessFullHTML(s) : ''}`;
 }
 
+// Agenda sur 1 ou 2 mois : grille lundi → dimanche, total de la semaine à droite (clic : vue semaine)
+function monthPage(aid){
+  const n = ui.agv === '2m' ? 2 : 1, m0 = ui.mstart || (ui.week.slice(0, 7) + '-01'), today = todayStr(), s = ui.sessionId ? getSession(ui.sessionId) : null;
+  if (ui.sessionId && !s) ui.sessionId = null;
+  const MN = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+  const months = Array.from({length:n}, (_, i) => { const d = parseYmd(m0); d.setMonth(d.getMonth() + i); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-01`; });
+  const grid = m => { const md = parseYmd(m), last = new Date(md.getFullYear(), md.getMonth() + 1, 0), lastY = ymd(last); let ws = mondayOf(m), rows = '';
+    while (ws <= lastY){
+      const wp = weekTable(aid, ws, 'prevu'), wr = weekTable(aid, ws, 'realise'), P = tTotal(wp.t), R = tTotal(wr.t);
+      rows += `<div class="mrow">${Array.from({length:7}, (_, i) => { const d = addDays(ws, i), out = d.slice(0, 7) !== m.slice(0, 7), list = state.sessions.filter(x => x.athleteId === aid && x.date === d).sort(byOrd);
+        return `<div class="mcell ${out ? 'out' : ''} ${d === today ? 'today' : ''}" data-day="${d}"><div class="mch"><span>${parseYmd(d).getDate()}</span>${out ? '' : `<button title="Ajouter une séance" data-a="new" data-d="${d}">+</button>`}</div>
+          ${list.map(x => `<div class="mchip ${x.id === ui.sessionId ? 'sel' : ''} ${isDone(x) ? 'done' : ''} ${x.optional ? 'opt' : ''}" style="--c:${SPORTS[x.sport].color};--b:${SPORTS[x.sport].bg}" data-a="open" data-id="${x.id}" ${canEdit(x) ? 'draggable="true"' : ''} data-drag="${x.id}" title="${esc(x.title || SPORTS[x.sport].label)}">${icon(x.sport, 11)}<span>${esc(x.title || SPORTS[x.sport].label)}</span>${isDone(x) ? '✓' : ''}</div>`).join('')}</div>`; }).join('')}
+        <button class="mtot" data-a="gowk" data-v="${ws}" title="Voir la semaine"><b>${fmtC(R) || '–'}</b><small>/ ${fmtC(P) || '–'}</small></button></div>`;
+      ws = addDays(ws, 7);
+    }
+    return `<div class="mmonth"><div class="mtitle">${MN[md.getMonth()]} ${md.getFullYear()}</div><div class="mrow agmhead">${DAYS.map(d => `<div>${d}</div>`).join('')}<div class="mtoth">Réalisé / prévu</div></div>${rows}</div>`; };
+  return `${infoBarHTML()}<section class="zone zweek"><div class="zhead"><span class="ztitle">${n === 2 ? '2 mois' : 'Mois'}</span></div><div class="zbody">
+      <div class="weeknav">${agvSeg()}<button class="btn sm" data-a="mprev">◀</button><div class="label">${months.map(m => MN[parseYmd(m).getMonth()]).join(' – ')} ${parseYmd(months[n - 1]).getFullYear()}</div><button class="btn sm" data-a="mnext">▶</button><button class="btn sm ghost" data-a="mtoday">Ce mois-ci</button></div>
+      <div class="agmgrid ${n === 2 ? 'two' : ''}">${months.map(grid).join('')}</div>
+      <div class="hint">Cliquez sur une séance pour l'afficher, sur le total d'une semaine pour l'ouvrir en vue semaine. Glissez une séance pour la déplacer.</div>
+    </div></section>
+    ${s && !ui.sfull ? `<section class="zone zsess"><div class="zhead"><span class="ztitle">Séance</span>${canEdit(s) ? '<button class="btn sm sfbtn" data-a="sfopen" title="Modifier la séance">✏️ Modifier</button>' : ''}<button class="mx" data-a="unsel" title="Fermer">✕</button></div><div class="zbody">${detailHTML(s, 'read')}</div></section>` : ''}
+    ${s && ui.sfull ? sessFullHTML(s) : ''}`;
+}
 function weekBilanView(aid){
   const {t, off, list} = weekTable(aid, ui.week, ui.mode);
   return `${modeSwitch()}
@@ -2737,6 +2950,20 @@ function sessFullHTML(s){
 }
 // clic sur le fond assombri (ordinateur) : ferme la fenêtre de séance
 document.addEventListener('mousedown', e => { if (e.target.classList && e.target.classList.contains('sfull')){ ui.sfull = false; render(); } });
+
+// Bouton 👁 pour afficher ou masquer chaque champ mot de passe (connexion, création de compte, changement de mot de passe)
+function addPwEyes(){
+  document.querySelectorAll('input[type="password"]:not([data-eye]), input[data-eye="t"]:not([data-eyed])').forEach(i => {
+    if (i.dataset.eyed) return; i.dataset.eye = i.dataset.eye || 'p'; i.dataset.eyed = '1';
+    const w = document.createElement('span'); w.className = 'pwwrap'; i.parentNode.insertBefore(w, i); w.appendChild(i);
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'pweye'; b.title = 'Afficher le mot de passe'; b.setAttribute('aria-label', 'Afficher le mot de passe'); b.textContent = '👁';
+    w.appendChild(b);
+  });
+}
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.pweye'); if (!b) return;
+  e.preventDefault(); e.stopPropagation(); const i = b.parentNode.querySelector('input'); const show = i.type === 'password';
+  i.type = show ? 'text' : 'password'; b.textContent = show ? '🙈' : '👁'; const l = show ? 'Masquer le mot de passe' : 'Afficher le mot de passe'; b.title = l; b.setAttribute('aria-label', l); i.focus(); }, true);
+new MutationObserver(() => addPwEyes()).observe(document.documentElement, {childList:true, subtree:true});
 // Échap : ferme d'abord une fenêtre ouverte par-dessus, puis la séance en plein écran
 document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (document.querySelector('.modal-bg')){ closeModal(); return; } if (ui.sfull && document.querySelector('.sfull')){ ui.sfull = false; render(); } });
 // Sélecteur d'exercice : filtres par type (groupe musculaire ou objectif de nage), matériel et recherche
@@ -2746,7 +2973,7 @@ function exPickList(){
     .sort((x, y) => (EX_GROUPS[x.sport] || []).indexOf(x.cat) - (EX_GROUPS[y.sport] || []).indexOf(y.cat));
 }
 function exPickFiltersHTML(){
-  const F = ui.epf, sports = ['run', 'swim', 'strength'].filter(k => EXERCISES.some(e => e.sport === k)), groups = EX_GROUPS[F.sport] || [];
+  const F = ui.epf, sports = ['run', 'bike', 'swim', 'strength'].filter(k => EXERCISES.some(e => e.sport === k)), groups = EX_GROUPS[F.sport] || [];
   const mats = EX_MATS.filter(m => EXERCISES.some(e => e.sport === F.sport && (e.mat || []).includes(m)));
   const b = (a, v, cur, lab) => `<button class="${cur === v ? 'on' : ''}" data-a="${a}" data-v="${esc(v)}">${lab}</button>`;
   return `<div class="filt">${sports.map(k => b('epsport', k, F.sport, `${icon(k, 14)} ${SPORTS[k].label}`)).join('')}<input id="epq" type="search" placeholder="🔍 Rechercher…" value="${esc(F.q)}" style="max-width:200px;margin-left:auto"></div>
@@ -2839,8 +3066,9 @@ function detailHTML(s, mode){   // mode : 'read' (page principale) ou 'edit' (fe
       <span class="ztxt" style="font-size:.68rem;float:right;margin-top:3px">45 = 45 min · 3:30 = 3 min 30 s · 1:30:00 = 1 h 30</span>
       ${doneBtnHTML(s)}
     </div>`;
-  const bilanPart = !isDone(s) ? bilanWaitHTML(s, ro) : `<div class="pane bilanpane ok">
-      <h4>📝 Bilan de la séance ${isDone(s) ? '<span class="done">✓ validée</span>' : ''}</h4>
+  const fullBilan = isDone(s) && bl.how === 'full';
+  const bilanPart = !fullBilan ? bilanLinesHTML(s, ro) : `<div class="pane bilanpane ok">
+      <h4>📝 Bilan de la séance ${isDone(s) ? '<span class="done">✓ validée</span>' : ''} ${ro ? '' : '<button class="lk" data-a="blinesmode" style="margin-left:auto">↩ Revenir au prévu ligne par ligne</button>'}</h4>
       ${!isDone(s) && bl.prefilled && !bl.edited ? '<div class="pre">Prérempli avec le prévu : modifiez si besoin, puis validez.</div>' : ''}
       ${(() => { const v = intsView(bl), pt = intTimes(s), pl = s.sport === 'bike' ? 'PN' : 'Allure moy.', pu = s.sport === 'bike' ? 'W' : s.sport === 'run' ? '/km' : '/100 m';
         return `<table class="bi7"><thead><tr><th>Intensité · plage</th><th>Durée</th>${s.sport === 'strength' ? '' : `<th>${pl} <small>${pu}</small></th>`}<th>FC moy.</th></tr></thead>
@@ -2852,7 +3080,7 @@ function detailHTML(s, mode){   // mode : 'read' (page principale) ou 'edit' (fe
           <td><input placeholder="bpm" data-f="bi" data-i="${it.k}" data-k="fc" value="${esc(x.fc)}" ${ro}></td></tr>`; }).join('')}</tbody>
         <tfoot><tr id="bztot">${bilanTotals(s)}</tr></tfoot></table>`; })()}
       ${ro ? '' : `<button class="lk" data-a="prefill">Recharger les données prévues</button>
-        <label class="lk" style="cursor:pointer;display:inline-block" title="Remplit ce bilan à partir d'un fichier de montre ou de Strava">📂 Importer un fichier GPX / TCX<input type="file" id="bilanfile" accept=".gpx,.tcx" style="display:none"></label>`}
+        <label class="lk" style="cursor:pointer;display:inline-block" title="Remplit ce bilan à partir d'un fichier de montre">📂 Importer un fichier GPX / TCX<input type="file" id="bilanfile" accept=".gpx,.tcx" style="display:none"></label>`}
       <div class="lab">RPE</div>
       <div class="rp10">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<button class="${String(bl.rpe)===String(n)?'on':''}" data-a="rpe" data-v="${n}" ${ro}>${n}</button>`).join('')}</div>
       ${nutHTML(s, ro)}
@@ -2882,6 +3110,37 @@ function doneBtnHTML(s){
   return isDone(s)
     ? `<div class="donebar on"><span>✓ Séance faite</span><button class="lk" data-a="validate" data-id="${s.id}">annuler</button></div>`
     : `<button class="donebtn" data-a="validate" data-id="${s.id}">✓ Séance faite</button>`;
+}
+// Bilan par défaut : le prévu en lecture ; valider tel quel, corriger une ligne, ou modifier toute la séance (saisie par intensité)
+function bilanLinesHTML(s, ro){
+  const bl = s.bilan, done = isDone(s), R = bl.real || {}, u = ctxUser(s), edit = ui.blinesOn === s.id || Object.keys(R).length;
+  const lab = st => st.mode === 'dist' && st.dist ? `${st.dist} ${st.unit || 'm'}` : (st.dur || '—');
+  const ichip = k => { const it = INTS.find(x => x.k === k) || INTS[0]; return `<span class="ichip" style="background:${it.c};${it.k >= 'I6' ? 'color:#fff' : ''}">${it.k}</span>`; };
+  const rows = s.blocks.map((b, bi) => { const [bk] = blkKind(b.title);
+    return `<tr class="blr blk-${bk}"><td colspan="4"><b>${esc(b.title || 'Bloc ' + (bi + 1))}</b>${+b.reps > 1 ? ` <span class="ztxt">× ${b.reps}</span>` : ''}</td></tr>` + b.steps.map(st => {
+      const k = st.int || defaultInt(st, b), o = R[st.id];
+      if (ui.bline === st.id && !ro) return `<tr class="ble"><td>${esc(st.autre || '')}</td><td>${lab(st)} ${ichip(k)}</td>
+        <td><input id="bl-dur" value="${esc(o ? o.dur : mmss(stepSec(st, s.sport, u)))}" placeholder="m:ss" style="width:70px!important"> <select id="bl-int" style="width:auto!important">${INTS.map(it => `<option ${((o && o.int) || k) === it.k ? 'selected' : ''}>${it.k}</option>`).join('')}</select></td>
+        <td><button class="btn sm primary" data-a="blineok" data-id="${st.id}">OK</button><button class="ib" data-a="bline" data-id="" title="Annuler">✕</button></td></tr>`;
+      return `<tr class="${o ? 'mod' : ''}"><td>${esc(st.autre || '')}</td><td>${lab(st)} ${ichip(k)}</td>
+        <td>${o ? `<b>${esc(o.dur || lab(st))}</b> ${ichip(o.int || k)} <span class="modtag">modifié</span>` : done ? '<span class="ztxt">= prévu</span>' : ''}</td>
+        <td>${ro ? '' : o ? `<button class="ib" data-a="bline" data-id="${st.id}" title="Modifier la ligne">✏️</button><button class="ib" data-a="blinereset" data-id="${st.id}" title="Revenir au prévu">↺</button>` : edit ? `<button class="ib" data-a="bline" data-id="${st.id}" title="Modifier la ligne">✏️</button>` : ''}</td></tr>`; }).join(''); }).join('');
+  return `<div class="pane bilanpane ${done ? 'ok' : ''}">
+    <h4>📝 Bilan de la séance ${done ? '<span class="done">✓ validée</span>' : ''}</h4>
+    ${(isSimple(s) && simpleLegacy(s)) || !s.blocks.length ? '' : `<p class="ztxt" style="margin:0 0 6px">${done ? 'Réalisé : le prévu, avec vos lignes modifiées.' : 'Voici ce qui était prévu. Validez la séance telle quelle, modifiez une ligne, ou modifiez toute la séance.'}</p>
+    <table class="bll"><thead><tr><th>Consigne</th><th>Prévu</th><th>Réalisé</th><th></th></tr></thead><tbody>${rows}</tbody></table>`}
+    ${ro ? '' : `<div class="bacts">
+      ${done ? '' : `<button class="btn primary" data-a="validate" data-id="${s.id}">✓ Valider la séance telle quelle</button>`}
+      ${(isSimple(s) && simpleLegacy(s)) || !s.blocks.length ? '' : `<button class="btn ${edit ? 'on' : ''}" data-a="blines">✏️ Modifier une ligne</button>`}
+      <button class="btn" data-a="bfull">📝 Modifier la séance</button>
+      <label class="lk" style="cursor:pointer" title="Remplit le bilan à partir d'un fichier de montre">📂 Importer GPX / TCX<input type="file" id="bilanfile" accept=".gpx,.tcx" style="display:none"></label></div>`}
+    ${done ? `<div class="lab">RPE</div>
+      <div class="rp10">${[1,2,3,4,5,6,7,8,9,10].map(n => `<button class="${String(bl.rpe) === String(n) ? 'on' : ''}" data-a="rpe" data-v="${n}" ${ro}>${n}</button>`).join('')}</div>
+      ${nutHTML(s, ro)}
+      <div class="lab">Commentaire</div>
+      <textarea rows="2" data-f="bcomment" placeholder="Sensations, remarques… (votre coach est prévenu)" ${ro}>${esc(bl.comment)}</textarea>
+      ${ro ? '' : `<div class="vok"><span>✓ Séance réalisée${bl.validatedAt ? ' · validée le ' + new Date(bl.validatedAt).toLocaleDateString('fr-FR') : ''}</span><button data-a="validate" data-id="${s.id}">Annuler</button></div>`}` : ''}
+  </div>`;
 }
 // Tant que la séance n'est pas cochée comme réalisée : pas de bilan, seulement l'invitation à la cocher (et les messages)
 function bilanWaitHTML(s, ro){
@@ -2920,6 +3179,36 @@ function privacyHTML(){
   </div><div class="mfoot"><button class="btn primary" data-a="mclose">Fermer</button></div>`;
 }
 const needsConsent = () => me && me.role !== 'developpeur' && me.consentVersion !== PRIVACY_VERSION;
+// Profil sportif demandé à la création du compte (une seule fois, modifiable ensuite dans Paramétrage > Profil & zones)
+const SP_FIELDS = {
+  run:  [['vma','VMA','km/h','ex. 15,5'], ['vc','Vitesse critique','km/h','ex. 13,8'], ['rec10k','Record 10 km','min:s','ex. 42:30'], ['fcmin','FC min (repos)','bpm','ex. 50'], ['fcmax','FC max','bpm','ex. 190']],
+  bike: [['pma','PMA','watts','ex. 300'], ['ftp','FTP','watts','ex. 230'], ['pc','Puissance critique','watts','ex. 240'], ['fcmin','FC min (repos)','bpm','ex. 50'], ['fcmax','FC max','bpm','ex. 185']],
+  swim: [['t400','Temps au 400 m','min:s','ex. 7:10']]
+};
+// comptes déjà renseignés (VMA, FTP ou allure seuil) : pas de question
+const needsSportProfile = () => { if (!me || me.role !== 'utilisateur') return false; const P = getParams(me); return !P.profilAt && !(P.run.vma || P.bike.ftp || P.swim.css); };
+function sportProfileView(){
+  const P = getParams(me), sec = (sp, lab) => `<div class="spcard" style="--spc:${SPORTS[sp].color}"><h3>${icon(sp, 18)} ${lab}</h3>
+    ${SP_FIELDS[sp].map(([k, l, u, ph]) => `<label class="spf"><span>${l}<small>${u}</small></span><input data-sp="${sp}.${k}" value="${esc(P[sp][k] || '')}" placeholder="${ph}" inputmode="${u === 'min:s' ? 'text' : 'decimal'}"></label>`).join('')}</div>`;
+  return `<div class="login"><div class="card spcardw">
+    <h1>Votre profil sportif</h1>
+    <p>Ces valeurs servent à calculer vos zones, vos allures et vos puissances d'entraînement. Remplissez ce que vous connaissez : le reste peut être ajouté plus tard dans <b>Paramétrage › Profil & zones</b>.</p>
+    <div class="spgrid">${sec('run', 'Course à pied')}${sec('bike', 'Vélo')}${sec('swim', 'Natation')}</div>
+    <p class="ztxt" style="margin:8px 0 0">Si une valeur manque, elle est estimée : VMA d'après le record 10 km, FTP d'après la puissance critique ou la PMA, allure seuil d'après le 400 m.</p>
+    <div class="row" style="margin-top:14px"><button class="btn primary" data-a="spsave">Enregistrer</button><button class="btn" data-a="splater">Plus tard</button></div>
+  </div></div>`;
+}
+// Valeurs déduites quand elles manquent
+function fillSportEstimates(P){
+  const num = v => +String(v || '').replace(',', '.') || 0, r1 = v => String(Math.round(v * 10) / 10).replace('.', ',');
+  const t10 = parseMS(P.run.rec10k);
+  if (!num(P.run.vma) && t10 > 0) P.run.vma = r1(10 / (t10 / 3600) / 0.9);
+  else if (!num(P.run.vma) && num(P.run.vc)) P.run.vma = r1(num(P.run.vc) / 0.88);
+  if (!num(P.bike.ftp) && num(P.bike.pc)) P.bike.ftp = String(Math.round(num(P.bike.pc)));
+  else if (!num(P.bike.ftp) && num(P.bike.pma)) P.bike.ftp = String(Math.round(num(P.bike.pma) * 0.76));
+  const t4 = parseMS(P.swim.t400);
+  if (!parseMS(P.swim.css) && t4 > 0) P.swim.css = mmss(t4 / 4 + 2);
+}
 function consentView(){
   return `<div class="login"><div class="card consentcard">
     <h1>Avant de commencer</h1>
@@ -3549,6 +3838,7 @@ function figAnim(o){
     if (key.startsWith('mid:')){ const [a, b] = key.slice(4).split(','); return along(PT(f, a), PT(f, b), .5); }
     const [q, k] = key.split('.'); return k === 'h' ? along(f[q].E, f[q].W, 1.1) : k === 'Hk' ? along(f[q].H, f[q].K, .55) : f[q][k]; };
   const stat = (o.box ? [].concat(Array.isArray(o.box[0]) ? o.box : [o.box]).map(([x, y, w, h]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="#c9d6e2" stroke="#9fb2c4"/><rect x="${x}" y="${y}" width="${w}" height="4" rx="2" fill="#9fb2c4"/>`).join('') : '')
+    + (o.bike ? bikeSVG(o.bike) : '')
     + (o.bar ? `<line x1="${o.bar[0]}" y1="${o.bar[2]}" x2="${o.bar[1]}" y2="${o.bar[2]}" stroke="#5d6b78" stroke-width="4" stroke-linecap="round"/><line x1="${o.bar[0] + 4}" y1="${o.bar[2]}" x2="${o.bar[0] + 4}" y2="205" stroke="#9fb2c4" stroke-width="3"/><line x1="${o.bar[1] - 4}" y1="${o.bar[2]}" x2="${o.bar[1] - 4}" y2="205" stroke="#9fb2c4" stroke-width="3"/>` : '');
   const links = (o.links || []).map(([a, b, col]) => seg(f => PT(f, a), f => PT(f, b), col || '#d64545', 2.6)).join('');
   const balls = (o.balls || []).map(([k, r, col]) => dot(f => PT(f, k), r, col || '#e2654f')).join('');
@@ -4064,7 +4354,8 @@ const XN = (id, cat, lvl, title, svg, muscles, desc, steps, errors, variants, do
 const EX_GROUPS = {
   strength: ['Mollets','Quadriceps','Ischios','Fessiers','Adducteurs','Abducteurs','Abdos / gainage','Pectoraux','Dorsaux','Épaules','Full body'],
   swim: ['Respiration','Alignement','Allonge','Catch et poussée','Retour aérien'],
-  run: ['Gammes','Pliométrie']};
+  run: ['Gammes','Pliométrie','Technique de course'],
+  bike: ['Technique de pédalage','Force','Position']};
 const EX_RECAT = {'ex-jj':'Full body', 'ex-climber':'Full body', 'ex-squat':'Quadriceps', 'ex-fente':'Quadriceps', 'ex-chaise':'Quadriceps', 'ex-mollets':'Mollets',
   'ex-gainage':'Abdos / gainage', 'ex-gainlat':'Abdos / gainage', 'ex-pont':'Fessiers', 'ex-pompes':'Pectoraux', 'ex-superman':'Dorsaux',
   'ex-giclee':'Catch et poussée', 'ex-poings':'Catch et poussée', 'ex-rattrape':'Allonge', 'ex-unbras':'Allonge',
@@ -4727,7 +5018,7 @@ const EX_MAT = {
   'ex-thruster':['Haltères'], 'ex-swing':['Haltères'], 'ex-ours':['Tapis'], 'ex-inchworm':[]
 };
 EXERCISES.forEach(e => { if (!e.mat) e.mat = EX_MAT[e.id] || []; });
-const EX_MATS = ['Pull-buoy','Palmes','Plaquettes','Planche','Tuba frontal','Élastique','Tapis','Haltères','Banc ou chaise','Marche ou step','Barre','Ballon','Mur'];
+const EX_MATS = ['Home trainer','Prolongateurs','Pull-buoy','Palmes','Plaquettes','Planche','Tuba frontal','Élastique','Tapis','Haltères','Banc ou chaise','Marche ou step','Barre','Ballon','Mur'];
 /* ===== CAP : gammes athlétiques ===== */
 const RUNARM = (k) => k ? {na:[-38, 50], fa:[34, 120]} : {na:[34, 120], fa:[-38, 50]};
 const svgGenoux = () => figAnim({label:'montées de genoux', dur:.7, pose:[
@@ -4778,6 +5069,87 @@ EXERCISES.push(
     'Déplacements latéraux en pas chassés, légèrement fléchi, sans croiser les pieds.',
     ['Légèrement fléchi, buste droit','Les pieds se rapprochent sans se toucher','Appuis sur l\'avant du pied','Changer de côté à chaque aller'],
     ['Croiser les pieds','Sauter trop haut'], ['Pas chassés + bras croisés','Pas croisés (carioca)'], '4 × 20 m (2 de chaque côté)'));
+/* ===== Vélo : exercices techniques (vélo dessiné, pédalage animé) ===== */
+const BB = [98, 174];
+function bikeSVG(b){
+  const w = (x, y) => `<circle cx="${x}" cy="${y}" r="27" fill="none" stroke="#3a4654" stroke-width="3"/><circle cx="${x}" cy="${y}" r="3" fill="#3a4654"/>`;
+  return `<g opacity=".95">${w(50, 176)}${w(154, 176)}
+    <path d="M50 176 L98 174 L88 124 Z M88 124 L142 120 L98 174 M142 120 L154 176 M142 120 L146 108" fill="none" stroke="#1769aa" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M78 117 H98" stroke="#26313b" stroke-width="4" stroke-linecap="round"/><path d="M88 124 L87 117" stroke="#26313b" stroke-width="2.5"/>
+    <path d="M140 108 H152 Q158 108 157 116 Q156 122 150 121" fill="none" stroke="#26313b" stroke-width="3" stroke-linecap="round"/>
+    ${b.aero ? '<path d="M138 104 H162" stroke="#26313b" stroke-width="3" stroke-linecap="round"/>' : ''}
+    <circle cx="${BB[0]}" cy="${BB[1]}" r="6" fill="none" stroke="#3a4654" stroke-width="2"/>
+    ${b.trainer ? '<path d="M50 176 L36 204 M50 176 L64 204 M30 204 H70" stroke="#8796a5" stroke-width="3" stroke-linecap="round"/>' : ''}</g>`;
+}
+const pedal = (u, ph) => { const a = 2 * Math.PI * (u + ph); return [BB[0] + 15 * Math.cos(a), BB[1] + 15 * Math.sin(a)]; };
+const BIKE_SEAT = (u, o) => Object.assign({H:[86, 114], t:117, h:-4, na:{ik:[150, 117]}, fa:{ik:[148, 117]}, nl:{ik:pedal(u, 0), bend:1, f:-8}, fl:{ik:pedal(u, 0.5), bend:1, f:-8}}, o || {});
+const svgVelocite = () => figAnim({label:'vélocité (haute cadence)', dur:.5, n:24, bike:{}, links:[[BB,'nl.A','#26313b'],[BB,'fl.A','#26313b']], pose:u => BIKE_SEAT(u)});
+const svgUnijambiste = () => figAnim({label:'pédalage unijambiste', dur:1.1, n:30, bike:{trainer:true}, links:[[BB,'nl.A','#26313b']], pose:u => BIKE_SEAT(u, {fl:{ik:[78, 200], bend:1, f:0}})});
+const svgForceAssis = () => figAnim({label:'force assis (gros braquet)', dur:1.6, n:36, bike:{}, links:[[BB,'nl.A','#26313b'],[BB,'fl.A','#26313b']], pose:u => BIKE_SEAT(u, {t:112 + 4 * Math.sin(2 * Math.PI * u), h:-8})});
+const svgDanseuse = () => figAnim({label:'montée en danseuse', dur:1, n:30, bike:{}, links:[[BB,'nl.A','#26313b'],[BB,'fl.A','#26313b']], pose:u => { const s = Math.sin(2 * Math.PI * u);
+  return {H:[100 + 2 * s, 104 + 3 * Math.abs(s)], t:140, h:-6, na:{ik:[150, 116]}, fa:{ik:[148, 116]}, nl:{ik:pedal(u, 0), bend:1, f:-12}, fl:{ik:pedal(u, 0.5), bend:1, f:-12}}; }});
+const svgSprint = () => figAnim({label:'sprint lancé', dur:.55, n:24, bike:{}, links:[[BB,'nl.A','#26313b'],[BB,'fl.A','#26313b']], pose:u => { const s = Math.sin(2 * Math.PI * u);
+  return {H:[102 + 3 * s, 102], t:128, h:-10, na:{ik:[156, 120]}, fa:{ik:[154, 120]}, nl:{ik:pedal(u, 0), bend:1, f:-15}, fl:{ik:pedal(u, 0.5), bend:1, f:-15}}; }});
+const svgAero = () => figAnim({label:'position aéro', dur:1.1, n:30, bike:{aero:true}, links:[[BB,'nl.A','#26313b'],[BB,'fl.A','#26313b']], pose:u => BIKE_SEAT(u, {H:[90, 114], t:98, h:-14, na:{ik:[160, 104], bend:-1}, fa:{ik:[158, 104], bend:-1}})});
+/* ===== CAP : gammes et technique supplémentaires ===== */
+const svgFoulee = () => figAnim({label:'accélérations progressives', dur:.7, pose:[
+  {H:[100,114], t:174, na:[-50, 30], fa:[45, 130], nl:[34, -6, -10], fl:[-28, -110, -30]},
+  {H:[100,110], t:174, na:[45, 130], fa:[-50, 30], nl:[-28, -110, -30], fl:[34, -6, -10]}]});
+const svgClochePied = () => figAnim({label:'cloche-pied', dur:.8, pose:[
+  {H:[100,124], t:178, na:[-20, 50], fa:[30, 110], nl:{ik:[104,201], f:0}, fl:[30, -70, -20]},
+  {H:[100,106], t:180, na:[30, 110], fa:[-20, 50], nl:[2, 0, -45], fl:[40, -60, -20]}]});
+const svgBskip = () => figAnim({label:'montée de genou et jambe lancée', dur:1.2, pose:[
+  Object.assign({H:[100,113], t:182}, RUNARM(0), {nl:[90, 2, -20], fl:[2, 0, -40]}),
+  Object.assign({H:[100,113], t:182}, RUNARM(0), {nl:[78, 74, 0], fl:[2, 0, -40]}),
+  Object.assign({H:[100,113], t:182}, RUNARM(1), {nl:[2, 0, -40], fl:[90, 2, -20]}),
+  Object.assign({H:[100,113], t:182}, RUNARM(1), {nl:[2, 0, -40], fl:[78, 74, 0]})]});
+const svgCarioca = () => figAnim({label:'pas croisés (carioca)', dur:1.2, pose:[
+  {H:[90,122], t:176, na:[50, 80], fa:[-50, -80], nl:{ik:[112,201], f:-20}, fl:{ik:[72,201], bend:-1, f:-20}},
+  {H:[100,120], t:182, na:[50, 80], fa:[-50, -80], nl:{ik:[112,201], f:-20}, fl:{ik:[124,198], bend:1, f:-30}},
+  {H:[110,122], t:176, na:[50, 80], fa:[-50, -80], nl:{ik:[132,201], f:-20}, fl:{ik:[124,201], bend:-1, f:-20}},
+  {H:[100,120], t:172, na:[50, 80], fa:[-50, -80], nl:{ik:[112,201], f:-20}, fl:{ik:[96,198], bend:-1, f:-30}}]});
+const XB = (id, cat, lvl, title, svg, muscles, desc, steps, errors, variants, dose, mat, line) => ({id, sport:'bike', cat, lvl, title, svg, muscles, desc, steps, errors, variants, dose, mat:mat || [], line:line || {dur:'5:00', int:'I3'}});
+EXERCISES.push(
+  XB('ex-velocite','Technique de pédalage','deb','Vélocité (haute cadence)', svgVelocite, 'Coordination · souplesse de pédalage',
+    'Pédaler en souplesse à haute cadence (100 à 120 tr/min) avec un petit braquet, sans rebondir sur la selle.',
+    ['Petit braquet, résistance faible','Monter progressivement la cadence','Bassin stable, épaules relâchées','Pédaler rond, sans à-coups'],
+    ['Rebondir sur la selle','Serrer le guidon'], ['Paliers de 1 min à 90, 100, 110, 120 tr/min','Sur home trainer'], '5 × 1 min · récup 1 min', ['Home trainer'], {dur:'1:00', int:'I3'}),
+  XB('ex-unijambiste','Technique de pédalage','int','Pédalage unijambiste', svgUnijambiste, 'Pédalage rond · fléchisseurs de hanche',
+    'Sur home trainer, pédaler avec une seule jambe, l\'autre posée à côté : on apprend à tirer la pédale vers le haut.',
+    ['Pied libre posé sur le support du home trainer','Braquet léger, cadence 70 à 80 tr/min','Tirer la pédale en remontant, sans point mort'],
+    ['Pédaler par à-coups','Bassin qui bascule'], ['30 s par jambe puis 1 min deux jambes','Avec un léger contre-poids'], '6 × 30 s par jambe · récup 1 min', ['Home trainer'], {dur:'0:30', int:'I2'}),
+  XB('ex-forceassis','Force','int','Force assis (gros braquet)', svgForceAssis, 'Quadriceps · fessiers · force spécifique',
+    'Assis, gros braquet, cadence basse (50 à 60 tr/min), idéalement en côte : on développe la force sans se mettre en danseuse.',
+    ['Grand plateau, cadence 50 à 60 tr/min','Buste stable, mains en haut du cintre','Pousser et tirer la pédale sur tout le tour'],
+    ['Se mettre en danseuse','Genoux qui s\'écartent'], ['En côte de 4 à 6 %','Sur home trainer, résistance forte'], '4 × 4 min · récup 3 min', [], {dur:'4:00', int:'I4'}),
+  XB('ex-danseuse','Force','deb','Montée en danseuse', svgDanseuse, 'Force · gainage · équilibre',
+    'Debout sur les pédales en côte, le vélo se balance légèrement de gauche à droite sous le corps.',
+    ['Mains sur les cocottes','Le poids du corps appuie sur la pédale qui descend','Vélo qui se balance, buste stable'],
+    ['Corps qui se balance avec le vélo','Braquet trop petit (on mouline debout)'], ['Alterner 30 s assis / 30 s danseuse','Relance en sortie de virage'], '6 × 1 min · récup 2 min', [], {dur:'1:00', int:'I5'}),
+  XB('ex-sprint','Force','av','Sprint lancé', svgSprint, 'Puissance maximale · explosivité',
+    'Sprint de 10 à 15 s à fond, lancé à vitesse moyenne, en danseuse puis assis.',
+    ['Lancer à 30 km/h environ','Debout, sprint de toutes ses forces','Regard devant, trajectoire droite','Récupération complète entre les sprints'],
+    ['Sprinter fatigué','Zigzaguer'], ['Sprint arrêté (départ à l\'arrêt)','En légère montée'], '6 × 12 s · récup 3 min', [], {dur:'0:12', int:'I7'}),
+  XB('ex-aero','Position','int','Position aéro', svgAero, 'Gainage · aérodynamisme',
+    'Rouler sur les prolongateurs, avant-bras posés, dos plat et tête basse, en gardant la puissance.',
+    ['Avant-bras posés sur les manchettes','Dos plat, épaules basses','Tête dans l\'axe, regard devant','Garder la même puissance qu\'en position haute'],
+    ['Lever la tête','Serrer les épaules'], ['Alterner 5 min aéro / 1 min position haute','Sur home trainer face à un miroir'], '3 × 10 min · récup 2 min', ['Prolongateurs'], {dur:'10:00', int:'I3'}),
+  XC('ex-foulee','Technique de course','deb','Accélérations progressives', svgFoulee, 'Foulée · vitesse · relâchement',
+    'Lignes droites de 80 à 100 m en accélérant progressivement jusqu\'à une vitesse rapide mais relâchée.',
+    ['Partir en footing, accélérer sur toute la ligne','Fréquence élevée, appuis sous le bassin','Rester relâché : épaules et mains souples'],
+    ['Se crisper en fin de ligne','Allonger la foulée devant soi (talon)'], ['En légère descente','Après les gammes, avant la séance'], '5 × 80 m · retour en marchant'),
+  XC('ex-clochepied','Pliométrie','int','Cloche-pied', svgClochePied, 'Mollets · stabilité de cheville · force réactive',
+    'Sauts successifs sur une seule jambe, en avançant, avec un contact au sol court.',
+    ['Sauter sur une jambe, genou souple','Contact sur l\'avant du pied','Bras pour l\'équilibre et l\'élan'],
+    ['Genou qui rentre à la réception','Contacts longs et lourds'], ['Sur place','Latéral'], '4 × 15 m par jambe · récup 1\''),
+  XC('ex-bskip','Gammes','int','Montée de genou et jambe lancée', svgBskip, 'Fléchisseurs de hanche · ischios · placement du pied',
+    'Monter le genou, déplier la jambe vers l\'avant puis la ramener griffer le sol sous le bassin.',
+    ['Genou haut, puis déplier la jambe','Ramener le pied sous le bassin en griffant','Rester grand, sur l\'avant du pied'],
+    ['Jambe tendue lancée sans contrôle','Se pencher en arrière'], ['En marchant pour apprendre','En sautillant (plus dynamique)'], '4 × 20 m · retour en marchant'),
+  XC('ex-carioca','Gammes','int','Pas croisés (carioca)', svgCarioca, 'Coordination · mobilité de hanche · appuis',
+    'Déplacement latéral en croisant alternativement une jambe devant puis derrière, hanches mobiles.',
+    ['Épaules face à l\'avant','Les hanches tournent, pas les épaules','Appuis légers et rapides'],
+    ['Épaules qui tournent','Regarder ses pieds'], ['Genou haut quand il croise devant','Changer de sens à chaque aller'], '4 × 20 m (2 de chaque côté)'));
 const EX_BY = Object.fromEntries(EXERCISES.map(e => [e.id, e]));
 // le titre d'exercice le plus long contenu dans le texte (« Squat sauté » plutôt que « Squat »)
 const exFor = txt => { const t = noAcc(txt || ''); return t ? EXERCISES.filter(e => t.includes(noAcc(e.title))).sort((a, b) => b.title.length - a.title.length)[0] || null : null; };
@@ -4818,10 +5190,13 @@ function profileView(aid){
   const u = getUser(aid), P = getParams(u), ro = (me.role === 'developpeur' || aid === me.id) ? '' : 'disabled';
   const sel = ui.profSport || 'run';
   const inp = (sp, k, ph, w) => `<input data-p="${sp}.${k}" value="${esc(P[sp][k] || '')}" placeholder="${ph}" ${ro} style="width:${w||88}px">`;
+  const extra = {run:[['vc','Vitesse critique','km/h','ex. 13,8'], ['rec10k','Record 10 km','min:s','ex. 42:30'], ['fcmin','FC min (repos)','bpm','ex. 50']],
+    bike:[['pma','PMA','watts','ex. 300'], ['pc','Puissance critique','watts','ex. 240'], ['fcmin','FC min (repos)','bpm','ex. 50']], swim:[['t400','Temps au 400 m','min:s','ex. 7:10']]};
   const card = (sp, lab, refField) => {
     const f = fcSeuil(u, sp);
     return `<div class="pane"><h4><span class="dot" style="background:${SPORTS[sp].color}"></span>${lab}</h4>
       <div class="f"><span>${refField[0]}<small>${refField[1]}</small></span>${inp(sp, refField[2], refField[3])}</div>
+      ${extra[sp].map(([k, l, un, ph]) => `<div class="f"><span>${l}<small>${un}</small></span>${inp(sp, k, ph)}</div>`).join('')}
       <div class="f"><span>FC seuil<small>bpm, au seuil anaérobie</small></span>${inp(sp,'fcs','ex. 168')}</div>
       <div class="f"><span>FC max<small>bpm</small></span>${inp(sp,'fcmax','ex. 190')}</div>
       ${f && f.est ? '<div class="hint">FC seuil estimée à 90 % de la FC max.</div>' : ''}
@@ -4843,7 +5218,7 @@ function profileView(aid){
       <td class="pc">${pct(it.hr)}</td>${cell(hrTxt(f, it.hr))}</tr>`).join('');
   return `<div class="prof dense" style="margin-top:4px">
       ${card('run','Course à pied',['VMA','km/h','vma','ex. 15,5'])}
-      ${card('bike','Vélo',['PMA seuil (FTP)','watts','ftp','ex. 230'])}
+      ${card('bike','Vélo',['FTP','watts','ftp','ex. 230'])}
       ${card('swim','Natation',['Allure seuil (CSS)','min/100 m','css','ex. 1:45'])}
     </div>
     <div class="row" style="margin:12px 0 6px;gap:8px">
@@ -5265,11 +5640,13 @@ function libSessionsView(aid){
 }
 
 /* ===================== Strava ===================== */
+// Connexion Strava et remontée automatique : prêtes dans l'architecture (fonction serveur « strava »), masquées tant que CFG.strava n'est pas à true
+const STRAVA_ON = () => !!(typeof CFG !== 'undefined' && CFG.strava);
 function stravaView(aid){
   const u = getUser(aid), r = ui.importReport;
   const conn = ui.stravaConn;
   return `<div class="cols2 dense" style="margin-top:4px">
-    <div class="pane">
+    ${STRAVA_ON() ? `<div class="pane">
       <h4><span class="strava">●</span> Synchroniser avec Strava</h4>
       ${u.strava ? `<p class="ztxt" style="margin:0 0 6px;font-size:.8rem">Compte Strava relié : les nouvelles activités arrivent automatiquement${u.lastSync ? ' (dernière synchronisation : ' + new Date(u.lastSync).toLocaleString('fr-FR', {dateStyle:'short', timeStyle:'short'}) + ')' : ''}.</p>
       <button class="btn sm primary" style="background:#fc4c02;border-color:#fc4c02" data-a="stravasync" ${conn==='busy'?'disabled':''}>${conn==='busy'?'Synchronisation…':'Synchroniser maintenant'}</button>`
@@ -5277,7 +5654,7 @@ function stravaView(aid){
       <button class="btn sm primary" style="background:#fc4c02;border-color:#fc4c02" data-a="stravalink">Relier mon compte Strava</button>`
       : `<p class="ztxt" style="margin:0;font-size:.8rem">${esc(u.name)} n'a pas encore relié son compte Strava (à faire depuis son propre espace).</p>`}
       ${ui.stravaMsg ? `<div class="ztxt" style="margin-top:6px;font-size:.78rem">${ui.stravaMsg}</div>` : ''}
-    </div>
+    </div>` : ''}
     <div class="pane">
       <h4>Zones FC par défaut de ${esc(u.name.split(' ')[0])}</h4>
       <div class="row" style="font-size:.8rem;gap:6px">
@@ -5289,7 +5666,7 @@ function stravaView(aid){
     </div>
   </div>
   <div class="pane dense" style="margin-top:8px">
-    <h4>Importer des fichiers Strava</h4>
+    <h4>Importer des fichiers de montre</h4>
     <div class="cols2">
       <div>
         <label class="drop" id="dropzone" style="display:block;cursor:pointer">
@@ -5301,8 +5678,8 @@ function stravaView(aid){
         </div>
       </div>
       <ul class="steps-help">
-        <li><b>Une activité</b> : sur strava.com, ouvrez l'activité → « … » → Exporter GPX ou TCX (temps par zone calculé seconde par seconde).</li>
-        <li><b>Tout l'historique</b> : Paramètres → Mon compte → Télécharger ou supprimer votre compte → demander une archive, puis importez <code>activities.csv</code> (zone selon la FC moyenne).</li>
+        <li><b>Une activité</b> : exportez-la en GPX ou TCX depuis votre montre ou votre application (temps par zone calculé seconde par seconde).</li>
+        <li><b>Un historique</b> : importez un fichier <code>activities.csv</code> exporté de votre application (zone selon la FC moyenne).</li>
         <li>Si une séance prévue du même jour et du même sport n'a pas de bilan, il est rempli ; sinon une séance « réalisée » est créée.</li>
       </ul>
     </div>
@@ -5437,7 +5814,7 @@ async function importIntoSession(file, adopt){
     const dist = ZONES.reduce((a, k) => a + (act.z[k].dist || 0), 0);
     const note = `Fichier ${file.name} : ${fmtC(act.dur)}${dist ? ' · ' + (dist >= 1000 ? (dist/1000).toFixed(2).replace('.', ',') + ' km' : Math.round(dist) + ' m') : ''}${act.noHr ? ' (FC absente : temps placé en Z1)' : ''}`;
     b.rpe = keep.rpe; b.comment = [keep.comment, note].filter(Boolean).join('\n');
-    s.bilan = b; save(); render();
+    b.how = 'full'; s.bilan = b; save(); render();
     const warn = [];
     if (act.date && act.date !== s.date) warn.push('date du fichier : ' + longDate(act.date));
     if (!adopt && detected && detected !== s.sport) warn.push('sport du fichier : ' + SPORTS[detected].label);
@@ -5552,21 +5929,21 @@ function accountsView(){
   ${rgpdAdminHTML()}
   ${devFormHTML()}
   
-  <p class="ztxt">Les adhérents créent leur compte eux-mêmes (avec Strava ou un e-mail) : il est actif tout de suite avec un mois d'essai gratuit, puis 20 € par mois sans engagement. Ici, vous pouvez marquer un compte comme abonné (abonnement offert ou payé hors ligne) ou prolonger son essai en changeant la date.</p>
+  <p class="ztxt">Les utilisateurs créent leur compte eux-mêmes (e-mail ou identifiant), en offre Basic. Ici, vous changez leur formule (Basic, Standard, Coach) ; le paiement en ligne par Stripe viendra ensuite.</p>
   <div class="pane dense" style="margin-top:8px"><table class="rep">
-    <thead><tr><th>Nom</th><th>Rôle</th><th>Abonnement</th><th>Strava</th><th>Statut</th><th></th></tr></thead>
+    <thead><tr><th>Nom</th><th>Rôle</th><th>Abonnement</th>${STRAVA_ON() ? '<th>Strava</th>' : ''}<th>Statut</th><th></th></tr></thead>
     <tbody>${others.map(u => `<tr>
       <td><b>${esc(u.name)}</b>${u.login ? `<div class="ztxt" style="font-size:.75rem">identifiant : ${esc(u.login)}</div>` : ''}</td><td>${u.role === 'developpeur' ? 'Développeur' : 'Utilisateur'}</td><td style="white-space:nowrap">${licSelectHTML(u)}</td>
-      <td>${u.strava ? '<span class="strava">●</span> relié' : '—'}</td>
+      ${STRAVA_ON() ? `<td>${u.strava ? '<span class="strava">●</span> relié' : '—'}</td>` : ''}
       <td>${u.role === 'developpeur' || u.approved ? '<span class="ok">Validé</span>' : '<span class="warn">En attente</span>'}</td>
       <td style="text-align:right">${u.role === 'developpeur' ? '' : (u.approved
         ? `<button class="btn sm" data-a="unapprove" data-id="${u.id}">Suspendre</button>`
         : `<button class="btn sm primary" data-a="approve" data-id="${u.id}">Valider</button>`) + (me.developer && u.login ? ` <button class="btn sm" title="Nouveau mot de passe" data-a="devpw" data-id="${u.id}">🔑</button>` : '') + ` <button class="btn sm danger" data-a="deluser" data-id="${u.id}">Supprimer</button>`}</td>
     </tr>`).join('') || '<tr><td colspan="6" class="ztxt">Aucun autre compte pour l\'instant.</td></tr>'}</tbody>
   </table></div>
-  <div class="pane dense" style="margin-top:8px"><h4>Mon compte</h4>
+  ${STRAVA_ON() ? `<div class="pane dense" style="margin-top:8px"><h4>Mon compte</h4>
     ${me.strava ? '<span class="ok">✓ Strava relié</span>' : '<button class="btn sm" data-a="stravalink">Relier mon compte Strava</button>'}
-  </div>
+  </div>` : ''}
   ${pwFormHTML()}`;
 }
 
@@ -5613,6 +5990,10 @@ document.addEventListener('input', e => {
       const e2 = document.getElementById(`lx-${id}`); if (e2) e2.innerHTML = stepInfoText(st, s); }
   }
   else if (f === 'simple'){ const st = s.blocks[0].steps[+el.dataset.i]; if (st) st.dur = secToDur(parseHM(el.value)); }
+  else if (f === 'sf' && s.simpleForm){ const k = el.dataset.k, v = el.value.trim(), m = k.match(/^ex(\d)\.(\w+)$/);
+    if (m){ const e = s.simpleForm.ex[+m[1]]; e[m[2]] = m[2] === 'dur' ? sfNorm('dur', v) : v; } else s.simpleForm[k] = sfNorm(k === 'wu1' || k === 'wu2' ? 'wu' : k, v);
+    s.blocks = sfBlocks(s); if (m && m[2] === 't') render(); }
+  else if (f === 'simpleint'){ const st = s.blocks[0].steps[+el.dataset.i]; if (st) setStepInt(st, el.value); }
   else if (f === 'bz'){ s.bilan.zones[el.dataset.z][el.dataset.k] = el.value; s.bilan.edited = true; }
   else if (f === 'bi'){ if (!s.bilan.ints) s.bilan.ints = JSON.parse(JSON.stringify(intsView(s.bilan)));
     s.bilan.ints[el.dataset.i][el.dataset.k] = el.value; s.bilan.edited = true; s.bilan.zones = zonesFromInts(s.bilan.ints);
@@ -5685,6 +6066,11 @@ document.addEventListener('click', e => {
     case 'openath': ui.view = 'athlete'; ui.athleteId = el.dataset.id; ui.tab = 'agenda'; render(); break;
     case 'tab': ui.tab = el.dataset.v; render(); break;
     case 'mode': ui.mode = el.dataset.v; render(); break;
+    case 'agv': ui.agv = el.dataset.v; if (ui.agv !== 'week') ui.mstart = ui.week.slice(0, 7) + '-01'; render(); break;
+    case 'mprev': case 'mnext': { const d = parseYmd(ui.mstart || ui.week.slice(0, 7) + '-01'); d.setMonth(d.getMonth() + (a === 'mprev' ? -1 : 1) * (ui.agv === '2m' ? 2 : 1)); ui.mstart = ymd(d).slice(0, 7) + '-01'; render(); break; }
+    case 'mtoday': ui.mstart = todayStr().slice(0, 7) + '-01'; render(); break;
+    case 'gowk': ui.agv = 'week'; ui.week = el.dataset.v; render(); break;
+    case 'unsel': ui.sessionId = null; ui.sfull = false; render(); break;
     case 'wprev': ui.week = addDays(ui.week, -7); render(); break;
     case 'wnext': ui.week = addDays(ui.week, 7); render(); break;
     case 'wtoday': ui.week = mondayOf(todayStr()); render(); break;
@@ -5728,10 +6114,11 @@ document.addEventListener('click', e => {
       document.querySelectorAll('#pkSports button').forEach(x => x.classList.toggle('on', x.dataset.v === ui.newSport)); if (document.getElementById('tpllist')) refreshPicker(); break;
     case 'newsimple': case 'newdetail': {
       const aid = curAid();
-      const blocks = a === 'newsimple' ? [simpleBlock()] : defaultBlocks();
-      const ns = {id:newId(), athleteId:aid, date:pendingDate, sport:ui.newSport || 'run', title:'', blocks, bilan:emptyBilan()};
+      const sport = ui.newSport || 'run', sform = a !== 'newsimple' ? null : SF_TYPES[sport] ? sfDefault(sport) : sport === 'strength' ? sfRenfo() : null;
+      const ns = {id:newId(), athleteId:aid, date:pendingDate, sport, title:'', blocks:[], bilan:emptyBilan()};
+      if (sform){ ns.simpleForm = sform; ns.blocks = sfBlocks(ns); } else ns.blocks = a === 'newsimple' ? [simpleBlock()] : defaultBlocks();
       state.sessions.push(ns); save(); closeModal(); ui.sessionId = ns.id; ui.sfull = true; ui.tab = 'agenda'; ui.week = mondayOf(pendingDate); render();
-      const t = document.querySelector(a === 'newsimple' ? '[data-f="simple"]' : '[data-f="title"]'); if (t) t.focus();
+      const t = document.querySelector(a === 'newsimple' ? '[data-f="simple"], [data-f="sf"]' : '[data-f="title"]'); if (t) t.focus();
       break; }
     case 'pick': {
       const aid = curAid();
@@ -5831,6 +6218,10 @@ document.addEventListener('click', e => {
       <div class="mfoot"><button class="btn" data-a="mclose">Annuler</button><button class="btn danger-ghost" data-a="deleteme2">Supprimer définitivement</button></div>`); break;
     case 'deleteme2': { if ((document.getElementById('delconf') || {}).value !== 'SUPPRIMER'){ toast('Tapez SUPPRIMER pour confirmer'); break; }
       sb.rpc('delete_my_account').then(({error}) => { if (error){ toast('Échec : ' + error.message); return; } closeModal(); sb.auth.signOut().finally(() => { me = null; state = null; render(); toast('Votre compte et vos données ont été supprimés'); }); }); break; }
+    case 'spsave': case 'splater': { const P = getParams(me);
+      document.querySelectorAll('input[data-sp]').forEach(i => { const [sp, k] = i.dataset.sp.split('.'); P[sp][k] = i.value.trim(); });
+      fillSportEstimates(P); P.profilAt = new Date().toISOString().slice(0, 10); save(); render();
+      toast(a === 'spsave' ? 'Profil enregistré : vos zones sont calculées' : 'Vous pourrez compléter votre profil dans Paramétrage'); break; }
     case 'consentok': { if (!document.getElementById('cs1').checked || !document.getElementById('cs2').checked){ toast('Les deux cases sont nécessaires pour utiliser l\'application'); break; }
       const at = new Date().toISOString(); sb.from('profiles').update({consent_at:at, consent_version:PRIVACY_VERSION}).eq('id', me.id).then(({error}) => { if (error){ toast('Échec : ' + error.message); return; } me.consentAt = at; me.consentVersion = PRIVACY_VERSION; render(); }); break; }
     case 'pwtempok': { const p1 = document.getElementById('tp1').value, p2 = document.getElementById('tp2').value;
@@ -5888,6 +6279,16 @@ document.addEventListener('click', e => {
     case 'pkind': ui.pkind = el.dataset.v; render(); break;
     case 'exsport': ui.xf.sport = el.dataset.v; ui.xf.cat = 'all'; ui.xf.mat = ''; render(); break;
     case 'noteopen': if (s){ ui.noteOpen = s.id; render(); const n = document.querySelector('.pnote textarea[data-f="note"]'); if (n) n.focus(); } break;
+    case 'blines': if (s){ ui.blinesOn = ui.blinesOn === s.id ? null : s.id; ui.bline = null; render(); } break;
+    case 'bline': ui.bline = el.dataset.id || null; render(); { const i = document.getElementById('bl-dur'); if (i){ i.focus(); i.select(); } } break;
+    case 'blineok': case 'blinereset': if (s && canEdit(s)){
+      const b = s.bilan; b.real = b.real || {};
+      if (a === 'blineok'){ const d = (document.getElementById('bl-dur') || {}).value || '', k = (document.getElementById('bl-int') || {}).value; b.real[el.dataset.id] = {dur:d.trim(), int:k}; }
+      else delete b.real[el.dataset.id];
+      if (isDone(s) && b.how !== 'full'){ b.ints = plannedBilanInts(s); b.zones = zonesFromInts(b.ints); }
+      ui.bline = null; save(); render(); } break;
+    case 'bfull': if (s && canEdit(s)){ if (!isDone(s)) setValidated(s, true); s.bilan.how = 'full'; s.bilan.edited = true; save(); render(); } break;
+    case 'blinesmode': if (s && canEdit(s)){ s.bilan.how = 'lines'; s.bilan.ints = plannedBilanInts(s); s.bilan.zones = zonesFromInts(s.bilan.ints); save(); render(); } break;
     case 'dpart': ui.dpart = el.dataset.v; render(); break;
     case 'exmat': ui.xf.mat = el.dataset.v; render(); break;
     case 'excat': ui.xf.cat = el.dataset.v; render(); break;
@@ -5935,7 +6336,7 @@ document.addEventListener('click', e => {
       break; }
     case 'upgrade': {
       const v = el.dataset.v, url = v === 'coach' ? CFG.paiementCoach : (CFG.paiementAbonnement || CFG.paiementStandard);
-      if (!url){ toast('Le paiement en ligne n\'est pas encore ouvert : contactez votre coach.'); break; }
+      if (!url){ toast('Pour l\'instant, le changement de formule se fait auprès de l\'administrateur' + (CFG.contactRgpd ? ' (' + CFG.contactRgpd + ')' : '') + '. Le paiement en ligne arrivera bientôt.'); break; }
       location.href = url + (url.includes('?') ? '&' : '?') + 'client_reference_id=' + encodeURIComponent(me.id);
       break; }
     case 'shareadd': {
@@ -6012,7 +6413,11 @@ document.addEventListener('click', e => {
     case 'bup': if (bi > 0){ [s.blocks[bi-1], s.blocks[bi]] = [s.blocks[bi], s.blocks[bi-1]]; save(); render(); } break;
     case 'bdown': if (bi < s.blocks.length-1){ [s.blocks[bi+1], s.blocks[bi]] = [s.blocks[bi], s.blocks[bi+1]]; save(); render(); } break;
     case 'bdup': { const c = JSON.parse(JSON.stringify(s.blocks[bi])); c.id = uid(); c.steps.forEach(x=>x.id=uid()); s.blocks.splice(bi+1,0,c); save(); render(); break; }
-    case 'todetail': if (isSimple(s)){ delete s.blocks[0].simple; s.blocks[0].title = 'Corps de séance'; s.blocks[0].steps = s.blocks[0].steps.filter(st => parseMS(st.dur) > 0); if (!s.blocks[0].steps.length) s.blocks[0].steps.push(step('', 'Z1')); save(); render(); } break;
+    case 'sftype': if (s && s.simpleForm && canEdit(s)){ s.simpleForm = sfDefault(s.sport, el.dataset.v); s.blocks = sfBlocks(s); save(); render(); } break;
+    case 'sfmode': if (s && s.simpleForm && canEdit(s)){ s.simpleForm.mode = el.dataset.v; s.blocks = sfBlocks(s); save(); render(); } break;
+    case 'todetail': if (s && s.simpleForm){ delete s.simpleForm; save(); render(); break; }
+    if (isSimple(s) && !simpleLegacy(s)){ s.blocks = s.blocks[0].steps.map((st, i) => { if (!parseMS(st.dur)) st.dur = ['10:00', '20:00', '5:00'][i] || ''; st.autre = ''; return block(SIMPLE_PARTS[i][0], 1, [st]); }); save(); render(); break; }
+    if (isSimple(s)){ delete s.blocks[0].simple; s.blocks[0].title = 'Corps de séance'; s.blocks[0].steps = s.blocks[0].steps.filter(st => parseMS(st.dur) > 0); if (!s.blocks[0].steps.length) s.blocks[0].steps.push(step('', 'Z1')); save(); render(); } break;
     case 'sadd': {
       const prev = s.blocks[bi].steps[s.blocks[bi].steps.length - 1], st = step('', 'Z1');
       if (prev && prev.mode === 'dist'){ st.mode = 'time'; }

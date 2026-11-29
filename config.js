@@ -14,6 +14,7 @@ window.SUIVITRI_CONFIG = {
   stravaClientId: '',
   // Bouton « Se connecter avec Strava » sur la page de connexion (masqué tant que ce n'est pas true)
   stravaLogin: false,
+  strava: false,            // connexion Strava et remontée automatique des séances (prévue, à activer plus tard)
 
   // RGPD : nom du responsable du traitement et adresse de contact affichés dans la politique de confidentialité
   organisation: 'l\'association CC2S',
