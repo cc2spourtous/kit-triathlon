@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-m0/IJC7x4J4YP/NhdNAvp0Ll/aX9Us36B7VpkclBA3c='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-pIuyFSBvx+esFet8j+bgUDDsDcBu++Rb/Q1+VYasnZ8='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit Triathlon — suivi coach & athlètes</title>
@@ -2181,22 +2181,22 @@ function subNav(key, opts){
 }
 
 /* ===================== Accès : Basic, Standard, Coach ===================== */
-// Basic (gratuit) : toutes les fonctions, dont le suivi par un coach (abonné Coach), avec une bibliothèque réduite :
-//   3 séances types et 3 exercices par discipline, plans proposés en lecture seule (pas d'ajout à l'agenda),
-//   pas de création de séances types ni de plans.
-// Standard : accès à tout.
-// Coach : accès à tout, et peut être le coach d'autres utilisateurs.
+// Basic (gratuit) : création de séances simples uniquement, pas de duplication de séances, suivi possible par un coach (abonné Coach) ;
+//   bibliothèque réduite : 3 séances types et 3 exercices par discipline, plans proposés en lecture seule.
+// Standard : toutes les créations (séances détaillées, duplication, séances types et plans), bibliothèques d'exercices et de plans.
+// Coach : tout, et peut être le coach d'autres utilisateurs.
 const PRICE = '15 €';  // tarifs (non affichés dans l'interface)
 const FEATURES = {
-  agenda:'Agenda et séances', simple:'Séances simples (temps Z1, Z2, Z3)', bilan:'Bilans séance, semaine et mois', stats:'Statistiques et évolution', fileImport:'Import GPX / TCX', profil:'Profil et zones',
+  agenda:'Agenda et séances', simple:'Création de séances simples', bilan:'Bilans séance, semaine et mois', stats:'Statistiques et évolution', fileImport:'Import GPX / TCX', profil:'Profil et zones',
   coachShare:'Partage avec un coach (abonné Coach)', freeLib:'3 séances types par discipline', plansRead:'Consultation des plans proposés', freeEx:'3 exercices animés par discipline',
   detail:'Séances détaillées (blocs, intensités, graphique)', library:'Toute la bibliothèque de séances types', plans:'Tous les plans types (triathlon, CAP, trail, vélo, natation…)', plansTri:'Plans triathlon XS, S, M, L, XXL',
   customLib:'Enregistrer ses propres séances types', exercises:'Tous les exercices animés', watch:'Export des séances vers montre GPS (.fit)', stravaAuto:'Connexion Strava automatique',
   customPlans:'Générer, personnaliser et enregistrer ses plans',
+  duplicate:'Dupliquer et copier des séances',
   coaching:'Être le coach d\'autres utilisateurs'
 };
 const TIER_FEATURES = {
-  gratuit: Object.keys(FEATURES).filter(f => !['library','plans','plansTri','customLib','customPlans','exercises','coaching'].includes(f)),
+  gratuit: Object.keys(FEATURES).filter(f => !['detail','duplicate','library','plans','plansTri','customLib','customPlans','exercises','coaching'].includes(f)),
   standard: Object.keys(FEATURES).filter(f => f !== 'coaching'),
   coach: Object.keys(FEATURES)
 };
@@ -2233,7 +2233,7 @@ function lockBox(f, compact){
   const t = tierFor(f);
   return `<div class="lockbox${compact ? ' sm' : ''}"><b>🔒 ${esc(FEATURES[f] || f)}</b><span>Inclus dans la licence ${STATUS_LABEL[t]}.${me && me.role !== 'developpeur' ? ` <a href="#" data-a="upgrade" data-v="${t}">Passer en ${STATUS_LABEL[t]}</a>` : ''}</span></div>`;
 }
-const ACTION_FEAT = {newdetail:'detail', badd:'detail', todetail:'detail', savetpl:'customLib', saveplan:'customPlans',
+const ACTION_FEAT = {newdetail:'detail', badd:'detail', todetail:'detail', dtype:'detail', dupsess:'duplicate', sendto:'duplicate', savetpl:'customLib', saveplan:'customPlans',
   applyplan:'plans', stravasync:'stravaAuto', stravalink:'stravaAuto', exportfit:'watch'};
 function markLocked(){
   document.querySelectorAll('[data-a]').forEach(el => {
@@ -5577,8 +5577,8 @@ function openNewChooser(){
     <div class="sportpick sel" id="pkSports">${SPORT_KEYS.map(k => `<button class="${ui.newSport === k ? 'on' : ''}" style="background:${SPORTS[k].bg};border-left-color:${SPORTS[k].color};color:${SPORTS[k].color}" data-a="pksp" data-v="${k}">${icon(k, 18)} ${SPORTS[k].label}</button>`).join('')}</div>
     <div class="sect">2. Comment créer la séance ?</div>
     <div class="bigopts">
-      <button class="bo bo-simple" data-a="newsimple"><span class="boi">⏱</span><b>Simple</b><small>temps en Z1, Z2, Z3</small></button>
-      <button class="bo bo-detail ${has('detail') ? '' : 'bo-lock'}" data-a="newdetail"><span class="boi">☰</span><b>Détaillée${has('detail') ? '' : ' 🔒'}</b><small>${has('detail') ? 'blocs, répétitions, intensités' : 'avec l\'abonnement Standard'}</small></button>
+      <button class="bo bo-simple" data-a="newsimple"><span class="boi">⏱</span><b>Simple</b><small>séance type par discipline</small></button>
+      <button class="bo bo-detail ${has('detail') ? '' : 'bo-lock'}" data-a="newdetail"><span class="boi">☰</span><b>Détaillée${has('detail') ? '' : ' 🔒'}</b><small>${has('detail') ? 'blocs, répétitions, intensités, exercices de la bibliothèque' : 'avec l\'abonnement Standard'}</small></button>
       <button class="bo bo-lib" data-a="newlib"><span class="boi">📚</span><b>Bibliothèque</b><small>partir d'une séance type</small></button>
       <label class="bo bo-file"><span class="boi">📂</span><b>Importer un fichier</b><small>GPX / TCX : séance réalisée</small><input type="file" id="newfile" accept=".gpx,.tcx" style="display:none"></label>
     </div>
@@ -6550,7 +6550,8 @@ document.addEventListener('dragleave', e => {
 document.addEventListener('drop', e => {
   const d = e.target.closest && e.target.closest('[data-day]'); if (!d || !dragId) return;
   e.preventDefault(); const id = dragId; dragId = null;
-  moveSession(getSession(id), d.dataset.day, e.ctrlKey || e.altKey);
+  const cp = e.ctrlKey || e.altKey; if (cp && !has('duplicate')){ lockedModal('duplicate'); return; }
+  moveSession(getSession(id), d.dataset.day, cp);
 });
 
 document.addEventListener('change', e => {
