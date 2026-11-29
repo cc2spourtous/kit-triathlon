@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-k7/acAQd+XN2Jsz5DYWgep/SsA+HcjX32kYNbkFBjj4='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-YdkvWvoWPKNNknOkHGNEq39ZqgFHjxb4xKNGt3rX9+0='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit Triathlon — suivi coach & athlètes</title>
@@ -1617,6 +1617,56 @@ function builtinLibrary(){
   M('deb','Vélo 1 h + renfo jambes','Endurance vélo puis renforcement.',[['bike','Vélo 1 h',[one('Endurance',s('1:00:00','I2'))]],['strength','Renfo jambes',[k('Circuit',3,[s('0:45','I3','squats'),s('0:45','I3','fentes'),s('0:45','I3','chaise'),r('1:00')])]]]);
   M('int','Duathlon CAP 15\' + vélo 45\' + CAP 10\'','Simulation de duathlon.',[['run','CAP 15\'',[one('Allure course',s('15:00','I4'))]],['bike','Vélo 45\'',[one('Allure course',s('45:00','I3'))]],['run','CAP 10\'',[one('Allure course',s('10:00','I4'))]]]);
   M('deb','Vélo 40\' + marche-course 10\'','Première découverte de l\'enchaînement.',[['bike','Vélo 40\'',[one('Endurance',s('40:00','I2'))]],['run','Marche-course 10\'',[k('Marche-course',5,[s('1:00','I2','trot'),s('1:00','I1','marche')])]]]);
+
+  // ===== Séances types générées : VMA / AS10 / AS21 / AS42 (CAP) et PMA / seuil / tempo / force (vélo) =====
+  // Volumes de travail calés sur une VMA de 16 km/h : VMA 8 à 10' au total, AS10 20 à 30', AS21 30 à 45', AS42 45 à 75'.
+  (() => {
+    const fm = sec => { sec = Math.round(sec); return sec >= 3600 ? Math.floor(sec / 3600) + ':' + String(Math.floor(sec % 3600 / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0') : Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); };
+    const ft = sec => sec % 60 ? (sec >= 60 ? Math.floor(sec / 60) + '\'' + String(sec % 60).padStart(2, '0') : sec + '"') : (sec / 60) + '\'';
+    const fd = m => m >= 3000 ? String(m / 1000).replace('.', ',') + ' km' : m + ' m';
+    const G = (id, sport, cat, lvl, title, desc, blocks) => { if (!list.some(x => x.id === id)) list.push(T(id, sport, cat, lvl, title, desc, blocks)); };
+    const lv = (x, lo, hi) => { const r = (x - lo) / Math.max(1e-9, hi - lo); return r < 0.34 ? 'deb' : r < 0.67 ? 'int' : 'av'; };
+    const recFor = (sec, k) => rec(fm(sec), k || 'trot');
+    const V = 16, spd = pct => V * pct / 100 / 3.6;            // m/s à l'allure de référence
+    const tOf = (m, pct) => m / spd(pct);                         // durée d'une distance à l'allure
+    const runWu = () => wu('20:00', '+ gammes + 3 lignes droites'), runCd = () => cd('10:00');
+    // --- VMA (100 %)
+    for (let n = 8; n <= 12; n++) G(`k-run-vma-1x1-${n}`, 'run', 'vma', lv(n, 8, 12), `VMA ${n} × 1'/1'`, `${n} × 1' à VMA, récupération 1' trot. ${n}' de travail à VMA.`, [runWu(), k('VMA', n, [pc('1:00', 100), recFor(60)]), runCd()]);
+    for (let n = 8; n <= 12; n++){ if (n === 10) continue;
+      G(`k-run-vma-3030-${n}`, 'run', 'vma', lv(n, 8, 12), `VMA 2 × ${n} × 30/30`, `2 séries de ${n} × 30" à VMA / 30" trot, 3' entre les séries. ${n}' de travail à VMA.`,
+        [runWu(), k('Série 1', n, [pc('0:30', 100), recFor(30)]), k('Récupération', 1, [rec('3:00', 'trot')]), k('Série 2', n, [pc('0:30', 100), recFor(30)]), runCd()]); }
+    [200, 300, 400, 500].forEach(m => { for (let n = 4; n <= 16; n++){ const w = n * tOf(m, 100); if (w < 480 || w > 600) continue;
+      G(`k-run-vma-${m}-${n}`, 'run', 'vma', lv(w, 480, 600), `VMA ${n} × ${m} m / 100 m`, `${n} × ${m} m à VMA, récupération 100 m trot. Environ ${Math.round(w / 60)}' de travail à VMA.`,
+        [runWu(), k('VMA', n, [pd(m, 'm', 100), (() => { const st = d(100, 'm', 'I1', 'trot'); return st; })()]), runCd()]); } });
+    [36, 45, 75, 90].forEach(sec => { for (let n = 4; n <= 20; n++){ const w = n * sec; if (w < 480 || w > 600) continue;
+      G(`k-run-vma-xx${sec}-${n}`, 'run', 'vma', lv(w, 480, 600), `VMA ${n} × ${ft(sec)}/${ft(sec)}`, `${n} × ${ft(sec)} à VMA, récupération ${ft(sec)} trot. ${ft(w)} de travail à VMA.`,
+        [runWu(), k('VMA', n, [pc(fm(sec), 100), recFor(sec)]), runCd()]); } });
+    // --- Allures spécifiques : distances et durées, volume total borné
+    const spec = (key, label, pct, dists, durs, kmLo, kmHi, minLo, minHi, recF, wuF) => {
+      dists.forEach(m => { for (let n = 2; n <= 12; n++){ const km = n * m / 1000; if (km < kmLo - 1e-9 || km > kmHi + 1e-9) continue; const w = n * tOf(m, pct);
+        G(`k-run-${key}-d${m}-${n}`, 'run', 'specifique', lv(km, kmLo, kmHi), `${label} ${n} × ${fd(m)}`, `${n} × ${fd(m)} à l'allure ${label} (${pct} % VMA). ${String(km).replace('.', ',')} km d'allure, environ ${Math.round(w / 60)}'.`,
+          [wuF(), k(label, n, [pd(m >= 3000 ? m / 1000 : m, m >= 3000 ? 'km' : 'm', pct), recF(w / n)]), runCd()]); } });
+      durs.forEach(mn => { for (let n = 2; n <= 12; n++){ const tot = n * mn; if (tot < minLo || tot > minHi) continue;
+        G(`k-run-${key}-t${mn}-${n}`, 'run', 'specifique', lv(tot, minLo, minHi), `${label} ${n} × ${mn}'`, `${n} × ${mn}' à l'allure ${label} (${pct} % VMA). ${tot}' d'allure au total.`,
+          [wuF(), k(label, n, [pc(fm(mn * 60), pct), recF(mn * 60)]), runCd()]); } });
+    };
+    spec('as10', 'AS10', 90, [800, 1000, 1200, 1500, 2000], [3, 4, 5, 6, 8, 10], 4.8, 7, 20, 30, w => recFor(w <= 270 ? 90 : w <= 420 ? 120 : 150), runWu);
+    spec('as21', 'AS21', 85, [2000, 3000, 4000, 5000], [8, 10, 12, 15, 20], 7, 10.5, 30, 45, w => recFor(w <= 720 ? 120 : 180), () => wu('20:00', '+ gammes'));
+    spec('as42', 'AS42', 75, [3000, 4000, 5000, 6000], [15, 20, 25, 30], 9, 15, 45, 75, () => rec('3:00', 'footing souple'), () => wu('15:00'));
+    // --- Vélo (% FTP)
+    const bWu = () => wu('15:00', 'progressif, cadence 90'), bCd = () => cd('10:00');
+    const bike = (key, cat, label, pct, durs, lo, hi, recF, extra, descF) => durs.forEach(sec => { for (let n = 2; n <= 20; n++){ const w = n * sec; if (w < lo * 60 || w > hi * 60) continue;
+      G(`k-bike-${key}-${sec}-${n}`, 'bike', cat, lv(w, lo * 60, hi * 60), `${label} ${n} × ${ft(sec)}${key === 'pma' ? '/' + ft(sec) : ''}`, descF(n, sec, w),
+        [bWu(), k(label, n, [pc(fm(sec), pct, extra), recF(sec)]), bCd()]); } });
+    for (let n = 8; n <= 12; n++) G(`k-bike-pma-1x1-${n}`, 'bike', 'vma', lv(n, 8, 12), `PMA ${n} × 1'/1'`, `${n} × 1' à PMA, récupération 1' souple. ${n}' de travail à PMA.`, [bWu(), k('PMA', n, [pc('1:00', 125), rec('1:00', 'souple')]), bCd()]);
+    for (let n = 8; n <= 12; n++){ if (n === 10) continue;
+      G(`k-bike-pma-3030-${n}`, 'bike', 'vma', lv(n, 8, 12), `PMA 2 × ${n} × 30/30`, `2 séries de ${n} × 30" à PMA / 30" souple, 3' entre les séries.`,
+        [bWu(), k('Série 1', n, [pc('0:30', 130), rec('0:30', 'souple')]), k('Récupération', 1, [rec('3:00', 'souple')]), k('Série 2', n, [pc('0:30', 130), rec('0:30', 'souple')]), bCd()]); }
+    bike('pma', 'vma', 'PMA', 125, [36, 45, 75, 90, 120], 8, 10, sec => rec(fm(sec), 'souple'), '', (n, sec, w) => `${n} × ${ft(sec)} à PMA, récupération ${ft(sec)} souple. ${ft(w)} de travail à PMA.`);
+    bike('ftp', 'seuil', 'Seuil', 100, [300, 360, 480, 600, 720, 900, 1200], 20, 40, sec => rec(sec <= 360 ? '2:00' : sec <= 720 ? '3:00' : '5:00', 'souple'), '', (n, sec, w) => `${n} × ${ft(sec)} au seuil (100 % FTP). ${ft(w)} au seuil.`);
+    bike('ss', 'tempo', 'Tempo', 88, [600, 900, 1200, 1800], 40, 60, () => rec('5:00', 'souple'), '', (n, sec, w) => `${n} × ${ft(sec)} en tempo / sweet spot (88 % FTP). ${ft(w)} au total.`);
+    bike('force', 'cotes', 'Force', 85, [180, 240, 300, 360], 18, 30, () => rec('3:00', 'souple, cadence libre'), 'cadence 60 tr/min, assis', (n, sec, w) => `${n} × ${ft(sec)} en force (85 % FTP, cadence 60 tr/min). ${ft(w)} au total.`);
+  })();
 
   list.forEach(t => t.blocks.forEach(b => b.steps.forEach(st => { if (st.crit === 'pct') applyCrit(st, t.sport, null); })));
   BUILTINS = list;
@@ -6197,7 +6247,10 @@ function devFormHTML(){
   </div>`;
 }
 async function devCall(body){
-  const { data, error } = await sb.functions.invoke('strava', { body });
+  // jeton de session envoyé explicitement (rafraîchi si besoin)
+  const { data: ss } = await sb.auth.getSession(), tok = ss && ss.session && ss.session.access_token;
+  if (!tok) throw new Error('session expirée : déconnectez-vous puis reconnectez-vous');
+  const { data, error } = await sb.functions.invoke('strava', { body, headers:{ Authorization:'Bearer ' + tok } });
   if (error){
     // message précis renvoyé par la fonction serveur (sinon : fonction absente, session expirée…)
     let m = error.message || String(error); const r = error.context;
