@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-7iM0JBb+ubW9wlOvgeojcMcDNS4xpJHhshpdgd/4Xjo='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-8+vgHP/TXIXCc9XIp511zvb5s13GZ+Iaj5ik6Y1Zj/s='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit Triathlon — suivi coach & athlètes</title>
@@ -1149,6 +1149,15 @@ input.inval-soft{border-color:#e9a23b!important}
 .filt .pfperso,.lfilt .pfperso{border:1px solid #c9b6e8;background:#f6f1fd;color:#4b2a85;border-radius:16px;padding:3px 10px;font-size:.82rem;cursor:pointer}.lfilt .pfperso.on{background:#5b3394;color:#fff;border-color:#5b3394}.lfilt .pfperso small{opacity:.75}
 .rep td.shcol{font-size:.82rem;max-width:200px}
 .acctab{overflow-x:auto;max-width:100%}
+.bigopts .bo-race{border-color:#e7b9a6;background:#fff6f1}.bigopts .bo-race .boi{color:#c2410c}
+.rtabs{display:flex;gap:4px;margin:4px 0 8px}.rtabs button{flex:1}
+.rfilt{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}.rfilt select,.rfilt input{flex:1 1 140px;min-width:0}
+.clist{max-height:52vh;overflow:auto;border:1px solid var(--line,#e2e8f0);border-radius:10px}
+.crow{display:flex;align-items:center;gap:10px;padding:7px 10px;border-bottom:1px solid var(--line,#eef2f7)}.crow:last-child{border-bottom:0}.crow .cdt{min-width:78px;font-size:.85rem}.crow .cinf{flex:1;min-width:0}.crow .cinf .ztxt{font-size:.78rem}
+.rform{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px}.rform label{display:flex;flex-direction:column;gap:3px;font-size:.84rem;font-weight:600}.rform label.chk{grid-column:1/-1;flex-direction:row;align-items:center;font-weight:400}
+.rform .rlab{grid-column:1/-1;font-size:.84rem;font-weight:600;margin-bottom:-4px}.rform .rprof{grid-column:1/-1;display:flex;gap:4px}.rform .rprof button{flex:1}
+@media (max-width:520px){.rform{grid-template-columns:1fr}.crow{flex-wrap:wrap}.crow .cdt{min-width:0}}
+.crst input,.crst select{width:100%;min-width:70px;font-size:.8rem;padding:2px 4px}.crst .cal2{margin-top:3px}.crst .cal3{max-width:70px;margin-top:3px}.crst td.cbt{white-space:nowrap}.crsadm summary{cursor:pointer}
 </style>
 </head>
 <body>
@@ -1896,6 +1905,7 @@ async function loadAll(){
   try { const inf = await sb.from('infos').select('*').eq('id', 'main').maybeSingle(); state.info = inf.error ? null : inf.data; } catch(e){ state.info = null; }
   try { const mg = await sb.from('messages').select('*'); state.messages = mg.error ? [] : (mg.data || []).map(msgFrom); } catch(e){ state.messages = []; }
   if ((realMe || me) && (realMe || me).role === 'developpeur'){ await loadUsage(); await loadBackups(); }
+  await loadCourses();
   try { const sh = await sb.from('shares').select('*'); state.sharesErr = sh.error ? sh.error.message : ''; state.shares = sh.error ? [] : (sh.data || []).map(r => ({ownerId:r.owner_id, viewerId:r.viewer_id})); } catch(e){ state.shares = []; state.sharesErr = String(e && e.message || e); }
   me = getUser(me.id) || me;
   if (realMe) realMe = getUser(realMe.id) || realMe;
@@ -2364,7 +2374,7 @@ function render(){
 const pendingCount = () => state ? state.users.filter(u => u.role === 'utilisateur' && !u.approved).length : 0;
 // Date et heure de la version (mise à jour à chaque livraison)
 const APP_VERSION = '1.0';
-const APP_BUILD = '29/11/2026 à 23:21';
+const APP_BUILD = '30/11/2026 à 07:59';
 function loginView(){
   const m = ui.authMode || 'login';
   const f = m === 'signup' ? `
@@ -2714,7 +2724,7 @@ function iAmRecipient(m){
 const unreadMsgs = () => ((state && state.messages) || []).filter(m => !m.seen && iAmRecipient(m) && getSession(m.sessionId))
   .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
 const hasUnread = sid => unreadMsgs().some(m => m.sessionId === sid);
-function bellHTML(){ const n = unreadMsgs().length + newAccounts().length; return `🔔${n ? `<span class="badge">${n}</span>` : ''}`; }
+function bellHTML(){ const n = unreadMsgs().length + newAccounts().length + pendingCourses().length; return `🔔${n ? `<span class="badge">${n}</span>` : ''}`; }
 function chipMsgIcon(s){
   const l = msgsOf(s.id); if (!l.length) return '';
   return `<span class="mic ${hasUnread(s.id) ? 'new' : ''}" title="${l.length} message${l.length > 1 ? 's' : ''}${hasUnread(s.id) ? ' (non lu)' : ''}">💬</span>`;
@@ -2731,11 +2741,12 @@ function threadHTML(s){
 }
 // Liste des notifications
 function openNotifs(){
-  const l = unreadMsgs(), na = newAccounts();
+  const l = unreadMsgs(), na = newAccounts(), pc = pendingCourses();
   openModal(`<h3>🔔 Notifications</h3>
+    ${pc.length ? `<div class="nlist"><button class="nrow" data-a="gocrs"><span class="nicon">🏁</span><span class="ntxt"><b>${pc.length} course(s) à valider</b> <span class="ztxt">dans le calendrier des courses : ${pc.slice(0, 3).map(c => esc(c.nom)).join(', ')}${pc.length > 3 ? '…' : ''}</span></span><span class="ngo">Valider ›</span></button></div>` : ''}
     ${newAccRows(na)}
-    ${!l.length && na.length ? `<div style="text-align:right;margin-top:8px"><button class="btn sm" data-a="allseen">Tout marquer comme lu</button> <button class="btn sm" data-a="mclose">Fermer</button></div>` : ''}
-    ${!l.length && na.length ? '' : l.length ? `<div class="nlist">${l.map(m => { const s = getSession(m.sessionId), au = getUser(m.authorId);
+    ${!l.length && (na.length || pc.length) ? `<div style="text-align:right;margin-top:8px">${na.length ? '<button class="btn sm" data-a="allseen">Tout marquer comme lu</button> ' : ''}<button class="btn sm" data-a="mclose">Fermer</button></div>` : ''}
+    ${!l.length && (na.length || pc.length) ? '' : l.length ? `<div class="nlist">${l.map(m => { const s = getSession(m.sessionId), au = getUser(m.authorId);
       return `<button class="nrow" data-a="gomsg" data-id="${m.id}">
         <span class="nicon" style="color:${SPORTS[s.sport].color}">${icon(s.sport, 16)}</span>
         <span class="ntxt"><b>${esc(au ? au.name : '?')}</b> ${m.kind === 'bilan' ? 'a commenté son bilan' : 'vous a écrit'} · <span class="ztxt">${esc(s.title || SPORTS[s.sport].label)}, ${longDate(s.date)}</span>
@@ -5912,6 +5923,7 @@ function openNewChooser(){
       <button class="bo bo-lib ${has('createLib') ? '' : 'bo-lock'}" data-a="newlib"><span class="boi">📚</span><b>Bibliothèque${has('createLib') ? '' : ' 🔒'}</b><small>${has('createLib') ? 'partir d\'une séance type' : 'avec l\'abonnement Standard'}</small></button>
       ${has('createImport') ? `<label class="bo bo-file"><span class="boi">📂</span><b>Importer un fichier</b><small>GPX / TCX : séance réalisée</small><input type="file" id="newfile" accept=".gpx,.tcx" style="display:none"></label>`
         : `<button class="bo bo-file bo-lock" data-a="lockimport"><span class="boi">📂</span><b>Importer un fichier 🔒</b><small>avec l'abonnement Standard</small></button>`}
+      <button class="bo bo-race" data-a="newrace"><span class="boi">🏁</span><b>Course</b><small>du calendrier ou course libre</small></button>
     </div>
     <div class="mfoot"><button class="btn" data-a="mclose">Annuler</button></div>`, true);
 }
@@ -6524,6 +6536,7 @@ function accountsView(){
   const others = state.users.filter(u => u.id !== me.id).sort((a,b) => (a.approved - b.approved) || a.name.localeCompare(b.name));
   return `<h2 style="margin-top:6px">Comptes</h2>
   ${testAccountsHTML()}
+  ${coursesAdminHTML()}
   ${usageAdminHTML()}
   ${backupsHTML()}
   ${infoAdminHTML()}
@@ -7594,6 +7607,197 @@ function shareCellHTML(u){
   const b = from.length ? `<div class="ztxt" style="font-size:.74rem" title="Utilisateurs qui partagent leur entraînement avec ce compte">suit : ${from.map(v => esc(v.name)).join(', ')}</div>` : '';
   return a + b;
 }
+
+/* ===================== Courses : calendrier et course libre ===================== */
+const RACE_TYPES = {cap:'Course à pied', trail:'Trail', triathlon:'Triathlon', duathlon:'Duathlon', aquathlon:'Aquathlon', swimrun:'Swimrun', raid:'Raid multisport', velo:'Vélo (route)', vtt:'VTT', natation:'Natation (eau libre)', autre:'Autre'};
+const RACE_PROFILS = {plat:'Plat', accidente:'Accidenté', montagne:'Montagne'};
+// formats courants : distances de chaque discipline, dans l'ordre de la course (km)
+const RACE_FORMATS = {
+  cap:[['5 km',[['run',5]]],['10 km',[['run',10]]],['Semi-marathon',[['run',21.1]]],['Marathon',[['run',42.2]]]],
+  triathlon:[['XS',[['swim',.4],['bike',10],['run',2.5]]],['S',[['swim',.75],['bike',20],['run',5]]],['M',[['swim',1.5],['bike',40],['run',10]]],['L (70.3)',[['swim',1.9],['bike',90],['run',21.1]]],['XL (distance Ironman)',[['swim',3.8],['bike',180],['run',42.2]]]],
+  duathlon:[['XS',[['run',2.5],['bike',10],['run',1.25]]],['S',[['run',5],['bike',20],['run',2.5]]],['M',[['run',10],['bike',40],['run',5]]],['L',[['run',10],['bike',60],['run',10]]]],
+  aquathlon:[['XS',[['swim',.25],['run',1.25]]],['S',[['swim',.75],['run',5]]],['M',[['swim',1.5],['run',10]]]],
+  natation:[['1,5 km',[['swim',1.5]]],['3 km',[['swim',3]]],['5 km',[['swim',5]]],['10 km',[['swim',10]]]]
+};
+const RACE_LEG_SPORT = {cap:'run', trail:'run', swimrun:'run', raid:'run', autre:'run', velo:'bike', vtt:'bike', natation:'swim'};
+const RACE_DPLUS = ['trail','velo','vtt','raid'];
+function raceLegs(R){
+  const F = (RACE_FORMATS[R.type] || []).find(f => f[0] === R.format);
+  if (F) return F[1];
+  const km = vNum(R.dist); if (!km) return [];
+  return [[RACE_LEG_SPORT[R.type] || 'run', km]];
+}
+// intensité de course selon la distance de la discipline (plus long = plus bas) et le profil
+function raceInt(sp, km, profil){
+  const lim = {run:[10, 21.1, 42.2], bike:[20, 40, 90], swim:[.75, 1.5, 1.9]}[sp] || [10, 21.1, 42.2];
+  let n = km <= lim[0] ? 5 : km <= lim[1] ? 4 : km <= lim[2] ? 3 : 2;
+  if (profil === 'montagne') n = Math.max(2, n - 1);
+  return 'I' + n;
+}
+const raceKm = v => String(Math.round(v * 100) / 100).replace('.', ',');
+function raceNote(R){
+  return ['🏁 ' + (RACE_TYPES[R.type] || 'Course') + (R.format ? ' ' + R.format : ''),
+    vNum(R.dist) && !(RACE_FORMATS[R.type] || []).some(f => f[0] === R.format) ? raceKm(vNum(R.dist)) + ' km' : '',
+    R.dplus ? 'D+ ' + R.dplus + ' m' : '', R.profil ? 'profil ' + RACE_PROFILS[R.profil].toLowerCase() : '', R.lieu || '', R.url || ''].filter(Boolean).join(' · ');
+}
+function addRace(aid, R){
+  const legs = raceLegs(R); if (!legs.length) return null;
+  fixOrd(aid, R.date); const o0 = dayList(aid, R.date).length, gid = uid();
+  const made = legs.map(([sp, km], i) => {
+    const y = step('', 'Z1', sp === 'swim' ? {mode:'dist', dist:String(Math.round(km * 1000)), unit:'m'} : {mode:'dist', dist:raceKm(km).replace(',', '.'), unit:'km'});
+    setStepInt(y, raceInt(sp, km, R.profil));
+    return {id:newId(), athleteId:aid, date:R.date, sport:sp, ord:o0 + i, chain:i < legs.length - 1, bilan:emptyBilan(),
+      title:'🏁 ' + R.nom + (legs.length > 1 ? ' · ' + SPORTS[sp].label : ''),
+      blocks:[block(legs.length > 1 ? 'Course · ' + SPORTS[sp].label : 'Course', 1, [y])],
+      note:i === 0 ? raceNote(R) : '', race:{gid, nom:R.nom, type:R.type, format:R.format || '', dist:R.dist || '', dplus:R.dplus || '', profil:R.profil || '', lieu:R.lieu || '', courseId:R.courseId || null}};
+  });
+  state.sessions.push(...made); return made[0];
+}
+function raceFromCourse(c){ return {nom:c.nom, date:c.date, type:c.type, format:c.format || '', dist:c.distance_km ? String(c.distance_km) : '', dplus:c.denivele ? String(c.denivele) : '', profil:c.profil || '', lieu:[c.lieu, c.departement].filter(Boolean).join(' (') + (c.lieu && c.departement ? ')' : ''), url:c.url || '', courseId:c.id}; }
+function calCourses(){
+  const F = ui.rcal = ui.rcal || {type:'all', q:'', from:todayStr()};
+  const q = (F.q || '').toLowerCase();
+  return (state.courses || []).filter(c => c.statut === 'validee' && c.date >= (F.from || todayStr()) && (F.type === 'all' || c.type === F.type)
+    && (!q || [c.nom, c.lieu, c.departement].join(' ').toLowerCase().includes(q))).sort((a, b) => a.date.localeCompare(b.date));
+}
+function raceCalRows(){
+  const L = calCourses();
+  if (!L.length) return `<div class="ztxt" style="padding:10px">${(state.courses || []).some(c => c.statut === 'validee') ? 'Aucune course ne correspond à ces filtres.' : 'Le calendrier ne contient pas encore de course validée. Utilisez « Course libre ».'}</div>`;
+  return L.slice(0, 120).map(c => `<div class="crow"><div class="cdt"><b>${frDate(c.date)}</b></div>
+    <div class="cinf"><b>${esc(c.nom)}</b><div class="ztxt">${esc(RACE_TYPES[c.type] || c.type)}${c.format ? ' ' + esc(c.format) : ''}${c.distance_km ? ' · ' + raceKm(+c.distance_km) + ' km' : ''}${c.denivele ? ' · D+ ' + c.denivele + ' m' : ''}${c.profil ? ' · ' + RACE_PROFILS[c.profil] : ''}${c.lieu ? ' · ' + esc(c.lieu) : ''}${c.departement ? ' (' + esc(c.departement) + ')' : ''}</div></div>
+    <button class="btn sm primary" data-a="raceadd" data-id="${c.id}" title="Ajouter cette course à l'agenda, le ${frDate(c.date)}">Ajouter</button></div>`).join('');
+}
+function openRaceChooser(){
+  const tab = ui.rtab || 'cal', R = ui.rf = ui.rf || {nom:'', date:pendingDate, type:'cap', format:'10 km', dist:'', dplus:'', profil:'plat', lieu:'', propose:false};
+  if (!R.date) R.date = pendingDate;
+  const fmts = RACE_FORMATS[R.type] || [], needDist = !fmts.some(f => f[0] === R.format), F = ui.rcal = ui.rcal || {type:'all', q:'', from:todayStr()};
+  const sel = (k, opts, v) => `<select data-rf="${k}">${opts.map(([a, b]) => `<option value="${a}" ${String(v) === String(a) ? 'selected' : ''}>${b}</option>`).join('')}</select>`;
+  openModal(`<div class="mhead"><button class="btn sm" data-a="newback">← Retour</button><h3>🏁 Ajouter une course</h3><button class="mx" data-a="mclose" title="Fermer">✕</button></div>
+    <div class="seg rtabs"><button class="${tab === 'cal' ? 'on' : ''}" data-a="rtab" data-v="cal">📅 Calendrier des courses</button><button class="${tab === 'libre' ? 'on' : ''}" data-a="rtab" data-v="libre">✏️ Course libre</button></div>
+    ${tab === 'cal' ? `<div class="rfilt">
+        <select data-rc="type"><option value="all">Tous types</option>${Object.entries(RACE_TYPES).map(([k, l]) => `<option value="${k}" ${F.type === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
+        <input type="date" data-rc="from" value="${F.from}" title="À partir du">
+        <input type="search" data-rc="q" value="${esc(F.q)}" placeholder="Nom, ville, département…">
+      </div><div class="clist" id="clist">${raceCalRows()}</div>`
+    : `<div class="rform">
+        <label>Nom de la course<input data-rf="nom" value="${esc(R.nom)}" placeholder="ex. Triathlon de mon club" maxlength="160"></label>
+        <label>Date<input type="date" data-rf="date" value="${R.date}"></label>
+        <label>Type de course${sel('type', Object.entries(RACE_TYPES), R.type)}</label>
+        ${fmts.length ? `<label>Format${sel('format', fmts.map(f => [f[0], f[0] + ' — ' + f[1].map(([sp, km]) => SPORTS[sp].label + ' ' + raceKm(km) + ' km').join(' + ')]).concat([['', 'Autre distance…']]), R.format)}</label>` : ''}
+        ${needDist ? `<label>Distance (km)${R.type === 'swimrun' || R.type === 'raid' ? ' totale' : ''}<input data-rf="dist" data-k="rdist" inputmode="decimal" value="${esc(R.dist)}" placeholder="ex. 25"></label>` : ''}
+        ${RACE_DPLUS.includes(R.type) ? `<label>Dénivelé positif (m)<input data-rf="dplus" data-k="rdplus" inputmode="numeric" value="${esc(R.dplus)}" placeholder="facultatif"></label>` : ''}
+        <div class="rlab">Profil</div><div class="seg rprof">${Object.entries(RACE_PROFILS).map(([k, l]) => `<button class="${R.profil === k ? 'on' : ''}" data-a="rprof" data-v="${k}">${{plat:'➖', accidente:'〰️', montagne:'⛰️'}[k]} ${l}</button>`).join('')}</div>
+        <label>Lieu<input data-rf="lieu" value="${esc(R.lieu)}" placeholder="facultatif" maxlength="120"></label>
+        ${typeof sb !== 'undefined' && sb ? `<label class="chk"><input type="checkbox" data-rf="propose" ${R.propose ? 'checked' : ''}> Proposer cette course pour le calendrier du club (validée par le développeur)</label>` : ''}
+      </div>`}
+    <div class="mfoot"><button class="btn" data-a="mclose">Annuler</button>${tab === 'libre' ? '<button class="btn primary" data-a="raceok">🏁 Ajouter la course</button>' : ''}</div>`, true);
+}
+function raceCheck(R){
+  if ((R.nom || '').trim().length < 2) return 'Indiquez le nom de la course';
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(R.date || '')) return 'Indiquez la date de la course';
+  if (!(RACE_FORMATS[R.type] || []).some(f => f[0] === R.format)){ const d = vNum(R.dist); if (!(d > 0 && d < 1000)) return 'Distance : un nombre de km entre 0 et 1000 (ex. 25 ou 12,5)'; }
+  if (R.dplus && !(/^\d{1,5}$/.test(String(R.dplus).trim()) && +R.dplus < 20000)) return 'Dénivelé : un nombre de mètres (ex. 850)';
+  return '';
+}
+function raceDone(first, R){
+  save(); closeModal(); ui.rf = null; ui.sessionId = first.id; ui.sfull = true; ui.tab = 'agenda'; ui.week = mondayOf(R.date); render();
+  toast('🏁 Course ajoutée le ' + frDate(R.date) + (raceLegs(R).length > 1 ? ' : ' + raceLegs(R).length + ' séances enchaînées' : ''));
+}
+document.addEventListener('input', e => { const el = e.target; if (!el.dataset) return;
+  if (el.dataset.rc){ const F = ui.rcal = ui.rcal || {type:'all', q:'', from:todayStr()}; F[el.dataset.rc] = el.value; const L = document.getElementById('clist'); if (L) L.innerHTML = raceCalRows(); }
+  else if (el.dataset.rf && ui.rf){ ui.rf[el.dataset.rf] = el.type === 'checkbox' ? el.checked : el.value; if (['type','format'].includes(el.dataset.rf) && el.tagName === 'SELECT'){
+      if (el.dataset.rf === 'type'){ const f = RACE_FORMATS[el.value]; ui.rf.format = f ? f[Math.min(1, f.length - 1)][0] : ''; }
+      openRaceChooser(); } }
+});
+document.addEventListener('change', e => { const el = e.target; if (el.dataset && el.dataset.rf === 'propose' && ui.rf) ui.rf.propose = el.checked; });
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-a]'); if (!b) return; const a = b.dataset.a;
+  if (a === 'newrace'){ e.stopImmediatePropagation(); ui.rtab = ui.rtab || 'cal'; ui.rf = null; openRaceChooser(); }
+  else if (a === 'rtab'){ e.stopImmediatePropagation(); ui.rtab = b.dataset.v; openRaceChooser(); }
+  else if (a === 'rprof'){ e.stopImmediatePropagation(); if (ui.rf){ ui.rf.profil = b.dataset.v; openRaceChooser(); } }
+  else if (a === 'raceadd'){ e.stopImmediatePropagation(); const c = (state.courses || []).find(x => x.id === b.dataset.id); if (!c) return;
+    const R = raceFromCourse(c); if (!raceLegs(R).length){ ui.rtab = 'libre'; ui.rf = Object.assign({propose:false}, R); openRaceChooser(); toast('Précisez la distance de cette course'); return; }
+    raceDone(addRace(curAid(), R), R); }
+  else if (a === 'raceok'){ e.stopImmediatePropagation(); const R = Object.assign({}, ui.rf || {}); R.nom = (R.nom || '').trim(); const m = raceCheck(R); if (m){ toast('⚠ ' + m); return; }
+    const first = addRace(curAid(), R); if (!first){ toast('⚠ Distance manquante'); return; }
+    if (R.propose && typeof courseProposer === 'function') courseProposer(R);
+    raceDone(first, R); }
+}, true);
+
+/* ===================== Courses : base partagée (Supabase), validation par le développeur ===================== */
+const crsRow = R => ({nom:R.nom.trim(), date:R.date, type:R.type, format:R.format || null, distance_km:vNum(R.dist) || null, denivele:parseInt(R.dplus) || null, profil:R.profil || null, lieu:(R.lieu || '').trim() || null});
+async function loadCourses(){
+  try { const r = await sb.from('courses').select('*').gte('date', addDays(todayStr(), -60)).order('date').limit(2000);
+    state.courses = r.error ? (state.courses || []) : (r.data || []); state.coursesErr = r.error ? r.error.message : ''; } catch(e){ state.courses = state.courses || []; }
+}
+async function courseProposer(R){
+  try { const r = await sb.from('courses').insert(Object.assign(crsRow(R), {statut:'a_valider', created_by:me.id, source:'proposée par ' + (me.name || 'un utilisateur')}));
+    toast(r.error ? (/duplicate|cle/i.test(r.error.message) ? 'Cette course est déjà dans le calendrier' : 'Proposition non envoyée : ' + r.error.message) : '✓ Course proposée pour le calendrier : le développeur va la valider'); } catch(_){}
+}
+const pendingCourses = () => (me && me.role === 'developpeur' && !realMe) ? (state.courses || []).filter(c => c.statut === 'a_valider') : [];
+function coursesAdminHTML(){
+  const P = (state.courses || []).filter(c => c.statut === 'a_valider').sort((a, b) => a.date.localeCompare(b.date));
+  const V = (state.courses || []).filter(c => c.statut === 'validee' && c.date >= todayStr()).sort((a, b) => a.date.localeCompare(b.date));
+  const ed = c => `<tr data-cid="${c.id}">
+      <td><input type="date" data-ca="date" value="${c.date}"></td>
+      <td><input data-ca="nom" value="${esc(c.nom)}" maxlength="160"><input data-ca="lieu" value="${esc(c.lieu || '')}" placeholder="lieu" maxlength="120" class="cal2"><input data-ca="departement" value="${esc(c.departement || '')}" placeholder="dép." maxlength="40" class="cal3"></td>
+      <td><select data-ca="type">${Object.entries(RACE_TYPES).map(([k, l]) => `<option value="${k}" ${c.type === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
+        <input data-ca="format" value="${esc(c.format || '')}" placeholder="format (S, M, 10 km…)" maxlength="40" class="cal2"></td>
+      <td><input data-ca="distance_km" value="${c.distance_km || ''}" placeholder="km" inputmode="decimal" class="cal3"><input data-ca="denivele" value="${c.denivele || ''}" placeholder="D+" inputmode="numeric" class="cal3"></td>
+      <td><select data-ca="profil"><option value="">—</option>${Object.entries(RACE_PROFILS).map(([k, l]) => `<option value="${k}" ${c.profil === k ? 'selected' : ''}>${l}</option>`).join('')}</select></td>
+      <td><input data-ca="url" value="${esc(c.url || '')}" placeholder="https://…" class="cal2">${c.source ? `<div class="ztxt" style="font-size:.72rem">${esc(c.source)}</div>` : ''}</td>
+      <td class="cbt">${c.statut === 'a_valider' ? `<button class="btn sm primary" data-a="crsok" data-id="${c.id}" title="Valider (avec les modifications)">✓</button><button class="btn sm" data-a="crsno" data-id="${c.id}" title="Refuser">✕</button>`
+        : `<button class="btn sm" data-a="crssave" data-id="${c.id}" title="Enregistrer les modifications">💾</button>`}<button class="btn sm danger" data-a="crsdel" data-id="${c.id}" title="Supprimer">🗑</button></td></tr>`;
+  const head = '<thead><tr><th>Date</th><th>Nom · lieu</th><th>Type · format</th><th>Km · D+</th><th>Profil</th><th>Site · source</th><th></th></tr></thead>';
+  return `<details class="pane dense crsadm" id="crsadm" ${P.length || ui.crsOpen ? 'open' : ''}><summary><b>🏁 Calendrier des courses</b> ${P.length ? `<span class="badge">${P.length} à valider</span>` : ''} <span class="ztxt">${V.length} à venir validée(s)</span></summary>
+    ${state.coursesErr ? `<p class="warn">Table des courses indisponible (${esc(state.coursesErr)}) : lancez courses-calendrier.sql dans Supabase.</p>` : ''}
+    ${P.length ? `<h4>À valider (${P.length})</h4><p class="ztxt">Corrigez si besoin puis ✓ pour publier. Seules les courses validées sont proposées aux utilisateurs.</p>
+      <div class="acctab"><table class="rep crst">${head}<tbody>${P.map(ed).join('')}</tbody></table></div>
+      <div style="text-align:right;margin:4px 0"><button class="btn sm primary" data-a="crsallok">✓ Tout valider (${P.length})</button></div>` : '<p class="ztxt">Aucune course à valider.</p>'}
+    <h4>Ajouter une course validée</h4><div class="acctab"><table class="rep crst">${head}<tbody>${ed({id:'new', date:todayStr(), nom:'', type:'triathlon', statut:'new'}).replace('data-a="crssave" data-id="new" title="Enregistrer les modifications">💾', 'data-a="crsnew" data-id="new" title="Ajouter">➕').replace(/<button class="btn sm danger" data-a="crsdel" data-id="new"[^<]*<\/button>/, '')}</tbody></table></div>
+    ${V.length ? `<details style="margin-top:6px"><summary>Courses validées à venir (${V.length})</summary><div class="acctab"><table class="rep crst">${head}<tbody>${V.slice(0, 300).map(ed).join('')}</tbody></table></div></details>` : ''}
+  </details>`;
+}
+function crsRead(id){
+  const tr = document.querySelector(`tr[data-cid="${id}"]`); if (!tr) return null; const o = {};
+  tr.querySelectorAll('[data-ca]').forEach(i => { o[i.dataset.ca] = i.value.trim(); });
+  if (o.nom.length < 2) return 'Nom de la course manquant';
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(o.date)) return 'Date invalide';
+  if (o.url && !/^https?:\/\//i.test(o.url)) return 'Le site doit commencer par https://';
+  const km = o.distance_km ? vNum(o.distance_km) : null; if (o.distance_km && !(km > 0 && km < 1000)) return 'Distance : un nombre de km';
+  const dp = o.denivele ? parseInt(o.denivele) : null; if (o.denivele && !(dp >= 0 && dp < 20000)) return 'Dénivelé : un nombre de mètres';
+  return {nom:o.nom, date:o.date, lieu:o.lieu || null, departement:o.departement || null, type:o.type, format:o.format || null, distance_km:km, denivele:dp, profil:o.profil || null, url:o.url || null};
+}
+async function crsWrite(id, patch, msg){
+  const r = id === 'new' ? await sb.from('courses').insert(Object.assign(patch, {statut:'validee', created_by:me.id, source:'ajoutée par ' + me.name}))
+    : await sb.from('courses').update(patch).eq('id', id);
+  if (r.error){ toast('⚠ ' + (/duplicate|cle/i.test(r.error.message) ? 'Cette course existe déjà (même nom, date et format)' : r.error.message)); return; }
+  await loadCourses(); ui.crsOpen = true; render(); toast(msg);
+}
+document.addEventListener('click', async e => { const b = e.target.closest && e.target.closest('[data-a]'); if (!b) return; const a = b.dataset.a;
+  if (!['crsok','crsno','crssave','crsdel','crsnew','crsallok','gocrs'].includes(a)) return; e.stopImmediatePropagation();
+  if (a === 'gocrs'){ closeModal(); ui.view = 'accounts'; ui.sessionId = null; ui.crsOpen = true; render(); const d = document.getElementById('crsadm'); if (d){ d.open = true; d.scrollIntoView({block:'start'}); } return; }
+  if (!me || me.role !== 'developpeur' || realMe) return;
+  const id = b.dataset.id;
+  if (a === 'crsno') return crsWrite(id, {statut:'refusee'}, 'Course refusée');
+  if (a === 'crsdel') return confirmBox('Supprimer définitivement cette course du calendrier ? Les séances déjà ajoutées dans les agendas restent.', async () => { const r = await sb.from('courses').delete().eq('id', id); if (r.error) toast('⚠ ' + r.error.message); else { await loadCourses(); ui.crsOpen = true; render(); toast('Course supprimée'); } });
+  if (a === 'crsallok'){ const ids = (state.courses || []).filter(c => c.statut === 'a_valider').map(c => c.id); let bad = 0;
+    for (const x of ids){ const p = crsRead(x); if (typeof p === 'string'){ bad++; continue; } const r = await sb.from('courses').update(Object.assign(p, {statut:'validee'})).eq('id', x); if (r.error) bad++; }
+    await loadCourses(); ui.crsOpen = true; render(); toast(`✓ ${ids.length - bad} course(s) validée(s)${bad ? ` · ${bad} à corriger` : ''}`); return; }
+  const p = crsRead(id); if (typeof p === 'string'){ toast('⚠ ' + p); return; } if (!p) return;
+  if (a === 'crsok') return crsWrite(id, Object.assign(p, {statut:'validee'}), '✓ Course validée et publiée');
+  if (a === 'crssave') return crsWrite(id, p, 'Modifications enregistrées');
+  if (a === 'crsnew') return crsWrite('new', p, '✓ Course ajoutée au calendrier');
+}, true);
+// nouvelles courses à valider : vérifiées avec les nouveaux comptes (toutes les 60 s)
+async function pollCourses(){
+  if (!me || me.role !== 'developpeur' || realMe || !state || document.visibilityState !== 'visible') return;
+  try { const n0 = pendingCourses().length;
+    const r = await sb.from('courses').select('id', {count:'exact', head:true}).eq('statut', 'a_valider'); if (r.error || r.count == null || r.count === n0) return;
+    const busy = document.activeElement && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName); if (busy) return;
+    await loadCourses(); render(); if (r.count > n0) toast(`🏁 ${r.count - n0} nouvelle(s) course(s) à valider — voir 🔔`);
+  } catch(_){}
+}
+setInterval(pollCourses, 60000);
 </script>
 </body>
 </html>
