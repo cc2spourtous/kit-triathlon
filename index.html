@@ -2,7 +2,8 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-8+vgHP/TXIXCc9XIp511zvb5s13GZ+Iaj5ik6Y1Zj/s='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-nw2Y+AqweN+Bm8w71r7Pqs48ArXegG7cMkZOh7XMhNA='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit Triathlon — suivi coach & athlètes</title>
@@ -1158,12 +1159,22 @@ input.inval-soft{border-color:#e9a23b!important}
 .rform .rlab{grid-column:1/-1;font-size:.84rem;font-weight:600;margin-bottom:-4px}.rform .rprof{grid-column:1/-1;display:flex;gap:4px}.rform .rprof button{flex:1}
 @media (max-width:520px){.rform{grid-template-columns:1fr}.crow{flex-wrap:wrap}.crow .cdt{min-width:0}}
 .crst input,.crst select{width:100%;min-width:70px;font-size:.8rem;padding:2px 4px}.crst .cal2{margin-top:3px}.crst .cal3{max-width:70px;margin-top:3px}.crst td.cbt{white-space:nowrap}.crsadm summary{cursor:pointer}
+.exmod{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:2px 0 4px}.modb.new{background:#fff1d6;color:#8a5a00}.modbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0;padding:6px 8px;border:1px dashed #c9b6e8;border-radius:8px;background:#faf7ff;font-size:.84rem}.catedit{display:flex;flex-direction:column;gap:8px}.catedit label{display:flex;flex-direction:column;gap:3px;font-size:.84rem;font-weight:600}.catedit textarea,.catedit input{font-weight:400}.plnote{margin-top:2px}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <div id="modal"></div>
 <script>
+/* ----- Anti-aspiration : navigateurs pilotés par un robot ----- */
+// Les navigateurs automatisés (Selenium, Puppeteer, Playwright…) se signalent par navigator.webdriver :
+// sur le site en ligne, l'application refuse alors de s'ouvrir. (Ne bloque pas les tests locaux en file://.)
+(function(){ try {
+  if (/^https?:$/.test(location.protocol) && navigator.webdriver){
+    document.documentElement.innerHTML = '<body style="font-family:sans-serif;padding:40px;max-width:560px;margin:auto"><h2>Accès refusé</h2><p>Cette application ne peut pas être utilisée par un navigateur automatisé. Ouvrez-la dans un navigateur normal.</p></body>';
+    throw new Error('navigateur automatisé');
+  } } catch(e){ if (String(e.message) === 'navigateur automatisé') throw e; } })();
+
 /* ===================== Constantes ===================== */
 const SPORTS = {
   swim:     {label:'Natation', color:'var(--swim)',     bg:'var(--swim-bg)'},
@@ -1796,7 +1807,7 @@ const tplKey = t => 'tpl:' + t.id, planKey = (d, o, l) => 'plan:' + d + '|' + o 
 function modBadge(key){ const st = modOf(key); return st === 'valide' ? '<span class="modb ok" title="Validé par le développeur">✓ validé</span>' : st === 'supprime' ? '<span class="modb del">supprimé</span>' : '<span class="modb pend">à valider</span>'; }
 function modButtons(key){
   const st = modOf(key);
-  return `<span class="modbtns">${st !== 'valide' ? `<button class="ib okb" title="Valider" data-a="modset" data-k="${esc(key)}" data-v="valide">✓</button>` : ''}${st !== 'supprime' ? `<button class="ib red" title="Supprimer du catalogue" data-a="modset" data-k="${esc(key)}" data-v="supprime">🗑</button>` : ''}${st ? `<button class="ib" title="Remettre « à valider »" data-a="modset" data-k="${esc(key)}" data-v="">↺</button>` : ''}</span>`;
+  return `<span class="modbtns"><button class="ib" title="Modifier le texte" data-a="modedit" data-k="${esc(key)}">✏️</button>${st !== 'valide' ? `<button class="ib okb" title="Valider" data-a="modset" data-k="${esc(key)}" data-v="valide">✓</button>` : ''}${st !== 'supprime' ? `<button class="ib red" title="Supprimer du catalogue" data-a="modset" data-k="${esc(key)}" data-v="supprime">🗑</button>` : ''}${st ? `<button class="ib" title="Remettre « à valider »" data-a="modset" data-k="${esc(key)}" data-v="">↺</button>` : ''}</span>`;
 }
 function setMods(pairs){
   state.moder = state.moder || {};
@@ -1899,7 +1910,8 @@ async function loadAll(){
     sb.from('library_plans').select('*').order('id')]);
   const err = p.error || s.error || ls.error || lp.error; if (err) throw err;
   state = {users:p.data.map(userFrom), sessions:s.data.map(sessFrom), library:{sessions:ls.data.map(libSFrom), plans:lp.data.map(libPFrom)}};
-  try { const md = await sb.from('catalogue_moderation').select('cle,statut'); state.moder = md.error ? {} : Object.fromEntries((md.data || []).map(r => [r.cle, r.statut])); } catch(e){ state.moder = {}; }
+  try { let md = await sb.from('catalogue_moderation').select('cle,statut,contenu'); if (md.error) md = await sb.from('catalogue_moderation').select('cle,statut');
+    state.moder = md.error ? {} : Object.fromEntries((md.data || []).map(r => [r.cle, r.statut])); state.modc = md.error ? {} : Object.fromEntries((md.data || []).filter(r => r.contenu).map(r => [r.cle, r.contenu])); applyCatOverrides(); } catch(e){ state.moder = {}; }
   try { const rl = await sb.from('regles_metier').select('*'); state.rules = rl.error ? null : rl.data; } catch(e){ state.rules = null; }
   try { const tp = await sb.from('tips').select('*').order('id'); state.tips = tp.error ? null : tp.data; } catch(e){ state.tips = null; }
   try { const inf = await sb.from('infos').select('*').eq('id', 'main').maybeSingle(); state.info = inf.error ? null : inf.data; } catch(e){ state.info = null; }
@@ -2374,7 +2386,7 @@ function render(){
 const pendingCount = () => state ? state.users.filter(u => u.role === 'utilisateur' && !u.approved).length : 0;
 // Date et heure de la version (mise à jour à chaque livraison)
 const APP_VERSION = '1.0';
-const APP_BUILD = '30/11/2026 à 07:59';
+const APP_BUILD = '30/11/2026 à 08:13';
 function loginView(){
   const m = ui.authMode || 'login';
   const f = m === 'signup' ? `
@@ -3320,7 +3332,7 @@ document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (
 // Sélecteur d'exercice : filtres par type (groupe musculaire ou objectif de nage), matériel et recherche
 function exPickList(){
   const F = ui.epf, q = noAcc(F.q || '');
-  return EXERCISES.filter(e => has('exercises') && e.sport === F.sport && (F.cat === 'all' || e.cat === F.cat) && (!F.mat || (F.mat === 'aucun' ? !(e.mat || []).length : (e.mat || []).includes(F.mat))) && (!q || noAcc(e.title + ' ' + e.desc + ' ' + e.muscles).includes(q)))
+  return EXERCISES.filter(e => exVisible(e, true) && has('exercises') && e.sport === F.sport && (F.cat === 'all' || e.cat === F.cat) && (!F.mat || (F.mat === 'aucun' ? !(e.mat || []).length : (e.mat || []).includes(F.mat))) && (!q || noAcc(e.title + ' ' + e.desc + ' ' + e.muscles).includes(q)))
     .sort((x, y) => (EX_GROUPS[x.sport] || []).indexOf(x.cat) - (EX_GROUPS[y.sport] || []).indexOf(y.cat));
 }
 function exPickFiltersHTML(){
@@ -3522,7 +3534,7 @@ function bilanWaitHTML(s, ro){
 
 
 /* ===================== RGPD et sécurité ===================== */
-const PRIVACY_VERSION = '2026-11b';
+const PRIVACY_VERSION = '2026-11c';
 // Mot de passe : 10 caractères minimum, avec au moins une lettre et un chiffre
 function pwProblem(p){
   if (!p || p.length < 10) return '10 caractères minimum';
@@ -3542,6 +3554,7 @@ function privacyHTML(){
     <p><b>Durée de conservation</b> : tant que le compte est actif ; un compte inactif depuis ${rule('rgpd_conservation').annees || 3} ans est supprimé avec toutes ses données.</p>
     <p><b>Cookies</b> : aucun cookie publicitaire ni de mesure d'audience. Le navigateur garde uniquement votre session de connexion, indispensable au service.</p>
     <p><b>Vos droits</b> : accès, rectification, effacement, portabilité, limitation et opposition. Dans <b>Paramétrage › Mon compte</b>, vous pouvez télécharger toutes vos données et supprimer votre compte. Pour toute demande : ${esc(mail)}. Vous pouvez aussi saisir la CNIL (cnil.fr).</p>
+    <p><b>Contenus de l'application et extraction automatique</b> : les séances types, plans, exercices, animations et textes de l'application sont protégés (droit d'auteur et droit du producteur de base de données). Ils sont réservés à votre usage personnel dans l'application. Il est interdit de les copier ou de les extraire en masse, par un robot, un script, un aspirateur de site ou un agent d'intelligence artificielle, et de les utiliser pour entraîner une IA, quel que soit votre abonnement. Un compte qui le fait peut être suspendu.</p>
     <p class="ztxt">Version ${PRIVACY_VERSION}.</p>
   </div><div class="mfoot"><button class="btn primary" data-a="mclose">Fermer</button></div>`;
 }
@@ -5380,6 +5393,162 @@ const EX_SWIM2 = [
     ['Accélérer sans s\'en rendre compte','Jambes qui coulent'], ['Avec palmes','Avec tuba'], '4 × 25 m · récup 20"', [], {dist:'25', unit:'m', int:'I1'})
 ];
 EXERCISES.push(...EX_SWIM2);
+
+/* ===== Natation : 36 éducatifs ajoutés (novembre 2026), rédigés à partir de plusieurs sources techniques,
+   sans doublon avec les éducatifs existants. Statut « à valider » pour le développeur. ===== */
+const XS3 = (...a) => Object.assign(XS(...a), {nouveau:'2026-11'});
+const EX_SWIM3 = [
+  /* --- Crawl --- */
+  XS3('ex-grand-chien','Catch et poussée','int','Crawl grand chien', svgChien, 'Dorsaux, triceps · amplitude du mouvement',
+    'Crawl où le bras revient vers l\'avant sous la surface, avec des mouvements très amples : allonge maximale devant, poussée complète jusqu\'à la cuisse.',
+    ['Tendre le bras loin devant avant de commencer l\'appui','Pousser jusqu\'à ce que la main frôle la cuisse','Ramener le bras sous l\'eau, près du corps, sans freiner','Tête dans l\'eau ou hors de l\'eau selon le niveau'],
+    ['Raccourcir la poussée','Ramener le bras loin du corps et freiner'], ['Tête hors de l\'eau, regard devant','Alterner 25 m grand chien / 25 m crawl'], '6 × 25 m · récup 20"', []),
+  XS3('ex-crawl-envers','Alignement','av','Crawl à l\'envers', svgRalenti, 'Coordination · conscience du mouvement',
+    'Reproduire le crawl comme une vidéo passée à l\'envers : la main entre près de la cuisse et revient vers l\'avant sous l\'eau en appuyant avec le dos de la main.',
+    ['Commencer en rattrapé pour simplifier','Appuyer vers l\'avant avec le dos de la main','Garder le corps gainé et les battements réguliers','Nager lentement en cherchant la fluidité'],
+    ['Perdre l\'alignement du corps','S\'arrêter de battre des jambes'], ['Avec palmes pour garder la vitesse','Un bras puis l\'autre'], '4 × 25 m · récup 30"', ['Palmes']),
+  XS3('ex-5mvt-glisse','Allonge','int','5 mouvements puis glisse', svgGlisse, 'Équilibre · accélération de la poussée',
+    'Depuis le mur, réaliser 3 à 5 mouvements de crawl sans respirer, accélérer franchement le dernier puis glisser le plus loin possible en position allongée.',
+    ['Partir en coulée ventrale','Accélérer la poussée du dernier mouvement','Garder un bras devant et l\'autre le long du corps pendant la glisse','Observer si les jambes coulent : c\'est le signe d\'une position à corriger'],
+    ['Lever la tête pendant la glisse','Écarter les jambes'], ['Compter la distance de glisse et chercher à l\'allonger','Varier le nombre de mouvements'], '8 × 15 m · récup 20"', [], {dist:'15', unit:'m', int:'I2'}),
+  XS3('ex-planche-genoux','Alignement','int','Crawl planche entre les genoux', svgPullBuoy, 'Gainage · trajet des mains',
+    'Crawl avec une planche serrée entre les genoux, jambes immobiles : tout écart de trajet des mains ou du bassin fait pivoter ou glisser la planche.',
+    ['Serrer la planche sans contracter le dos','Entrer la main dans l\'axe de l\'épaule','Laisser la planche tourner légèrement avec le roulis','Garder la tête fixe'],
+    ['Croiser les mains devant la tête','Battre des jambes malgré la planche'], ['Pull-buoy entre les genoux pour débuter','Avec tuba frontal'], '4 × 50 m · récup 30"', ['Planche'], {dist:'50', unit:'m', int:'I2'}),
+  XS3('ex-pull-chevilles','Alignement','av','Crawl pull-buoy aux chevilles', svgPullBuoy, 'Gainage abdominal · haut du corps',
+    'Crawl avec le pull-buoy coincé entre les chevilles : les jambes ne battent pas et le gainage doit maintenir le bassin à la surface.',
+    ['Serrer les chevilles, pointes de pied tendues','Gainer le ventre pour éviter que le bassin coule','Allonger chaque mouvement de bras','Respirer sans relever la tête'],
+    ['Se cambrer pour remonter les jambes','Accélérer la fréquence pour compenser'], ['Pull-buoy aux genoux si trop difficile','Ajouter des plaquettes'], '4 × 50 m · récup 30"', ['Pull-buoy'], {dist:'50', unit:'m', int:'I2'}),
+  XS3('ex-unbras-resp-opp','Respiration','int','Crawl un bras, respiration opposée', svgRattrapeResp, 'Roulis · placement de la respiration',
+    'Crawl avec un seul bras actif, l\'autre tendu devant, en respirant du côté du bras immobile : le corps doit tourner des deux côtés au fil du mouvement.',
+    ['Bras immobile tendu devant, près de la surface','Tourner la tête du côté du bras tendu pour inspirer','Rouler les épaules à chaque mouvement','Changer de bras à chaque longueur'],
+    ['Plier le bras tendu','Relever la tête vers l\'avant'], ['Avec palmes','Bras immobile le long du corps (plus difficile)'], '6 × 25 m · récup 20"', []),
+  XS3('ex-sw-tractions','Catch et poussée','deb','Tractions deux bras', svgPapillon, 'Dorsaux, triceps · prise d\'appui',
+    'Les deux bras tirent en même temps sous le corps vers les pieds, en accélérant, puis reviennent vers l\'avant sous l\'eau pendant une respiration sur le côté.',
+    ['Partir allongé, bras tendus devant','Placer mains et avant-bras face à l\'arrière avant de tirer','Accélérer jusqu\'aux cuisses','Respirer sur le côté puis ramener les bras sous l\'eau'],
+    ['Tirer bras tendus vers le fond','Ramener les bras trop vite'], ['Avec pull-buoy','Avec palmes'], '6 × 25 m · récup 20"', []),
+  XS3('ex-rot-tete','Respiration','deb','Rotation de tête isolée', svgCote, 'Respiration · dissociation tête / épaules',
+    'Battements ventraux bras tendus devant : seule la tête pivote sur le côté pour inspirer, sans bouger les épaules ni les bras.',
+    ['Bras tendus à la largeur des épaules','Tourner la tête jusqu\'à sortir la bouche','Garder une lunette dans l\'eau','Revenir face au fond en soufflant'],
+    ['Lever la tête vers l\'avant','Faire tourner les épaules avec la tête'], ['Avec planche','Côté faible uniquement'], '6 × 25 m · récup 20"', ['Planche']),
+  XS3('ex-coulees-chrono','Alignement','int','Coulées chronométrées', svgFleche, 'Profilage · poussée au mur',
+    'À chaque mur, pousser fort et tenir une coulée profilée la plus longue possible ; on chronomètre ou on mesure la distance pour suivre ses progrès.',
+    ['Mains l\'une sur l\'autre, bras serrés contre les oreilles','Pousser avec les deux jambes en même temps','Rester immobile et gainé jusqu\'à la fin de la coulée','Reprendre la nage avant de perdre toute vitesse'],
+    ['Lever la tête','Écarter les bras'], ['Avec ondulations sous l\'eau','Sur le dos'], '8 × 25 m · coulée à chaque mur', []),
+  XS3('ex-semi-rattrape','Allonge','deb','Crawl semi-rattrapé', svgRattrapeResp, 'Coordination des bras · allonge',
+    'Le bras qui travaille commence sa traction quand l\'autre arrive à hauteur de la tête : un rattrapé allégé qui prépare au crawl complet.',
+    ['Attendre que la main revienne au niveau de la tête','Garder le bras avant tendu et immobile','Respirer pendant la poussée','Allonger chaque mouvement'],
+    ['Attendre jusqu\'au contact des mains','Plier le bras avant'], ['Avec pull-buoy','Alterner avec du rattrapé complet'], '6 × 50 m · récup 20"', [], {dist:'50', unit:'m', int:'I2'}),
+  /* --- Dos --- */
+  XS3('ex-dos-gobelet','Alignement','int','Dos avec gobelet', svgDosResp, 'Fixation de la tête · position',
+    'Nager le dos avec un gobelet rempli d\'eau posé sur le front : la tête doit rester totalement immobile pour ne pas le renverser.',
+    ['Poser le gobelet sur le front, au-dessus du nez','Regard vers le plafond','Laisser les épaules tourner sous la tête immobile','Commencer lentement puis accélérer'],
+    ['Tourner la tête avec les épaules','Relever le menton'], ['Accélérer sur la fin de longueur','Un bras seulement'], '4 × 25 m · récup 20"', []),
+  XS3('ex-dos-pull-chev','Alignement','av','Dos pull-buoy aux chevilles', svgDosBat, 'Gainage · roulis',
+    'Dos avec un pull-buoy entre les chevilles : sans battements, il faut fixer la tête, rouler des épaules et rester parfaitement allongé.',
+    ['Serrer le pull-buoy entre les chevilles','Gainer pour garder le bassin haut','Rouler les épaules à chaque bras','Garder le menton immobile'],
+    ['Plier les hanches','Bouger la tête de gauche à droite'], ['Un bras seulement (plus difficile)','Pull-buoy aux genoux pour débuter'], '4 × 50 m · récup 30"', ['Pull-buoy'], {dist:'50', unit:'m', int:'I2'}),
+  XS3('ex-dos-bat-roulis','Alignement','deb','Battements dos avec roulis', svgDosBat, 'Roulis des épaules · gainage',
+    'Battements sur le dos bras le long du corps : rouler une épaule hors de l\'eau, tenir une dizaine de battements, puis basculer de l\'autre côté, tête fixe.',
+    ['Bras le long du corps','Sortir complètement une épaule','Tenir la position une dizaine de battements','Basculer en gardant la tête immobile'],
+    ['Tourner la tête avec les épaules','Arrêter les battements pendant la bascule'], ['Avec palmes','3 battements par côté'], '6 × 25 m · récup 20"', []),
+  XS3('ex-dos-pause','Allonge','int','Dos avec temps d\'arrêt', svgDosUnBras, 'Roulis · rythme des bras',
+    'À chaque mouvement, marquer une pause en position costale : un bras commence son retour hors de l\'eau, l\'autre débute sa traction en profondeur.',
+    ['Arrêter le bras qui sort quand il est à environ 30° de la surface','Bras opposé enfoncé sous l\'eau, prêt à tirer','Garder la tête fixe pendant la pause','Repartir en accélérant la traction'],
+    ['Faire la pause à plat sur le dos','Laisser la main s\'arrêter à la surface'], ['Pause tous les 3 mouvements','Avec palmes'], '6 × 25 m · récup 20"', []),
+  XS3('ex-dos-ligne','Catch et poussée','int','Dos : tirer sur la ligne d\'eau', svgDosCoude, 'Prise d\'appui précoce',
+    'Nager le dos le long de la ligne d\'eau et, au début de chaque traction du bras côté ligne, poser la main à plat sur un flotteur pour pousser fort vers l\'arrière.',
+    ['Se placer contre la ligne d\'eau','Poser la main à plat sur le flotteur dès l\'entrée dans l\'eau','Pousser vers les pieds en accélérant','Retrouver la même sensation sans la ligne'],
+    ['Agripper la ligne avec les doigts (risque de pincement)','Tirer bras tendu vers le fond'], ['Côté droit puis côté gauche','Enchaîner avec 25 m de dos normal'], '4 × 25 m par côté', []),
+  XS3('ex-dos-rattrape-vert','Retour aérien','av','Dos rattrapé vertical', svgDosRattrape, 'Battements · rythme des bras',
+    'Dos où un bras attend tendu à la verticale vers le plafond pendant que l\'autre fait son mouvement ; ils se relaient sans temps mort.',
+    ['Bras en attente bien vertical, tendu','Enchaîner la sortie de la main sans pause à la cuisse','Renforcer les battements pour garder le visage hors de l\'eau','Garder la tête fixe'],
+    ['Laisser le bras vertical tomber vers l\'arrière','S\'arrêter à la cuisse'], ['Avec palmes','Tenir 3 battements à la verticale'], '6 × 25 m · récup 20"', []),
+  XS3('ex-dos-soldat','Retour aérien','int','Dos « soldat »', svgDos2Bras, 'Coordination des bras',
+    'Les deux bras restent hors de l\'eau et tournent en continu en opposition : quand l\'un va vers l\'arrière, l\'autre revient vers l\'avant.',
+    ['Bras tendus, en opposition permanente','Mouvement continu, sans pause','Battements énergiques pour rester à la surface','Regard fixe vers le plafond'],
+    ['Plier les coudes','Laisser le bassin s\'enfoncer'], ['Avec palmes','Sur 12,5 m puis dos normal'], '6 × 25 m · récup 30"', []),
+  XS3('ex-dos-planche-genoux','Alignement','int','Dos planche entre les genoux', svgDosBat, 'Roulis épaules-bassin',
+    'Dos avec une planche serrée entre les genoux : elle doit pivoter au moment où la main entre dans l\'eau, signe que bassin et épaules tournent ensemble.',
+    ['Serrer la planche sans raidir les jambes','Faire pivoter la planche à chaque entrée de main','Garder la tête immobile','Nager lentement'],
+    ['Planche qui reste à plat','Bassin qui s\'enfonce'], ['Pull-buoy à la place de la planche','Un bras seulement'], '4 × 50 m · récup 30"', ['Planche'], {dist:'50', unit:'m', int:'I2'}),
+  /* --- Brasse --- */
+  XS3('ex-brasse-jambes-dos','Alignement','deb','Jambes de brasse sur le dos', svgBrasseCoulee, 'Quadriceps, adducteurs · trajet des pieds',
+    'Mouvement de jambes de brasse allongé sur le dos, genoux maintenus sous la surface : on voit ses pieds et on évite de trop fléchir les genoux.',
+    ['Bras le long du corps ou tendus derrière la tête','Genoux toujours sous l\'eau','Pieds fléchis et tournés vers l\'extérieur avant de pousser','Pousser jusqu\'à joindre les jambes'],
+    ['Genoux qui sortent de l\'eau','Pieds en pointe pendant la poussée'], ['Avec frite sous les bras','Regarder ses pieds à chaque mouvement'], '6 × 25 m · récup 20"', []),
+  XS3('ex-brasse-contact','Catch et poussée','deb','Jambes de brasse avec contact', svgBrasseCoulee, 'Orientation des pieds',
+    'Sur le dos, avant chaque poussée, toucher ses talons avec les mains pour vérifier que les pieds sont bien fléchis et tournés vers l\'extérieur.',
+    ['Ramener les talons vers les fesses','Toucher les talons avec les mains','Vérifier pieds fléchis, pointes vers l\'extérieur','Pousser en arrière avec la plante des pieds'],
+    ['Pousser pieds en pointe','Écarter les genoux beaucoup plus que les pieds'], ['Contact des pieds contre le mur pour débuter','Sur le ventre avec planche'], '4 × 25 m · récup 20"', []),
+  XS3('ex-brasse-1b2j','Allonge','deb','Brasse 1 bras, 2 jambes', svgBrasseCoulee, 'Propulsion des jambes · glisse',
+    'Après un cycle normal de brasse, rester profilé (bras devant, tête rentrée) et ajouter un second mouvement de jambes.',
+    ['Faire un cycle complet bras et jambes','Rester allongé, bras tendus, tête entre les bras','Enchaîner un second coup de jambes','Chercher à avancer davantage à chaque cycle'],
+    ['Relever la tête pendant le second coup de jambes','Écarter les bras'], ['Avec planche','Compter les cycles par longueur'], '6 × 25 m · récup 20"', []),
+  XS3('ex-brasse-2b1j','Catch et poussée','int','Brasse 2 bras, 1 jambe', svgBrasseBras, 'Accélération des bras',
+    'Enchaîner un mouvement de bras seul, jambes tendues, puis un cycle complet bras et jambes, en accélérant le mouvement des mains.',
+    ['Premier mouvement : bras seuls, jambes serrées','Second mouvement : cycle complet','Accélérer les mains vers la poitrine','Ramener les bras devant sans temps mort'],
+    ['Mouvement de bras trop large, mains vers l\'arrière','Plier les jambes pendant le mouvement de bras seul'], ['Avec pull-buoy sur le mouvement de bras seul','Sur 12,5 m puis brasse normale'], '6 × 25 m · récup 20"', []),
+  XS3('ex-brasse-pull','Catch et poussée','int','Brasse avec pull-buoy', svgBrasseBras, 'Bras · position du corps',
+    'Brasse avec un pull-buoy entre les cuisses : il limite l\'écartement des jambes et oblige à un mouvement de jambes compact et à une bonne position.',
+    ['Serrer le pull-buoy entre les cuisses','Faire un petit mouvement de jambes, genoux serrés','Garder le bassin haut','Respirer sans tirer la tête en arrière'],
+    ['Écarter les genoux et perdre le pull','S\'arrêter de faire les jambes'], ['Bras seuls, jambes immobiles','Avec plaquettes'], '4 × 50 m · récup 30"', ['Pull-buoy'], {dist:'50', unit:'m', int:'I2'}),
+  XS3('ex-brasse-double-coulee','Allonge','av','Brasse double coulée', svgBrasseCoulee, 'Coulée · apnée',
+    'Après la poussée au mur, enchaîner deux cycles complets sous l\'eau avant de remonter, pour sortir le plus loin possible.',
+    ['Pousser fort et rester profilé','Faire un premier cycle de coulée complet','Enchaîner un second cycle sans remonter','Remonter en douceur et reprendre la nage'],
+    ['Remonter trop tôt','Freiner en ramenant les bras'], ['Une seule coulée pour débuter','À chaque virage d\'une longue distance'], '6 × 25 m · récup 30"', []),
+  XS3('ex-brasse-50coulee','Allonge','int','Brasse 50 % coulées', svgBrasseCoulee, 'Profilage · enchaînement coulée / nage',
+    'Alterner un cycle de brasse normal et un cycle en coulée sous la surface, en cherchant la meilleure position et une glisse suffisante avant chaque traction.',
+    ['Un cycle normal, un cycle immergé','Tenir la position profilée avant la traction','Pousser avec les jambes bras tendus devant','Garder le même rythme sur toute la longueur'],
+    ['Raccourcir la glisse','Remonter la tête trop tôt'], ['Un cycle sur trois en coulée','Avec palmes de brasse'], '6 × 25 m · récup 20"', []),
+  XS3('ex-brasse-pause','Catch et poussée','int','Brasse avec pause', svgBrasseBras, 'Trajet des bras · redressement',
+    'Brasse normale avec un temps d\'arrêt quand les mains sont au plus large ; ensuite elles repartent vers l\'intérieur puis vers l\'avant, jamais vers l\'arrière.',
+    ['Écarter les mains puis marquer la pause','Repartir en accélérant vers la poitrine','Respirer pendant le rapprochement des mains','Ramener les bras devant vite'],
+    ['Pousser les coudes en arrière','Respirer pendant la pause'], ['Pause tête hors de l\'eau','Sans pause, même trajet'], '6 × 25 m · récup 20"', []),
+  XS3('ex-brasse-balle','Respiration','int','Brasse balle de tennis', svgBrasseResp, 'Position de la tête',
+    'Nager la brasse avec une balle de tennis tenue entre le menton et la poitrine : la tête reste dans l\'axe du dos au moment de l\'inspiration.',
+    ['Coincer la balle sans serrer fort','Se redresser par les épaules, pas par la tête','Regard vers l\'eau à l\'inspiration','Garder la balle sur toute la longueur'],
+    ['Tirer la tête en arrière','Rentrer le menton jusqu\'à écraser la balle'], ['Sans balle en gardant la même position','Brasse lente'], '4 × 25 m · récup 20"', []),
+  XS3('ex-brasse-opposition','Alignement','av','Brasse en opposition', svgBrasseComp, 'Coordination · dissociation',
+    'À chaque mouvement, un bras et la jambe opposée restent immobiles : on casse les automatismes pour mieux sentir chaque partie du mouvement.',
+    ['Bras gauche et jambe droite immobiles (ou l\'inverse)','Garder le corps équilibré','Changer de côté à chaque mouvement ou à chaque longueur','Nager lentement'],
+    ['Se mettre de travers','Bouger le bras censé rester immobile'], ['Même côté toute la longueur','Avec palmes de brasse'], '4 × 25 m · récup 30"', []),
+  XS3('ex-brasse-appui-ext','Catch et poussée','av','Brasse appui extérieur', svgBrasseBras, 'Prise d\'appui des mains',
+    'Tête hors de l\'eau, ne faire que l\'écartement des mains en cherchant à sentir la résistance de l\'eau, puis ramener les mains devant et faire un mouvement complet.',
+    ['Tête haute, regard devant','Écarter les mains lentement en sentant l\'appui','Ramener les mains devant','Enchaîner un mouvement complet'],
+    ['Écarter trop vite sans appui','Descendre les mains vers le fond'], ['Deux écartements pour un mouvement complet','Avec pull-buoy'], '4 × 25 m · récup 20"', []),
+  XS3('ex-brasse-dauphin','Allonge','av','Brasse avec ondulation dans la glisse', svgBrasseCoulee, 'Profilage · ondulation',
+    'Pendant la phase de glisse, ajouter une petite ondulation de type dauphin pour prolonger l\'avancée avant le cycle suivant.',
+    ['Glisser bras tendus, tête rentrée','Placer une petite ondulation partant de la poitrine','Ne pas casser l\'alignement','Enchaîner la traction suivante'],
+    ['Ondulation trop ample qui freine','Plier les genoux brutalement'], ['Seulement après la coulée au mur','Une ondulation sur deux cycles'], '4 × 50 m · récup 30"', [], {dist:'50', unit:'m', int:'I2'}),
+  /* --- Papillon --- */
+  XS3('ex-ondul-bras-dos','Alignement','int','Ondulations bras dans le dos', svgOndulCote, 'Bascule · abdominaux',
+    'Ondulations sur le ventre, mains posées dans le dos : la tête pilote la bascule et le corps plonge à environ un mètre avant de remonter respirer.',
+    ['Mains jointes dans le bas du dos','Rentrer la tête pour lancer la bascule','Laisser l\'ondulation descendre jusqu\'aux pieds','Remonter pour respirer devant'],
+    ['Ne bouger que les jambes','Respirer en se cambrant'], ['Avec palmes','Sur le côté ou sur le dos pour débuter'], '6 × 25 m · récup 30"', ['Palmes']),
+  XS3('ex-ondul-planche','Alignement','deb','Ondulations avec planche', svgOndulCote, 'Propulsion des jambes',
+    'Ondulations jambes seules en tenant une planche : le haut du corps reste bloqué et la propulsion vient du bassin et des jambes.',
+    ['Bras tendus sur la planche','Mouvement partant du bassin','Genoux souples mais pas trop fléchis','Respirer en gardant les bras tendus'],
+    ['Plier les genoux à angle droit','Monter et descendre la planche'], ['Avec palmes','Sur le dos sans planche'], '6 × 25 m · récup 30"', ['Planche']),
+  XS3('ex-4ondul-1bras','Catch et poussée','int','4 ondulations, 1 mouvement de bras', svgPapillon, 'Coordination du papillon',
+    'Au moins quatre ondulations sous l\'eau en position profilée, puis un mouvement complet de papillon pour respirer : le pont entre papillon un bras et nage complète.',
+    ['Rester profilé pendant les ondulations','Lancer les bras avec le dernier coup de jambes','Respirer devant pendant la poussée','Replonger à environ un mètre après le mouvement'],
+    ['Ondulations trop courtes','Lever la tête trop haut pour respirer'], ['3 ondulations pour un mouvement, en plongeant plus profond','Avec palmes'], '6 × 25 m · récup 30"', ['Palmes']),
+  XS3('ex-pap-retour-eau','Retour aérien','int','Papillon retour sous l\'eau', svgPapRetour, 'Poussée · sortie du bassin',
+    'Mouvement de papillon avec une poussée énergique, coordonnée au coup de jambes, puis retour lent des bras vers l\'avant sous la surface.',
+    ['Pousser fort vers l\'arrière avec les deux bras','Placer le coup de jambes pendant la poussée','Rentrer la tête pour faire sortir le bassin','Ramener lentement les bras sous l\'eau'],
+    ['Ramener les bras trop vite','Oublier le coup de jambes'], ['Avec palmes','Alterner avec du papillon complet'], '6 × 25 m · récup 30"', ['Palmes']),
+  XS3('ex-pap-dg2','Catch et poussée','deb','Papillon droit, gauche, deux bras', svgPapUnBras, 'Coordination des bras',
+    'Enchaîner un mouvement bras droit, un mouvement bras gauche puis un mouvement deux bras, en gardant l\'ondulation continue.',
+    ['Ondulation régulière tout le long','Bras inactif tendu devant','Respirer sur le côté en un bras, devant en deux bras','Garder le même rythme sur les trois mouvements'],
+    ['Arrêter l\'ondulation sur les mouvements à un bras','Plier le bras inactif'], ['Avec palmes','2 droite, 2 gauche, 2 deux bras'], '6 × 25 m · récup 30"', ['Palmes']),
+  XS3('ex-ondule-tete','Alignement','deb','Ondulation pilotée par la tête', svgPapResp, 'Bascule · apprentissage du papillon',
+    'Mains jointes devant, la tête lance l\'ondulation : on la rentre pour plonger puis on la relève pour remonter, les fesses doivent couper la surface à chaque cycle.',
+    ['Bras tendus devant, mains jointes','Rentrer la tête pour plonger','Relever la tête pour remonter','Laisser le bassin suivre le mouvement'],
+    ['Plier les genoux sans bouger le bassin','Vitesse plutôt qu\'amplitude'], ['Avec palmes','Bras le long du corps'], '6 × 15 m · récup 30"', ['Palmes'], {dist:'15', unit:'m', int:'I2'})
+];
+EXERCISES.push(...EX_SWIM3);
+
 // Matériel des exercices existants (les nouveaux le précisent dans leur fiche)
 const EX_MAT = {
   'ex-planche':['Planche'], 'ex-brasse':['Planche'], 'ex-pullbuoy':['Pull-buoy'], 'ex-tuba-crawl':['Tuba frontal'],
@@ -5536,7 +5705,7 @@ function exCardHTML(e, withAdd){
   return `<div class="excard">
     <div class="exanim">${e.svg()}${e.svg2 ? '<div style="height:6px"></div>' + e.svg2() : ''}<button class="pp" data-a="expause" title="Pause / lecture">❚❚</button></div>
     <div>
-      <h3><span style="color:${SPORTS[e.sport].color}">${icon(e.sport, 18)}</span>${esc(e.title)}</h3>
+      <h3><span style="color:${SPORTS[e.sport].color}">${icon(e.sport, 18)}</span>${esc(e.title)}</h3>${isDevUser() ? `<div class="exmod">${e.nouveau ? '<span class="modb new">🆕 nouveau</span>' : ''}${modBadge(exKey(e))}${modButtons(exKey(e))}</div>` : ''}
       <div><span class="tag" style="margin:0">${esc(e.cat)}</span><span class="tag">${LVL_LABEL[e.lvl] || ''}</span><span class="tag">${esc(e.muscles)}</span><span class="tag mattag">🎒 ${(e.mat || []).length ? e.mat.map(esc).join(', ') : 'sans matériel'}</span></div>
       <div class="d">${esc(e.desc)}</div>
       <h5>Consignes</h5><ul>${e.steps.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
@@ -5550,7 +5719,7 @@ function exCardHTML(e, withAdd){
 function exercisesView(){
   ui.xf = ui.xf || {sport:'strength', q:'', cat:'all'};
   const q = noAcc(ui.xf.q || ''), groups = EX_GROUPS[ui.xf.sport] || [], cat = groups.includes(ui.xf.cat) ? ui.xf.cat : 'all';
-  const list = EXERCISES.filter(e => has('exercises') && (ui.xf.sport === 'all' || e.sport === ui.xf.sport) && (cat === 'all' || e.cat === cat) && (!ui.xf.mat || (ui.xf.mat === 'aucun' ? !(e.mat || []).length : (e.mat || []).includes(ui.xf.mat))) && (!q || noAcc(e.title + ' ' + e.cat + ' ' + e.desc + ' ' + e.muscles).includes(q)));
+  const list = EXERCISES.filter(e => exVisible(e) && has('exercises') && (ui.xf.sport === 'all' || e.sport === ui.xf.sport) && (cat === 'all' || e.cat === cat) && (!ui.xf.mat || (ui.xf.mat === 'aucun' ? !(e.mat || []).length : (e.mat || []).includes(ui.xf.mat))) && (!q || noAcc(e.title + ' ' + e.cat + ' ' + e.desc + ' ' + e.muscles).includes(q)));
   const nOf = g => EXERCISES.filter(e => e.sport === ui.xf.sport && e.cat === g).length;
   const s = ui.sessionId ? getSession(ui.sessionId) : null;
   return `<div class="lfilt" style="margin-top:4px">
@@ -5559,6 +5728,7 @@ function exercisesView(){
     </div>
     ${groups.length ? `<div class="filt exgrp"><button class="${cat === 'all' ? 'on' : ''}" data-a="excat" data-v="all">Tous les groupes</button>${groups.map(g => `<button class="${cat === g ? 'on' : ''}" data-a="excat" data-v="${esc(g)}">${esc(g)} <small>${nOf(g)}</small></button>`).join('')}</div>` : ''}
     ${(() => { const ms = EX_MATS.filter(m => EXERCISES.some(e => (ui.xf.sport === 'all' || e.sport === ui.xf.sport) && (e.mat || []).includes(m))); return ms.length ? `<div class="filt exgrp exmat"><span class="ztxt">🎒 Matériel</span><button class="${!ui.xf.mat ? 'on' : ''}" data-a="exmat" data-v="">Tout</button><button class="${ui.xf.mat === 'aucun' ? 'on' : ''}" data-a="exmat" data-v="aucun">Sans matériel</button>${ms.map(m => `<button class="${ui.xf.mat === m ? 'on' : ''}" data-a="exmat" data-v="${esc(m)}">${esc(m)}</button>`).join('')}</div>` : ''; })()}
+    ${isDevUser() ? exModBarHTML(list) : ''}
     <div class="exgrid">${list.map(e => exCardHTML(e, true)).join('') || '<div class="empty">Aucun exercice pour ce filtre (catalogue en construction).</div>'}</div>
     <div class="hint">Les exercices ajoutés à une séance affichent un bouton 🎬 qui rejoue l'animation.</div>`;
 }
@@ -5855,7 +6025,7 @@ function generatorHTML(){
       <div class="ss">${wk.sessions.slice().sort((a,b)=>a.day-b.day || a.ord-b.ord).map(s=>`<span style="background:${SPORTS[s.sport].bg};color:${SPORTS[s.sport].color}" title="${DAYS[s.day]} · ${esc(s.title)}">${DAYS[s.day]} ${esc(s.title)}${s.chain ? ' ⛓' : ''}</span>`).join('')}</div></div>`; }).join('');
   const total = plan.reduce((a,wk)=>a+wk.sessions.length,0), ld = planLoad(g);
   return `<div class="pane dense">
-    <div class="gtitle"><b>${esc(PLAN_DISC.find(d => d[0] === g.type)[1])} · ${esc(P.label)} · ${LEVELS.find(l => l[0] === g.level)[1]}</b> <span class="ztxt">${esc(P.d)}</span>${isDevUser() ? ' ' + modBadge(planKey(g.type, g.obj, g.level)) + modButtons(planKey(g.type, g.obj, g.level)) : ''}</div>
+    <div class="gtitle"><b>${esc(PLAN_DISC.find(d => d[0] === g.type)[1])} · ${esc(planOv(g, 'titre') || P.label)} · ${LEVELS.find(l => l[0] === g.level)[1]}</b> <span class="ztxt">${esc(P.d)}</span>${planOv(g, 'note') ? `<div class="ztxt plnote">📝 ${esc(planOv(g, 'note'))}</div>` : ''}${isDevUser() ? ' ' + modBadge(planKey(g.type, g.obj, g.level)) + modButtons(planKey(g.type, g.obj, g.level)) : ''}</div>
     <div class="gload"><span>Charge moyenne : <b>${fmtC(ld.avg)}</b> / sem.</span><span>Semaine la plus chargée : <b>${fmtC(ld.max)}</b></span><span>${plan.length} semaines · ${total} séances</span></div>
     ${planCheckHTML(plan, curAid())}
     <div class="gen">
@@ -7798,6 +7968,70 @@ async function pollCourses(){
   } catch(_){}
 }
 setInterval(pollCourses, 60000);
+
+/* ----- Modération de toute la bibliothèque : exercices, séances types, plans (valider, modifier, supprimer) ----- */
+const exKey = e => 'exo:' + e.id;
+function exVisible(e, picker){
+  const k = exKey(e), st = modOf(k);
+  if (isDevUser()){ if (picker) return st !== 'supprime'; const f = ui.exmodf || 'all'; return f === 'all' || (f === 'new' ? !!e.nouveau : (st || 'pend') === f); }
+  if (e.nouveau && st !== 'valide') return false;
+  return catalogVisible(k);
+}
+function exModBarHTML(list){
+  const nPend = list.filter(e => !modOf(exKey(e))).length;
+  return `<div class="modbar">🛡 Modération : <select data-a="exmodf" id="exmodf">${[['all','Tout'],['pend','À valider'],['new','🆕 Nouveaux'],['valide','Validés'],['supprime','Supprimés']].map(([k, l]) => `<option value="${k}" ${(ui.exmodf || 'all') === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
+    ${nPend ? `<button class="btn sm" data-a="exmodbulk">✓ Valider les ${nPend} exercice(s) affiché(s) à valider</button>` : ''}<span class="ztxt">Les utilisateurs ne voient jamais les éléments supprimés.</span></div>`;
+}
+// textes modifiés par le développeur, appliqués par-dessus le catalogue d'origine
+const CAT_ORIG = {};
+function applyCatOverrides(){
+  const C = state.modc || {};
+  (state.library.sessions || []).forEach(t => { if (!t.builtin) return; const k = tplKey(t); if (!CAT_ORIG[k]) CAT_ORIG[k] = {title:t.title, desc:t.desc}; const o = C[k] || {};
+    t.title = o.titre || CAT_ORIG[k].title; t.desc = o.description != null ? o.description : CAT_ORIG[k].desc; });
+  EXERCISES.forEach(e => { const k = exKey(e); if (!CAT_ORIG[k]) CAT_ORIG[k] = {title:e.title, desc:e.desc, steps:e.steps, errors:e.errors, variants:e.variants, dose:e.dose}; const o = C[k] || {}, O = CAT_ORIG[k];
+    e.title = o.titre || O.title; e.desc = o.description != null ? o.description : O.desc; e.steps = o.consignes || O.steps; e.errors = o.erreurs || O.errors; e.variants = o.variantes || O.variants; e.dose = o.dosage || O.dose; });
+}
+const planOv = (g, f) => ((state.modc || {})[planKey(g.type, g.obj, g.level)] || {})[f] || '';
+function catEditFields(key){
+  const C = (state.modc || {})[key] || {}, O = CAT_ORIG[key] || {};
+  if (key.startsWith('exo:')){ const e = EXERCISES.find(x => exKey(x) === key); if (!e) return null;
+    return {titre:'Exercice : ' + e.title, f:[['titre','Titre', e.title, 1, 120], ['description','Description', e.desc, 3, 600], ['consignes','Consignes (une par ligne)', e.steps.join('\n'), 5, 1200], ['erreurs','Erreurs fréquentes (une par ligne)', e.errors.join('\n'), 3, 800], ['variantes','Variantes (une par ligne)', e.variants.join('\n'), 3, 800], ['dosage','Dosage conseillé', e.dose, 1, 120]], orig:O}; }
+  if (key.startsWith('tpl:')){ const t = state.library.sessions.find(x => tplKey(x) === key); if (!t) return null;
+    return {titre:'Séance type : ' + t.title, f:[['titre','Titre', t.title, 1, 140], ['description','Description', t.desc || '', 4, 800]], orig:O}; }
+  if (key.startsWith('plan:')) return {titre:'Plan', f:[['titre','Titre du plan', C.titre || '', 1, 140], ['note','Note affichée avec le plan', C.note || '', 3, 600]], orig:{}};
+  return null;
+}
+function openCatEdit(key){
+  const E = catEditFields(key); if (!E){ toast('Élément introuvable'); return; }
+  ui.catEditKey = key;
+  openModal(`<div class="mhead"><h3>✏️ ${esc(E.titre)}</h3><button class="mx" data-a="mclose" title="Fermer">✕</button></div>
+    <p class="ztxt">La modification remplace le texte d'origine pour tous les utilisateurs et valide l'élément. « Texte d'origine » annule vos changements.</p>
+    <div class="catedit">${E.f.map(([k, l, v, rows, max]) => `<label>${l}${rows > 1 ? `<textarea data-ce="${k}" rows="${rows}" maxlength="${max}">${esc(v)}</textarea>` : `<input data-ce="${k}" value="${esc(v)}" maxlength="${max}">`}</label>`).join('')}</div>
+    <div class="mfoot"><button class="btn" data-a="catreset">↺ Texte d'origine</button><button class="btn" data-a="mclose">Annuler</button><button class="btn primary" data-a="catsave">💾 Enregistrer et valider</button></div>`, true);
+}
+async function catSave(key, contenu){
+  const r = await sb.from('catalogue_moderation').upsert({cle:key, statut:'valide', contenu, par:me.id, updated_at:new Date().toISOString()});
+  if (r.error){ toast('⚠ ' + (/contenu/.test(r.error.message) ? 'Lancez d\'abord moderation-bibliotheque.sql dans Supabase' : r.error.message)); return false; }
+  state.moder = state.moder || {}; state.moder[key] = 'valide'; state.modc = state.modc || {}; if (contenu) state.modc[key] = contenu; else delete state.modc[key];
+  applyCatOverrides(); return true;
+}
+document.addEventListener('click', async e => { const b = e.target.closest && e.target.closest('[data-a]'); if (!b) return; const a = b.dataset.a;
+  if (!['modedit','catsave','catreset','exmodbulk'].includes(a)) return; e.stopImmediatePropagation(); if (!isDevUser() || realMe) return;
+  if (a === 'modedit') return openCatEdit(b.dataset.k);
+  if (a === 'exmodbulk'){ const ks = EXERCISES.filter(x => exVisible(x) && (ui.xf.sport === 'all' || x.sport === ui.xf.sport) && !modOf(exKey(x))).map(x => [exKey(x), 'valide']);
+    return confirmBox(`Valider ${ks.length} exercice(s) ?`, () => { setMods(ks); render(); toast(ks.length + ' exercice(s) validé(s)'); }); }
+  const key = ui.catEditKey; if (!key) return;
+  if (a === 'catreset'){ if (await catSave(key, null)){ closeModal(); render(); toast('Texte d\'origine rétabli'); } return; }
+  const o = {}; let bad = '';
+  document.querySelectorAll('[data-ce]').forEach(i => { const v = i.value.trim(); const k = i.dataset.ce;
+    if (['consignes','erreurs','variantes'].includes(k)) o[k] = v.split('\n').map(x => x.trim()).filter(Boolean).slice(0, 15); else o[k] = v; });
+  if ('titre' in o && !key.startsWith('plan:') && o.titre.length < 2) bad = 'Titre trop court';
+  if (o.consignes && !o.consignes.length) bad = 'Indiquez au moins une consigne';
+  if (bad){ toast('⚠ ' + bad); return; }
+  Object.keys(o).forEach(k => { if (o[k] === '' || (Array.isArray(o[k]) && !o[k].length)) delete o[k]; });
+  if (await catSave(key, Object.keys(o).length ? o : null)){ closeModal(); render(); toast('✓ Modifié et validé'); }
+}, true);
+document.addEventListener('change', e => { if (e.target && e.target.id === 'exmodf'){ ui.exmodf = e.target.value; render(); } });
 </script>
 </body>
 </html>
