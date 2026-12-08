@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-nw2Y+AqweN+Bm8w71r7Pqs48ArXegG7cMkZOh7XMhNA='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-Bixmm8lX50udXJc9zGX+A2SiHVP9BMYbDGNXo6r+ODA='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit Triathlon — suivi coach & athlètes</title>
@@ -1160,6 +1160,16 @@ input.inval-soft{border-color:#e9a23b!important}
 @media (max-width:520px){.rform{grid-template-columns:1fr}.crow{flex-wrap:wrap}.crow .cdt{min-width:0}}
 .crst input,.crst select{width:100%;min-width:70px;font-size:.8rem;padding:2px 4px}.crst .cal2{margin-top:3px}.crst .cal3{max-width:70px;margin-top:3px}.crst td.cbt{white-space:nowrap}.crsadm summary{cursor:pointer}
 .exmod{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:2px 0 4px}.modb.new{background:#fff1d6;color:#8a5a00}.modbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0;padding:6px 8px;border:1px dashed #c9b6e8;border-radius:8px;background:#faf7ff;font-size:.84rem}.catedit{display:flex;flex-direction:column;gap:8px}.catedit label{display:flex;flex-direction:column;gap:3px;font-size:.84rem;font-weight:600}.catedit textarea,.catedit input{font-weight:400}.plnote{margin-top:2px}
+
+/* sport en premier dans la saisie + gros bouton « mode détaillé » */
+.shrow .shsport{order:-2;display:inline-flex;align-items:center;gap:4px;border:1.5px solid;border-radius:8px;padding:2px 4px 2px 7px}
+.shrow .shsport select{border:0!important;background:transparent!important;font-weight:700;font-size:.92rem}
+.planpane .shrow .shsport{flex:0 0 auto}
+.todetailbig{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;margin:4px 0 10px;padding:11px 12px;border:2px solid #1769aa;border-radius:10px;background:#eef6fd;color:#105a93;font-weight:700;font-size:1rem;cursor:pointer}
+.todetailbig small{font-weight:500;font-size:.74rem;opacity:.85}
+.todetailbig:hover{background:#ddeefb}
+.todetailbig.bo-lock{border-color:#cbd5e1;background:#f5f7fa;color:#64748b}
+@media(max-width:700px){.shrow .shsport{flex:1 1 100%;order:-2}.shrow .shsport select{flex:1}}
 </style>
 </head>
 <body>
@@ -2119,7 +2129,7 @@ function sfRenfoHTML(s, ro){
     ${part('cd', '🧘', 'Récupération', `${ich('I1')}<label>${inp('cd', F.cd, 'm:ss')}</label><label>${inp('cdNote', F.cdNote, 'Mobilité', 200)}</label>`)}
   </div>
   <div class="row" style="justify-content:space-between"><span class="ztxt" style="font-size:.72rem">« 30 » = 30 s pour un exercice ; « 5 » = 5 min pour l'échauffement et la récupération.</span>
-    ${ro ? '' : '<button class="lk" data-a="todetail">Passer en séance détaillée (blocs)</button>'}</div>`;
+    </div>`;
 }
 /* ---------- Repères d'une ligne (allure / puissance, % FC, RPE) et valeurs réalisées saisies dans le bilan ---------- */
 const REAL_LAB = {run:['Allure', 'm:ss /km'], bike:['Puissance', 'W'], swim:['Allure', 'm:ss /100 m'], strength:['Charge', 'kg']};
@@ -2194,7 +2204,7 @@ function sfEditorHTML(s, ro){
     + part('cd', '🧘', 'Récupération', `${ich('I1')}<label>Durée ${inp('cd', F.cd, 'm:ss')}</label>`);
   return `${types}<div class="sfwrap">${body}</div>
   <div class="row" style="justify-content:space-between"><span class="ztxt" style="font-size:.72rem">Durées en minutes:secondes (« 0:30 » = 30 s ; « 20 » = 20 min).</span>
-    ${ro ? '' : '<button class="lk" data-a="todetail">Passer en séance détaillée (blocs)</button>'}</div>`;
+    </div>`;
 }
 // « 20 » = 20 min ; pour une répétition ou sa récup, « 30 » = 30 s et « 4 » = 4 min
 function sfNorm(k, v){
@@ -2213,12 +2223,12 @@ function simpleEditorHTML(s, ro){
         <input placeholder="durée" data-f="simple" data-i="${i}" value="${sec ? hmStr(sec) : ''}" ${ro}>
         <select data-f="simpleint" data-i="${i}" ${ro} title="Intensité">${INTS.map(it => `<option value="${it.k}" ${cur === it.k ? 'selected' : ''}>${it.k} · ${INT_SHORT[it.k]}</option>`).join('')}</select></div>`; }).join('')}</div>
     <div class="row" style="justify-content:space-between"><span class="ztxt" style="font-size:.72rem">Saisissez la durée de chaque partie (« 15 » = 15 min, « 1:15 » = 1 h 15) et son intensité.</span>
-      ${ro ? '' : '<button class="lk" data-a="todetail">Passer en séance détaillée (blocs)</button>'}</div>`;
+      </div>`;
   return `<div class="simpz">${ZONES.map((z, i) => { const st = b.steps[i] || {}; const sec = parseMS(st.dur);
     return `<div class="zc"><label><span class="zchip z${z}">${z}</span><span>${{Z1:'endurance (I1–I2)', Z2:'tempo / seuil (I3–I4)', Z3:'au-dessus du seuil (I5–I7)'}[z]}</span></label>
       <input placeholder="h:mm" data-f="simple" data-i="${i}" value="${sec ? hmStr(sec) : ''}" ${ro}></div>`; }).join('')}</div>
     <div class="row" style="justify-content:space-between"><span class="ztxt" style="font-size:.72rem">Séance simple : saisissez seulement le temps prévu dans chaque zone (« 45 » = 45 min, « 1:15 » = 1 h 15).</span>
-      ${ro ? '' : '<button class="lk" data-a="todetail">Passer en séance détaillée (blocs)</button>'}</div>`;
+      </div>`;
 }
 
 function plannedZones(s){
@@ -2386,7 +2396,7 @@ function render(){
 const pendingCount = () => state ? state.users.filter(u => u.role === 'utilisateur' && !u.approved).length : 0;
 // Date et heure de la version (mise à jour à chaque livraison)
 const APP_VERSION = '1.0';
-const APP_BUILD = '30/11/2026 à 08:13';
+const APP_BUILD = '08/12/2026 à 22:55';
 function loginView(){
   const m = ui.authMode || 'login';
   const f = m === 'signup' ? `
@@ -3412,11 +3422,12 @@ function detailHTML(s, mode){   // mode : 'read' (page principale) ou 'edit' (fe
   const planPart = rd ? readPlanHTML(s) : `<div class="pane planpane" style="--spc:${sp.color};--spb:${sp.bg}">
       ${ui.brew === s.id ? '<h4 class="pph">✏️ Séance réalisée</h4><div class="brewbar">Modifiez les blocs comme à la création ; en validant, la séance réalisée <b>remplacera la séance prévue</b>.</div>' : '<h4 class="pph">📋 Séance prévue</h4>'}
       <div class="shrow">
-        <span style="color:${sp.color}">${icon(s.sport, 20)}</span><select data-f="sport" style="color:${sp.color}" ${ro}>${SPORT_KEYS.map(k=>`<option value="${k}" ${k===s.sport?'selected':''}>${SPORTS[k].label}</option>`).join('')}</select>
+        <span class="shsport" style="color:${sp.color};border-color:${sp.color};background:${sp.bg}">${icon(s.sport, 20)}<select data-f="sport" title="Sport" style="color:${sp.color}" ${ro}>${SPORT_KEYS.map(k=>`<option value="${k}" ${k===s.sport?'selected':''}>${SPORTS[k].label}</option>`).join('')}</select></span>
         <input class="ti" placeholder="Titre de la séance" data-f="title" value="${esc(s.title)}" ${ro}>${oblSegHTML(s, ro)}
         <input type="date" data-f="date" value="${s.date}" ${ro}>
         ${ro ? '' : `<span class="shic"><button class="ib" title="Déplacer au jour précédent" data-a="mvday" data-v="-1">◀</button><button class="ib" title="Déplacer au jour suivant" data-a="mvday" data-v="1">▶</button><button class="ib" title="Charger une séance type" data-a="loadtpl">📂</button><button class="ib" title="Dupliquer au lendemain" data-a="dupsess">⧉</button><button class="ib" title="Mode lecture" data-a="editmode">👁</button><button class="ib" title="Exporter la séance (FIT, TCX, GPX)" data-a="exportfit">⬇️</button><button class="ib" title="Enregistrer comme séance type" data-a="savetpl">★</button>${teamIds().filter(id => id !== s.athleteId).length ? '<button class="ib" title="Ajouter cette séance à d\'autres athlètes" data-a="sendto">👥</button>' : ''}<button class="ib red" title="Supprimer la séance" data-a="delsess">🗑</button></span>`}
       </div>
+      ${isSimple(s) && !ro && ui.brew !== s.id ? `<button class="todetailbig${has('detail') ? '' : ' bo-lock'}" data-a="todetail">☰ Passer en mode saisie détaillée<small>${has('detail') ? 'blocs, répétitions, intensités, exercices de la bibliothèque' : 'avec l\'abonnement Standard'}</small></button>` : ''}
       ${sessOptsHTML(s, ro)}
       ${terrainHTML(s, ro)}
       ${matHTML(s, ro)}
@@ -6089,7 +6100,6 @@ function openNewChooser(){
     <div class="sect">2. Comment créer la séance ?</div>
     <div class="bigopts">
       <button class="bo bo-simple" data-a="newsimple"><span class="boi">⏱</span><b>Simple</b><small>séance type par discipline</small></button>
-      <button class="bo bo-detail ${has('detail') ? '' : 'bo-lock'}" data-a="newdetail"><span class="boi">☰</span><b>Détaillée${has('detail') ? '' : ' 🔒'}</b><small>${has('detail') ? 'blocs, répétitions, intensités, exercices de la bibliothèque' : 'avec l\'abonnement Standard'}</small></button>
       <button class="bo bo-lib ${has('createLib') ? '' : 'bo-lock'}" data-a="newlib"><span class="boi">📚</span><b>Bibliothèque${has('createLib') ? '' : ' 🔒'}</b><small>${has('createLib') ? 'partir d\'une séance type' : 'avec l\'abonnement Standard'}</small></button>
       ${has('createImport') ? `<label class="bo bo-file"><span class="boi">📂</span><b>Importer un fichier</b><small>GPX / TCX : séance réalisée</small><input type="file" id="newfile" accept=".gpx,.tcx" style="display:none"></label>`
         : `<button class="bo bo-file bo-lock" data-a="lockimport"><span class="boi">📂</span><b>Importer un fichier 🔒</b><small>avec l'abonnement Standard</small></button>`}
