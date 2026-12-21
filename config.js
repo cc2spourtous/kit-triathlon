@@ -11,10 +11,10 @@ window.SUIVITRI_CONFIG = {
   supabaseKey: 'sb_publishable_vHJ8iQhEE3orwD9f5SVJ7Q_M1tnxlnF',
 
   // Strava > Paramètres > Mon application API : « Client ID » (un nombre)
-  stravaClientId: '',
+  stravaClientId: '310794',
   // Bouton « Se connecter avec Strava » sur la page de connexion (masqué tant que ce n'est pas true)
-  stravaLogin: false,
-  strava: false,            // connexion Strava et remontée automatique des séances (prévue, à activer plus tard)
+  stravaLogin: true,
+  strava: true,            // connexion Strava et remontée automatique des séances (prévue, à activer plus tard)
 
   // RGPD : nom du responsable du traitement et adresse de contact affichés dans la politique de confidentialité
   organisation: 'l\'association CC2S',
