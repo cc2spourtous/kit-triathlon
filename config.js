@@ -21,7 +21,7 @@ window.SUIVITRI_CONFIG = {
   contactRgpd: 'cc2spourtous@gmail.com',
 
   // Adresse du site (laisser vide : détectée automatiquement)
-  siteUrl: 'https://cc2spourtous.github.io/kit-triathlon/',
+  siteUrl: 'https://kit-triathlon.vercel.app/',
 
   // Paiement en ligne (facultatif) : liens Stripe (https://buy.stripe.com/…)
   // Vides : l'utilisateur est invité à contacter son coach, qui active l'accès dans l'écran Comptes.
