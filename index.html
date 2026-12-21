@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-b7eEUPl9z4XgfWSHQN2cv1ljXQF7opD2+vdOfdLm9MI='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-oh99gtyV6vqlNsaMeV9uBYtHaLNUMKd8ILEP27geeYw='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit Triathlon — suivi coach & athlètes</title>
@@ -1184,6 +1184,13 @@ input.inval-soft{border-color:#e9a23b!important}
   .modal-bg{padding-top:env(safe-area-inset-top);background:#16202b}
   .modal,.modal.wide{min-height:calc(100vh - env(safe-area-inset-top));padding-bottom:calc(16px + env(safe-area-inset-bottom))}
 }
+
+/* image d'un bloc */
+.bimg{position:relative;display:inline-block;margin:6px 0 4px 8px;max-width:calc(100% - 16px)}
+.bimg img{display:block;max-width:100%;max-height:220px;border-radius:8px;border:1px solid #d5e2ec;cursor:zoom-in;background:#fff}
+.bimg .ib{position:absolute;top:4px;right:4px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.rb .rbimg{grid-column:1/-1;display:block}.rb .rbimg .bimg{margin-left:0}
+.bimgbig{text-align:center}.bimgbig img{max-width:100%;max-height:78vh;border-radius:8px}
 </style>
 </head>
 <body>
@@ -2428,7 +2435,7 @@ function render(){
 const pendingCount = () => state ? state.users.filter(u => u.role === 'utilisateur' && !u.approved).length : 0;
 // Date et heure de la version (mise à jour à chaque livraison)
 const APP_VERSION = '1.0';
-const APP_BUILD = '08/12/2026 à 23:30';
+const APP_BUILD = '21/12/2026 à 15:45';
 function loginView(){
   const m = ui.authMode || 'login';
   const f = m === 'signup' ? `
@@ -3294,7 +3301,7 @@ function readPlanHTML(s){
     const n = Math.max(1, +b.reps || 1), steps = b.steps.map(st => stepReadHTML(st, s));
     return `<div class="rb"><span class="rbt">${esc(b.title || 'Bloc ' + (bi+1))}${n > 1 ? `<small class="rx">${n} ${/série/i.test(b.title || '') ? 'répétitions' : 'séries'}</small>` : ''}</span>
       <span class="rbs">${steps.map(x => `<span class="rline">${x}</span>`).join('')}</span>
-      <span class="rdu">${fmtC(blockDur(b, s))}</span></div>`; }).join('');
+      <span class="rdu">${fmtC(blockDur(b, s))}</span>${safeImg(b.img) ? `<span class="rbimg">${blkImgHTML(b, bi, 'disabled')}</span>` : ''}</div>`; }).join('');
   return `<div class="pane rview planpane" style="--spc:${sp.color};--spb:${sp.bg}">
     <h4 class="pph">📋 Séance prévue</h4>
     <div class="rhead"><span style="color:${sp.color}">${icon(s.sport, 22)}</span>
@@ -3418,6 +3425,42 @@ function blkKind(title){
   if (/recup|calme|retour|etirement|souplesse/.test(x)) return ['cd', 'Récupération'];
   return ['main', 'Corps de séance'];
 }
+
+/* ---------- Image d'un bloc de séance (schéma, photo d'exercice…) ----------
+   Stockée dans le bloc sous forme d'image JPEG compressée (data URL), donc sauvegardée et partagée avec la séance. */
+const BLK_IMG_MAX = 420000;   // ~300 Ko d'image au maximum par bloc
+const safeImg = u => typeof u === 'string' && u.length < BLK_IMG_MAX && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(u);
+function blkImgHTML(b, bi, ro){
+  if (!safeImg(b.img)) return '';
+  return `<div class="bimg"><img src="${b.img}" alt="Image du bloc ${bi + 1}" title="Cliquer pour agrandir" data-a="bimgview" data-b="${bi}">${ro ? '' : `<button class="ib red" title="Retirer l'image" data-a="bimgdel" data-b="${bi}">✕</button>`}</div>`;
+}
+// réduit l'image (1000 px max) et la convertit en JPEG ; resserre la qualité si elle reste trop lourde
+function blkImgCompress(file){
+  return new Promise((ok, ko) => {
+    if (!file || !/^image\//.test(file.type)) return ko(new Error('Ce fichier n\'est pas une image.'));
+    if (file.size > 25e6) return ko(new Error('Image trop lourde (25 Mo maximum).'));
+    const url = URL.createObjectURL(file), im = new Image();
+    im.onload = () => {
+      URL.revokeObjectURL(url);
+      for (const [mx, q] of [[1000, .72], [900, .6], [720, .55], [560, .5]]){
+        const r = Math.min(1, mx / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas');
+        c.width = Math.max(1, Math.round(im.naturalWidth * r)); c.height = Math.max(1, Math.round(im.naturalHeight * r));
+        const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height);
+        const d = c.toDataURL('image/jpeg', q); if (d.length < BLK_IMG_MAX) return ok(d);
+      }
+      ko(new Error('Image impossible à alléger suffisamment.'));
+    };
+    im.onerror = () => { URL.revokeObjectURL(url); ko(new Error('Image illisible (format non pris en charge).')); };
+    im.src = url;
+  });
+}
+function blkImgPick(s, bi){
+  const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*';
+  inp.onchange = async () => { const f = inp.files && inp.files[0]; if (!f) return;
+    try { const d = await blkImgCompress(f); const b = s.blocks[bi]; if (!b) return; b.img = d; save(); render(); toast('🖼 Image ajoutée au bloc'); }
+    catch (e) { toast('⚠️ ' + e.message); } };
+  inp.click();
+}
 function detailHTML(s, mode){   // mode : 'read' (page principale) ou 'edit' (fenêtre de modification)
   const ro = canEdit(s) ? '' : 'disabled';
   if (canEdit(s) && (ensureInts(s) | ensurePrefill(s))) save();
@@ -3429,8 +3472,9 @@ function detailHTML(s, mode){   // mode : 'read' (page principale) ou 'edit' (fe
         <input class="bt" list="blk-titles" placeholder="Bloc ${bi+1}" data-f="btitle" data-b="${bi}" value="${esc(b.title)}" ${ro}>
         <span style="font-size:.75rem;color:var(--muted)">×</span><input class="rp" type="number" min="1" title="Répétitions" data-f="breps" data-b="${bi}" value="${esc(b.reps)}" ${ro}>
         <span class="du" id="bdur-${bi}">${fmtC(blockDur(b, s))}</span>
-        ${ro ? '' : `<button class="ib" title="Monter" data-a="bup" data-b="${bi}">↑</button><button class="ib" title="Descendre" data-a="bdown" data-b="${bi}">↓</button><button class="ib" title="Dupliquer" data-a="bdup" data-b="${bi}">⧉</button><button class="ib red" title="Supprimer le bloc" data-a="bdel" data-b="${bi}">✕</button>`}
+        ${ro ? '' : `<button class="ib" title="Monter" data-a="bup" data-b="${bi}">↑</button><button class="ib" title="Descendre" data-a="bdown" data-b="${bi}">↓</button><button class="ib" title="Dupliquer" data-a="bdup" data-b="${bi}">⧉</button><button class="ib" title="${safeImg(b.img) ? 'Remplacer l\'image du bloc' : 'Ajouter une image au bloc (schéma, photo d\'exercice…)'}" data-a="bimg" data-b="${bi}">🖼</button><button class="ib red" title="Supprimer le bloc" data-a="bdel" data-b="${bi}">✕</button>`}
       </div>
+      ${blkImgHTML(b, bi, ro)}
       <div class="scroll"><table class="st">
         <thead><tr><th style="width:160px;white-space:nowrap">Durée / distance</th><th style="width:150px">Critère saisi</th><th>Repères</th><th style="width:22px"></th></tr></thead>
         <tbody>${b.steps.map((st, si) => { const L = stepLabelsHTML(st, s, bi, si), c = critOf(st); return `<tr class="stm">
@@ -7290,6 +7334,9 @@ document.addEventListener('click', e => {
       const st = step(title === 'Retour au calme' ? '10:00' : '', 'Z1'); setStepInt(st, /échauffement/i.test(title) ? 'I2' : title === 'Retour au calme' ? 'I1' : 'I3');
       s.blocks.push(block(title, 1, [st])); save(); render(); break; }
     case 'bdel': confirmBox('Supprimer ce bloc ?', () => { s.blocks.splice(bi,1); save(); render(); }); break;
+    case 'bimg': if (s && canEdit(s) && s.blocks[bi]) blkImgPick(s, bi); break;
+    case 'bimgdel': if (s && canEdit(s) && s.blocks[bi]) confirmBox('Retirer l\'image de ce bloc ?', () => { delete s.blocks[bi].img; save(); render(); }); break;
+    case 'bimgview': if (s && s.blocks[bi] && safeImg(s.blocks[bi].img)) openModal(`<div class="mhead"><h3>🖼 ${esc(s.blocks[bi].title || 'Bloc ' + (bi + 1))}</h3><button class="mx" data-a="mclose">✕</button></div><div class="bimgbig"><img src="${s.blocks[bi].img}" alt="Image du bloc"></div>`, true); break;
     case 'bup': if (bi > 0){ [s.blocks[bi-1], s.blocks[bi]] = [s.blocks[bi], s.blocks[bi-1]]; save(); render(); } break;
     case 'bdown': if (bi < s.blocks.length-1){ [s.blocks[bi+1], s.blocks[bi]] = [s.blocks[bi], s.blocks[bi+1]]; save(); render(); } break;
     case 'bdup': { const c = JSON.parse(JSON.stringify(s.blocks[bi])); c.id = uid(); c.steps.forEach(x=>x.id=uid()); s.blocks.splice(bi+1,0,c); save(); render(); break; }
@@ -7312,7 +7359,8 @@ document.addEventListener('click', e => {
         F.mode = v;
       }
       s.blocks = sfBlocks(s); save(); render(); } break;
-    case 'todetail': if (s && s.simpleForm){ delete s.simpleForm; save(); render(); break; }
+    case 'todetail': if (s && canEdit(s)){ ui.sfull = true; ui.sessEdit = s.id; ui.sessRead = null; ui.dpart = 'prevu'; }   // reste en modification après le passage en mode détaillé
+    if (s && s.simpleForm){ delete s.simpleForm; save(); render(); break; }
     if (isSimple(s) && !simpleLegacy(s)){ s.blocks = s.blocks[0].steps.map((st, i) => { if (!parseMS(st.dur)) st.dur = ['10:00', '20:00', '5:00'][i] || ''; st.autre = ''; return block(SIMPLE_PARTS[i][0], 1, [st]); }); save(); render(); break; }
     if (isSimple(s)){ delete s.blocks[0].simple; s.blocks[0].title = 'Corps de séance'; s.blocks[0].steps = s.blocks[0].steps.filter(st => parseMS(st.dur) > 0); if (!s.blocks[0].steps.length) s.blocks[0].steps.push(step('', 'Z1')); save(); render(); } break;
     case 'sadd': {
