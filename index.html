@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-Npss+IS6Bk8yLXgL7+itG4onic/WfAfS6plGIpUKA+4='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-4HXZ9zVRKTVBu5aJSi+3dHVfy6fGtH1y9ylS3FYb1Jw='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit Triathlon — suivi coach & athlètes</title>
@@ -1222,6 +1222,36 @@ input.inval-soft{border-color:#e9a23b!important}
 .sftype .seg{flex-wrap:wrap;height:auto;max-width:100%}
 .sftype .seg button{white-space:nowrap}
 .sftype{flex-wrap:wrap}
+
+/* bibliothèque : chaque cadre défile seul, pour voir tous les cadres d'un coup d'œil */
+.pkrows{max-height:218px;overflow-y:auto;overscroll-behavior:contain}
+.pkcat{display:flex;flex-direction:column}
+@media(max-width:700px){.pkrows{max-height:190px}}
+
+/* bibliothèque par cadres : fenêtre plus large, tous les cadres visibles, lignes compactes */
+.modal.wide:has(.pkgrid){max-width:1000px}
+.tpllist:has(.pkgrid){max-height:none;overflow:visible;border:0}
+.pkcat .tpli{padding:5px 9px}
+.pkcat .tpli .lgraph{display:none}
+.pkrows{max-height:178px}
+
+/* séance détaillée : onglets à gauche, toutes les parties affichées */
+.bsplit{display:grid;grid-template-columns:168px minmax(0,1fr);gap:12px;margin-top:10px;align-items:start}
+.bnav.btabs{flex-direction:column;gap:6px;border-bottom:0;margin:0;position:sticky;top:0;z-index:2}
+.bnav .btab{border:2px solid #e3e9ef;border-radius:10px;margin:0;justify-content:flex-start;text-align:left}
+.bnav .btab small{margin-left:auto}
+.bnav .btab.on{box-shadow:inset 4px 0 0 var(--bkc)}
+.bsec{margin:0 0 12px;scroll-margin-top:8px}
+.bsech{display:flex;align-items:center;gap:6px;color:var(--bkc);font-size:.86rem;padding:4px 2px 5px;border-bottom:2px solid var(--bkc);margin-bottom:6px}
+.bsech small{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--bkc)}
+.bsempty{padding:6px 4px;font-size:.78rem}
+@media (max-width:760px){
+  .bsplit{grid-template-columns:1fr;gap:6px}
+  .bnav.btabs{flex-direction:row;background:#fff;padding:4px 0}
+  .bnav .btab{flex:1 1 0;flex-direction:column;align-items:center;text-align:center;padding:5px 4px}
+  .bnav .btab small{margin-left:0}
+  .bnav .btab.on{box-shadow:inset 0 3px 0 var(--bkc)}
+}
 </style>
 </head>
 <body>
@@ -2476,7 +2506,7 @@ function render(){
 const pendingCount = () => state ? state.users.filter(u => u.role === 'utilisateur' && !u.approved).length : 0;
 // Date et heure de la version (mise à jour à chaque livraison)
 const APP_VERSION = '1.0';
-const APP_BUILD = '21/12/2026 à 19:30';
+const APP_BUILD = '21/12/2026 à 20:25';
 function loginView(){
   const m = ui.authMode || 'login';
   const f = m === 'signup' ? `
@@ -2546,7 +2576,7 @@ function subNav(key, opts){
 }
 
 /* ===================== Accès : Basic, Standard, Coach ===================== */
-// Basic (gratuit) : création de séances simples uniquement, pas de duplication de séances, suivi possible par un coach (abonné Coach) ;
+// Basic (gratuit) : comme Standard (séances simples et détaillées, import GPX/TCX, export montre, Strava…), sauf la bibliothèque, la duplication de séances et l'enregistrement de plans types ;
 //   bibliothèque : seule sa composition est affichée, avec la proposition de passer en Standard.
 // Standard : toutes les créations (séances détaillées, duplication, séances types et plans), bibliothèques d'exercices et de plans.
 // Coach : tout, et peut être le coach d'autres utilisateurs.
@@ -2563,7 +2593,8 @@ const FEATURES = {
   coaching:'Être le coach d\'autres utilisateurs'
 };
 const TIER_FEATURES = {
-  gratuit: Object.keys(FEATURES).filter(f => !['detail','duplicate','createLib','createImport','fileImport','library','plans','plansTri','customLib','customPlans','exercises','coaching'].includes(f)),
+  // Basic = Standard sans la bibliothèque (séances types, plans, exercices), sans la duplication de séances ni l'enregistrement de plans types
+  gratuit: Object.keys(FEATURES).filter(f => !['duplicate','createLib','library','plans','plansTri','customLib','customPlans','exercises','coaching'].includes(f)),
   standard: Object.keys(FEATURES).filter(f => f !== 'coaching'),
   coach: Object.keys(FEATURES)
 };
@@ -3451,13 +3482,16 @@ function defaultBlocks(){
 // Blocs de la séance en onglets : échauffement, corps de séance, récupération
 const BTABS = [['wu', '🔥', 'Échauffement'], ['main', '💪', 'Corps de séance'], ['cd', '🧘', 'Récupération']];
 function blockTabsHTML(s, arr, ro){
+  // onglets à gauche pour se repérer (clic = aller à la partie) ; tous les blocs restent affichés, colorés selon leur partie
   if (ui.btabSid !== s.id){ ui.btabSid = s.id; ui.btab = 'wu'; }
-  const T = ui.btab || 'wu', cur = arr.filter(x => x.k === T), lab = BTABS.find(x => x[0] === T)[2];
-  const tab = ([k, ic, l]) => { const L = arr.filter(x => x.k === k), d = L.reduce((a, x) => a + x.dur, 0);
-    return `<button class="btab blk-${k} ${T === k ? 'on' : ''}" data-a="btab" data-v="${k}"><span>${ic}</span><b>${l}</b><small>${L.length ? fmtC(d) : '–'}</small></button>`; };
-  return `<div class="btabs">${BTABS.map(tab).join('')}</div>
-    <div class="btabbody blk-${T}">${cur.map(x => x.html).join('') || `<div class="empty">Aucun bloc « ${lab} ».</div>`}
-    ${ro ? '' : `<button class="lk" data-a="badd" data-k="${T}">+ bloc ${lab.toLowerCase()}</button>`}</div>`;
+  const T = ui.btab || 'wu', durOf = k => arr.filter(x => x.k === k).reduce((a, x) => a + x.dur, 0);
+  const tab = ([k, ic, l]) => { const n = arr.filter(x => x.k === k).length;
+    return `<button class="btab blk-${k} ${T === k ? 'on' : ''}" data-a="btab" data-v="${k}"><span>${ic}</span><b>${l}</b><small>${n ? fmtC(durOf(k)) : '–'}</small></button>`; };
+  const sec = ([k, ic, l]) => { const L = arr.filter(x => x.k === k);
+    return `<section class="bsec blk-${k}" id="bsec-${k}"><div class="bsech"><span>${ic}</span><b>${l}</b><small>${L.length ? fmtC(durOf(k)) : ''}</small></div>
+      ${L.map(x => x.html).join('') || `<div class="empty bsempty">Aucun bloc « ${l} ».</div>`}
+      ${ro ? '' : `<button class="lk" data-a="badd" data-k="${k}">+ bloc ${l.toLowerCase()}</button>`}</section>`; };
+  return `<div class="bsplit"><nav class="btabs bnav">${BTABS.map(tab).join('')}</nav><div class="bsecs">${BTABS.map(sec).join('')}</div></div>`;
 }
 // Nature d'un bloc d'après son titre (couleur et étiquette du cadre)
 function blkKind(title){
@@ -6229,7 +6263,7 @@ function tplPickerRows(){
   if (G){
     if (!list.length) return '<div class="empty">Aucune séance type ne correspond.</div>';
     return `<div class="pkgrid">${G.map(([k, l]) => { const L = list.filter(t => tplGroup(t, sp) === k); if (k === 'autre' && !L.length) return '';
-      return `<section class="pkcat"><h4>${esc(l)} <small>${L.length}</small></h4>${L.map(tplRowHTML).join('') || '<div class="pkempty">Aucune séance type</div>'}</section>`; }).join('')}</div>`;
+      return `<section class="pkcat"><h4>${esc(l)} <small>${L.length}</small></h4><div class="pkrows">${L.map(tplRowHTML).join('') || '<div class="pkempty">Aucune séance type</div>'}</div></section>`; }).join('')}</div>`;
   }
   return list.map(t => `<button class="tpli" data-a="picktpl" data-id="${t.id}">
       <span class="picons">${tplIcons(t, 16)}</span>
@@ -6351,7 +6385,7 @@ function libPromoView(){
   const up = me && me.role !== 'developpeur' ? `<a href="#" class="btn primary" data-a="upgrade" data-v="standard">Passer en Standard</a>` : '';
   return `<div class="pane dense lpromo">
     <div class="lptop"><div><h3>📚 La bibliothèque est incluse dans l'offre Standard</h3>
-      <p class="ztxt">Avec l'offre Basic, vous créez vos séances simples vous-même. L'offre Standard ouvre toute la bibliothèque : séances types prêtes à l'emploi, plans d'entraînement, exercices animés, et la création de vos propres séances types et plans.</p></div>${up}</div>
+      <p class="ztxt">Avec l'offre Basic, vous créez vos séances vous-même (simples ou détaillées). L'offre Standard ouvre toute la bibliothèque : séances types prêtes à l'emploi, plans d'entraînement, exercices animés, et la création de vos propres séances types et plans.</p></div>${up}</div>
     <div class="lpgrid">
       ${card('🗂️', 'Séances types', tpls.length, SPORT_KEYS.map(k => li(icon(k, 14) + ' ' + SPORTS[k].label, nT(k))))}
       ${card('🗓️', 'Plans d\'entraînement', totP, PLAN_DISC.map(([d, l]) => li(l, nPlan(d), Object.values(PLAN_SPECS[d]).map(P => P.label).slice(0, 4).join(', ') + (Object.keys(PLAN_SPECS[d]).length > 4 ? '…' : ''))))}
@@ -7454,7 +7488,8 @@ document.addEventListener('click', e => {
     case 'chipdel': { e.stopPropagation(); const x = getSession(el.dataset.id); if (!x || !canEdit(x)) break;
       confirmBox(`Supprimer la séance « ${esc(x.title || SPORTS[x.sport].label)} » et son bilan ?`, () => { state.sessions = state.sessions.filter(y => y !== x); if (ui.sessionId === x.id){ ui.sessionId = null; ui.sfull = false; } save(); render(); toast('Séance supprimée'); }); break; }
     case 'delsess': confirmBox('Supprimer définitivement cette séance et son bilan ?', () => { state.sessions = state.sessions.filter(x => x !== s); save(); ui.sessionId = null; render(); }); break;
-    case 'btab': ui.btab = el.dataset.v; render(); break;
+    case 'btab': { ui.btab = el.dataset.v; document.querySelectorAll('.bnav .btab').forEach(x => x.classList.toggle('on', x.dataset.v === ui.btab));
+      const sec = document.getElementById('bsec-' + ui.btab); if (sec) sec.scrollIntoView({behavior:'smooth', block:'start'}); break; }
     case 'badd': if (el.dataset.k){   // ajout dans l'onglet courant, à sa place dans la séance
       const k = el.dataset.k, title = {wu:'Échauffement', main:'Corps de séance', cd:'Récupération'}[k];
       const st = step(k === 'main' ? '' : k === 'cd' ? '5:00' : '10:00', 'Z1'); setStepInt(st, k === 'wu' ? 'I2' : k === 'cd' ? 'I1' : 'I3');
