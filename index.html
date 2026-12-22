@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-++w4XrIjvVCc8uMgRyUFRAHFqe0lN9jKL6xLvKTwA6A='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-/CGuIZci8KWHVtVaMSqna6Po4yirZSvH9TpajknS3ss='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit Triathlon — suivi coach & athlètes</title>
@@ -746,6 +746,14 @@ input,select,textarea{border-radius:9px}
 .nsf{display:flex;flex-direction:column;gap:8px;margin:10px 0 6px}.nsfrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.nsfrow>b{min-width:120px;font-size:.92rem}.nsfrow input{width:110px!important;font-size:1.05rem!important;text-align:center}
 .nsfr{color:#64748b;font-size:.78rem}.nsfr.warn{color:#b91c1c;font-weight:600}.nsfprev{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:6px 0;background:#fbfdff}.nsfsum{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-size:.85rem;margin-top:6px}
 .qv .qvrow{margin:10px 0}.qv .qvrow>b{display:block;margin-bottom:6px}.rpechips{display:flex;flex-wrap:wrap;gap:4px}.rpechips button{width:31px;height:31px;padding:0;font-size:.85rem;border-radius:50%;border:2px solid var(--c);background:#fff;color:#0f172a;font-weight:700;cursor:pointer}.rpechips button.on{background:var(--c);color:#fff}
+.ztoday .zbody{padding-top:6px}.tdgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}
+.tdcard{border:2px solid var(--c);border-radius:12px;background:#fff;padding:10px 12px;display:flex;flex-direction:column;gap:6px}.tdcard.done{opacity:.85;border-style:dashed}
+.tdcard header{display:flex;align-items:center;gap:10px}.tdsp{display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;background:var(--b);color:var(--c);flex:none}
+.tdt{display:flex;flex-direction:column;min-width:0;flex:1}.tdt b{font-size:1.02rem}.tdt small{color:#64748b}.tdok{background:#dcfce7;color:#166534;border-radius:12px;padding:2px 8px;font-size:.78rem;font-weight:600;white-space:nowrap}
+.tdnote{margin:0;font-size:.85rem;background:#fffbeb;border-radius:8px;padding:4px 8px}.tdblocks{margin:0;padding-left:16px;font-size:.84rem;display:flex;flex-direction:column;gap:3px;line-height:1.5}.tdbt{font-weight:600;color:#334155}
+.tdst{white-space:nowrap}.tdp{color:#1d4ed8;font-weight:600;font-size:.8rem}.tdplus{color:#94a3b8}.tda{color:#64748b;font-style:italic;white-space:normal}.tdcard footer{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap;margin-top:2px}
+.tdrest{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:#475569}.tdmini{margin:0 0 6px}
+@media(max-width:560px){.tdgrid{grid-template-columns:1fr}}
 .prevu{margin:6px 0;padding:6px 10px;border:1px dashed #cbd5e1;border-radius:8px;background:#f8fafc;font-size:.82rem;color:#334155}.prevu summary{cursor:pointer;color:var(--accent);font-size:.76rem}.prevu ul{margin:4px 0 0 18px;padding:0}
 .sftime{display:flex;gap:8px;align-items:center;justify-content:center;margin:14px 0 8px}.sftime input{font-size:1.6rem!important;width:150px!important;text-align:center;font-weight:600}
 .tchips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0 4px}.tchips button{border:1px solid var(--line);background:#fff;border-radius:16px;padding:6px 12px;font-size:.9rem;cursor:pointer}.tchips button:hover{border-color:var(--accent);color:var(--accent)}
@@ -2667,7 +2675,7 @@ function render(){
 const pendingCount = () => state ? state.users.filter(u => u.role === 'utilisateur' && !u.approved).length : 0;
 // Date et heure de la version (mise à jour à chaque livraison)
 const APP_VERSION = '1.0';
-const APP_BUILD = '23/12/2026 à 00:30';
+const APP_BUILD = '23/12/2026 à 00:45';
 function loginView(){
   const m = ui.authMode || 'login';
   const f = m === 'signup' ? `
@@ -3429,7 +3437,7 @@ function weekPage(aid){
     </div>`;
   }
   const s = ui.sessionId ? getSession(ui.sessionId) : null;
-  return `${infoBarHTML()}<section class="zone zweek"><div class="zhead"><span class="ztitle">Semaine</span></div><div class="zbody">
+  return `${infoBarHTML()}${ui.sfull ? '' : todayHTML(aid)}<section class="zone zweek"><div class="zhead"><span class="ztitle">Semaine</span></div><div class="zbody">
       ${weekNav()}
       <div class="agrow"><div class="ag">${cols}</div><aside class="wside" id="wkbilan">${weekSide(aid)}</aside></div>
       <div id="wkcheck">${weekCheckHTML(aid, ui.week)}</div>
@@ -3439,6 +3447,33 @@ function weekPage(aid){
       ${detailHTML(s, 'read')}
     </div></section>` : ''}
     ${s && ui.sfull ? sessFullHTML(s) : ''}`;
+}
+
+// Page d'accueil : les séances du jour en premier, avec leur profil et leur description
+function todayHTML(aid){
+  const d = todayStr(), list = state.sessions.filter(x => x.athleteId === aid && x.date === d).sort(byOrd), ind = indOn(aid, d);
+  if (ui.todayHide) return `<div class="tdmini"><button class="btn sm ghost" data-a="todaytog">📌 Afficher les séances du jour (${list.length})</button></div>`;
+  const dur = x => x.blocks.reduce((a, b) => a + blockDur(b, x), 0);
+  const qty = st => { if (st.mode === 'dist' && st.dist) return st.dist + ' ' + (st.unit || 'm'); const t = parseMS(st.dur); if (!t) return '';
+    return t < 60 ? t + '\'\'' : t % 60 ? Math.floor(t / 60) + '\'' + String(t % 60).padStart(2, '0') : fmtC(t); };
+  const stepTxt = (st, x) => { const q = qty(st), it = INT_BY[st.int], i = stepInfo(st, x), pc = st.crit === 'pct' && st.cval ? st.cval + ' %' : '';
+    const pace = x.sport !== 'strength' && i.pace && i.pace !== '—' ? i.pace : '', note = String(st.autre || '').replace(/^(Effort|Récupération)\b.*$/i, '').trim();
+    return `<span class="tdst">${q ? `<b>${esc(q)}</b> ` : ''}${it ? `<span class="ilab" style="background:${it.c};${st.int >= 'I6' ? 'color:#fff' : ''}" title="${esc(it.n || '')}">${st.int}</span>` : ''}${pc ? ` <small>${esc(pc)}</small>` : ''}${pace ? ` <span class="tdp">${esc(pace)}</span>` : ''}${note ? ` <span class="tda">${esc(note)}</span>` : ''}</span>`; };
+  const card = x => { const sp = SPORTS[x.sport], D = dur(x), M = x.sport === 'strength' ? 0 : estDistM(x), done = isDone(x);
+    return `<article class="tdcard ${done ? 'done' : ''}" style="--c:${sp.color};--b:${sp.bg}">
+      <header><span class="tdsp">${icon(x.sport, 22)}</span><div class="tdt"><b>${esc(x.title || sp.label)}</b><small>${sp.label}${D ? ' · ' + fmtC(D) : ''}${M > 500 ? ' · ≈ ' + (M / 1000).toFixed(1).replace('.', ',') + ' km' : ''}${x.optional ? ' · facultative' : ''}</small></div>
+        ${done ? `<span class="tdok">✓ Réalisée${sum(realZones(x)) ? ' · ' + fmtC(sum(realZones(x))) : ''}</span>` : ''}</header>
+      ${x.blocks.length ? `<div class="sgraph">${sessionGraph(x, 54, true)}</div>` : ''}
+      ${x.note ? `<p class="tdnote">💬 ${esc(x.note)}</p>` : ''}
+      ${x.blocks.length ? `<ul class="tdblocks">${x.blocks.map(b => { const r = parseInt(b.reps) || 1, multi = r > 1 || b.steps.length > 1;
+        return `<li><span class="tdbt">${esc(b.title || 'Bloc')}</span> : ${multi ? `${r > 1 ? `<b>${r} ×</b> ` : ''}(${b.steps.map(st => stepTxt(st, x)).join(' <span class="tdplus">+</span> ')})` : stepTxt(b.steps[0] || {}, x)}</li>`; }).join('')}</ul>` : ''}
+      <footer><button class="btn sm" data-a="open" data-id="${x.id}">Ouvrir la séance</button>${canEdit(x) && !done ? `<button class="btn sm primary" data-a="validate" data-id="${x.id}">✓ Séance faite</button>` : ''}</footer>
+    </article>`; };
+  return `<section class="zone ztoday"><div class="zhead"><span class="ztitle">📌 Aujourd'hui · ${longDate(d)}</span><button class="mx" data-a="todaytog" title="Masquer les séances du jour">▴</button></div><div class="zbody">
+    ${ind ? `<div class="tdind">${indChipHTML(aid, d)}</div>` : ''}
+    ${list.length ? `<div class="tdgrid">${list.map(card).join('')}</div>`
+      : `<div class="tdrest">${ind ? '' : '😌 Pas de séance prévue aujourd\'hui.'} <button class="btn sm" data-a="new" data-d="${d}">➕ Ajouter une séance</button></div>`}
+  </div></section>`;
 }
 
 // Agenda sur 1 ou 2 mois : grille lundi → dimanche, total de la semaine à droite (clic : vue semaine)
@@ -3457,7 +3492,7 @@ function monthPage(aid){
       ws = addDays(ws, 7);
     }
     return `<div class="mmonth"><div class="mtitle">${MN[md.getMonth()]} ${md.getFullYear()}</div><div class="mrow agmhead">${DAYS.map(d => `<div>${d}</div>`).join('')}<div class="mtoth">Réalisé / prévu</div></div>${rows}</div>`; };
-  return `${infoBarHTML()}<section class="zone zweek"><div class="zhead"><span class="ztitle">${n === 2 ? '2 mois' : 'Mois'}</span></div><div class="zbody">
+  return `${infoBarHTML()}${ui.sfull ? '' : todayHTML(aid)}<section class="zone zweek"><div class="zhead"><span class="ztitle">${n === 2 ? '2 mois' : 'Mois'}</span></div><div class="zbody">
       <div class="weeknav">${agvSeg()}<button class="btn sm" data-a="mprev">◀</button><div class="label">${months.map(m => MN[parseYmd(m).getMonth()]).join(' – ')} ${parseYmd(months[n - 1]).getFullYear()}</div><button class="btn sm" data-a="mnext">▶</button><button class="btn sm ghost" data-a="mtoday">Ce mois-ci</button></div>
       <div class="agmgrid ${n === 2 ? 'two' : ''}">${months.map(grid).join('')}</div>
       <div class="hint">Cliquez sur une séance pour l'afficher, sur le total d'une semaine pour l'ouvrir en vue semaine. Glissez une séance pour la déplacer.</div>
@@ -7360,6 +7395,7 @@ document.addEventListener('click', e => {
     case 'mprev': ui.month = shiftMonth(ui.month, -1); render(); break;
     case 'mnext': ui.month = shiftMonth(ui.month, 1); render(); break;
     case 'mtoday': ui.month = currentMonth(); render(); break;
+    case 'todaytog': ui.todayHide = !ui.todayHide; render(); break;
     case 'open': ui.sessionId = el.dataset.id; ui.sfull = 'read'; ui.dpartSid = el.dataset.id; ui.dpart = 'prevu'; markSeen(el.dataset.id); render(); break;   // la séance s'ouvre dans une fenêtre, en lecture
     case 'sfsave': if (s){ save(); ui.sfull = false; ui.sessionId = null; ui.tab = 'agenda'; render(); window.scrollTo({top:0, behavior:'smooth'}); toast('Séance enregistrée'); } break;   // retour à l'agenda, fenêtre fermée
     case 'sfopen': ui.sfull = true; ui.dpart = 'prevu'; render(); break;
