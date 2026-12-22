@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-8OclAq17NH8Z2MtZF8tbUMbe8yRMjqrWqJf+YCjs+6k='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-n4mXqt2l75B1SM07YOKZlYSxBeHmlmLmdAlwMtFVo1I='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit Triathlon — suivi coach & athlètes</title>
@@ -742,6 +742,9 @@ input,select,textarea{border-radius:9px}
 .sportpick{margin:6px 0 4px}
 .sportpick button{display:flex;align-items:center;gap:8px;font-size:.95rem}
 /* 4 grands choix */
+.nsf{display:flex;flex-direction:column;gap:8px;margin:10px 0 6px}.nsfrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.nsfrow>b{min-width:120px;font-size:.92rem}.nsfrow input{width:110px!important;font-size:1.05rem!important;text-align:center}
+.nsfr{color:#64748b;font-size:.78rem}.nsfr.warn{color:#b91c1c;font-weight:600}.nsfprev{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:6px 0;background:#fbfdff}.nsfsum{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-size:.85rem;margin-top:6px}
+.qv .qvrow{margin:10px 0}.qv .qvrow>b{display:block;margin-bottom:6px}.rpechips{display:flex;flex-wrap:wrap;gap:4px}.rpechips button{width:31px;height:31px;padding:0;font-size:.85rem;border-radius:50%;border:2px solid var(--c);background:#fff;color:#0f172a;font-weight:700;cursor:pointer}.rpechips button.on{background:var(--c);color:#fff}
 .prevu{margin:6px 0;padding:6px 10px;border:1px dashed #cbd5e1;border-radius:8px;background:#f8fafc;font-size:.82rem;color:#334155}.prevu summary{cursor:pointer;color:var(--accent);font-size:.76rem}.prevu ul{margin:4px 0 0 18px;padding:0}
 .sftime{display:flex;gap:8px;align-items:center;justify-content:center;margin:14px 0 8px}.sftime input{font-size:1.6rem!important;width:150px!important;text-align:center;font-weight:600}
 .tchips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0 4px}.tchips button{border:1px solid var(--line);background:#fff;border-radius:16px;padding:6px 12px;font-size:.9rem;cursor:pointer}.tchips button:hover{border-color:var(--accent);color:var(--accent)}
@@ -2220,6 +2223,32 @@ const SF_HINT = {'run.EF':'allure facile, en continu', 'run.SL':'longue durée e
   'bike.Recup':'très facile, pour récupérer', 'bike.PMA':'fractionné à puissance max', 'bike.FTP':'blocs au seuil', 'bike.Vélocité':'cadence élevée', 'bike.Force':'cadence basse, gros braquet', 'bike.EF':'longue durée en endurance',
   'swim.EF':'nage facile en continu', 'swim.Blocs':'éducatifs puis blocs à allure', 'swim.Educs':'technique uniquement'};
 // Ajuste une séance simple à une durée totale : footing / sortie longue → durée continue ; fractionné → nombre de répétitions, puis échauffement et retour au calme
+// séance fractionnée construite à partir de l'écran « structure » (effort, récup, répétitions, séries)
+function nsfBuild(){
+  const N = ui.nsf, sport = ui.newSport || 'run', F = sfDefault(sport, ui.newSfType), t = v => { const x = tSec(v); return x ? hms3(x) : null; }, n = v => Math.max(1, Math.min(60, parseInt(v) || 1));
+  F.mode = N.em === 'dist' ? 'dist' : 'dur';
+  if (F.mode === 'dist') F.dist = String(parseInt(N.dist) || F.dist || 400); else F.dur = t(N.dur) || F.dur;
+  F.recMode = N.rm === 'dist' ? 'dist' : 'dur';
+  if (F.recMode === 'dist') F.recDist = String(parseInt(N.recDist) || 200); else F.rec = t(N.rec) || F.rec;
+  F.reps = n(N.reps); F.sets = n(N.sets); if (F.sets > 1) F.setRec = t(N.setRec) || F.setRec || '0:03:00';
+  const s = {sport, athleteId:curAid(), simpleForm:F, blocks:[]}; s.blocks = sfBlocks(s); return s;
+}
+const secLong = x => { if (x === null || x === undefined) return '?'; const h = Math.floor(x / 3600), m = Math.floor(x % 3600 / 60), sc = Math.round(x % 60);
+  return [h ? h + ' h' : '', m ? m + ' min' : '', sc ? sc + ' s' : ''].filter(Boolean).join(' ') || '0 s'; };
+function estDistM(s){ const u = ctxUser(s); let m = 0;
+  for (const b of s.blocks){ const r = Math.max(0, parseInt(b.reps) || 0); for (const st of b.steps){
+    m += r * (st.mode === 'dist' && st.dist ? parseFloat(String(st.dist).replace(',', '.')) * (st.unit === 'km' ? 1000 : 1) : stepSec(st, s.sport, u) * (speedFor(st, s.sport, u) || 0)); } }
+  return m; }
+function nsfRefresh(){
+  const box = document.getElementById('nsf-prev'); if (!box || !ui.nsf) return;
+  ['dur', 'rec', 'setRec'].forEach(k => { const e = document.getElementById('nsfr-' + k); if (e){ const v = tSec(ui.nsf[k]); e.textContent = v === null ? '⚠ format' : '= ' + secLong(v); e.classList.toggle('warn', v === null || v > 3 * 3600); } });
+  const sr = document.getElementById('nsf-setrec'); if (sr) sr.style.display = (parseInt(ui.nsf.sets) || 1) > 1 ? '' : 'none';
+  const s = nsfBuild(), T = sum(plannedZones(s)), D = estDistM(s), F = s.simpleForm;
+  const eff = F.mode === 'dist' ? F.dist + ' m' : secLong(parseMS(F.dur)), rc = F.recMode === 'dist' ? F.recDist + ' m' : secLong(parseMS(F.rec));
+  box.innerHTML = `<div class="sgraph">${sessionGraph(s, 60, true)}</div>
+    <div class="nsfsum"><span>${F.sets > 1 ? F.sets + ' séries × ' : ''}${F.reps} × ${esc(eff)} · récup ${esc(rc)}</span><span>Durée totale ≈ <b>${fmtC(T)}</b>${D > 500 ? ` · ≈ <b>${(D / 1000).toFixed(1).replace('.', ',')} km</b>` : ''}</span></div>`;
+}
+document.addEventListener('input', e => { const k = e.target.dataset && e.target.dataset.nsf; if (k && ui.nsf){ ui.nsf[k] = e.target.value; nsfRefresh(); } });
 function sfFit(s, T){
   const F = s.simpleForm, est = () => { s.blocks = sfBlocks(s); return sum(plannedZones(s)); };
   if (sfIsEF(s)){ F.efMode = 'dur'; F.ef = hms3(T); return est(); }
@@ -2239,6 +2268,9 @@ function sfFit(s, T){
 const sfWorkInt = s => { const F = s.simpleForm, TD = (SF_TYPES[s.sport] || {})[F.type] || {}; return F.intSet ? F.int : TD.pct ? TD.int : (F.int || TD.int || 'I3'); };
 function sfBlocks0(s){
   const F = s.simpleForm, st = (d, i, x) => { const y = step(d, 'Z1', x || {}); setStepInt(y, i); return y; };
+  // récupération entre répétitions : au temps (par défaut) ou à la distance
+  const recSt = () => F.recMode === 'dist' && parseFloat(String(F.recDist || '').replace(',', '.')) > 0 ? st('', 'I1', {mode:'dist', dist:String(F.recDist).replace(',', '.'), unit:'m', autre:'Récupération'})
+    : parseMS(F.rec) ? st(F.rec, 'I1', {autre:'Récupération'}) : null;
   if (F.type === 'Renfo'){
     const B = [block('Échauffement', 1, [st(F.wu1 || '5:00', 'I2', {autre:F.wu1Note || ''})]), block('Échauffement cardio', 1, [st(F.wu2 || '5:00', 'I3', {autre:F.wu2Note || ''})])];
     F.ex.forEach(e => { const n = parseInt(e.sets) || 0; if (!e.t || !n || !parseMS(e.dur)) return;
@@ -2258,7 +2290,7 @@ function sfBlocks0(s){
     if ((parseInt(F.edu2Sets) || 0) > 0) B.push(block('Corps de séance · technique 2', parseInt(F.edu2Sets), [m(F.edu2Dist || 150, 'I2', F.edu2Note), m(F.edu2Rec || 50, 'I1', 'récupération')]));
     const n = only ? 0 : Math.max(1, parseInt(F.sets) || 1), r = Math.max(1, parseInt(F.reps) || 1), work = () => F.mode === 'dist' && F.dist ? m(F.dist, F.int, 'Effort ' + L) : st(F.dur, F.int, {autre:'Effort ' + L});
     for (let i = 1; i <= n; i++){
-      B.push(block(`Corps de séance · ${F.type === 'Blocs' ? 'blocs d\'allure' : L}${n > 1 ? ` série ${i}/${n}` : ''}`, r, parseMS(F.rec) ? [work(), st(F.rec, 'I1', {autre:'Récupération'})] : [work()]));
+      B.push(block(`Corps de séance · ${F.type === 'Blocs' ? 'blocs d\'allure' : L}${n > 1 ? ` série ${i}/${n}` : ''}`, r, [work(), recSt()].filter(Boolean)));
       if (i < n && parseMS(F.setRec)) B.push(block('Pause entre séries', 1, [st(F.setRec, 'I1', {autre:'récupération entre séries'})]));
     }
     B.push(block('Récupération', 1, [m(F.cdDist || 200, 'I1', 'souple')]));
@@ -2269,7 +2301,7 @@ function sfBlocks0(s){
   const L = sfLab(s.sport, F.type), work = () => F.mode === 'dist' && F.dist ? st('', WI, Object.assign({mode:'dist', dist:String(F.dist), unit:'m', autre:'Effort ' + L}, wx)) : st(F.dur, WI, {...wx, autre:'Effort ' + L + (F.cad ? ' · cadence ' + F.cad + ' tr/min' : '')});
   const n = Math.max(1, parseInt(F.sets) || 1), r = Math.max(1, parseInt(F.reps) || 1);
   for (let i = 1; i <= n; i++){
-    B.push(block(`${L}${n > 1 ? ` série ${i}/${n}` : ''}`, r, parseMS(F.rec) ? [work(), st(F.rec, 'I1', {autre:'Récupération'})] : [work()]));
+    B.push(block(`${L}${n > 1 ? ` série ${i}/${n}` : ''}`, r, [work(), recSt()].filter(Boolean)));
     if (i < n && parseMS(F.setRec)) B.push(block('Pause entre séries', 1, [st(F.setRec, 'I1', {autre:'récupération entre séries'})]));
   }
   B.push(block('Récupération', 1, [st(F.cd || '10:00', 'I1')]));
@@ -2304,7 +2336,7 @@ function sfRenfoHTML(s, ro){
       + `<div class="sfrow"><label>Récup entre les séries ${inp('rec', F.rec, 'm:ss')}</label></div>`)}
     ${part('cd', '🧘', 'Récupération', `${ich('I1')}<label>${inp('cd', F.cd, 'm:ss')}</label><label>${inp('cdNote', F.cdNote, 'Mobilité', 200)}</label>`)}
   </div>
-  <div class="row" style="justify-content:space-between"><span class="ztxt" style="font-size:.72rem">« 30 » = 30 s pour un exercice ; « 5 » = 5 min pour l'échauffement et la récupération.</span>
+  <div class="row" style="justify-content:space-between"><span class="ztxt" style="font-size:.72rem">Durées : 0:05 = 5 min · 0:00:30 = 30 s.</span>
     </div>`;
 }
 /* ---------- Repères d'une ligne (allure / puissance, % FC, RPE) et valeurs réalisées saisies dans le bilan ---------- */
@@ -2389,12 +2421,12 @@ function sfEditorHTML(s, ro){
     + part('main', '💪', esc(sfLab(s.sport, F.type)), `${intSel(sfWorkInt(s))}<label>Répétitions ${inp('reps', F.reps, '10', 46)}</label>
         ${s.sport === 'swim' ? '' : modeSeg(F.mode)}
         ${F.mode === 'dist' ? `<label>${inp('dist', F.dist, 'm', 64)} m</label>` : `<label>Durée ${inp('dur', F.dur, 'm:ss')}</label>`}
-        <label>Récup ${inp('rec', F.rec, 'm:ss')}</label>
+        ${s.sport === 'swim' ? '' : `<span class="sfsep"></span><span class="ztxt">Récup</span>${modeSeg(F.recMode, 'rec')}`}${F.recMode === 'dist' ? `<label>${inp('recDist', F.recDist, 'm', 56)} m</label>` : `<label>${s.sport === 'swim' ? 'Récup ' : ''}${inp('rec', F.rec, 'h:mm:ss')}</label>`}
         ${D.cad ? `<label>Cadence ${inp('cad', F.cad, '60', 50)} tr/min</label>` : ''}
         ${D.sets ? `<span class="sfsep"></span><label>Séries ${inp('sets', F.sets, '2', 46)}</label><label>Récup entre séries ${inp('setRec', F.setRec, 'm:ss')}</label>` : ''}`)
     + part('cd', '🧘', 'Récupération', `${ich('I1')}<label>Durée ${inp('cd', F.cd, 'm:ss')}</label>`);
   return `${types}<div class="sfwrap">${body}</div>
-  <div class="row" style="justify-content:space-between"><span class="ztxt" style="font-size:.72rem">Durées en minutes:secondes (« 0:30 » = 30 s ; « 20 » = 20 min).</span>
+  <div class="row" style="justify-content:space-between"><span class="ztxt" style="font-size:.72rem">Durées : 1 = 1 h · 0:45 = 45 min · 0:00:30 = 30 s.</span>
     </div>`;
 }
 // « 20 » = 20 min ; pour une répétition ou sa récup, « 30 » = 30 s et « 4 » = 4 min
@@ -2522,6 +2554,35 @@ function asRows(s){
   if (s.sport === 'run' && s.bilan.ints && isDone(s)) Object.entries(AS_FROM_INT).forEach(([k, t]) => { const v = s.bilan.ints[k]; if (v && v.pace && parseHM(v.time)) r.push({t, dur:mmss(parseHM(v.time)), pace:v.pace}); });
   return r;
 }
+// Validation rapide : durée réelle (les temps par intensité du prévu sont mis à l'échelle), RPE et commentaire
+function openQuickVal(t){
+  ensurePrefill(t);
+  const cur = sum(realZones(t)) || sum(plannedZones(t));
+  ui.qv = {id:t.id, rpe:t.bilan.rpe || ''};
+  const RC = ['#22c55e', '#4ade80', '#a3e635', '#facc15', '#fbbf24', '#f59e0b', '#f97316', '#ef4444', '#dc2626', '#991b1b'];
+  openModal(`<div class="mhead"><h3>✓ Valider la séance</h3><button class="mx" data-a="mclose" title="Fermer">✕</button></div>
+    <div class="mdate">${icon(t.sport, 16)} ${esc(t.title || SPORTS[t.sport].label)} · ${longDate(t.date)}</div>
+    <div class="qv">
+      <div class="qvrow"><b>Durée totale</b><div class="sftime" style="justify-content:flex-start;margin:0"><input id="qv-t" value="${cur ? hmStr(cur) : ''}" placeholder="h:mm" autocomplete="off" inputmode="text"><span class="ztxt">prévu ${fmtC(sum(plannedZones(t))) || '—'} · 1 = 1 h, 0:45 = 45 min</span></div></div>
+      <div class="qvrow"><b>Ressenti (RPE)</b><div class="rpechips">${RC.map((c, i) => `<button style="--c:${c}" class="${String(i + 1) === ui.qv.rpe ? 'on' : ''}" data-a="qvrpe" data-v="${i + 1}" title="${['très facile', 'facile', 'facile', 'modéré', 'modéré', 'un peu dur', 'dur', 'très dur', 'très dur', 'maximal'][i]}">${i + 1}</button>`).join('')}</div><span class="ztxt" style="font-size:.72rem">1 = très facile · 10 = effort maximal</span></div>
+      <div class="qvrow"><b>Commentaire</b><textarea id="qv-c" rows="3" placeholder="Sensations, conditions, douleurs…" style="width:100%">${esc(t.bilan.comment || '')}</textarea></div>
+    </div>
+    <div class="mfoot" style="justify-content:space-between"><button class="btn" data-a="qvdetail">📊 Accéder au bilan détaillé</button><button class="btn primary" data-a="qvok">✓ Valider</button></div>`, true);
+}
+function quickValidate(t, T, rpe, comment){
+  const b = t.bilan;
+  if (!b.ints) b.ints = plannedBilanInts(t);
+  const keys = Object.keys(b.ints || {}), secs = keys.map(k => parseHM(b.ints[k].time) || 0), cur = secs.reduce((x, y) => x + y, 0);
+  if (!cur){ const k = keys.includes('I2') ? 'I2' : keys[0]; if (k) b.ints[k].time = hmStr(T); }
+  else if (Math.abs(cur - T) >= 60){
+    const tm = Math.round(T / 60), mins = secs.map(x => Math.round(x * T / cur / 60)); let diff = tm - mins.reduce((x, y) => x + y, 0);
+    const big = mins.indexOf(Math.max(...mins)); mins[big] = Math.max(0, mins[big] + diff);
+    keys.forEach((k, i) => { b.ints[k].time = mins[i] ? hmStr(mins[i] * 60) : (secs[i] ? '0:00' : b.ints[k].time); });
+  }
+  b.zones = zonesFromInts(b.ints);
+  b.rpe = rpe || b.rpe || ''; b.comment = comment; b.edited = true; b.prefilled = false;
+  setValidated(t, true);
+}
 function setValidated(s, v){
   if (v) ensurePrefill(s);
   s.bilan.validated = v;
@@ -2587,7 +2648,7 @@ function render(){
 const pendingCount = () => state ? state.users.filter(u => u.role === 'utilisateur' && !u.approved).length : 0;
 // Date et heure de la version (mise à jour à chaque livraison)
 const APP_VERSION = '1.0';
-const APP_BUILD = '22/12/2026 à 19:40';
+const APP_BUILD = '22/12/2026 à 23:45';
 function loginView(){
   const m = ui.authMode || 'login';
   const f = m === 'signup' ? `
@@ -6412,6 +6473,21 @@ function openNewChooser(step){
   if (ui.newStep === 'sftype'){ const sp = SPORTS[ui.newSport];
     return openModal(`${head(true, 'how')}<div class="pkhead" style="color:${sp.color}">${icon(ui.newSport, 30)} ${sp.label} · type de séance</div>
     <div class="bigopts">${sfKeys(ui.newSport).map(k => `<button class="bo bo-simple" data-a="newsft" data-v="${esc(k)}"><b>${esc(sfLab(ui.newSport, k))}</b><small>${esc(SF_HINT[ui.newSport + '.' + k] || '')}</small></button>`).join('')}</div>${foot}`, true); }
+  if (ui.newStep === 'sfstruct'){ const sp = SPORTS[ui.newSport], N = ui.nsf, sw = ui.newSport === 'swim';
+    const seg = (w, cur) => sw ? '' : `<div class="seg sfmode"><button class="${cur !== 'dist' ? 'on' : ''}" data-a="nsfmode" data-w="${w}" data-v="dur">⏱ Temps</button><button class="${cur === 'dist' ? 'on' : ''}" data-a="nsfmode" data-w="${w}" data-v="dist">📏 Distance</button></div>`;
+    const tIn = (k, ph) => `<input data-nsf="${k}" value="${esc(N[k])}" placeholder="${ph}" autocomplete="off" inputmode="text"><small class="nsfr" id="nsfr-${k}"></small>`;
+    const dIn = k => `<input data-nsf="${k}" value="${esc(N[k])}" inputmode="numeric" autocomplete="off" style="width:80px!important"> <small>m</small>`;
+    return openModal(`${head(true, 'sftype')}<div class="pkhead" style="color:${sp.color}">${icon(ui.newSport, 30)} ${esc(sfLab(ui.newSport, ui.newSfType))}</div>
+    <div class="nsf">
+      <div class="nsfrow"><b>Effort à allure</b>${seg('em', N.em)}${N.em === 'dist' ? dIn('dist') : tIn('dur', 'h:mm:ss')}</div>
+      <div class="nsfrow"><b>Récupération</b>${seg('rm', N.rm)}${N.rm === 'dist' ? dIn('recDist') : tIn('rec', 'h:mm:ss')}</div>
+      <div class="nsfrow"><b>Répétitions</b><input data-nsf="reps" value="${esc(N.reps)}" inputmode="numeric" style="width:70px!important"></div>
+      <div class="nsfrow"><b>Séries</b><input data-nsf="sets" value="${esc(N.sets)}" inputmode="numeric" style="width:70px!important"></div>
+      <div class="nsfrow" id="nsf-setrec"><b>Récup entre séries</b>${tIn('setRec', 'h:mm:ss')}</div>
+      <p class="ztxt" style="font-size:.72rem;margin:2px 0 0">Temps : 0:00:30 = 30 s · 0:01:30 = 1 min 30 · 0:04 = 4 min.</p>
+    </div>
+    <div id="nsf-prev" class="nsfprev"></div>
+    <div class="mfoot" style="justify-content:space-between"><button class="btn" data-a="nsfdet">☰ Saisie détaillée</button><button class="btn primary" data-a="nsfgo">Continuer →</button></div>`, true), nsfRefresh(); }
   if (ui.newStep === 'sftime'){ const sp = SPORTS[ui.newSport], k = ui.newSfType;
     const tmp = {sport:ui.newSport, athleteId:aid, simpleForm:sfDefault(ui.newSport, k), blocks:[]}; tmp.blocks = sfBlocks(tmp);
     const def = Math.round(sum(plannedZones(tmp)) / 300) * 300 || 3600;
@@ -7075,7 +7151,7 @@ function accountsView(){
   <div class="pane dense acctab" style="margin-top:8px"><table class="rep">
     <thead><tr><th>Nom</th><th>Rôle</th><th>Abonnement</th><th title="Coachs avec qui cet utilisateur partage son entraînement (et utilisateurs qui le partagent avec lui)">Partagé avec</th>${STRAVA_ON() ? '<th>Strava</th>' : ''}<th>Statut</th><th></th></tr></thead>
     <tbody>${others.map(u => `<tr>
-      <td><b>${esc(u.name)}</b>${u.login ? `<div class="ztxt" style="font-size:.75rem">identifiant : ${esc(u.login)}</div>` : ''}</td><td>${u.role === 'developpeur' ? 'Développeur' : 'Utilisateur'}</td><td style="white-space:nowrap">${licSelectHTML(u)}</td>
+      <td><b>${esc(u.name)}</b><div class="ztxt" style="font-size:.75rem">${u.login ? `identifiant : ${esc(u.login)}` : (isDevUser() ? 'aucun identifiant' : '')}${isDevUser() ? ` <button class="ib" title="${u.login ? 'Modifier' : 'Créer'} l'identifiant" data-a="devlogin" data-id="${u.id}">✏️</button>` : ''}</div></td><td>${u.role === 'developpeur' ? 'Développeur' : 'Utilisateur'}</td><td style="white-space:nowrap">${licSelectHTML(u)}</td>
       <td class="shcol">${shareCellHTML(u)}</td>
       ${STRAVA_ON() ? `<td style="white-space:nowrap">${u.strava ? `<span class="strava">●</span> relié${isDevUser() ? ` <button class="btn sm" title="Recalculer ses séances Strava avec les règles d'import actuelles" data-a="stravarecalc" data-id="${u.id}">🔄</button>` : ''}` : '—'}</td>` : ''}
       <td>${u.role === 'developpeur' || u.approved ? '<span class="ok">Validé</span>' : '<span class="warn">En attente</span>'}</td>
@@ -7296,7 +7372,18 @@ document.addEventListener('click', e => {
       break; }
     case 'pksp': ui.newSport = el.dataset.v; if (!document.getElementById('tpllist')){ openNewChooser('how'); break; } if (ui.pf){ ui.pf.sport = el.dataset.v; ui.pf.cat = 'all'; }
       document.querySelectorAll('#pkSports button').forEach(x => x.classList.toggle('on', x.dataset.v === ui.newSport)); if (document.getElementById('tpllist')) refreshPicker(); break;
-    case 'newsft': ui.newSfType = el.dataset.v; openNewChooser('sftime'); break;
+    case 'newsft': { ui.newSfType = el.dataset.v; const sp = ui.newSport || 'run', D = (SF_TYPES[sp] || {})[ui.newSfType] || {};
+      if (D.ef || D.edusOnly){ openNewChooser('sftime'); break; }
+      const F = sfDefault(sp, ui.newSfType), h = v => hms3(parseMS(v || '0'));
+      ui.nsf = {em: sp === 'swim' || F.mode === 'dist' ? 'dist' : 'dur', dur: h(F.dur || '1:00'), dist: String(F.dist || '400'), rm: 'dur', rec: h(F.rec || '1:00'), recDist: sp === 'swim' ? '50' : '200',
+        reps: String(F.reps || 5), sets: String(F.sets || 1), setRec: h(F.setRec || '3:00')};
+      openNewChooser('sfstruct'); break; }
+    case 'nsfmode': if (ui.nsf){ ui.nsf[el.dataset.w] = el.dataset.v; openNewChooser('sfstruct'); } break;
+    case 'nsfgo': case 'nsfdet': { if (!ui.nsf) break;
+      const ns = nsfBuild(); ns.id = newId(); ns.date = pendingDate; ns.title = ''; ns.bilan = emptyBilan(); syncAutoTitle(ns);
+      if (a === 'nsfdet'){ delete ns.simpleForm; ui.sessEdit = ns.id; ui.sessRead = null; ui.dpart = 'prevu'; }
+      state.sessions.push(ns); save(); closeModal(); ui.sessionId = ns.id; ui.sfull = true; ui.tab = 'agenda'; ui.week = mondayOf(pendingDate); render();
+      break; }
     case 'newsfchip': { const i = document.getElementById('nsf-t'); if (i) i.value = hms3(+el.dataset.v).replace(/:00$/, ''); }
       // passe directement à la saisie
     case 'newsfgo': { const i = document.getElementById('nsf-t'), T = i ? tSec(i.value) : 0;
@@ -7529,6 +7616,21 @@ document.addEventListener('click', e => {
       devCall(body).then(async () => { ui.devBusy = false; await loadAll(); render(); toast(`Compte créé : identifiant « ${body.login.toLowerCase()} »`); })
         .catch(err => { ui.devBusy = false; render(); ['dv-name','dv-login','dv-pw','dv-pw2','dv-lic'].forEach(k => { const el = document.getElementById(k); if (el) el.value = k === 'dv-lic' ? body.license : (k === 'dv-pw' || k === 'dv-pw2') ? body.password : body[k.slice(3)]; }); toast('Création impossible : ' + (err.message || err)); });
       break; }
+    case 'devlogin': { const u = getUser(el.dataset.id); if (!u || !isDevUser()) break;
+      const w = String(u.name || '').trim().split(/\s+/), sug = (w.slice(1).join('') + (w[0] || '')).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 30);
+      openModal(`<div class="mhead"><h3>🪪 Identifiant de ${esc(u.name)}</h3><button class="mx" data-a="mclose" title="Fermer">✕</button></div>
+        <div class="field"><label>Identifiant (3 à 30 caractères : lettres, chiffres, . _ -)</label><input id="dvl" value="${esc(u.login || sug)}" autocapitalize="none" autocomplete="off"></div>
+        <p class="ztxt" style="font-size:.78rem;margin:6px 0">La personne se connecte avec cet identifiant et son mot de passe.${u.strava ? ' Compte créé avec Strava : après l\'identifiant, donnez-lui un mot de passe provisoire avec le bouton 🔑 pour qu\'il puisse aussi se connecter sans Strava.' : ''} Un adhérent peut aussi saisir cet identifiant pour partager son entraînement avec ce coach.</p>
+        <div class="mfoot"><button class="btn" data-a="mclose">Annuler</button><button class="btn primary" data-a="devlogin2" data-id="${u.id}">Enregistrer</button></div>`, true);
+      break; }
+    case 'devlogin2': { const u = getUser(el.dataset.id), v = (document.getElementById('dvl') || {}).value || '', l = v.trim().toLowerCase();
+      if (!/^[a-z0-9._-]{3,30}$/.test(l)){ toast('Identifiant : 3 à 30 caractères, lettres sans accent, chiffres, . _ -'); break; }
+      sb.rpc('dev_set_login', {p_user:u.id, p_login:l}).then(({data, error}) => {
+        if (error){ toast('Échec : ' + error.message); return; }
+        if (data === 'pris'){ toast('Cet identifiant est déjà utilisé'); return; }
+        if (data !== 'ok'){ toast('Identifiant refusé (' + data + ')'); return; }
+        u.login = l; closeModal(); render(); toast('Identifiant enregistré : ' + l + (u.strava ? ' — pensez au mot de passe 🔑' : ''));
+      }); break; }
     case 'devpw': {
       const u = getUser(el.dataset.id);
       openModal(`<h3>Nouveau mot de passe pour ${esc(u.name)}</h3><div class="field"><label>Mot de passe provisoire (10 caractères, lettres et chiffres)</label><input id="dvp"></div>
@@ -7641,6 +7743,7 @@ document.addEventListener('click', e => {
       s.dsig = JSON.stringify(s.blocks.map(b => [b.title, b.reps, b.steps.map(x => [x.dur, x.dist, x.int])])); ui.btab = 'main'; save(); render(); } break;
     case 'sftype': if (s && s.simpleForm && canEdit(s)){ s.simpleForm = sfDefault(s.sport, el.dataset.v); s.blocks = sfBlocks(s); save(); render(); } break;
     case 'sfmode': if (s && s.simpleForm && canEdit(s)){ const F = s.simpleForm, v = el.dataset.v, u = ctxUser(s);
+      if (el.dataset.w === 'rec'){ F.recMode = v; if (v === 'dist' && !F.recDist) F.recDist = s.sport === 'swim' ? '50' : '200'; s.blocks = sfBlocks(s); syncAutoTitle(s); save(); render(); break; }
       if (el.dataset.w === 'ef'){
         const st0 = s.blocks[0] && s.blocks[0].steps[0];
         if (v === 'dist' && !F.efDist && st0){ const mtr = parseMS(F.ef || '45:00') * speedFor(st0, s.sport, u); F.efDist = s.sport === 'swim' ? String(sfRoundDist(mtr, 'swim')) : String(Math.round(mtr / 500) / 2).replace('.', ','); }
@@ -7668,11 +7771,19 @@ document.addEventListener('click', e => {
     case 'validate': {
       const t = getSession(el.dataset.id); if (!t || !canEdit(t)) break;
       // « Séance faite » depuis l'agenda ou la séance en lecture : fenêtre du bilan par-dessus l'agenda, prérempli avec le prévu
-      if (!isDone(t) && !el.closest('.sfull') && !el.closest('.bilanpane')){ ensurePrefill(t); ui.sessionId = t.id; ui.sfull = true; ui.dpartSid = t.id; ui.dpart = 'bilan'; save(); render(); break; }
+      if (!isDone(t) && !el.closest('.bilanpane')){ openQuickVal(t); break; }
       const v = !isDone(t); setValidated(t, v);
       if (v){ brewAbort(); ui.sfull = false; ui.sessionId = null; ui.bline = null; } save(); render();
       toast(v ? 'Séance validée' + (sum(realZones(t)) ? ' : ' + fmtC(sum(realZones(t))) : '') : 'Validation annulée');
       break; }
+    case 'qvrpe': if (ui.qv){ ui.qv.rpe = ui.qv.rpe === el.dataset.v ? '' : el.dataset.v; document.querySelectorAll('.rpechips button').forEach(b => b.classList.toggle('on', b.dataset.v === ui.qv.rpe)); } break;
+    case 'qvdetail': { const t = ui.qv && getSession(ui.qv.id); if (!t) break; closeModal(); ensurePrefill(t); ui.sessionId = t.id; ui.sfull = true; ui.dpartSid = t.id; ui.dpart = 'bilan'; save(); render(); break; }
+    case 'qvok': { const t = ui.qv && getSession(ui.qv.id); if (!t || !canEdit(t)) break;
+      const T = tSec((document.getElementById('qv-t') || {}).value || '');
+      if (T === null || T < 60){ toast('Durée totale : par exemple 1 (1 h), 0:45 (45 min) ou 1:15 (1 h 15).'); break; }
+      quickValidate(t, T, ui.qv.rpe, (document.getElementById('qv-c') || {}).value || '');
+      closeModal(); brewAbort(); ui.sfull = false; ui.sessionId = null; ui.bline = null; save(); render();
+      toast('Séance validée : ' + fmtC(sum(realZones(t)))); break; }
     case 'rpe': s.bilan.rpe = s.bilan.rpe === el.dataset.v ? '' : el.dataset.v; save(); render(); break;
     case 'authmode': ui.authMode = el.dataset.v; ui.authErr = ''; ui.authMsg = ''; render(); break;
     case 'stravalogin': stravaAuthorize('login'); break;
