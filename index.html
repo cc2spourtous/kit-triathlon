@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-uxTkrXZZLABRcy1z3ZrRHZ/K5fEZ1HyEZKpmqNlaV0c='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-vIadf413mZnaT/M4ZIg5Ac+YzEi0jRskiwlu1GW6lFI='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit Triathlon — suivi coach & athlètes</title>
@@ -2506,7 +2506,7 @@ function render(){
 const pendingCount = () => state ? state.users.filter(u => u.role === 'utilisateur' && !u.approved).length : 0;
 // Date et heure de la version (mise à jour à chaque livraison)
 const APP_VERSION = '1.0';
-const APP_BUILD = '22/12/2026 à 11:50';
+const APP_BUILD = '22/12/2026 à 12:00';
 function loginView(){
   const m = ui.authMode || 'login';
   const f = m === 'signup' ? `
@@ -6763,7 +6763,7 @@ async function handleFiles(files){
 }
 /* Compte développeur : recalcul des séances Strava déjà importées (par lots de 25) */
 async function stravaRecalc(aid){
-  if (!me.developer || ui.recalcBusy) return;
+  if (!isDevUser() || ui.recalcBusy) return;
   const key = aid || 'tous'; ui.recalcOff = ui.recalcOff || {};
   ui.recalcBusy = true; ui.recalcMsg = '⏳ Recalcul en cours…'; render();
   try {
@@ -6827,7 +6827,7 @@ function pwFormHTML(){
 }
 // Formulaire réservé au compte développeur : comptes sans e-mail, actifs tout de suite
 function devFormHTML(){
-  if (!me.developer) return '';
+  if (!isDevUser()) return '';
   return `<div class="pane dense devpane" style="margin-top:8px"><h4>Développeur : créer un compte sans e-mail</h4>
     <div class="devgrid">
       <div><label>Prénom et nom</label><input id="dv-name"></div>
@@ -6976,17 +6976,17 @@ function accountsView(){
   ${devFormHTML()}
   
   <p class="ztxt">Les utilisateurs créent leur compte eux-mêmes (e-mail ou identifiant), en offre Basic. Ici, vous changez leur formule (Basic, Standard, Coach) ; le paiement en ligne par Stripe viendra ensuite.</p>
-  ${STRAVA_ON() && me.developer ? `<div class="row" style="margin-top:8px;align-items:center;gap:8px"><button class="btn sm" data-a="stravarecalc" data-id="">🔄 Recalculer toutes les séances Strava</button><span class="ztxt" id="recalcMsg">${ui.recalcMsg || 'reconstruit blocs et intensités des séances importées avec les règles actuelles (25 par clic)'}</span></div>` : ''}
+  ${STRAVA_ON() && isDevUser() ? `<div class="row" style="margin-top:8px;align-items:center;gap:8px"><button class="btn sm" data-a="stravarecalc" data-id="">🔄 Recalculer toutes les séances Strava</button><span class="ztxt" id="recalcMsg">${ui.recalcMsg || 'reconstruit blocs et intensités des séances importées avec les règles actuelles (25 par clic)'}</span></div>` : ''}
   <div class="pane dense acctab" style="margin-top:8px"><table class="rep">
     <thead><tr><th>Nom</th><th>Rôle</th><th>Abonnement</th><th title="Coachs avec qui cet utilisateur partage son entraînement (et utilisateurs qui le partagent avec lui)">Partagé avec</th>${STRAVA_ON() ? '<th>Strava</th>' : ''}<th>Statut</th><th></th></tr></thead>
     <tbody>${others.map(u => `<tr>
       <td><b>${esc(u.name)}</b>${u.login ? `<div class="ztxt" style="font-size:.75rem">identifiant : ${esc(u.login)}</div>` : ''}</td><td>${u.role === 'developpeur' ? 'Développeur' : 'Utilisateur'}</td><td style="white-space:nowrap">${licSelectHTML(u)}</td>
       <td class="shcol">${shareCellHTML(u)}</td>
-      ${STRAVA_ON() ? `<td style="white-space:nowrap">${u.strava ? `<span class="strava">●</span> relié${me.developer ? ` <button class="btn sm" title="Recalculer ses séances Strava avec les règles d'import actuelles" data-a="stravarecalc" data-id="${u.id}">🔄</button>` : ''}` : '—'}</td>` : ''}
+      ${STRAVA_ON() ? `<td style="white-space:nowrap">${u.strava ? `<span class="strava">●</span> relié${isDevUser() ? ` <button class="btn sm" title="Recalculer ses séances Strava avec les règles d'import actuelles" data-a="stravarecalc" data-id="${u.id}">🔄</button>` : ''}` : '—'}</td>` : ''}
       <td>${u.role === 'developpeur' || u.approved ? '<span class="ok">Validé</span>' : '<span class="warn">En attente</span>'}</td>
       <td style="text-align:right">${u.role === 'developpeur' ? '' : (u.approved
         ? `<button class="btn sm" data-a="unapprove" data-id="${u.id}">Suspendre</button>`
-        : `<button class="btn sm primary" data-a="approve" data-id="${u.id}">Valider</button>`) + (me.developer && u.login ? ` <button class="btn sm" title="Nouveau mot de passe" data-a="devpw" data-id="${u.id}">🔑</button>` : '') + ` <button class="btn sm danger" data-a="deluser" data-id="${u.id}">Supprimer</button>`}</td>
+        : `<button class="btn sm primary" data-a="approve" data-id="${u.id}">Valider</button>`) + (isDevUser() && u.login ? ` <button class="btn sm" title="Nouveau mot de passe" data-a="devpw" data-id="${u.id}">🔑</button>` : '') + ` <button class="btn sm danger" data-a="deluser" data-id="${u.id}">Supprimer</button>`}</td>
     </tr>`).join('') || '<tr><td colspan="7" class="ztxt">Aucun autre compte pour l\'instant.</td></tr>'}</tbody>
   </table></div>
   ${STRAVA_ON() ? `<div class="pane dense" style="margin-top:8px"><h4>Mon compte</h4>
@@ -7171,7 +7171,7 @@ document.addEventListener('click', e => {
     case 'newlib': openTplPicker('new'); break;
     case 'newback': openNewChooser(ui.newStep || 'sport'); break;
     case 'newstep': openNewChooser(el.dataset.v); break;
-    case 'stravarecalc': if (me.developer){ const u = el.dataset.id ? state.users.find(x => x.id === el.dataset.id) : null;
+    case 'stravarecalc': if (isDevUser()){ const u = el.dataset.id ? state.users.find(x => x.id === el.dataset.id) : null;
       confirmBox(u ? `Recalculer les séances Strava de ${u.name} avec les règles actuelles ? Les blocs créés par l'import sont reconstruits ; RPE et commentaires sont gardés.` : 'Recalculer les séances Strava de tous les comptes reliés (25 par lot) ? Les blocs créés par l\'import sont reconstruits ; RPE et commentaires sont gardés.', () => stravaRecalc(u ? u.id : '')); } break;
     case 'newracego': ui.newStep = 'race'; ui.rtab = el.dataset.v; ui.rf = null; openRaceChooser(); break;
     case 'newindispo': if (canIndispo(curAid())) openIndispo(null); break;
