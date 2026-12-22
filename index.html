@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-vIadf413mZnaT/M4ZIg5Ac+YzEi0jRskiwlu1GW6lFI='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-E57LoM87aecrLq9KHowjGgpc90hQD7X0cxYH700WW6Y='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit Triathlon — suivi coach & athlètes</title>
@@ -15,7 +15,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.min.js" integrity="sha384-xPlYsSCG/gQjLwknZeAPdZpraBh7KIZ+GVbdBo3yzz8sCINvO7Kj215CUGYANena" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="config.js"></script>
 <style>
 @font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(fonts/inter-Regular.woff) format('woff')}
@@ -1311,6 +1311,48 @@ function parseMS(v){
   if (p.length === 2) return p[0]*60 + p[1];
   return p[0]*3600 + p[1]*60 + p[2];
 }
+
+/* ---------- Saisie des temps (règle commune à tous les champs de durée) ----------
+   1 → 1 h · 1:30 → 1 h 30 · 1:30:15 → 1 h 30 min 15 s · 0:00:30 → 30 s (1,5 → 1 h 30).
+   Les durées « min:s » déjà enregistrées sont affichées en h:mm:ss, et toute saisie est enregistrée en h:mm:ss,
+   écriture que le reste de l'application lit sans ambiguïté. Les champs en h:mm (bilans, volumes) restent en h:mm. */
+const TIN_MS = '[data-f="sf"][data-k="wu"],[data-f="sf"][data-k="wu1"],[data-f="sf"][data-k="wu2"],[data-f="sf"][data-k="rec"],[data-f="sf"][data-k="cd"],[data-f="sf"][data-k="dur"],[data-f="sf"][data-k="setRec"],[data-f="sf"][data-k="ef"],[data-f="sf"][data-k$=".dur"],'
+  + '[data-f="step"][data-k="dur"],#bl-dur,[data-k="stime"],[data-f="bas"][data-k="dur"],[data-p="run.rec10k"],[data-sp="run.rec10k"],[data-p="swim.t400"],[data-sp="swim.t400"]';
+const TIN_HM = '[data-f="bi"][data-k="time"],[data-f="simple"],[data-p="hist.slDur"],[data-sp="hist.slDur"],[data-p^="hist.vol_"],[data-sp^="hist.vol_"]';
+const hms3 = sec => { sec = Math.round(sec); return Math.floor(sec / 3600) + ':' + String(Math.floor(sec % 3600 / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0'); };
+// valeur enregistrée (min:s ou h:min:s) → affichage h:mm:ss
+const tIn = v => { const t = String(v ?? '').trim(); if (!t || !/^\d+(:\d{1,2}){0,2}$/.test(t)) return t; const sec = parseMS(t); return sec > 0 ? hms3(sec) : t; };
+// saisie selon la règle → secondes (null si illisible)
+function tSec(v){
+  const t = String(v ?? '').trim().replace(/h/i, ':').replace(/\s+/g, ''); if (!t) return 0;
+  if (/^\d+([.,]\d+)?$/.test(t)) return Math.round(parseFloat(t.replace(',', '.')) * 3600);
+  const m = t.match(/^(\d+):(\d{1,2})(?::(\d{1,2}))?$/); if (!m) return null;
+  return (+m[1]) * 3600 + (+m[2]) * 60 + (+(m[3] || 0));
+}
+const tOutMS = v => { const sec = tSec(v); return sec === null ? v : sec ? hms3(sec) : ''; };
+const tOutHM = v => { const sec = tSec(v); if (sec === null) return v; if (!sec) return ''; const m = Math.round(sec / 60); return Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0'); };
+const tinKind = el => el && el.matches ? (el.matches(TIN_MS) ? 'ms' : el.matches(TIN_HM) ? 'hm' : '') : '';
+let tinPass = false;
+// pendant la frappe, l'application ne lit pas la valeur (sinon « 0:30 » serait lu 30 s) ; elle la reçoit convertie à la validation du champ
+document.addEventListener('input', e => { if (!tinPass && tinKind(e.target)) e.stopImmediatePropagation(); }, true);
+document.addEventListener('change', e => {
+  const el = e.target, k = tinKind(el); if (!k || tinPass) return;
+  const nv = k === 'ms' ? tOutMS(el.value) : tOutHM(el.value);
+  if (nv !== el.value) el.value = nv;
+  tinPass = true; try { el.dispatchEvent(new Event('input', {bubbles:true})); } finally { tinPass = false; }
+}, true);
+// affichage : convertit les durées enregistrées et adapte les indications des champs
+function tinDecorate(root){
+  (root || document).querySelectorAll(TIN_MS + ',' + TIN_HM).forEach(el => {
+    if (el.dataset.tinDone) return; el.dataset.tinDone = '1';
+    const k = tinKind(el);
+    if (k === 'ms' && document.activeElement !== el){ const v = tIn(el.value); if (v !== el.value) el.value = v; }
+    if (!/^\d/.test(el.placeholder || '') || /[a-z]/i.test(el.placeholder || '')) el.placeholder = k === 'ms' ? 'h:mm:ss' : 'h:mm';
+    el.title = (el.title ? el.title + ' — ' : '') + (k === 'ms' ? 'durée : 1 = 1 h, 0:45 = 45 min, 0:00:30 = 30 s' : 'durée : 1 = 1 h, 1:30 = 1 h 30');
+    el.setAttribute('inputmode', 'text');
+  });
+}
+new MutationObserver(() => tinDecorate()).observe(document.documentElement, {childList:true, subtree:true});
 function parseHM(v){
   v = String(v||'').trim().toLowerCase().replace('h', ':').replace(',', '.'); if (!v) return 0;
   if (v.endsWith(':')) v += '0';
@@ -1554,6 +1596,14 @@ function builtinLibrary(){
     T('r-vma-200','run','vma','conf','VMA courte 15 × 200','Vitesse, récupération courte.',[wu('20:00','+ gammes + 3 lignes droites'),k('VMA courte',15,[pd(200,'m',105),rec('0:45','trot')]),cd('10:00')]),
     T('r-vma-1000','run','vma','int','VMA longue 5 × 1000','Puissance aérobie, allure 10 km rapide.',[wu('20:00','+ gammes'),k('VMA longue',5,[pd(1,'km',92),rec('2:00','trot')]),cd('10:00')]),
     T('r-pyr','run','vma','conf','Pyramide mixte 200 à 800','200-400-600-800-600-400-200, récup = moitié du temps d\'effort.',[wu('20:00','+ gammes'),k('200 m',1,[pd(200,'m',100),rec('0:45')]),k('400 m',1,[pd(400,'m',98),rec('1:00')]),k('600 m',1,[pd(600,'m',95),rec('1:30')]),k('800 m',1,[pd(800,'m',93),rec('2:00')]),k('600 m',1,[pd(600,'m',95),rec('1:30')]),k('400 m',1,[pd(400,'m',98),rec('1:00')]),k('200 m',1,[pd(200,'m',100),rec('0:45')]),cd('10:00')]),
+    T('r-pyr-vma-t','run','vma','int','Pyramide VMA 30-45-60-75-90"','Montée puis descente, récupération = temps d\'effort en trot.',[wu('20:00','+ gammes'),k('30"',1,[s('0:30','I6'),rec('0:30','trot')]),k('45"',1,[s('0:45','I6'),rec('0:45','trot')]),k('1\'',1,[s('1:00','I5'),rec('1:00','trot')]),k('1\'15',1,[s('1:15','I5'),rec('1:15','trot')]),k('1\'30',1,[s('1:30','I5'),rec('1:30','trot')]),k('1\'15',1,[s('1:15','I5'),rec('1:15','trot')]),k('1\'',1,[s('1:00','I5'),rec('1:00','trot')]),k('45"',1,[s('0:45','I6'),rec('0:45','trot')]),k('30"',1,[s('0:30','I6'),rec('0:30','trot')]),cd('10:00')]),
+    T('r-pyr-vma-deb','run','vma','deb','Pyramide VMA 1-2-3-2-1\'','Découverte de la pyramide, récupération = moitié du temps d\'effort.',[wu('15:00','+ gammes'),k('1\'',1,[s('1:00','I5'),rec('0:30','trot')]),k('2\'',1,[s('2:00','I5'),rec('1:00','trot')]),k('3\'',1,[s('3:00','I5'),rec('1:30','trot')]),k('2\'',1,[s('2:00','I5'),rec('1:00','trot')]),k('1\'',1,[s('1:00','I5'),rec('0:30','trot')]),cd('10:00')]),
+    T('r-pyr-vma-200','run','vma','int','Pyramide VMA 200-300-400-500-400-300-200','Sur piste, allure plus rapide sur les distances courtes.',[wu('20:00','+ gammes + 3 lignes droites'),k('200 m',1,[pd(200,'m',105),rec('0:45','trot')]),k('300 m',1,[pd(300,'m',102),rec('1:00','trot')]),k('400 m',1,[pd(400,'m',100),rec('1:15','trot')]),k('500 m',1,[pd(500,'m',98),rec('1:30','trot')]),k('400 m',1,[pd(400,'m',100),rec('1:15','trot')]),k('300 m',1,[pd(300,'m',102),rec('1:00','trot')]),k('200 m',1,[pd(200,'m',105),rec('0:45','trot')]),cd('10:00')]),
+    T('r-pyr-vma-long','run','vma','conf','Pyramide VMA longue 400-800-1200-800-400','Puissance aérobie, récupération 2\' entre les fractions.',[wu('20:00','+ gammes'),k('400 m',1,[pd(400,'m',100),rec('1:30','trot')]),k('800 m',1,[pd(800,'m',95),rec('2:00','trot')]),k('1200 m',1,[pd(1200,'m',92),rec('2:30','trot')]),k('800 m',1,[pd(800,'m',95),rec('2:00','trot')]),k('400 m',1,[pd(400,'m',100),rec('1:30','trot')]),cd('10:00')]),
+    T('r-pyr-10k','run','seuil','int','Pyramide allure 10 km 1-2-3-2-1 km','Allure 10 km tenue sur des fractions croissantes puis décroissantes.',[wu('20:00','+ gammes'),k('1 km',1,[pd(1,'km',90),rec('1:00','trot')]),k('2 km',1,[pd(2,'km',90),rec('1:30','trot')]),k('3 km',1,[pd(3,'km',90),rec('2:00','trot')]),k('2 km',1,[pd(2,'km',90),rec('1:30','trot')]),k('1 km',1,[pd(1,'km',90),rec('1:00','trot')]),cd('10:00')]),
+    T('r-pyr-semi','run','seuil','int','Pyramide allure semi 5-10-15-10-5\'','Allure semi-marathon, récupération 2\' en trot.',[wu('20:00'),k('5\'',1,[s('5:00','I4','allure semi'),rec('2:00','trot')]),k('10\'',1,[s('10:00','I4','allure semi'),rec('2:00','trot')]),k('15\'',1,[s('15:00','I4','allure semi'),rec('2:00','trot')]),k('10\'',1,[s('10:00','I4','allure semi'),rec('2:00','trot')]),k('5\'',1,[s('5:00','I4','allure semi'),rec('2:00','trot')]),cd('10:00')]),
+    T('r-pyr-mara','run','tempo','int','Pyramide allure marathon 2-4-6-4-2 km','Allure marathon, récupération 2\' en footing.',[wu('15:00'),k('2 km',1,[pd(2,'km',75),rec('2:00','footing')]),k('4 km',1,[pd(4,'km',75),rec('2:00','footing')]),k('6 km',1,[pd(6,'km',75),rec('2:00','footing')]),k('4 km',1,[pd(4,'km',75),rec('2:00','footing')]),k('2 km',1,[pd(2,'km',75),rec('2:00','footing')]),cd('10:00')]),
+    T('r-pyr-allures','run','seuil','conf','Pyramide des allures marathon → 10 km → marathon','3 km allure marathon, 2 km allure semi, 1 km allure 10 km, puis retour.',[wu('20:00','+ gammes'),k('Allure marathon',1,[pd(3,'km',75),rec('1:00','trot')]),k('Allure semi',1,[pd(2,'km',85),rec('1:00','trot')]),k('Allure 10 km',1,[pd(1,'km',90),rec('1:30','trot')]),k('Allure semi',1,[pd(2,'km',85),rec('1:00','trot')]),k('Allure marathon',1,[pd(3,'km',75)]),cd('10:00')]),
     T('r-seuil-deb','run','seuil','deb','Seuil 4 × 5\'','Découverte du seuil, récupération généreuse.',[wu('15:00'),k('Seuil',4,[s('5:00','I4'),rec('2:00','trot')]),cd('10:00')]),
     T('t-run-seuil','run','seuil','int','Seuil 3 × 10\'','Allure semi-marathon / seuil.',[wu('15:00'),k('Seuil',3,[s('10:00','I4'),rec('2:00','trot')]),cd('10:00')]),
     T('r-seuil-2x15','run','seuil','conf','Seuil 2 × 15\'','Tenue de l\'allure seuil.',[wu('20:00'),k('Seuil',2,[s('15:00','I4'),rec('3:00','trot')]),cd('10:00')]),
@@ -2506,7 +2556,7 @@ function render(){
 const pendingCount = () => state ? state.users.filter(u => u.role === 'utilisateur' && !u.approved).length : 0;
 // Date et heure de la version (mise à jour à chaque livraison)
 const APP_VERSION = '1.0';
-const APP_BUILD = '22/12/2026 à 12:00';
+const APP_BUILD = '22/12/2026 à 14:10';
 function loginView(){
   const m = ui.authMode || 'login';
   const f = m === 'signup' ? `
@@ -3696,7 +3746,7 @@ function bilanWaitHTML(s, ro){
 
 
 /* ===================== RGPD et sécurité ===================== */
-const PRIVACY_VERSION = '2026-11c';
+const PRIVACY_VERSION = '2026-12a';
 // Mot de passe : 10 caractères minimum, avec au moins une lettre et un chiffre
 function pwProblem(p){
   if (!p || p.length < 10) return '10 caractères minimum';
@@ -3709,10 +3759,11 @@ function privacyHTML(){
   <div class="privacy">
     <p><b>Responsable du traitement</b> : ${esc(org)} · contact : <a href="mailto:${esc(mail)}">${esc(mail)}</a>.</p>
     <p><b>Finalité</b> : suivi de l'entraînement sportif (agenda, séances, bilans, statistiques) et échanges avec le coach choisi par l'utilisateur.</p>
-    <p><b>Données traitées</b> : nom, e-mail ou identifiant, séances, bilans (durées, allures, puissance, <b>fréquence cardiaque</b>, ressenti, nutrition), profil sportif (VMA, FTP, FC de repos et max, volumes d'entraînement), commentaires et messages, abonnement, date de dernière connexion. Si vous importez un fichier de montre (GPX, TCX) : la trace GPS simplifiée de la séance (positions et heures), utilisée seulement pour l'export GPX et supprimée avec la séance. Des copies de sauvegarde de la base sont conservées 30 jours au plus, pour pouvoir réparer une erreur ; elles ne sont accessibles qu'au responsable technique. Si vous reliez Strava : vos activités importées.</p>
+    <p><b>Données traitées</b> : nom, e-mail ou identifiant, séances, bilans (durées, allures, puissance, <b>fréquence cardiaque</b>, ressenti, nutrition), profil sportif (VMA, FTP, FC de repos et max, volumes d'entraînement), commentaires et messages, abonnement, date de dernière connexion. Si vous importez un fichier de montre (GPX, TCX) : la trace GPS simplifiée de la séance (positions et heures), utilisée seulement pour l'export GPX et supprimée avec la séance. Des copies de sauvegarde de la base sont conservées 30 jours au plus, pour pouvoir réparer une erreur ; elles ne sont accessibles qu'au responsable technique. Si vous indiquez une indisponibilité, son motif (blessure, maladie…) est une donnée de santé : ne le précisez que si vous le souhaitez. Les images ajoutées aux séances sont enregistrées avec la séance.</p>
+    <p><b>Strava</b> (seulement si vous le reliez) : l'application reçoit vos activités (date, sport, durée, distance, allure, puissance, fréquence cardiaque, tours) pour les ranger dans votre agenda. Les clés d'accès à Strava restent sur le serveur, jamais dans le navigateur ni dans les sauvegardes. Les données issues de Strava ne sont montrées qu'à vous et au coach avec qui vous partagez votre entraînement. Vous pouvez délier Strava à tout moment (Statistiques › Synchroniser avec Strava › Délier Strava, ou dans Strava › Paramètres › Mes applications) : l'import s'arrête et l'accès est supprimé.</p>
     <p><b>Base légale</b> : votre consentement, recueilli à l'inscription. La fréquence cardiaque et le ressenti peuvent être des données de santé : ils ne sont traités qu'avec votre <b>consentement explicite</b>, que vous pouvez retirer en supprimant votre compte.</p>
     <p><b>Qui y a accès</b> : vous ; la personne abonnée Coach avec qui <b>vous</b> choisissez de partager votre entraînement (partage retirable à tout moment) ; le responsable technique de l'application, uniquement pour l'administration (il voit aussi des statistiques d'usage par compte : dernière connexion et nombre de séances, sans leur contenu). Aucune donnée n'est vendue ni utilisée à des fins publicitaires.</p>
-    <p><b>Hébergement et sous-traitants</b> : base de données Supabase (serveurs dans l'Union européenne) ; site hébergé par GitHub Pages ou Vercel ; bibliothèque technique chargée depuis jsDelivr ; Strava et Stripe seulement si vous utilisez ces services. GitHub (États-Unis) et jsDelivr reçoivent l'adresse IP des visiteurs pour afficher le site ; ces transferts hors de l'Union européenne sont encadrés par le Data Privacy Framework et les clauses contractuelles types de la Commission européenne.</p>
+    <p><b>Hébergement et sous-traitants</b> : base de données Supabase (serveurs dans l'Union européenne) ; site hébergé par Vercel (États-Unis) ; bibliothèque technique chargée depuis jsDelivr ; Strava et Stripe seulement si vous utilisez ces services. Vercel et jsDelivr reçoivent l'adresse IP des visiteurs pour afficher le site ; ces transferts hors de l'Union européenne sont encadrés par le Data Privacy Framework et les clauses contractuelles types de la Commission européenne.</p>
     <p><b>Durée de conservation</b> : tant que le compte est actif ; un compte inactif depuis ${rule('rgpd_conservation').annees || 3} ans est supprimé avec toutes ses données.</p>
     <p><b>Cookies</b> : aucun cookie publicitaire ni de mesure d'audience. Le navigateur garde uniquement votre session de connexion, indispensable au service.</p>
     <p><b>Vos droits</b> : accès, rectification, effacement, portabilité, limitation et opposition. Dans <b>Paramétrage › Mon compte</b>, vous pouvez télécharger toutes vos données et supprimer votre compte. Pour toute demande : ${esc(mail)}. Vous pouvez aussi saisir la CNIL (cnil.fr).</p>
@@ -3723,15 +3774,15 @@ function privacyHTML(){
 const needsConsent = () => !realMe && me && me.role !== 'developpeur' && me.consentVersion !== PRIVACY_VERSION;
 // Profil sportif demandé à la création du compte (une seule fois, modifiable ensuite dans Paramétrage > Profil & zones)
 const SP_FIELDS = {
-  run:  [['vma','VMA','km/h','ex. 15,5'], ['vc','Vitesse critique','km/h','ex. 13,8'], ['rec10k','Record 10 km','min:s','ex. 42:30'], ['fcmin','FC min (repos)','bpm','ex. 50'], ['fcmax','FC max','bpm','ex. 190']],
+  run:  [['vma','VMA','km/h','ex. 15,5'], ['vc','Vitesse critique','km/h','ex. 13,8'], ['rec10k','Record 10 km','h:mm:ss','ex. 0:42:30'], ['fcmin','FC min (repos)','bpm','ex. 50'], ['fcmax','FC max','bpm','ex. 190']],
   bike: [['pma','PMA','watts','ex. 300'], ['ftp','FTP','watts','ex. 230'], ['pc','Puissance critique','watts','ex. 240'], ['fcmin','FC min (repos)','bpm','ex. 50'], ['fcmax','FC max','bpm','ex. 185']],
-  swim: [['t400','Temps au 400 m','min:s','ex. 7:10']]
+  swim: [['t400','Temps au 400 m','h:mm:ss','ex. 0:07:10']]
 };
 // comptes déjà renseignés (VMA, FTP ou allure seuil) : pas de question
 const needsSportProfile = () => { if (realMe || !me || me.role !== 'utilisateur') return false; const P = getParams(me); return !P.profilAt && !(P.run.vma || P.bike.ftp || P.swim.css); };
 function sportProfileView(){
   const P = getParams(me), sec = (sp, lab) => `<div class="spcard" style="--spc:${SPORTS[sp].color}"><h3>${icon(sp, 18)} ${lab}</h3>
-    ${SP_FIELDS[sp].map(([k, l, u, ph]) => `<label class="spf"><span>${l}<small>${u}</small></span><input data-sp="${sp}.${k}" value="${esc(P[sp][k] || '')}" placeholder="${ph}" inputmode="${u === 'min:s' ? 'text' : 'decimal'}"></label>`).join('')}</div>`;
+    ${SP_FIELDS[sp].map(([k, l, u, ph]) => `<label class="spf"><span>${l}<small>${u}</small></span><input data-sp="${sp}.${k}" value="${esc(P[sp][k] || '')}" placeholder="${ph}" inputmode="${u === 'h:mm:ss' ? 'text' : 'decimal'}"></label>`).join('')}</div>`;
   return `<div class="login"><div class="card spcardw">
     <h1>Votre profil sportif</h1>
     <p>Ces valeurs servent à calculer vos zones, vos allures et vos puissances d'entraînement. Remplissez ce que vous connaissez : le reste peut être ajouté plus tard dans <b>Paramétrage › Profil & zones</b>.</p>
@@ -5901,8 +5952,8 @@ function profileView(aid){
   const u = getUser(aid), P = getParams(u), ro = (me.role === 'developpeur' || aid === me.id) ? '' : 'disabled';
   const sel = ui.profSport || 'run';
   const inp = (sp, k, ph, w) => `<input data-p="${sp}.${k}" value="${esc(P[sp][k] || '')}" placeholder="${ph}" ${ro} style="width:${w||88}px">`;
-  const extra = {run:[['vc','Vitesse critique','km/h','ex. 13,8'], ['rec10k','Record 10 km','min:s','ex. 42:30'], ['fcmin','FC min (repos)','bpm','ex. 50']],
-    bike:[['pma','PMA','watts','ex. 300'], ['pc','Puissance critique','watts','ex. 240'], ['fcmin','FC min (repos)','bpm','ex. 50']], swim:[['t400','Temps au 400 m','min:s','ex. 7:10']]};
+  const extra = {run:[['vc','Vitesse critique','km/h','ex. 13,8'], ['rec10k','Record 10 km','h:mm:ss','ex. 0:42:30'], ['fcmin','FC min (repos)','bpm','ex. 50']],
+    bike:[['pma','PMA','watts','ex. 300'], ['pc','Puissance critique','watts','ex. 240'], ['fcmin','FC min (repos)','bpm','ex. 50']], swim:[['t400','Temps au 400 m','h:mm:ss','ex. 0:07:10']]};
   const card = (sp, lab, refField) => {
     const f = fcSeuil(u, sp);
     return `<div class="pane"><h4><span class="dot" style="background:${SPORTS[sp].color}"></span>${lab}</h4>
@@ -6468,7 +6519,7 @@ function stravaView(aid){
     ${STRAVA_ON() ? `<div class="pane">
       <h4><span class="strava">●</span> Synchroniser avec Strava</h4>
       ${u.strava ? `<p class="ztxt" style="margin:0 0 6px;font-size:.8rem">Compte Strava relié : les nouvelles activités arrivent automatiquement${u.lastSync ? ' (dernière synchronisation : ' + new Date(u.lastSync).toLocaleString('fr-FR', {dateStyle:'short', timeStyle:'short'}) + ')' : ''}.</p>
-      <button class="btn sm primary" style="background:#fc4c02;border-color:#fc4c02" data-a="stravasync" ${conn==='busy'?'disabled':''}>${conn==='busy'?'Synchronisation…':'Synchroniser maintenant'}</button>`
+      <button class="btn sm primary" style="background:#fc4c02;border-color:#fc4c02" data-a="stravasync" ${conn==='busy'?'disabled':''}>${conn==='busy'?'Synchronisation…':'Synchroniser maintenant'}</button>${aid === me.id ? ' <button class="btn sm ghost" data-a="stravaunlink" title="Arrêter l\'import et retirer l\'accès de l\'application à votre compte Strava">Délier Strava</button>' : ''}`
       : aid === me.id ? `<p class="ztxt" style="margin:0 0 6px;font-size:.8rem">Reliez votre compte Strava pour importer automatiquement vos activités.</p>
       <button class="btn sm primary" style="background:#fc4c02;border-color:#fc4c02" data-a="stravalink">Relier mon compte Strava</button>`
       : `<p class="ztxt" style="margin:0;font-size:.8rem">${esc(u.name)} n'a pas encore relié son compte Strava (à faire depuis son propre espace).</p>`}
@@ -7570,6 +7621,14 @@ document.addEventListener('click', e => {
     case 'authmode': ui.authMode = el.dataset.v; ui.authErr = ''; ui.authMsg = ''; render(); break;
     case 'stravalogin': stravaAuthorize('login'); break;
     case 'stravalink': stravaAuthorize('link'); break;
+    case 'stravaunlink': confirmBox('Délier votre compte Strava ? L\'application n\'aura plus accès à Strava et n\'importera plus vos activités. Les séances déjà importées restent dans votre agenda (vous pouvez les supprimer). Pensez aussi à retirer l\'application dans Strava › Paramètres › Mes applications.', async () => {
+      if (!sb) return;
+      const { data, error } = await sb.rpc('strava_delier');
+      if (error){ toast('Impossible pour le moment : écrivez à ' + (CFG.contactRgpd || 'cc2spourtous@gmail.com') + ' pour délier Strava.'); return; }
+      if (data === 'delie'){ me.strava = false; const u = state.users.find(x => x.id === me.id); if (u) u.strava = false; }
+      toast(data === 'delie' ? 'Strava est délié : plus aucun import.' : 'Accès Strava retiré : plus aucun import. (Votre compte a été créé avec Strava : une nouvelle connexion avec Strava le reliera de nouveau.)');
+      window.open('https://www.strava.com/settings/apps', '_blank', 'noopener'); render();
+    }); break;
     case 'refresh': startSession(); break;
     case 'approve': case 'unapprove': { const u = getUser(el.dataset.id); u.approved = a === 'approve'; save(); render(); toast(u.name + (u.approved ? ' validé(e)' : ' suspendu(e)')); break; }
     case 'deluser': {
@@ -7789,7 +7848,7 @@ function vRule(key, sport){
     vol_swim:[V_HM, 'Volume : en h:mm par semaine (ex. 2:00)', v => parseHM(v) <= 25 * 3600 || 'Volume natation : 25 h par semaine au plus'],
     vol_strength:[V_HM, 'Volume : en h:mm par semaine (ex. 1:00)', v => parseHM(v) <= 20 * 3600 || 'Volume renfo : 20 h par semaine au plus'],
     stime:[V_PACE, 'Temps : en m:ss (ex. 3:30)', v => (parseMS(v) >= 5 && parseMS(v) <= 3 * 3600) || 'Temps : entre 0:05 et 3 h'],
-    rec10k:[V_TIME, 'Record 10 km : en m:ss ou h:mm:ss (ex. 45:30)', v => (parseMS(v) >= 26 * 60 && parseMS(v) <= 2 * 3600) || 'Record 10 km : entre 26 min et 2 h']};
+    rec10k:[V_TIME, 'Record 10 km : en h:mm:ss (ex. 0:45:30)', v => (parseMS(v) >= 26 * 60 && parseMS(v) <= 2 * 3600) || 'Record 10 km : entre 26 min et 2 h']};
   if (key === 'pace'){
     if (sport === 'bike') return [V_INT, 'Puissance : en watts (nombre entier)', v => (+v >= 20 && +v <= 2000) || 'Puissance : entre 20 et 2000 W'];
     if (sport === 'strength') return [V_NUM, 'Charge : en kg', v => vNum(v) <= 500 || 'Charge : 500 kg au plus'];
