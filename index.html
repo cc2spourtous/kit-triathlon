@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-WTj/nRlnk7efDdyY8bOlp6eCuskZ1I+NgxNf6tFJdvg='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-++w4XrIjvVCc8uMgRyUFRAHFqe0lN9jKL6xLvKTwA6A='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit Triathlon — suivi coach & athlètes</title>
@@ -1203,7 +1203,8 @@ input.inval-soft{border-color:#e9a23b!important}
 .bimgbig{text-align:center}.bimgbig img{max-width:100%;max-height:78vh;border-radius:8px}
 
 /* nouvelle séance : premier écran (sport, course, indisponibilité) */
-.bigpick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0 4px}
+.bigpick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0 4px}.bigpick.four{grid-template-columns:repeat(4,1fr)}
+.bigpick .bp-plan{--c:#4338ca;--b:#eef2ff}
 .bigpick .bp{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:104px;border:2px solid var(--c,#cbd5e1);background:var(--b,#f8fafc);color:var(--c,#334155);border-radius:12px;font-size:1rem;cursor:pointer;padding:10px}
 .bigpick .bp b{font-size:1.02rem}.bigpick .bp small{color:#64748b;font-size:.72rem;text-align:center}
 .bigpick .bp:hover{filter:brightness(.97);transform:translateY(-1px)}
@@ -1212,7 +1213,7 @@ input.inval-soft{border-color:#e9a23b!important}
 .bigpick .bp:disabled{opacity:.45;cursor:not-allowed;transform:none}
 .pkhead{display:flex;align-items:center;gap:10px;font-size:1.5rem;font-weight:800;margin:6px 0 4px}
 .bigopts.two{grid-template-columns:1fr 1fr}
-@media(max-width:560px){.bigpick{grid-template-columns:1fr 1fr}.bigopts.two{grid-template-columns:1fr}}
+@media(max-width:560px){.bigpick .bp b{font-size:.86rem;text-align:center}.bigpick{grid-template-columns:repeat(3,1fr);gap:6px}.bigpick.four{grid-template-columns:repeat(4,1fr)}.bigpick .bp{min-height:84px;font-size:.82rem;padding:4px}.bigpick .bp small{font-size:.66rem}.bigopts.two{grid-template-columns:1fr}}
 /* bibliothèque : cadres par type de séance sur 2 colonnes */
 .pkgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
 .pkcat{border:1px solid #dbe5ee;border-radius:10px;overflow:hidden;background:#fff}
@@ -2666,7 +2667,7 @@ function render(){
 const pendingCount = () => state ? state.users.filter(u => u.role === 'utilisateur' && !u.approved).length : 0;
 // Date et heure de la version (mise à jour à chaque livraison)
 const APP_VERSION = '1.0';
-const APP_BUILD = '23/12/2026 à 00:15';
+const APP_BUILD = '23/12/2026 à 00:30';
 function loginView(){
   const m = ui.authMode || 'login';
   const f = m === 'signup' ? `
@@ -6536,9 +6537,11 @@ function openNewChooser(step){
         : `<button class="bo bo-file bo-lock" data-a="lockimport"><span class="boi">📂</span><b>Importer un fichier 🔒</b><small>avec l'abonnement Standard</small></button>`}
     </div>${foot}`, true); }
   openModal(`${head(false)}<div class="sect">Que voulez-vous ajouter ?</div>
-    <div class="bigpick">${SPORT_KEYS.map(k => `<button class="bp" style="--c:${SPORTS[k].color};--b:${SPORTS[k].bg}" data-a="pksp" data-v="${k}">${icon(k, 34)}<b>${SPORTS[k].label}</b></button>`).join('')}
-      <button class="bp bp-race" data-a="newstep" data-v="race"><span class="bpi">🏁</span><b>Course</b><small>compétition</small></button>
+    <div class="bigpick four">${['swim', 'bike', 'run', 'strength'].map(k => `<button class="bp" style="--c:${SPORTS[k].color};--b:${SPORTS[k].bg}" data-a="pksp" data-v="${k}">${icon(k, 34)}<b>${SPORTS[k].label}</b></button>`).join('')}</div>
+    <div class="bigpick">
+      <button class="bp bp-race" data-a="newstep" data-v="race"><span class="bpi">🏁</span><b>Compétition</b><small>course, triathlon…</small></button>
       <button class="bp bp-off" data-a="newindispo" ${okInd ? '' : 'disabled title="Seul le sportif peut déclarer ses indisponibilités"'}><span class="bpi">🚫</span><b>Indisponibilité</b><small>blessure, maladie, déplacement…</small></button>
+      <button class="bp bp-plan" data-a="newplan"><span class="bpi">📅</span><b>Plan d'entraînement</b><small>${has('plans') ? 'appliquer un plan sur plusieurs semaines' : 'consulter les plans'}</small></button>
     </div>${foot}`, true);
 }
 function openTplPicker(mode){
@@ -7404,6 +7407,7 @@ document.addEventListener('click', e => {
       break; }
     case 'pksp': ui.newSport = el.dataset.v; if (!document.getElementById('tpllist')){ openNewChooser('how'); break; } if (ui.pf){ ui.pf.sport = el.dataset.v; ui.pf.cat = 'all'; }
       document.querySelectorAll('#pkSports button').forEach(x => x.classList.toggle('on', x.dataset.v === ui.newSport)); if (document.getElementById('tpllist')) refreshPicker(); break;
+    case 'newplan': closeModal(); ui.tab = 'biblio'; ui.bsub = 'plans'; ui.sessionId = null; ui.sfull = false; render(); window.scrollTo(0, 0); break;
     case 'newsft': { ui.newSfType = el.dataset.v; const sp = ui.newSport || 'run', D = (SF_TYPES[sp] || {})[ui.newSfType] || {};
       if (D.ef){ openNewChooser('sftime'); break; }
       const F = sfDefault(sp, ui.newSfType), h = v => hms3(parseMS(v || '0'));
