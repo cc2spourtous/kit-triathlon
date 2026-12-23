@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-dRWbV7IoXxqEpDxF29eUHFXWnFHau1p+T9AODmM7F/8='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-fiBBRdzIImeFUr1ZvQYdx8hHzHZMKuZi6cPjCLBaqGM='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit Triathlon — suivi coach & athlètes</title>
@@ -754,6 +754,9 @@ input,select,textarea{border-radius:9px}
 .tdst{white-space:nowrap}.tdp{color:#1d4ed8;font-weight:600;font-size:.8rem}.tdplus{color:#94a3b8}.tda{color:#64748b;font-style:italic;white-space:normal}.tdcard footer{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap;margin-top:2px}
 .tdrest{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:#475569}.tdmini{margin:0 0 6px}
 @media(max-width:560px){.tdgrid{grid-template-columns:1fr}}
+.lcard .stravabtn,.login .stravabtn{display:block;margin:0 auto}.stravabtn{border:0;padding:0;background:none;cursor:pointer;display:inline-block;line-height:0}.stravabtn img{height:48px;width:auto}
+.pwrdby{display:block;height:15px;width:auto;margin-top:10px;opacity:.9}.conn h4{margin-bottom:6px}.connsteps{margin:2px 0 0;padding-left:18px;font-size:.8rem;color:#334155;display:flex;flex-direction:column;gap:2px}
+.viewstrava{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:6px 0}.viewstrava a{color:#FC5200;font-weight:700;text-decoration:underline;font-size:.85rem}.viewstrava img{height:12px;width:auto}
 .prevu{margin:6px 0;padding:6px 10px;border:1px dashed #cbd5e1;border-radius:8px;background:#f8fafc;font-size:.82rem;color:#334155}.prevu summary{cursor:pointer;color:var(--accent);font-size:.76rem}.prevu ul{margin:4px 0 0 18px;padding:0}
 .sftime{display:flex;gap:8px;align-items:center;justify-content:center;margin:14px 0 8px}.sftime input{font-size:1.6rem!important;width:150px!important;text-align:center;font-weight:600}
 .tchips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0 4px}.tchips button{border:1px solid var(--line);background:#fff;border-radius:16px;padding:6px 12px;font-size:.9rem;cursor:pointer}.tchips button:hover{border-color:var(--accent);color:var(--accent)}
@@ -1647,6 +1650,52 @@ function builtinLibrary(){
     T('s-long','swim','long','conf','Endurance longue 3000 m','Volume pour les longues distances.',[k('Échauffement',1,[d(400,'m','I2')]),k('Endurance',1,[d(2400,'m','I2','nage continue')]),k('Retour au calme',1,[d(200,'m','I1')])]),
     T('s-vit','swim','vma','conf','Vitesse 16 × 50','Vitesse et fréquence de bras.',[k('Échauffement',1,[d(400,'m','I2')]),k('Vitesse',16,[pd(50,'m',108),rec('0:30')]),k('Retour au calme',1,[d(200,'m','I1')])]),
     T('s-vit-deb','swim','vma','deb','Vitesse 8 × 25','Accélérations courtes, récupération complète.',[k('Échauffement',1,[d(300,'m','I2')]),k('Vitesse',8,[pd(25,'m',105),rec('0:45')]),k('Retour au calme',1,[d(200,'m','I1')])]),
+    // Séances à thème (≈ 1 h) : échauffement, 3 éducatifs × 2 (150 m éduc + 50 m récup), puis vitesse ou allure, retour au calme
+    ...(() => {
+      const wuT = () => [k('Échauffement', 1, [d(300, 'm', 'I2', 'varié : crawl, dos, brasse')]), k('Échauffement · progressif', 4, [d(25, 'm', 'I3', 'accélération progressive'), d(25, 'm', 'I1', 'souple')])];
+      const edT = list => list.map((e, i) => k(`Éduc ${i + 1} · ${e[0]}`, 2, [d(150, 'm', 'I2', e[0] + (e[1] ? ' — ' + e[1] : '')), d(50, 'm', 'I1', 'récup souple')]));
+      const cdT = () => [k('Retour au calme', 1, [d(200, 'm', 'I1', 'souple, dos et brasse')])];
+      const V = {
+        v50:  [k('Vitesse', 12, [pd(50, 'm', 108, 'vite en gardant le thème'), rec('0:30')])],
+        v25:  [k('Vitesse', 20, [pd(25, 'm', 112, 'sprint, fréquence élevée'), rec('0:20')])],
+        v75:  [k('Vitesse', 9, [pd(75, 'm', 106, '25 vite · 25 très vite · 25 vite'), rec('0:30')])],
+        a200: [k('Allure', 4, [pd(200, 'm', 98, 'allure seuil, régulier'), rec('0:20')])],
+        a150: [k('Allure', 5, [pd(150, 'm', 98, 'allure seuil, régulier'), rec('0:20')])],
+        a100: [k('Allure', 8, [pd(100, 'm', 100, 'allure seuil'), rec('0:15')])],
+        a300: [k('Allure', 3, [pd(300, 'm', 97, 'allure seuil, négatif split'), rec('0:30')])]
+      };
+      const TH = (id, lvl, theme, desc, edus, main, mainLab) => T('s-th-' + id, 'swim', 'technique', lvl, `Éducs ${theme} + ${mainLab}`, desc, [...wuT(), ...edT(edus), ...V[main], ...cdT()]);
+      return [
+        TH('resp-a', 'int', 'respiration', 'Thème respiration : expirer complètement dans l\'eau, respirer des deux côtés. Puis allure seuil.',
+          [['Respiration 3 temps', 'bilatérale, expiration longue dans l\'eau'], ['Rattrapé', 'respiration côté faible'], ['Respiration 5 temps', 'hypoxie légère, rester relâché']], 'a200', '4 × 200 allure'),
+        TH('resp-v', 'deb', 'respiration', 'Thème respiration, version découverte, puis vitesse courte.',
+          [['Battements avec planche', 'tête dans l\'eau, souffler, tourner la tête pour inspirer'], ['Respiration 3 temps', 'bilatérale'], ['Crawl un bras', 'respirer du côté du bras qui nage']], 'v25', '20 × 25 vitesse'),
+        TH('rel-v', 'int', 'relâchement', 'Thème relâchement : retour de bras souple, épaules détendues. Puis vitesse en restant relâché.',
+          [['Giclée', 'main qui traîne à la surface, coude haut'], ['Crawl un bras', 'retour de bras relâché'], ['Nage amplitude', 'le moins de mouvements possible par longueur']], 'v50', '12 × 50 vitesse'),
+        TH('rel-a', 'conf', 'relâchement', 'Thème relâchement puis allure longue sans crispation.',
+          [['Giclée', 'retour de bras souple'], ['Dos crawlé', 'relâcher les épaules'], ['Nage amplitude', 'compter ses mouvements, en faire 1 de moins']], 'a300', '3 × 300 allure'),
+        TH('all-a', 'int', 'allongement', 'Thème allongement (glisse) : corps aligné, bras loin devant. Puis allure.',
+          [['Rattrapé', 'marquer la glisse bras devant'], ['Battements sur le côté', 'bras du bas tendu devant, tête posée'], ['6-1-6', '6 battements sur le côté, 1 mouvement, 6 battements de l\'autre côté']], 'a150', '5 × 150 allure'),
+        TH('all-v', 'deb', 'allongement', 'Thème allongement, puis vitesse en gardant l\'amplitude.',
+          [['Superman', 'glisse bras tendus + battements'], ['Rattrapé', 'glisse longue'], ['Battements avec planche', 'bassin haut, jambes tendues']], 'v50', '12 × 50 vitesse'),
+        TH('catch-v', 'int', 'catch', 'Thème catch (prise d\'appui) : coude haut, avant-bras vertical tôt. Puis vitesse.',
+          [['Poings fermés', 'sentir l\'appui de l\'avant-bras'], ['Godille avant', 'bras devant, mains qui balaient en 8'], ['Crawl un bras', 'coude haut, accrocher l\'eau']], 'v75', '9 × 75 vitesse'),
+        TH('catch-a', 'conf', 'catch', 'Thème catch puis allure seuil.',
+          [['Poings fermés', 'puis ouvrir les mains sur le dernier 50'], ['Chien (doggy paddle)', 'traction sous le corps, coude haut'], ['Rattrapé', 'appui précoce']], 'a100', '8 × 100 allure'),
+        TH('pou-a', 'int', 'poussée', 'Thème poussée : finir le mouvement jusqu\'à la cuisse. Puis allure.',
+          [['Crawl un bras', 'pousser jusqu\'à la cuisse'], ['Pouce-cuisse', 'toucher la cuisse avec le pouce à chaque fin de mouvement'], ['Rattrapé', 'accélérer la main en fin de poussée']], 'a200', '4 × 200 allure'),
+        TH('pou-v', 'conf', 'poussée', 'Thème poussée puis vitesse : accélération de la main jusqu\'à la sortie.',
+          [['Pouce-cuisse', 'poussée complète'], ['Poings fermés', 'pousser avec l\'avant-bras'], ['Crawl un bras', 'bras opposé le long du corps']], 'v50', '12 × 50 vitesse'),
+        TH('roul-v', 'int', 'roulis', 'Thème roulis : rotation des épaules et des hanches ensemble. Puis vitesse.',
+          [['Battements sur le côté', '6 battements de chaque côté, rotation complète'], ['Crawl un bras', 'bras opposé le long du corps, rouler sur chaque mouvement'], ['3-6-3', '3 mouvements, 6 battements sur le côté']], 'v25', '20 × 25 vitesse'),
+        TH('roul-a', 'conf', 'roulis', 'Thème roulis puis allure longue.',
+          [['Dos crawlé', 'rotation des épaules, une épaule sort de l\'eau'], ['6-1-6', 'rotation complète à chaque changement'], ['Rattrapé', 'rouler en tirant']], 'a300', '3 × 300 allure'),
+        TH('bat-a', 'deb', 'battements', 'Thème battements : jambes tendues, depuis la hanche. Puis allure.',
+          [['Battements avec planche', 'chevilles souples'], ['Battements sur le dos', 'bras le long du corps, genoux sous l\'eau'], ['Battements sur le côté', 'bras devant']], 'a100', '8 × 100 allure'),
+        TH('pos-a', 'int', 'position', 'Thème position du corps : tête dans l\'axe, bassin haut. Puis allure.',
+          [['Superman', 'regard vers le fond, nuque relâchée'], ['Battements sur le côté', 'tête posée dans l\'axe'], ['Rattrapé', 'bassin à la surface']], 'a150', '5 × 150 allure')
+      ];
+    })(),
     T('s-mixte','swim','technique','int','Palmes et plaquettes','Travail technique avec matériel.',[k('Échauffement',1,[d(300,'m','I2')]),k('Palmes',6,[d(100,'m','I2','palmes, battements'),rec('0:20')]),k('Plaquettes',6,[d(100,'m','I3','plaquettes'),rec('0:20')]),k('Retour au calme',1,[d(200,'m','I1')])]),
     T('s-ow','swim','specifique','conf','Spécifique eau libre','Orientation, départs et changements de rythme.',[k('Échauffement',1,[d(400,'m','I2')]),k('Eau libre',3,[d(400,'m','I3','lever la tête toutes les 6 coulées'),rec('0:30')]),k('Départs',6,[d(25,'m','I6','départ rapide'),d(75,'m','I3'),rec('0:30')]),k('Retour au calme',1,[d(200,'m','I1')])]),
     // ---------- Vélo
@@ -2340,6 +2389,7 @@ function dtypeBlocks(sport, type){
 function dtypeHTML(s){
   return `<div class="sftype"><span class="ztxt">Modèle de séance</span><div class="seg">${dtypeList(s.sport).map(k => `<button class="${s.dtype === k ? 'on' : ''}" data-a="dtype" data-v="${k}">${esc(sfLab(s.sport, k))}</button>`).join('')}</div><span class="ztxt" style="font-size:.7rem">remplit les blocs avec les valeurs par défaut, modifiables ensuite</span></div>`;
 }
+const viewStravaHTML = s => s.stravaId ? `<div class="viewstrava"><a href="https://www.strava.com/activities/${encodeURIComponent(s.stravaId)}" target="_blank" rel="noopener">View on Strava</a><img src="icons/strava-powered.svg" alt="Powered by Strava" width="117" height="12"></div>` : '';
 function prevuHTML(s){
   if (!s.prevu || !(s.prevu.blocks || []).length) return '';
   const pd = s.prevu.blocks.reduce((a, b) => a + blockDur(b, s), 0), rd = s.blocks.reduce((a, b) => a + blockDur(b, s), 0);
@@ -2675,7 +2725,7 @@ function render(){
 const pendingCount = () => state ? state.users.filter(u => u.role === 'utilisateur' && !u.approved).length : 0;
 // Date et heure de la version (mise à jour à chaque livraison)
 const APP_VERSION = '1.0';
-const APP_BUILD = '23/12/2026 à 00:55';
+const APP_BUILD = '23/12/2026 à 12:10';
 function loginView(){
   const m = ui.authMode || 'login';
   const f = m === 'signup' ? `
@@ -2699,7 +2749,7 @@ function loginView(){
   return `<div class="login"><form class="card" id="authForm" data-mode="${m}">
     <h1 class="loginlogo"><img src="icons/logo-complet.png" alt="CC2S — Coach consultant, santé et sport pour tous — Kit Triathlon" width="260" height="163"></h1>
     <p style="text-align:center">Espace coach et adhérents</p>
-    ${m === 'newpw' ? '' : `${CFG.stravaLogin ? `<button type="button" class="sbtn" data-a="stravalogin">Se connecter avec Strava</button>
+    ${m === 'newpw' ? '' : `${CFG.stravaLogin ? `<button type="button" class="stravabtn" data-a="stravalogin" title="Se connecter avec Strava"><img src="icons/strava-connect.svg" alt="Connect with Strava" width="237" height="48"></button>
     <div class="or">ou avec un e-mail ou un identifiant</div>` : ''}
     <div class="ltabs"><button type="button" class="${m==='login'||m==='reset'?'on':''}" data-a="authmode" data-v="login">Connexion</button><button type="button" class="${m==='signup'?'on':''}" data-a="authmode" data-v="signup">Créer un compte</button></div>`}
     ${f}
@@ -3240,7 +3290,7 @@ function athleteView(){
       (ui.bsub === 'astuces' ? tipsView() : ui.bsub === 'plans' ? (has('plans') ? '' : '<div class="lockbox sm"><b>👀 Plans en consultation</b><span>Avec l\'offre Basic, vous pouvez consulter tous les plans proposés. Pour les ajouter à votre agenda, passez à l\'offre Standard. <a href="#" data-a="upgrade" data-v="standard">Passer en Standard</a></span></div>') + libPlansView(aid) : ui.bsub === 'exercices' ? (has('exercises') ? '' : lockBox('exercises', true)) + exercisesView() : (has('library') ? '' : lockBox('library', true)) + libSessionsView(aid));
     if (!has('library') && ui.bsub !== 'astuces') body = subNav('bsub', [['seances','Bibliothèque'],['astuces','Astuces']]) + libPromoView();
   } else if (ui.tab === 'param'){
-    body = subNav('psub', [['profil','Profil & zones'],['strava','Import'],['abo','Abonnement'],['partage','Partage'],['compte','Mon compte']]) + (ui.psub === 'partage' ? (aid === me.id ? shareView() : '<div class="pane dense"><p class="ztxt" style="margin:0">Le partage se règle depuis le compte de la personne.</p></div>') : (ui.psub === 'compte' ? (aid === me.id ? pwFormHTML() + myDataHTML() + installHTML() : '<div class="pane dense"><p class="ztxt" style="margin:0">Le mot de passe se change depuis le compte de la personne.</p></div>') : ui.psub === 'strava' ? (has('stravaAuto') ? stravaView(aid) : lockBox('stravaAuto')) : ui.psub === 'abo' ? aboView(aid) : profileView(aid)));
+    body = subNav('psub', [['profil','Profil & zones'],['strava','Montres & applis'],['abo','Abonnement'],['partage','Partage'],['compte','Mon compte']]) + (ui.psub === 'partage' ? (aid === me.id ? shareView() : '<div class="pane dense"><p class="ztxt" style="margin:0">Le partage se règle depuis le compte de la personne.</p></div>') : (ui.psub === 'compte' ? (aid === me.id ? pwFormHTML() + myDataHTML() + installHTML() : '<div class="pane dense"><p class="ztxt" style="margin:0">Le mot de passe se change depuis le compte de la personne.</p></div>') : ui.psub === 'strava' ? (has('stravaAuto') ? stravaView(aid) : lockBox('stravaAuto')) : ui.psub === 'abo' ? aboView(aid) : profileView(aid)));
   } else body = weekPage(aid);
   return `${head}
     ${body}
@@ -3622,7 +3672,7 @@ function sessFullHTML(s){
     <div class="sfhead" style="border-bottom-color:${sp.color}"><button class="btn" data-a="sfclose">← Semaine</button>
       <div class="sft">${icon(s.sport, 18)} <b>${esc(s.title || sp.label)}</b><small>${longDate(s.date)}</small></div>
       <button class="mx" data-a="sfclose" title="Fermer (Échap)">✕</button></div>
-    <div class="sfbody">${detailHTML(s, ui.sfull === 'read' ? 'read' : 'edit')}</div></div></div>`;
+    <div class="sfbody">${viewStravaHTML(s)}${detailHTML(s, ui.sfull === 'read' ? 'read' : 'edit')}</div></div></div>`;
 }
 // clic sur le fond assombri (ordinateur) : ferme la fenêtre de séance
 // fermer la fenêtre pendant la modification d'une séance réalisée = annuler cette modification
@@ -3905,7 +3955,7 @@ function privacyHTML(){
     <p><b>Responsable du traitement</b> : ${esc(org)} · contact : <a href="mailto:${esc(mail)}">${esc(mail)}</a>.</p>
     <p><b>Finalité</b> : suivi de l'entraînement sportif (agenda, séances, bilans, statistiques) et échanges avec le coach choisi par l'utilisateur.</p>
     <p><b>Données traitées</b> : nom, e-mail ou identifiant, séances, bilans (durées, allures, puissance, <b>fréquence cardiaque</b>, ressenti, nutrition), profil sportif (VMA, FTP, FC de repos et max, volumes d'entraînement), commentaires et messages, abonnement, date de dernière connexion. Si vous importez un fichier de montre (GPX, TCX) : la trace GPS simplifiée de la séance (positions et heures), utilisée seulement pour l'export GPX et supprimée avec la séance. Des copies de sauvegarde de la base sont conservées 30 jours au plus, pour pouvoir réparer une erreur ; elles ne sont accessibles qu'au responsable technique. Si vous indiquez une indisponibilité, son motif (blessure, maladie…) est une donnée de santé : ne le précisez que si vous le souhaitez. Les images ajoutées aux séances sont enregistrées avec la séance.</p>
-    <p><b>Strava</b> (seulement si vous le reliez) : l'application reçoit vos activités (date, sport, durée, distance, allure, puissance, fréquence cardiaque, tours) pour les ranger dans votre agenda. Les clés d'accès à Strava restent sur le serveur, jamais dans le navigateur ni dans les sauvegardes. Les données issues de Strava ne sont montrées qu'à vous et au coach avec qui vous partagez votre entraînement. Vous pouvez délier Strava à tout moment (Statistiques › Synchroniser avec Strava › Délier Strava, ou dans Strava › Paramètres › Mes applications) : l'import s'arrête et l'accès est supprimé.</p>
+    <p><b>Strava</b> (seulement si vous le reliez) : l'application reçoit vos activités (date, sport, durée, distance, allure, puissance, fréquence cardiaque, tours) pour les ranger dans votre agenda. Les clés d'accès à Strava restent sur le serveur, jamais dans le navigateur ni dans les sauvegardes. Les données issues de Strava ne sont montrées qu'à vous et au coach avec qui vous partagez votre entraînement. Vous pouvez délier Strava à tout moment (Réglages › Montres & applis › Délier Strava, ou dans Strava › Paramètres › Mes applications) : l'import s'arrête, l'accès est supprimé et les activités importées sont effacées sous 48 heures. Une activité supprimée sur Strava est aussi effacée de l'application.</p>
     <p><b>Base légale</b> : votre consentement, recueilli à l'inscription. La fréquence cardiaque et le ressenti peuvent être des données de santé : ils ne sont traités qu'avec votre <b>consentement explicite</b>, que vous pouvez retirer en supprimant votre compte.</p>
     <p><b>Qui y a accès</b> : vous ; la personne abonnée Coach avec qui <b>vous</b> choisissez de partager votre entraînement (partage retirable à tout moment) ; le responsable technique de l'application, uniquement pour l'administration (il voit aussi des statistiques d'usage par compte : dernière connexion et nombre de séances, sans leur contenu). Aucune donnée n'est vendue ni utilisée à des fins publicitaires.</p>
     <p><b>Hébergement et sous-traitants</b> : base de données Supabase (serveurs dans l'Union européenne) ; site hébergé par Vercel (États-Unis) ; bibliothèque technique chargée depuis jsDelivr ; Strava et Stripe seulement si vous utilisez ces services. Vercel et jsDelivr reçoivent l'adresse IP des visiteurs pour afficher le site ; ces transferts hors de l'Union européenne sont encadrés par le Data Privacy Framework et les clauses contractuelles types de la Commission européenne.</p>
@@ -6427,7 +6477,7 @@ function addFromTemplate(aid, t, date){
 const TPL_GROUPS = {
   run: [['EF','Footing'], ['SL','Sortie longue'], ['VMA','VMA'], ['AS10','Allure 10 km'], ['AS21','Allure semi'], ['AS42','Allure marathon'], ['autre','Autres séances']],
   bike: [['Recup','Récup'], ['PMA','PMA'], ['FTP','FTP'], ['Vélocité','Vélocité'], ['Force','Force'], ['EF','Sortie longue'], ['autre','Autres séances']],
-  swim: [['EF','Récup'], ['Blocs','Éducs et blocs d\'allure'], ['Educs','Éducs seulement'], ['autre','Autres séances']],
+  swim: [['Theme','Séances à thème · éducs + allure ou vitesse'], ['EF','Récup'], ['Blocs','Éducs et blocs d\'allure'], ['Educs','Éducs seulement'], ['autre','Autres séances']],
   strength: [['renfo','Renforcement'], ['mobilite','Mobilité / gainage'], ['autre','Autres séances']]
 };
 const tplMaxI = t => Math.max(0, ...(t.blocks || []).flatMap(b => (b.steps || []).map(x => parseInt(String(x.int || '').slice(1)) || 0)));
@@ -6444,6 +6494,7 @@ function tplGroup(t, sport){
     if (c === 'seuil' || c === 'tempo' || /ftp|sweet/.test(T)) return 'FTP'; if (c === 'long' || c === 'endurance') return 'EF'; return 'autre';
   }
   if (sport === 'swim'){
+    if (String(t.id || '').startsWith('s-th-')) return 'Theme';
     if (c === 'recup' || /recup|souple/.test(T)) return 'EF'; const edu = c === 'technique' || /educ|technique|drill/.test(T);
     if (edu && tplMaxI(t) <= 2) return 'Educs'; if (edu || ['seuil','vma','tempo','endurance','specifique','long'].includes(c)) return 'Blocs'; return 'autre';
   }
@@ -6698,19 +6749,37 @@ function libSessionsView(aid){
 /* ===================== Strava ===================== */
 // Connexion Strava et remontée automatique : prêtes dans l'architecture (fonction serveur « strava »), masquées tant que CFG.strava n'est pas à true
 const STRAVA_ON = () => !!(typeof CFG !== 'undefined' && CFG.strava);
+// Garmin et Coros : connexion directe dès que la marque a donné son accord (CFG.garmin / CFG.coros) ; en attendant, passage par Strava
+const WATCHES = {
+  garmin: {label:'Garmin', path:'Application Garmin Connect › Plus › Paramètres › Applications connectées › Strava › Connecter'},
+  coros: {label:'COROS', path:'Application COROS › Profil › Paramètres › Applications tierces › Strava › Connecter'}
+};
+function watchPane(k, aid){
+  const W = WATCHES[k], u = getUser(aid), on = !!(CFG[k] && CFG[k + 'Url']), linked = u && u[k];
+  return `<div class="pane conn"><h4>${W.label}</h4>
+    ${on ? (linked ? `<p class="ztxt" style="margin:0 0 6px;font-size:.8rem">Compte ${W.label} relié : les activités arrivent automatiquement.</p>`
+         : aid === me.id ? `<button class="btn sm primary" data-a="watchlink" data-v="${k}">Relier mon compte ${W.label}</button>` : `<p class="ztxt" style="margin:0;font-size:.8rem">${esc(u.name)} n'a pas relié de compte ${W.label}.</p>`)
+      : `<p class="ztxt" style="margin:0 0 6px;font-size:.8rem">La connexion directe avec ${W.label} arrivera quand ${W.label} aura validé la demande de l'association.</p>
+        <p style="margin:0 0 4px;font-size:.82rem"><b>En attendant</b>, vos activités ${W.label} arrivent ici <b>par Strava</b> :</p>
+        <ol class="connsteps"><li>${u && u.strava ? 'Strava est relié ✓' : 'Reliez Strava (cadre Strava)'}</li><li>${esc(W.path)}</li><li>Chaque activité enregistrée sur la montre passe dans Strava, puis dans votre agenda en quelques minutes.</li></ol>
+        <p class="ztxt" style="margin:6px 0 0;font-size:.76rem">Sans Strava : exportez l'activité en GPX ou TCX depuis ${W.label} et déposez-la dans « Importer des fichiers de montre ».</p>`}
+  </div>`;
+}
 function stravaView(aid){
   const u = getUser(aid), r = ui.importReport;
   const conn = ui.stravaConn;
   return `<div class="cols2 dense" style="margin-top:4px">
-    ${STRAVA_ON() ? `<div class="pane">
-      <h4><span class="strava">●</span> Synchroniser avec Strava</h4>
+    ${STRAVA_ON() ? `<div class="pane conn">
+      <h4>Strava</h4>
       ${u.strava ? `<p class="ztxt" style="margin:0 0 6px;font-size:.8rem">Compte Strava relié : les nouvelles activités arrivent automatiquement${u.lastSync ? ' (dernière synchronisation : ' + new Date(u.lastSync).toLocaleString('fr-FR', {dateStyle:'short', timeStyle:'short'}) + ')' : ''}.</p>
       <button class="btn sm primary" style="background:#fc4c02;border-color:#fc4c02" data-a="stravasync" ${conn==='busy'?'disabled':''}>${conn==='busy'?'Synchronisation…':'Synchroniser maintenant'}</button>${aid === me.id ? ' <button class="btn sm ghost" data-a="stravaunlink" title="Arrêter l\'import et retirer l\'accès de l\'application à votre compte Strava">Délier Strava</button>' : ''}`
-      : aid === me.id ? `<p class="ztxt" style="margin:0 0 6px;font-size:.8rem">Reliez votre compte Strava pour importer automatiquement vos activités.</p>
-      <button class="btn sm primary" style="background:#fc4c02;border-color:#fc4c02" data-a="stravalink">Relier mon compte Strava</button>`
+      : aid === me.id ? `<p class="ztxt" style="margin:0 0 8px;font-size:.8rem">Reliez votre compte Strava pour importer automatiquement vos activités.</p>
+      <button type="button" class="stravabtn" data-a="stravalink" title="Relier mon compte Strava"><img src="icons/strava-connect.svg" alt="Connect with Strava" width="237" height="48"></button>`
       : `<p class="ztxt" style="margin:0;font-size:.8rem">${esc(u.name)} n'a pas encore relié son compte Strava (à faire depuis son propre espace).</p>`}
       ${ui.stravaMsg ? `<div class="ztxt" style="margin-top:6px;font-size:.78rem">${ui.stravaMsg}</div>` : ''}
+      <img class="pwrdby" src="icons/strava-powered.svg" alt="Powered by Strava" width="146" height="15">
     </div>` : ''}
+    ${watchPane('garmin', aid)}${watchPane('coros', aid)}
     <div class="pane">
       <h4>Zones FC par défaut de ${esc(u.name.split(' ')[0])}</h4>
       <div class="row" style="font-size:.8rem;gap:6px">
@@ -7860,12 +7929,13 @@ document.addEventListener('click', e => {
     case 'authmode': ui.authMode = el.dataset.v; ui.authErr = ''; ui.authMsg = ''; render(); break;
     case 'stravalogin': stravaAuthorize('login'); break;
     case 'stravalink': stravaAuthorize('link'); break;
-    case 'stravaunlink': confirmBox('Délier votre compte Strava ? L\'application n\'aura plus accès à Strava et n\'importera plus vos activités. Les séances déjà importées restent dans votre agenda (vous pouvez les supprimer). Pensez aussi à retirer l\'application dans Strava › Paramètres › Mes applications.', async () => {
+    case 'stravaunlink': confirmBox('Délier votre compte Strava ? L\'application n\'aura plus accès à Strava et n\'importera plus vos activités. Les activités importées depuis Strava seront effacées de votre agenda ; une séance prévue qui avait été remplacée par une activité Strava reprend son contenu prévu. Pensez aussi à retirer l\'application dans Strava › Paramètres › Mes applications.', async () => {
       if (!sb) return;
       const { data, error } = await sb.rpc('strava_delier');
       if (error){ toast('Impossible pour le moment : écrivez à ' + (CFG.contactRgpd || 'cc2spourtous@gmail.com') + ' pour délier Strava.'); return; }
       if (data === 'delie'){ me.strava = false; const u = state.users.find(x => x.id === me.id); if (u) u.strava = false; }
       toast(data === 'delie' ? 'Strava est délié : plus aucun import.' : 'Accès Strava retiré : plus aucun import. (Votre compte a été créé avec Strava : une nouvelle connexion avec Strava le reliera de nouveau.)');
+      try { await loadAll(); } catch (e) {}
       window.open('https://www.strava.com/settings/apps', '_blank', 'noopener'); render();
     }); break;
     case 'refresh': startSession(); break;
