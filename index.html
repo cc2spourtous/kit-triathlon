@@ -19,7 +19,7 @@
 <meta name="twitter:title" content="CC2S Kit Triathlon">
 <meta name="twitter:description" content="Kit Triathlon de CC2S : suivi d'entraînement natation, vélo, course à pied et renforcement. Séances, bilans, plans d'entraînement, coach et club, sur téléphone et ordinateur.">
 <meta name="twitter:image" content="https://kit-triathlon.vercel.app/icons/og-image.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-D/e6l+eA6rpwE3Xt2yIj12rE+rODdGHHZUzjm6jAunU='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-7c5CQrmO+GTMXo41k1YG/G9+fOSTvkObTpsF6EQvGz0='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit Triathlon — suivi coach & athlètes</title>
@@ -1015,6 +1015,8 @@ body:has(.login){padding-bottom:0!important;background:#0f5c8c}
 .greyed{opacity:.5;filter:grayscale(1)}.pane.greyed{pointer-events:none;user-select:none}.ib.greyed{cursor:not-allowed}
 .soon{display:inline-block;font-size:.66rem;font-weight:700;background:#e5e7eb;color:#374151;border-radius:999px;padding:1px 7px;margin-left:4px;vertical-align:middle}
 .dirchk{display:inline-flex;align-items:center;gap:4px;font-size:.82rem;white-space:nowrap}
+.sutype{display:flex;flex-direction:column;gap:4px}.sutype .chk2{margin:0}
+.lcoach{font-size:.72rem;font-weight:700;background:#e8f1fb;color:#17669c;border-radius:999px;padding:2px 8px;margin-left:6px;text-transform:none;letter-spacing:0}.lcoach.full{background:#fdecea;color:#b03224}
 .iawarn{border:1.5px solid #f1d998;background:#fffbef;color:#6b4e00;border-radius:10px;padding:6px 10px;font-size:.82rem}
 .tag.iatag{background:#eef1fd;color:#3f4fb3;border-color:#c9d1f5}
 
@@ -2216,7 +2218,7 @@ async function loadClubAdh(){
   const m = realMe ? null : me; if (!m) return;
   try {
     if (!m.clubId){ const { data } = await sb.rpc('ma_demande_club'); state.maDemande = (data && data[0]) || null; }
-    else if (m.clubDir){
+    else if (m.clubDir || isClubAccount(m)){
       const [a, b] = await Promise.all([sb.rpc('club_membres', {p_club:m.clubId}), sb.rpc('club_demandes_liste', {p_club:m.clubId})]);
       state.clubMembres = a.error ? [] : (a.data || []); state.clubDemandes = b.error ? [] : (b.data || []);
     }
@@ -2984,11 +2986,12 @@ function render(){
 const pendingCount = () => state ? state.users.filter(u => u.role === 'utilisateur' && !u.approved).length : 0;
 // Date et heure de la version (mise à jour à chaque livraison)
 const APP_VERSION = '1.0';
-const APP_BUILD = '25/12/2026 à 01:30';
+const APP_BUILD = '25/12/2026 à 02:00';
 function loginView(){
   const m = ui.authMode || 'login';
   const f = m === 'signup' ? `
-      <div class="field"><label for="su-name">Prénom et nom</label><input id="su-name" required></div>
+      <div class="field"><label>Type de compte</label><div class="sutype"><label class="chk2"><input type="radio" name="su-type" value="sportif" checked> 🏃 Sportif (athlète ou coach)</label><label class="chk2"><input type="radio" name="su-type" value="club"> 🏟️ Club (gestion des membres et de l'agenda du club)</label></div></div>
+      <div class="field"><label for="su-name">Prénom et nom <span class="ztxt">(ou nom du club)</span></label><input id="su-name" required></div>
       <div class="field"><label for="lg">E-mail</label><input id="lg" type="email" autocomplete="email" required></div>
       <div class="field"><label for="pw">Mot de passe (10 caractères minimum, lettres et chiffres)</label><input id="pw" type="password" minlength="10" autocomplete="new-password" required></div>
       <div class="field"><label for="pw2">Confirmer le mot de passe</label><input id="pw2" type="password" minlength="10" autocomplete="new-password" required></div>
@@ -3097,6 +3100,8 @@ const clubOf = u => u && u.clubId ? (((state && state.clubs) || []).find(c => c.
 const clubOk = c => !!c && (!c.valide_jusqu || c.valide_jusqu >= todayYmd());
 const isDirigeant = u => !!u && u.clubDir && clubOk(clubOf(u));
 const CLUB_ROLE = {membre:'Membre', coach:'Coach du club'};
+const isClubAccount = u => !!(u && u.role !== 'developpeur' && u.params && u.params.compteClub);
+const canManageClub = () => !realMe && !!me && (me.clubDir || isClubAccount(me));
 const clubRoleTxt = u => (u.clubRole === 'coach' ? 'Coach du club' : 'Membre') + (u.clubDir ? ' · Dirigeant' : '');
 // Statut d'un compte : admin (rôle coach de la structure), coach (licence), standard ou gratuit (Basic)
 function subStatus(u){
@@ -3104,7 +3109,7 @@ function subStatus(u){
   if (u.role === 'developpeur') return 'admin';
   const ok = !u.licenseUntil || u.licenseUntil >= todayYmd(), cv = clubOk(clubOf(u));
   if ((u.license === 'coach' && ok) || (cv && u.clubRole === 'coach')) return 'coach';
-  if ((['standard','complete'].includes(u.license) && ok) || cv) return 'standard';
+  if (['standard','complete'].includes(u.license) && ok) return 'standard';
   return 'gratuit';
 }
 // Suivre l'entraînement d'un autre utilisateur : réservé à l'abonnement Coach (et au compte développeur)
@@ -3151,7 +3156,7 @@ function aboView(aid){
       ${mine && st !== 'gratuit' && CFG.portailAbonnement ? `<a class="btn" href="${esc(CFG.portailAbonnement)}" target="_blank" rel="noopener">Gérer ou résilier</a>` : ''}
       ${!mine && me.role === 'developpeur' && u.role !== 'developpeur' ? '<span class="ztxt">L\'accès se modifie dans l\'écran Comptes.</span>' : ''}</div>
     ${mine && !CFG.paiementAbonnement && !CFG.paiementCoach ? `<p class="ztxt" style="margin:6px 0 0">ℹ️ Pour l'instant, le changement de formule se fait auprès de l'administrateur${CFG.contactRgpd ? ` (<a href="mailto:${esc(CFG.contactRgpd)}">${esc(CFG.contactRgpd)}</a>)` : ''}. Le paiement en ligne par carte (Stripe) arrivera bientôt.</p>` : ''}
-    ${mine && clubOf(u) ? `<p class="ztxt" style="margin:6px 0 0">🏟️ Club <b>${esc(clubOf(u).nom)}</b> : ${esc(clubRoleTxt(u))}${clubOk(clubOf(u)) ? (clubOf(u).valide_jusqu ? `, licence club jusqu'au ${frDate(clubOf(u).valide_jusqu)}` : '') : ' — licence club expirée'}. L'offre retenue est la plus haute entre la vôtre et celle du club.</p>` : ''}
+    ${mine && clubOf(u) ? `<p class="ztxt" style="margin:6px 0 0">🏟️ Club <b>${esc(clubOf(u).nom)}</b> : ${esc(clubRoleTxt(u))}${clubOk(clubOf(u)) ? (clubOf(u).valide_jusqu ? `, licence club jusqu'au ${frDate(clubOf(u).valide_jusqu)}` : '') : ' — licence club expirée'}. Les coachs du club ont l'offre Coach ; les autres adhérents gardent leur propre offre.</p>` : ''}
     <div style="margin-top:8px">${offerTable(st)}</div>
   </div>${tarifsHTML()}`;
 }
@@ -3159,7 +3164,7 @@ const TARIFS = [
   ['basique', 'Basic', 'Gratuit', 'Agenda, séances simples et détaillées, bilans, statistiques, Strava, partage avec un coach.'],
   ['standard', 'Standard', '100 € / an', 'Tout Basic, plus les bibliothèques de séances, de plans et d\'exercices, la duplication et les plans types.'],
   ['coach', 'Coach', '200 € / an', 'Tout Standard, plus le suivi et la programmation des séances d\'autres sportifs.'],
-  ['club', 'Club', '300 € / an', '2 licences Coach, et les licences Dirigeant (événements sur l\'agenda de tous les membres, messages du club).']];
+  ['club', 'Club', '300 € / an', '2 licences Coach, et les licences Dirigeant (événements sur l\'agenda de tous les membres, messages du club). Les adhérents gardent l\'offre Basic, sauf ceux qui ont pris un abonnement Standard de leur côté.']];
 function tarifsHTML(){
   return `<div class="pane dense" style="margin-top:8px"><h4>Offres et tarifs</h4>
     <div class="tarifs">${TARIFS.map(([k, l, p, d]) => `<div class="tarif ${k}"><b>${l}</b><span class="tprix">${p}</span><small>${d}</small>${k === 'basique' ? '' : `<button class="btn sm" data-a="devis" data-v="${k}">Demander un devis</button>`}</div>`).join('')}</div>
@@ -3186,6 +3191,7 @@ function licSelectHTML(u){
     ${(state.clubs || []).length ? `<select data-uclub="${u.id}" style="width:auto!important" title="Club"><option value="">— sans club —</option>${state.clubs.map(c => `<option value="${c.id}" ${u.clubId === c.id ? 'selected' : ''}>${esc(c.nom)}</option>`).join('')}</select>
       ${u.clubId ? `<select data-urole="${u.id}" style="width:auto!important" title="Rôle dans le club">${Object.entries(CLUB_ROLE).map(([k, l]) => `<option value="${k}" ${u.clubRole === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
         <label class="chk dirchk" title="Dirigeant du club : événements et messages, validation des membres"><input type="checkbox" data-udir="${u.id}" ${u.clubDir ? 'checked' : ''}> Dirigeant</label>` : ''}` : ''}
+    <label class="chk dirchk" title="Compte club : seulement la gestion des membres et de l'agenda du club"><input type="checkbox" data-uclubacc="${u.id}" ${isClubAccount(u) ? 'checked' : ''}> Compte club</label>
     <span title="Offre retenue (la plus haute entre l'offre personnelle et le club)">→ ${statusBadge(u)}</span></div>`;
 }
 async function setUserClub(u, clubId, role){
@@ -3202,6 +3208,8 @@ document.addEventListener('change', e => {
     else if (data === 'dernier') toast('Le club doit garder au moins un dirigeant');
     else { toast(on ? 'Nommé dirigeant du club' : 'N\'est plus dirigeant du club'); if (el.dataset.cdir === me.id) me.clubDir = on; }
     await loadClubAdh(); render(); }); return; }
+  if (el.dataset && el.dataset.uclubacc && me && me.role === 'developpeur'){ const u = getUser(el.dataset.uclubacc); if (!u) return;
+    u.params = Object.assign({}, u.params, {compteClub:el.checked}); save(); render(); toast(`${u.name} : ${el.checked ? 'compte club' : 'compte sportif'}`); return; }
   if (el.dataset && el.dataset.udir && me && me.role === 'developpeur'){ const u = getUser(el.dataset.udir); if (!u) return; const on = el.checked;
     sb.from('profiles').update({club_dirigeant:on}).eq('id', u.id).then(({error}) => { if (error){ toast('Échec : ' + error.message); render(); return; } u.clubDir = on; render(); toast(`${u.name} : ${on ? 'dirigeant du club' : 'n\'est plus dirigeant'}`); }); return; }
   if (el.dataset && el.dataset.crole && me){ sb.rpc('club_role_set', {p_user:el.dataset.crole, p_role:el.value}).then(async ({data, error}) => {
@@ -3221,7 +3229,7 @@ function clubsAdminHTML(){
   if (!isDevUser()) return '';
   if (state.clubsErr) return `<div class="pane dense" style="margin-top:8px"><h4>🏟️ Clubs</h4><p class="warn" style="margin:0">Tables des clubs indisponibles (${esc(state.clubsErr)}) : appliquez la mise à jour SQL du lot 3.</p></div>`;
   const C = state.clubs || [], nb = (c, r) => state.users.filter(u => u.clubId === c.id && (!r || (r === 'dirigeant' ? u.clubDir : u.clubRole === r))).length;
-  return `<details class="pane dense" style="margin-top:8px" ${ui.clubsOpen ? 'open' : ''}><summary><b>🏟️ Clubs</b> <span class="ztxt">${C.length} club${C.length > 1 ? 's' : ''} — les membres d'un club valide sont au moins en Standard</span></summary>
+  return `<details class="pane dense" style="margin-top:8px" ${ui.clubsOpen ? 'open' : ''}><summary><b>🏟️ Clubs</b> <span class="ztxt">${C.length} club${C.length > 1 ? 's' : ''} — licence Club : 2 coachs en offre Coach, dirigeants ; les adhérents restent en Basic</span></summary>
     <table class="rep" style="margin-top:6px"><thead><tr><th>N°</th><th>Club</th><th>Licence valable jusqu'au</th><th>Coachs max.</th><th>Membres</th><th></th></tr></thead><tbody>
     ${C.map(c => `<tr><td>${esc(c.numero)}</td><td><b>${esc(c.nom)}</b>${clubOk(c) ? '' : ' <span class="warn">expirée</span>'}</td>
       <td><input type="date" data-clubu="${c.id}" data-k="valide_jusqu" value="${c.valide_jusqu || ''}" style="width:auto!important"> <button class="ib" data-a="club1y" data-id="${c.id}" title="Prolonger d'un an">+1 an</button></td>
@@ -3254,7 +3262,7 @@ const clubSeenKey = () => 'cc2s-clubvu-' + (me ? me.id : '');
 const clubUnread = () => { if (!me || !me.clubId) return []; let t = ''; try { t = localStorage.getItem(clubSeenKey()) || ''; } catch(e){}
   return ((state && state.clubMsgs) || []).filter(m => m.club_id === me.clubId && m.author_id !== me.id && String(m.created_at) > t); };
 function clubSeenNow(){ try { localStorage.setItem(clubSeenKey(), new Date().toISOString()); } catch(e){} }
-function clubJoinHTML(){
+function clubJoinHTML(clubAcc){
   const d = state.maDemande;
   return `<div class="pane dense"><h4>🏟️ Rejoindre mon club</h4>
     ${d ? `<p style="margin:0 0 6px">⏳ Demande envoyée au club <b>${esc(d.nom)}</b> (n° ${esc(d.numero)}) le ${frDate(String(d.created_at).slice(0, 10))}. Un dirigeant du club doit l'accepter.</p>
@@ -3262,22 +3270,58 @@ function clubJoinHTML(){
     : `<p class="ztxt" style="margin:0 0 6px">Tapez le numéro de votre club (donné par le club). Un dirigeant du club validera votre demande ; vous recevrez une notification.</p>
       <div class="row" style="gap:6px;flex-wrap:wrap"><input id="cj-num" placeholder="Numéro du club" maxlength="40" style="max-width:220px" autocomplete="off"><button class="btn primary sm" data-a="clubjoin">Envoyer la demande</button></div>`}
   </div>
-  <details class="pane dense" style="margin-top:8px"><summary><b>➕ Créer un club</b> <span class="ztxt">pour les dirigeants</span></summary>
-    <p class="ztxt" style="margin:6px 0">Vous en deviendrez le dirigeant : vous validerez les demandes des membres et verrez la liste de leurs identifiants. Les avantages du club (offre Standard pour tous les membres, 2 licences Coach, événements et messages) s'activent avec la licence Club, sur devis.</p>
+  <details class="pane dense" style="margin-top:8px" ${clubAcc ? 'open' : ''}><summary><b>➕ Créer un club</b> <span class="ztxt">pour les dirigeants et les comptes club</span></summary>
+    <p class="ztxt" style="margin:6px 0">Vous en deviendrez le dirigeant : vous validerez les demandes des membres et verrez la liste de leurs identifiants. Les avantages du club (2 licences Coach, licences Dirigeant, événements et messages) s'activent avec la licence Club, sur devis. Les adhérents gardent leur propre offre (Basic par défaut).</p>
     <div class="row" style="gap:6px;flex-wrap:wrap;align-items:flex-end"><input id="cc-num" placeholder="Numéro du club (ex. n° FFTRI)" maxlength="40" style="max-width:220px"><input id="cc-nom" placeholder="Nom du club" maxlength="120" style="max-width:260px"><button class="btn sm" data-a="clubcreer">Créer le club</button></div>
   </details>`;
 }
 function clubAdminMembresHTML(c){
   const M = state.clubMembres || [], D = state.clubDemandes || [];
-  return `<div class="pane dense" style="margin-top:8px"><h4>👥 Membres du club <span class="ztxt">${M.length}</span></h4>
+  const nco = M.filter(m => m.role === 'coach').length, cmax = c.coach_max ?? 2;
+  return `<div class="pane dense" style="margin-top:8px"><h4>👥 Membres du club <span class="ztxt">${M.length}</span> <span class="lcoach ${nco >= cmax ? 'full' : ''}" title="Licences Coach du club utilisées">🎓 Licences Coach : ${nco} / ${cmax}</span></h4>
     ${D.length ? `<div class="lab">Demandes d'adhésion (${D.length})</div><div class="clublist">${D.map(d => `<div class="clubrow cdem"><b>${esc(d.identifiant)}</b> <span class="ztxt">le ${frDate(String(d.created_at).slice(0, 10))}</span>
       <span class="cdbtn"><button class="btn sm primary" data-a="clubok" data-id="${d.id}">✓ Accepter</button><button class="btn sm" data-a="clubno" data-id="${d.id}">Refuser</button></span></div>`).join('')}</div>` : '<p class="ztxt" style="margin:0 0 6px">Aucune demande en attente.</p>'}
     <div class="lab">Liste des membres <span class="ztxt">(identifiants seulement)</span></div>
     <div class="clublist">${M.map(m => `<div class="clubrow cmem"><b>${esc(m.identifiant)}</b>${m.id === me.id ? ' <span class="ztxt">(vous)</span>' : ''}
       <span class="cdbtn"><select data-crole="${m.id}" title="Rôle dans le club" style="width:auto!important">${Object.entries(CLUB_ROLE).map(([k, l]) => `<option value="${k}" ${m.role === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
       <label class="chk dirchk" title="Dirigeant : événements et messages du club, validation des membres"><input type="checkbox" data-cdir="${m.id}" ${m.dirigeant || m.role === 'dirigeant' ? 'checked' : ''}> Dirigeant</label>${m.id === me.id ? '' : `<button class="ib red" title="Retirer du club" data-a="clubret" data-id="${m.id}" data-n="${esc(m.identifiant)}">✕</button>`}</span></div>`).join('')}</div>
-    <p class="ztxt" style="margin:4px 0 0">Coach du club : ${c.coach_max ?? 2} au plus. Cochez « Dirigeant » pour donner à un membre les mêmes droits que vous (il faut au moins un dirigeant). Vous ne voyez que les identifiants : chaque membre décide seul de partager son entraînement avec un coach.</p>
+    <p class="ztxt" style="margin:4px 0 0">Choisissez « Coach du club » pour attribuer une licence Coach (${c.coach_max ?? 2} au plus, avec la licence Club active). Les autres adhérents gardent leur propre offre (Basic par défaut). Cochez « Dirigeant » pour donner à un membre les mêmes droits que vous (il faut au moins un dirigeant). Vous ne voyez que les identifiants : chaque membre décide seul de partager son entraînement avec un coach.</p>
   </div>`;
+}
+function clubManageView(){
+  const u = me, c = clubOf(u);
+  if (!c) return `<div class="pane dense"><h4>🏟️ Gestion du club</h4><p class="ztxt" style="margin:0">${isClubAccount(me) ? 'Commencez par créer votre club (ou demandez à rejoindre un club existant avec son numéro).' : 'Aucun club.'}</p></div>` + (isClubAccount(me) ? clubJoinHTML(true) : '');
+  if (!ui.csub) ui.csub = 'membres';
+  const nd = (state.clubDemandes || []).length, today = todayStr(), active = clubOk(c);
+  const inactif = active ? '' : `<div class="iawarn" style="margin:6px 0">🔒 <b>Licence Club ${c.valide_jusqu && c.created_by !== me.id ? 'expirée' : 'pas encore active'}</b> : vous pouvez déjà valider les membres ; les licences Coach, l'agenda et les messages du club s'activent avec la licence Club. <button class="btn sm" data-a="devis" data-v="club">Demander un devis Club</button></div>`;
+  const head = `<div class="pane dense"><h4>🏟️ ${esc(c.nom)} <span class="ztxt">n° ${esc(c.numero)}</span></h4>${inactif}
+    <p class="ztxt" style="margin:0">${isClubAccount(me) ? 'Compte club' : 'Dirigeant'}${active && c.valide_jusqu ? ` · licence Club jusqu'au ${frDate(c.valide_jusqu)}` : ''}</p></div>`;
+  let body = '';
+  if (ui.csub === 'membres') body = clubAdminMembresHTML(c);
+  else if (ui.csub === 'agenda'){
+    const all = (state.clubEvents || []).filter(x => x.club_id === c.id).sort((a, b) => a.du < b.du ? -1 : 1), fut = all.filter(x => (x.au || x.du) >= today), past = all.filter(x => (x.au || x.du) < today).reverse();
+    const row = x => `<div class="clubrow"><span class="cdate">${frDate(x.du)}${x.au && x.au !== x.du ? ' → ' + frDate(x.au) : ''}</span><b>${esc(x.titre)}</b>${x.lieu ? ` <span class="ztxt">· ${esc(x.lieu)}</span>` : ''}${x.note ? `<div class="ztxt">${esc(x.note)}</div>` : ''} <button class="ib red" title="Supprimer" data-a="clubevdel" data-id="${x.id}">✕</button></div>`;
+    body = `<div class="pane dense" style="margin-top:8px"><h4>📅 Agenda du club</h4>
+      <p class="ztxt" style="margin:0 0 6px">Les événements s'affichent sur l'agenda de tous les membres et leur sont notifiés.</p>
+      ${active ? `<div class="frm dense clubform">
+        <div class="two"><div class="field"><label>Du</label><input type="date" id="ce-du" value="${today}"></div><div class="field"><label>Au (facultatif)</label><input type="date" id="ce-au"></div></div>
+        <div class="two"><div class="field"><label>Titre</label><input id="ce-titre" maxlength="120" placeholder="ex. Assemblée générale, stage, course du club"></div><div class="field"><label>Lieu (facultatif)</label><input id="ce-lieu" maxlength="120"></div></div>
+        <div class="field"><label>Précisions (facultatif)</label><textarea id="ce-note" rows="2" maxlength="1000"></textarea></div>
+        <div style="text-align:right"><button class="btn sm primary" data-a="clubevadd">Ajouter l'événement</button></div></div>` : '<p class="warn">Disponible avec la licence Club active.</p>'}
+      <div class="lab">À venir (${fut.length})</div>${fut.length ? `<div class="clublist">${fut.map(row).join('')}</div>` : '<p class="ztxt">Aucun événement prévu.</p>'}
+      ${past.length ? `<details><summary class="ztxt">Événements passés (${past.length})</summary><div class="clublist">${past.slice(0, 50).map(row).join('')}</div></details>` : ''}</div>`;
+  } else if (ui.csub === 'messages'){
+    const ms = (state.clubMsgs || []).filter(x => x.club_id === c.id);
+    body = `<div class="pane dense" style="margin-top:8px"><h4>📣 Messages du club</h4>
+      ${active ? `<div class="frm dense clubform"><div class="field"><label>Objet</label><input id="cm-titre" maxlength="120"></div>
+        <div class="field"><label>Message</label><textarea id="cm-corps" rows="4" maxlength="4000"></textarea></div>
+        <p class="ztxt">Le message arrive dans les notifications 🔔 de chaque membre, sur son téléphone s'il les a activées, et par e-mail si ce service est réglé.</p>
+        <div style="text-align:right"><button class="btn sm primary" data-a="clubmsg">Envoyer</button></div></div>` : '<p class="warn">Disponible avec la licence Club active.</p>'}
+      ${ms.length ? `<div class="clublist">${ms.map(m => `<div class="clubrow msgc"><div><b>${esc(m.titre)}</b> <span class="ztxt">${msgTimeTxt(m.created_at)}</span> <button class="ib red" title="Supprimer" data-a="clubmsgdel" data-id="${m.id}">✕</button></div><div>${esc(m.corps).replace(/\n/g, '<br>')}</div></div>`).join('')}</div>` : '<p class="ztxt">Aucun message.</p>'}</div>`;
+  } else if (ui.csub === 'activite'){
+    body = ui.clubAud && ui.clubAud.id === c.id ? audienceHTML(ui.clubAud.data, 'Activité du club', 'membres') : `<div style="margin-top:8px"><button class="btn sm" data-a="clubaud" data-id="${c.id}">📈 Afficher l'activité du club</button></div>`;
+  }
+  return head + subNav('csub', [['membres', 'Membres' + (nd ? ` (${nd})` : '')], ['agenda', 'Agenda du club'], ['messages', 'Messages'], ['activite', 'Activité']]) + body;
 }
 function clubView(aid){
   const u = getUser(aid), c = clubOf(u);
@@ -3306,7 +3350,7 @@ function clubView(aid){
       <p class="ztxt">Le message apparaît dans les notifications 🔔 de chaque membre. L'envoi par e-mail et sur le téléphone arrive avec le lot « notifications ».</p>
       <div style="text-align:right"><button class="btn sm primary" data-a="clubmsg">Envoyer</button></div></div></details>` : ''}
     ${ms.length ? `<div class="clublist">${ms.map(m => `<div class="clubrow msgc"><div><b>${esc(m.titre)}</b> <span class="ztxt">${msgTimeTxt(m.created_at)}</span>${lead ? ` <button class="ib red" title="Supprimer" data-a="clubmsgdel" data-id="${m.id}">✕</button>` : ''}</div><div>${esc(m.corps).replace(/\n/g, '<br>')}</div></div>`).join('')}</div>` : '<p class="ztxt">Aucun message.</p>'}
-  </div>${dirM ? clubAdminMembresHTML(c) : ''}
+  </div>${dirM ? `<div style="margin-top:8px"><button class="btn sm primary" data-a="tab" data-v="gclub">🏟️ Gérer le club (membres, licences Coach, agenda, messages) ›</button></div>` : ''}
   ${aid === me.id && !realMe ? `<div style="margin-top:10px;text-align:right"><button class="btn sm" data-a="clubquit">Quitter le club</button></div>` : ''}`;
 }
 
@@ -3490,7 +3534,7 @@ const unreadMsgs = () => ((state && state.messages) || []).filter(m => !m.seen &
   .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
 const hasUnread = sid => unreadMsgs().some(m => m.sessionId === sid);
 const newDevis = () => isDevUser() ? (state.devis || []).filter(d => d.statut === 'nouveau') : [];
-const clubDemN = () => (!realMe && me && me.clubDir) ? (state.clubDemandes || []).length : 0;
+const clubDemN = () => (canManageClub()) ? (state.clubDemandes || []).length : 0;
 function bellHTML(){ const n = unreadMsgs().length + newAccounts().length + pendingCourses().length + clubUnread().length + newDevis().length + clubDemN(); return `🔔${n ? `<span class="badge">${n}</span>` : ''}`; }
 function chipMsgIcon(s){
   const l = msgsOf(s.id); if (!l.length) return '';
@@ -3685,13 +3729,15 @@ function sideNav(){
   const first = String(me.name || '').trim().split(/\s+/)[0] || '';
   const coach = me.role === 'developpeur', inAth = !coach || ui.view === 'athlete';
   const pend = typeof pendingCount === 'function' ? pendingCount() : 0;
-  let h = `<div class="shello"><div class="sav">${esc((first[0] || '?').toUpperCase())}</div><div><b>Bonjour ${esc(first)} 👋</b><small>${coach ? 'Développeur' : 'Offre ' + (STATUS_LABEL[subStatus(me)] || 'Basic')}</small></div></div>`;
+  let h = `<div class="shello"><div class="sav">${esc((first[0] || '?').toUpperCase())}</div><div><b>Bonjour ${esc(first)} 👋</b><small>${coach ? 'Développeur' : isClubAccount(me) ? 'Compte club' : 'Offre ' + (STATUS_LABEL[subStatus(me)] || 'Basic')}</small></div></div>`;
   if (coach){
     h += '<div class="ssec">Administration</div>' + item('home', '', '👥', 'Utilisateurs', ui.view === 'home') + item('accounts', '', '🗂️', 'Comptes', ui.view === 'accounts', pend ? `<span class="badge">${pend}</span>` : '');
     if (inAth){ const a = getUser(curAid()); h += `<div class="ssec">${esc(a ? a.name : '')}</div>`; }
   } else h += '<div class="ssec">Mon espace</div>';
-  if (inAth) h += [['agenda','📅','Semaine'],['stats','📈','Statistiques'],['biblio','📚','Bibliothèque'],['param','⚙️','Paramétrage']].map(([k, ic, l]) => item('tab', k, ic, l, ui.tab === k)).join('');
-  return h + sideTipHTML();
+  const ca = isClubAccount(me) && !realMe, nd = (state && state.clubDemandes || []).length;
+  if (inAth) h += (ca ? [['gclub','🏟️','Gestion du club'],['param','⚙️','Mon compte']] : [['agenda','📅','Semaine'],['stats','📈','Statistiques'],['biblio','📚','Bibliothèque'],['param','⚙️','Paramétrage'], ...(canManageClub() && !coach ? [['gclub','🏟️','Gestion du club']] : [])])
+    .map(([k, ic, l]) => item('tab', k, ic, l, ui.tab === k, k === 'gclub' && nd ? `<span class="badge">${nd}</span>` : '')).join('');
+  return h + (isClubAccount(me) && !realMe ? '' : sideTipHTML());
 }
 /* ----- Page Astuces : recherche par discipline ----- */
 function tipMatch(x){
@@ -3746,7 +3792,9 @@ function athleteView(){
   const a = getUser(aid);
   if (TAB_ALIAS[ui.tab]){ const old = ui.tab; ui.tab = TAB_ALIAS[old];
     if (old === 'mois') ui.ssub = 'mois'; if (old === 'ex') ui.bsub = 'exercices'; if (old === 'lib') ui.bsub = 'seances'; if (old === 'strava') ui.psub = 'strava'; }
-  if (!['agenda','stats','biblio','param'].includes(ui.tab)) ui.tab = 'agenda';
+  const clubAcc = isClubAccount(me) && !realMe, tabs = clubAcc ? ['gclub', 'param'] : ['agenda', 'stats', 'biblio', 'param', ...(canManageClub() ? ['gclub'] : [])];
+  if (!tabs.includes(ui.tab)) ui.tab = clubAcc ? 'gclub' : 'agenda';
+  if (clubAcc && ui.tab === 'param' && !['compte', 'abo'].includes(ui.psub)) ui.psub = 'compte';
   const head = me.role === 'developpeur'
     ? `<div class="crumb"><button class="btn sm" data-a="home">← Utilisateurs</button><b>${esc(a.name)}</b></div>`
     : '';
@@ -3758,12 +3806,16 @@ function athleteView(){
     body = subNav('bsub', [['accueil','Accueil'],['seances','Séances types'],['plans','Plans'],['exercices','Exercices'],['astuces','Astuces']]) +
       (ui.bsub === 'accueil' ? libHomeView() : ui.bsub === 'astuces' ? tipsView() : ui.bsub === 'plans' ? (has('plans') ? '' : '<div class="lockbox sm"><b>👀 Plans en consultation</b><span>Avec l\'offre Basic, vous pouvez consulter tous les plans proposés. Pour les ajouter à votre agenda, passez à l\'offre Standard. <a href="#" data-a="upgrade" data-v="standard">Passer en Standard</a></span></div>') + pwView(aid) : ui.bsub === 'exercices' ? (has('exercises') ? '' : lockBox('exercises', true)) + exercisesView() : (has('library') ? '' : lockBox('library', true)) + libSessionsView(aid));
     if (!has('library') && ui.bsub !== 'astuces') body = subNav('bsub', [['seances','Bibliothèque'],['astuces','Astuces']]) + libPromoView();
+  } else if (ui.tab === 'gclub'){
+    body = clubManageView();
+  } else if (ui.tab === 'param' && clubAcc){
+    body = subNav('psub', [['compte','Mon compte'],['abo','Offres et tarifs']]) + (ui.psub === 'abo' ? aboView(aid) : `<div class="cols2 dense">${notifHTML() + pwFormHTML() + myDataHTML()}</div>`);
   } else if (ui.tab === 'param'){
     body = subNav('psub', [['profil','Profil & zones'],['strava','Montres & applis'],['abo','Abonnement'],['partage','Partage'],...(clubOf(getUser(aid)) || aid === me.id ? [['club','Club']] : []),['compte','Mon compte']]) + (ui.psub === 'club' ? clubView(aid) : ui.psub === 'partage' ? (aid === me.id ? shareView() : '<div class="pane dense"><p class="ztxt" style="margin:0">Le partage se règle depuis le compte de la personne.</p></div>') : (ui.psub === 'compte' ? (aid === me.id ? notifHTML() + pwFormHTML() + myDataHTML() + installHTML() : '<div class="pane dense"><p class="ztxt" style="margin:0">Le mot de passe se change depuis le compte de la personne.</p></div>') : ui.psub === 'strava' ? (has('stravaAuto') ? stravaView(aid) : lockBox('stravaAuto')) : ui.psub === 'abo' ? aboView(aid) : profileView(aid)));
   } else body = weekPage(aid);
   return `${head}
     ${body}
-    <nav class="botnav">${[['agenda','📅','Semaine'],['stats','📈','Stats'],['biblio','📚','Biblio'],['param','⚙️','Réglages']].map(([k, ic, l]) =>
+    <nav class="botnav">${(clubAcc ? [['gclub','🏟️','Mon club'],['param','⚙️','Réglages']] : [['agenda','📅','Semaine'],['stats','📈','Stats'],['biblio','📚','Biblio'],['param','⚙️','Réglages'], ...(canManageClub() ? [['gclub','🏟️','Club']] : [])]).map(([k, ic, l]) =>
       `<button class="${ui.tab === k ? 'on' : ''}" data-a="tab" data-v="${k}"><span class="bi">${ic}</span><span class="bl">${l}</span></button>`).join('')}</nav>`;
 }
 
@@ -4660,7 +4712,7 @@ const SP_FIELDS = {
   swim: [['t400','Temps au 400 m','h:mm:ss','ex. 0:07:10']]
 };
 // comptes déjà renseignés (VMA, FTP ou allure seuil) : pas de question
-const needsSportProfile = () => { if (realMe || !me || me.role !== 'utilisateur') return false; const P = getParams(me); return !P.profilAt && !(P.run.vma || P.bike.ftp || P.swim.css); };
+const needsSportProfile = () => { if (realMe || !me || me.role !== 'utilisateur' || isClubAccount(me)) return false; const P = getParams(me); return !P.profilAt && !(P.run.vma || P.bike.ftp || P.swim.css); };
 function sportProfileView(){
   const P = getParams(me), sec = (sp, lab) => `<div class="spcard" style="--spc:${SPORTS[sp].color}"><h3>${icon(sp, 18)} ${lab}</h3>
     ${SP_FIELDS[sp].map(([k, l, u, ph]) => `<label class="spf"><span>${l}<small>${u}</small></span><input data-sp="${sp}.${k}" value="${esc(P[sp][k] || '')}" placeholder="${ph}" inputmode="${u === 'h:mm:ss' ? 'text' : 'decimal'}"></label>`).join('')}</div>`;
@@ -8363,7 +8415,7 @@ async function authSubmit(mode){
       if (!document.getElementById('su-cgu').checked) throw new Error('Merci d\'accepter les conditions d\'utilisation et la politique de confidentialité.');
       // piège à robots : champ invisible rempli, ou formulaire envoyé en moins de 4 secondes
       if ((document.getElementById('su-site') || {}).value || Date.now() - (ui.signupT0 || 0) < 4000){ ui.authMode = 'login'; ui.authMsg = 'Compte créé. Cliquez sur le lien reçu par e-mail pour le confirmer, puis connectez-vous.'; render(); return; }
-      const { data, error } = await sb.auth.signUp({ email:v('lg').trim(), password:v('pw'), options:{ data:{ name:v('su-name').trim(), consent_at:new Date().toISOString(), consent_version:PRIVACY_VERSION }, emailRedirectTo:SITE_URL } });
+      const { data, error } = await sb.auth.signUp({ email:v('lg').trim(), password:v('pw'), options:{ data:{ name:v('su-name').trim(), consent_at:new Date().toISOString(), consent_version:PRIVACY_VERSION, compte_club:(document.querySelector('[name="su-type"]:checked') || {}).value === 'club' }, emailRedirectTo:SITE_URL } });
       if (error) throw error;
       if (data.session) await startSession();
       else { ui.authMode = 'login'; ui.authMsg = 'Compte créé. Cliquez sur le lien reçu par e-mail pour le confirmer, puis connectez-vous.'; render(); }
@@ -8414,7 +8466,7 @@ document.addEventListener('click', e => {
     case 'usagerefresh': loadUsage().then(render); break;
     case 'accounts': ui.view = 'accounts'; ui.sessionId = null; render(); break;
     case 'openath': ui.view = 'athlete'; ui.athleteId = el.dataset.id; ui.tab = 'agenda'; render(); break;
-    case 'tab': if (el.dataset.v === 'biblio' && ui.tab !== 'biblio') ui.bsub = 'accueil'; ui.tab = el.dataset.v; render(); break;
+    case 'tab': if (el.dataset.v === 'biblio' && ui.tab !== 'biblio') ui.bsub = 'accueil'; if (el.dataset.v === 'gclub' && ui.tab !== 'gclub') loadClubAdh().then(() => { if (ui.tab === 'gclub') render(); }); ui.tab = el.dataset.v; render(); break;
     case 'mode': ui.mode = el.dataset.v; render(); break;
     case 'agv': ui.agv = el.dataset.v; if (ui.agv !== 'week') ui.mstart = ui.week.slice(0, 7) + '-01'; render(); break;
     case 'mprev': case 'mnext': { const d = parseYmd(ui.mstart || ui.week.slice(0, 7) + '-01'); d.setMonth(d.getMonth() + (a === 'mprev' ? -1 : 1) * (ui.agv === '2m' ? 2 : 1)); ui.mstart = ymd(d).slice(0, 7) + '-01'; render(); break; }
@@ -9171,7 +9223,9 @@ async function startSession(){
   if (!session){ me = null; state = null; render(); return; }
   const { data:prof, error } = await sb.from('profiles').select('*').eq('id', session.user.id).single(); ui.myEmail = /@/.test(session.user.email || '') && !session.user.email.endsWith('@' + LOGIN_DOMAIN) && !/@athletes\.example\.com$/.test(session.user.email) ? session.user.email : '';
   if (error || !prof){ ui.authErr = 'Profil introuvable. Réessayez dans un instant.'; me = null; render(); return; }
-  me = userFrom(prof); state = null; render();
+  me = userFrom(prof); state = null;
+  if (session.user.user_metadata && session.user.user_metadata.compte_club && !(me.params && me.params.compteClub)){ me.params = Object.assign({}, me.params, {compteClub:true}); sb.from('profiles').update({params:me.params}).eq('id', me.id).then(() => {}, () => {}); }
+  render();
   try {
     sb.rpc('vu').then(() => {}, () => {});   // dernière visite (statistiques du développeur)
     if (me.role === 'developpeur' || me.approved){ await loadAll(); pushRefresh().then(() => { if (ui.tab === 'param') render(); }); if (/[?&]notif=1/.test(location.search)){ history.replaceState(null, '', location.pathname); setTimeout(openNotifs, 400); } }
