@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-mCgh7ECH9jAtb4Y9QqHKKE9r1J73hLZg0Vrjm6+jVpY='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-tDNzfSghf4ptA8U/klHht0S8MF9qCSsrYhzYwTUXdjo='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit Triathlon — suivi coach & athlètes</title>
@@ -964,6 +964,14 @@ table.st tr.stc td{padding:0 2px 4px;border-bottom:1px solid #eef2f5}
 .clublist{display:flex;flex-direction:column;gap:6px;margin:4px 0 8px}.clubrow{border:1px solid var(--line,#dfe3ea);border-radius:10px;padding:6px 10px;background:#fff}.clubrow .cdate{display:inline-block;min-width:120px;margin-right:8px;font-weight:700;color:#5b2c83;font-size:.85rem}
 .clubform{margin:6px 0}.clubform summary{cursor:pointer;font-weight:700;color:#5b2c83}
 .devis{border:1px solid var(--line,#dfe3ea);border-radius:10px;padding:6px 10px;margin-bottom:6px;background:#fff}.devis.nouveau{border-color:#c0392b;background:#fff7f5}
+.rtmap{position:relative;overflow:hidden;background:#e8ecef;border-radius:10px;user-select:none;-webkit-user-select:none}.rtbig{height:min(58vh,460px);touch-action:none;cursor:crosshair}.rtmini{height:180px;margin:6px 0}
+.rtt img{position:absolute;width:256px;height:256px;max-width:none;pointer-events:none}.rts{position:absolute;left:0;top:0;pointer-events:none}
+.rtattr{position:absolute;right:4px;bottom:3px;font-size:.66rem;background:rgba(255,255,255,.85);padding:0 4px;border-radius:4px;color:#333;text-decoration:none;z-index:2}
+.rtzoom{position:absolute;left:8px;top:8px;display:flex;flex-direction:column;gap:4px;z-index:3}.rtzoom button{width:34px;height:34px;border-radius:8px;border:1px solid #c9d1d9;background:#fff;font-size:1.2rem;font-weight:700;cursor:pointer}
+.rted .rthd{display:flex;justify-content:space-between;align-items:center}.rted h3{margin:0}.rtbar{display:flex;gap:6px;margin:8px 0;flex-wrap:wrap}.rtbar input{flex:1;min-width:160px}
+.rttools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}.rtstats{font-size:.9rem;min-height:22px}.rtinfo{font-size:.75rem;margin:6px 0}
+.rtprof{display:block;width:100%;height:56px;margin-top:4px}.rtprofl{display:flex;justify-content:space-between;font-size:.7rem;color:#6b7280}
+.rtcard{border:1px solid var(--line,#dfe3ea);border-radius:12px;padding:8px 10px;margin:0 0 8px;background:#fff}.rthead{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.9rem}.rtbtns{gap:6px;flex-wrap:wrap;margin-top:4px}.rtadd{margin:0 0 8px}
 .iawarn{border:1.5px solid #f1d998;background:#fffbef;color:#6b4e00;border-radius:10px;padding:6px 10px;font-size:.82rem}
 .tag.iatag{background:#eef1fd;color:#3f4fb3;border-color:#c9d1f5}
 
@@ -2143,8 +2151,8 @@ const J = o => JSON.stringify(o);
 
 const userFrom = r => ({id:r.id, clubId:r.club_id || null, clubRole:r.club_role || 'membre', name:r.name || 'Sans nom', role:r.role, approved:r.approved, strava:!!r.strava_id, hr:{z1:r.hr_z1, z2:r.hr_z2}, params:r.params || {}, lastSync:r.last_sync, license:r.license || 'basique', licenseUntil:r.license_until || null, trialUntil:r.trial_until || null, developer:r.role === 'developpeur', login:r.login || '', consentAt:r.consent_at || null, consentVersion:r.consent_version || null, pwTemp:!!r.pw_temp});
 const userTo = u => ({id:u.id, name:u.name, approved:u.approved, hr_z1:u.hr.z1, hr_z2:u.hr.z2, params:u.params || {}, license:u.license || 'basique', license_until:u.licenseUntil || null, trial_until:u.trialUntil || null});
-const sessFrom = r => ({id:r.id, athleteId:r.athlete_id, date:r.date, sport:r.sport, title:r.title, blocks:r.blocks || [], bilan:(r.bilan && r.bilan.zones) ? r.bilan : emptyBilan(), stravaId:r.strava_activity_id, optional:!!(r.opts && r.opts.optional), chain:!!(r.opts && r.opts.chain), note:(r.opts && r.opts.note) || '', terrain:(r.opts && r.opts.terrain) || null, mat:(r.opts && r.opts.mat) || [], simpleForm:(r.opts && r.opts.simpleForm) || undefined, autoT:(r.opts && r.opts.autoT) || undefined, ord:(r.opts && r.opts.ord != null) ? r.opts.ord : undefined, stravaOpt:!!(r.opts && r.opts.strava), prevu:(r.opts && r.opts.prevu) || undefined});
-const sessTo = s => ({id:s.id, athlete_id:s.athleteId, date:s.date, sport:s.sport, title:s.title, blocks:s.blocks, bilan:s.bilan, opts:{optional:!!s.optional, chain:!!s.chain, ord:s.ord ?? null, note:s.note || '', terrain:s.terrain || null, mat:s.mat && s.mat.length ? s.mat : undefined, simpleForm:s.simpleForm || undefined, autoT:s.autoT || undefined, strava:s.stravaOpt || undefined, prevu:s.prevu || undefined}});
+const sessFrom = r => ({route:(r.opts && r.opts.route) || undefined, id:r.id, athleteId:r.athlete_id, date:r.date, sport:r.sport, title:r.title, blocks:r.blocks || [], bilan:(r.bilan && r.bilan.zones) ? r.bilan : emptyBilan(), stravaId:r.strava_activity_id, optional:!!(r.opts && r.opts.optional), chain:!!(r.opts && r.opts.chain), note:(r.opts && r.opts.note) || '', terrain:(r.opts && r.opts.terrain) || null, mat:(r.opts && r.opts.mat) || [], simpleForm:(r.opts && r.opts.simpleForm) || undefined, autoT:(r.opts && r.opts.autoT) || undefined, ord:(r.opts && r.opts.ord != null) ? r.opts.ord : undefined, stravaOpt:!!(r.opts && r.opts.strava), prevu:(r.opts && r.opts.prevu) || undefined});
+const sessTo = s => ({id:s.id, athlete_id:s.athleteId, date:s.date, sport:s.sport, title:s.title, blocks:s.blocks, bilan:s.bilan, opts:{optional:!!s.optional, chain:!!s.chain, ord:s.ord ?? null, note:s.note || '', terrain:s.terrain || null, mat:s.mat && s.mat.length ? s.mat : undefined, simpleForm:s.simpleForm || undefined, autoT:s.autoT || undefined, strava:s.stravaOpt || undefined, prevu:s.prevu || undefined, route:s.route || undefined}});
 const libSFrom = r => ({ownerId:r.owner_id, id:r.id, sport:r.sport, title:r.title, desc:r.descr, blocks:r.blocks, custom:r.custom, cat:r.cat || undefined, lvl:r.lvl || undefined});
 const libSTo = t => ({id:t.id, sport:t.sport, title:t.title, descr:t.desc || '', blocks:t.blocks, custom:!!t.custom, cat:t.cat || null, lvl:t.lvl || null});
 const libPFrom = r => ({ownerId:r.owner_id, id:r.id, title:r.title, desc:r.descr, weeks:r.weeks});
@@ -2916,7 +2924,7 @@ function render(){
 const pendingCount = () => state ? state.users.filter(u => u.role === 'utilisateur' && !u.approved).length : 0;
 // Date et heure de la version (mise à jour à chaque livraison)
 const APP_VERSION = '1.0';
-const APP_BUILD = '24/12/2026 à 19:00';
+const APP_BUILD = '24/12/2026 à 21:00';
 function loginView(){
   const m = ui.authMode || 'login';
   const f = m === 'signup' ? `
@@ -3842,7 +3850,7 @@ function weekPage(aid){
     </div></section>
     ${ui.sfull ? '' : todayHTML(aid)}
     ${s && !ui.sfull ? `<section class="zone zsess"><div class="zhead"><span class="ztitle">Séance</span>${canEdit(s) ? '<button class="btn sm sfbtn" data-a="sfopen" title="Modifier la séance">✏️ Modifier</button>' : ''}<button class="mx" data-a="unsel" title="Fermer">✕</button></div><div class="zbody">
-      ${detailHTML(s, 'read')}
+      ${routeCardHTML(s)}${detailHTML(s, 'read')}
     </div></section>` : ''}
     ${s && ui.sfull ? sessFullHTML(s) : ''}`;
 }
@@ -4019,7 +4027,7 @@ function sessFullHTML(s){
     <div class="sfhead" style="border-bottom-color:${sp.color}"><button class="btn" data-a="sfclose">← Semaine</button>
       <div class="sft">${icon(s.sport, 18)} <b>${esc(s.title || sp.label)}</b><small>${longDate(s.date)}</small></div>
       <button class="mx" data-a="sfclose" title="Fermer (Échap)">✕</button></div>
-    <div class="sfbody">${viewStravaHTML(s)}${detailHTML(s, ui.sfull === 'read' ? 'read' : 'edit')}</div></div></div>`;
+    <div class="sfbody">${viewStravaHTML(s)}${routeCardHTML(s)}${detailHTML(s, ui.sfull === 'read' ? 'read' : 'edit')}</div></div></div>`;
 }
 // clic sur le fond assombri (ordinateur) : ferme la fenêtre de séance
 // fermer la fenêtre pendant la modification d'une séance réalisée = annuler cette modification
@@ -4126,6 +4134,206 @@ function blkImgPick(s, bi){
     try { const d = await blkImgCompress(f); const b = s.blocks[bi]; if (!b) return; b.img = d; save(); render(); toast('🖼 Image ajoutée au bloc'); }
     catch (e) { toast('⚠️ ' + e.message); } };
   inp.click();
+}
+/* ===================== Parcours vélo : carte OpenStreetMap (sans bibliothèque), tracé, altitude, GPX ===================== */
+const RT_TILE = 'https://tile.openstreetmap.org/', RT_ROUTER = 'https://routing.openstreetmap.de/routed-bike/route/v1/driving/';
+const rtW = z => 256 * Math.pow(2, z);
+const rtProj = (p, z) => { const W = rtW(z), sn = Math.sin(p[0] * Math.PI / 180); return [(p[1] + 180) / 360 * W, (0.5 - Math.log((1 + sn) / (1 - sn)) / (4 * Math.PI)) * W]; };
+const rtUnproj = (x, y, z) => { const W = rtW(z), n = Math.PI - 2 * Math.PI * y / W; return [180 / Math.PI * Math.atan(Math.sinh(n)), x / W * 360 - 180]; };
+const rtHav = (a, b) => { const r = Math.PI / 180, x = Math.sin((b[0] - a[0]) * r / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin((b[1] - a[1]) * r / 2) ** 2; return 12742 * Math.asin(Math.min(1, Math.sqrt(x))); };
+const rtLen = pts => pts.reduce((a, p, i) => i ? a + rtHav(pts[i - 1], p) : 0, 0);
+const rtRound = p => [Math.round(p[0] * 1e5) / 1e5, Math.round(p[1] * 1e5) / 1e5];
+// Douglas-Peucker, tolérance croissante jusqu'à 2 000 points au plus
+function rtSimplify(pts, max = 2000){
+  if (pts.length <= 2) return pts.map(rtRound);
+  const dp = (tol) => { const keep = new Uint8Array(pts.length); keep[0] = keep[pts.length - 1] = 1; const st = [[0, pts.length - 1]];
+    while (st.length){ const [a, b] = st.pop(); let md = 0, mi = -1; const A = pts[a], B = pts[b], dx = B[1] - A[1], dy = B[0] - A[0], L = dx * dx + dy * dy;
+      for (let i = a + 1; i < b; i++){ const P = pts[i]; let t = L ? ((P[1] - A[1]) * dx + (P[0] - A[0]) * dy) / L : 0; t = Math.max(0, Math.min(1, t));
+        const ex = A[1] + t * dx - P[1], ey = A[0] + t * dy - P[0], d = ex * ex + ey * ey; if (d > md){ md = d; mi = i; } }
+      if (mi > 0 && md > tol * tol){ keep[mi] = 1; st.push([a, mi], [mi, b]); } }
+    return pts.filter((_, i) => keep[i]); };
+  let tol = 0.00002, r = dp(tol); while (r.length > max){ tol *= 1.6; r = dp(tol); }
+  return r.map(rtRound);
+}
+// Durée estimée : 25 km/h sur le plat, + 1 h par 1 000 m de dénivelé positif
+const rtDurMin = (km, dplus) => Math.max(10, Math.round((km / 25 + (dplus || 0) / 1000) * 60));
+const rtFitView = (pts, W, H) => {
+  if (!pts.length) return null;
+  let a = 90, b = -90, c = 180, d = -180; pts.forEach(p => { a = Math.min(a, p[0]); b = Math.max(b, p[0]); c = Math.min(c, p[1]); d = Math.max(d, p[1]); });
+  const ctr = [(a + b) / 2, (c + d) / 2];
+  for (let z = 16; z >= 3; z--){ const p1 = rtProj([b, c], z), p2 = rtProj([a, d], z); if (p2[0] - p1[0] <= W - 40 && p2[1] - p1[1] <= H - 40) return {c:ctr, z}; }
+  return {c:ctr, z:3};
+};
+// Dessine la carte (tuiles réutilisées d'un dessin à l'autre) et le tracé
+function rtDraw(el, v, pts, wp){
+  if (!el) return;
+  const W = el.clientWidth || 300, H = el.clientHeight || 200, z = v.z, n = Math.pow(2, z), [cx, cy] = rtProj(v.c, z), L = cx - W / 2, T = cy - H / 2;
+  let lay = el.querySelector('.rtt'); if (!lay){ el.insertAdjacentHTML('afterbegin', '<div class="rtt"></div><svg class="rts"></svg><a class="rtattr" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>'); lay = el.querySelector('.rtt'); el._tiles = new Map(); }
+  const used = new Set();
+  for (let x = Math.floor(L / 256); x <= Math.floor((L + W) / 256); x++) for (let y = Math.floor(T / 256); y <= Math.floor((T + H) / 256); y++){
+    if (y < 0 || y >= n) continue;
+    const key = z + '/' + x + '/' + y; used.add(key);
+    let im = el._tiles.get(key);
+    if (!im){ im = new Image(); im.alt = ''; im.draggable = false; im.decoding = 'async'; im.onerror = () => { im.style.visibility = 'hidden'; }; im.src = RT_TILE + z + '/' + (((x % n) + n) % n) + '/' + y + '.png'; el._tiles.set(key, im); lay.appendChild(im); }
+    im.style.left = Math.round(x * 256 - L) + 'px'; im.style.top = Math.round(y * 256 - T) + 'px';
+  }
+  el._tiles.forEach((im, k) => { if (!used.has(k)){ im.remove(); el._tiles.delete(k); } });
+  const pr = p => { const q = rtProj(p, z); return [(q[0] - L).toFixed(1), (q[1] - T).toFixed(1)]; };
+  const line = pts.length > 1 ? `<polyline points="${pts.map(p => pr(p).join(',')).join(' ')}" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" opacity=".85"/><polyline points="${pts.map(p => pr(p).join(',')).join(' ')}" fill="none" stroke="#d9480f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>` : '';
+  const dots = (wp || []).map((p, i, A) => { const [x, y] = pr(p), last = i === A.length - 1 && i > 0;
+    return `<circle cx="${x}" cy="${y}" r="${i === 0 || last ? 7 : 4.5}" fill="${i === 0 ? '#2f9461' : last ? '#c0392b' : '#fff'}" stroke="${i === 0 || last ? '#fff' : '#d9480f'}" stroke-width="2.5"/>`; }).join('');
+  const sv = el.querySelector('.rts'); sv.setAttribute('width', W); sv.setAttribute('height', H); sv.innerHTML = line + dots;
+}
+// Profil d'altitude
+function rtProfileSVG(ele, h = 64){
+  if (!ele || ele.length < 2) return '';
+  const km = ele[ele.length - 1][0] || 1, lo = Math.min(...ele.map(e => e[1])), hi = Math.max(...ele.map(e => e[1])), rg = Math.max(20, hi - lo), W = 600;
+  const P = ele.map(e => [(e[0] / km * W).toFixed(1), (h - 4 - (e[1] - lo) / rg * (h - 12)).toFixed(1)]);
+  return `<svg class="rtprof" viewBox="0 0 ${W} ${h}" preserveAspectRatio="none" role="img" aria-label="Profil d'altitude : de ${Math.round(lo)} à ${Math.round(hi)} m"><polygon points="0,${h} ${P.map(p => p.join(',')).join(' ')} ${W},${h}" fill="#f6d5c3"/><polyline points="${P.map(p => p.join(',')).join(' ')}" fill="none" stroke="#d9480f" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>
+    <div class="rtprofl"><span>${Math.round(lo)} m</span><span>${Math.round(hi)} m</span></div>`;
+}
+// Carte de la séance (aperçu)
+function routeCardHTML(s){
+  if (!s || !['bike', 'run'].includes(s.sport)) return '';
+  const r = s.route, ed = canEdit(s);
+  if (!r || !r.pts || r.pts.length < 2) return s.sport === 'bike' && ed ? `<div class="rtadd"><button class="btn sm" data-a="rtedit" data-id="${s.id}">🗺️ Ajouter un parcours</button></div>` : '';
+  return `<div class="rtcard"><div class="rthead"><b>🗺️ Parcours</b><span>${String(Math.round(r.dist * 10) / 10).replace('.', ',')} km${r.dplus ? ` · ${r.dplus} m D+` : ''} · ≈ ${fmtC(rtDurMin(r.dist, r.dplus) * 60)}</span></div>
+    <div class="rtmap rtmini" data-rt="${s.id}"></div>${rtProfileSVG(r.ele, 48)}
+    <div class="row rtbtns">${ed ? `<button class="btn sm" data-a="rtedit" data-id="${s.id}">✏️ Modifier le parcours</button>` : ''}<button class="btn sm" data-a="rtgpx" data-id="${s.id}">⬇️ Fichier GPX</button>${ed ? `<button class="ib red" title="Retirer le parcours" data-a="rtdel" data-id="${s.id}">✕</button>` : ''}</div></div>`;
+}
+function rtDrawMinis(){
+  document.querySelectorAll('.rtmini').forEach(el => {
+    const s = getSession(el.dataset.rt); if (!s || !s.route) return;
+    const sig = s.route.pts.length + ':' + s.route.dist + ':' + el.clientWidth; if (el.dataset.sig === sig) return; el.dataset.sig = sig;
+    const v = rtFitView(s.route.pts, el.clientWidth || 300, el.clientHeight || 180); if (v) rtDraw(el, v, s.route.pts, [s.route.pts[0], s.route.pts[s.route.pts.length - 1]]);
+  });
+}
+let _rtRaf = 0;
+new MutationObserver(() => { if (!_rtRaf) _rtRaf = requestAnimationFrame(() => { _rtRaf = 0; rtDrawMinis(); }); }).observe(document.documentElement, {childList:true, subtree:true});
+// GPX
+function routeGPX(title, r){
+  const nm = esc(title || 'Parcours'), E = [];
+  if (r.ele && r.ele.length > 1){ let d = 0, k = 0; r.pts.forEach((p, i) => { if (i) d += rtHav(r.pts[i - 1], p); while (k < r.ele.length - 2 && r.ele[k + 1][0] < d) k++;
+    const a = r.ele[k], b = r.ele[k + 1], t = b[0] > a[0] ? Math.max(0, Math.min(1, (d - a[0]) / (b[0] - a[0]))) : 0; E.push(a[1] + t * (b[1] - a[1])); }); }
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="CC2S Kit Triathlon" xmlns="http://www.topografix.com/GPX/1/1">\n<metadata><name>${nm}</name></metadata>\n<trk><name>${nm}</name><type>cycling</type><trkseg>\n${r.pts.map((p, i) => `<trkpt lat="${p[0].toFixed(5)}" lon="${p[1].toFixed(5)}">${E[i] != null ? `<ele>${Math.round(E[i])}</ele>` : ''}</trkpt>`).join('\n')}\n</trkseg></trk>\n</gpx>\n`;
+}
+function rtDownload(s){
+  const r = s.route; if (!r) return;
+  const name = (s.title || 'parcours').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').toLowerCase() || 'parcours';
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([routeGPX(s.title, r)], {type:'application/gpx+xml'})); a.download = name + '.gpx';
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  toast('Fichier GPX téléchargé : importez-le dans votre compteur ou votre montre (Garmin Connect, Wahoo, COROS…)');
+}
+function rtParseGPX(txt){
+  const doc = new DOMParser().parseFromString(txt, 'application/xml');
+  let nodes = [...doc.getElementsByTagName('trkpt')]; if (!nodes.length) nodes = [...doc.getElementsByTagName('rtept')];
+  const pts = nodes.map(n => [+n.getAttribute('lat'), +n.getAttribute('lon')]).filter(p => isFinite(p[0]) && isFinite(p[1]) && Math.abs(p[0]) <= 90 && Math.abs(p[1]) <= 180);
+  const nm = doc.getElementsByTagName('name')[0];
+  return {pts, name:nm ? nm.textContent.trim().slice(0, 80) : ''};
+}
+// ----- éditeur (fenêtre plein écran)
+const rtPts = R => { const out = []; if (R.wp.length === 1) return [R.wp[0]]; R.segs.forEach(sg => sg.forEach((p, i) => { if (!(i === 0 && out.length)) out.push(p); })); return out; };
+async function rtFetchSeg(a, b){
+  try { const r = await fetch(`${RT_ROUTER}${a[1].toFixed(5)},${a[0].toFixed(5)};${b[1].toFixed(5)},${b[0].toFixed(5)}?overview=full&geometries=geojson`);
+    const j = await r.json(); const c = j && j.routes && j.routes[0] && j.routes[0].geometry.coordinates;
+    if (c && c.length > 1) return c.map(q => [q[1], q[0]]);
+  } catch(e){}
+  ui.rt.routeFail = true; return [a, b];
+}
+function openRouteEditor(sid){
+  const s = sid ? getSession(sid) : null, r = s && s.route;
+  let c0 = [46.6, 2.4], z0 = 6; try { const k = JSON.parse(localStorage.getItem('cc2s-rtvue') || 'null'); if (k && k.c) { c0 = k.c; z0 = k.z; } } catch(e){}
+  ui.rt = {sid:sid || null, date:pendingDate, wp:r && r.wp ? r.wp.slice() : [], segs:[], follow:r ? r.follow !== false : true, title:s ? s.title : '', ele:r ? r.ele : null, dplus:r ? r.dplus : 0, v:{c:c0, z:z0}, gen:0};
+  if (r && r.pts){ ui.rt.wp = r.wp && r.wp.length >= 2 ? r.wp.slice() : [r.pts[0], r.pts[r.pts.length - 1]]; ui.rt.segs = [r.pts.slice()]; ui.rt.imported = true; }
+  openModal(`<div class="rted"><div class="rthd"><h3>🗺️ ${sid ? 'Modifier le parcours' : 'Nouveau parcours vélo'}</h3><button class="ib" data-a="mclose" title="Fermer">✕</button></div>
+    <div class="rtbar"><input id="rt-q" placeholder="Rechercher un lieu (ville, col…)" autocomplete="off"><button class="btn sm" data-a="rtsearch">🔎</button>
+      <label class="btn sm rtfile">📂 Importer un GPX<input type="file" id="rt-file" accept=".gpx" style="display:none"></label></div>
+    <div class="rtmap rtbig" id="rtmap"><div class="rtzoom"><button data-a="rtzoom" data-v="1" title="Zoomer">+</button><button data-a="rtzoom" data-v="-1" title="Dézoomer">−</button></div></div>
+    <div class="rttools"><label class="chk"><input type="checkbox" id="rt-follow" ${ui.rt.follow ? 'checked' : ''}> Suivre les routes</label>
+      <button class="btn sm" data-a="rtundo">↩︎ Dernier point</button><button class="btn sm" data-a="rtloop">🔁 Retour au départ</button><button class="btn sm" data-a="rtar">⇄ Aller-retour</button><button class="btn sm" data-a="rtclear">🗑️ Effacer</button></div>
+    <div id="rtstats" class="rtstats"></div>
+    <div class="field" style="margin-top:6px"><label>Titre de la séance</label><input id="rt-title" maxlength="80" placeholder="ex. Boucle des 3 cols" value="${esc(ui.rt.title || '')}"></div>
+    <p class="ztxt rtinfo">Touchez la carte pour poser les points du parcours. Faites glisser pour déplacer la carte. Itinéraires : FOSSGIS / OpenStreetMap ; altitudes : Open-Meteo.</p>
+    <div class="row" style="justify-content:flex-end;gap:8px"><button class="btn" data-a="mclose">Annuler</button><button class="btn primary" data-a="rtsave">${sid ? 'Enregistrer le parcours' : 'Créer la séance'}</button></div></div>`, true);
+  const el = document.getElementById('rtmap'), R = ui.rt;
+  if (R.segs.length){ const f = rtFitView(rtPts(R), el.clientWidth, el.clientHeight); if (f) R.v = f; }
+  rtBind(el); rtUpdate(false);
+}
+function rtUpdate(recalc = true){
+  const R = ui.rt, el = document.getElementById('rtmap'); if (!R || !el) return;
+  const pts = rtPts(R); rtDraw(el, R.v, pts, R.wp);
+  const km = rtLen(pts), st = document.getElementById('rtstats');
+  if (st) st.innerHTML = pts.length < 2 ? '<span class="ztxt">Aucun tracé pour l\'instant.</span>'
+    : `<b>${(Math.round(km * 10) / 10).toString().replace('.', ',')} km</b>${R.dplus ? ` · <b>${R.dplus} m D+</b>` : R.eleBusy ? ' · altitude…' : ''} · durée estimée <b>${fmtC(rtDurMin(km, R.dplus) * 60)}</b>${R.busy ? ' · <span class="ztxt">calcul de l\'itinéraire…</span>' : ''}${R.routeFail ? ' <span class="warn">(itinéraire indisponible : ligne droite)</span>' : ''}${rtProfileSVG(R.ele, 56)}`;
+  if (recalc){ R.ele = null; R.dplus = 0; clearTimeout(R.eleT); if (pts.length > 1) R.eleT = setTimeout(() => rtElevation(R), 900); }
+}
+async function rtElevation(R){
+  const pts = rtPts(R), km = rtLen(pts); if (pts.length < 2 || ui.rt !== R) return;
+  const n = Math.min(200, Math.max(10, Math.round(km * 5))), cum = [0]; for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + rtHav(pts[i - 1], pts[i]));
+  const smp = []; let j = 0; for (let k = 0; k < n; k++){ const d = km * k / (n - 1); while (j < pts.length - 2 && cum[j + 1] < d) j++; smp.push([d, pts[j + 1] && cum[j + 1] - d < d - cum[j] ? pts[j + 1] : pts[j]]); }
+  const gen = ++R.gen; R.eleBusy = true; rtUpdate(false);
+  try {
+    const ele = [];
+    for (let i = 0; i < smp.length; i += 100){ const ch = smp.slice(i, i + 100);
+      const r = await fetch(`https://api.open-meteo.com/v1/elevation?latitude=${ch.map(x => x[1][0].toFixed(4)).join(',')}&longitude=${ch.map(x => x[1][1].toFixed(4)).join(',')}`);
+      const jj = await r.json(); if (!jj || !Array.isArray(jj.elevation)) throw 0; ele.push(...jj.elevation); }
+    if (gen !== R.gen || ui.rt !== R) return;
+    R.ele = smp.map((x, i) => [Math.round(x[0] * 100) / 100, Math.round(ele[i])]);
+    let up = 0, ref = ele[0]; ele.forEach(e => { if (e - ref > 3){ up += e - ref; ref = e; } else if (e < ref) ref = e; });
+    R.dplus = Math.round(up / 10) * 10;
+  } catch(e){ R.ele = null; R.dplus = 0; }
+  R.eleBusy = false; if (ui.rt === R) rtUpdate(false);
+}
+async function rtAdd(p){
+  const R = ui.rt; R.imported = false; R.wp.push(p);
+  if (R.wp.length > 1){ const a = R.wp[R.wp.length - 2], i = R.segs.length; R.segs.push([a, p]); rtUpdate(false);
+    if (R.follow){ R.busy = (R.busy || 0) + 1; rtUpdate(false); const g = await rtFetchSeg(a, p); R.busy--; if (ui.rt === R && R.segs[i] && R.segs[i][0] === a) R.segs[i] = g; } }
+  rtUpdate();
+}
+function rtBind(el){
+  let st = null;
+  el.addEventListener('pointerdown', e => { if (e.target.closest('button,a')) return; el.setPointerCapture(e.pointerId); st = {x:e.clientX, y:e.clientY, c:rtProj(ui.rt.v.c, ui.rt.v.z), drag:false}; });
+  el.addEventListener('pointermove', e => { if (!st) return; const dx = e.clientX - st.x, dy = e.clientY - st.y; if (!st.drag && Math.hypot(dx, dy) < 6) return; st.drag = true;
+    ui.rt.v.c = rtUnproj(st.c[0] - dx, st.c[1] - dy, ui.rt.v.z); rtDraw(el, ui.rt.v, rtPts(ui.rt), ui.rt.wp); });
+  el.addEventListener('pointerup', e => { if (!st) return; const d = st.drag; st = null; rtSaveView();
+    if (!d){ const b = el.getBoundingClientRect(), [cx, cy] = rtProj(ui.rt.v.c, ui.rt.v.z); rtAdd(rtUnproj(cx - b.width / 2 + e.clientX - b.left, cy - b.height / 2 + e.clientY - b.top, ui.rt.v.z)); } });
+  el.addEventListener('pointercancel', () => { st = null; });
+  el.addEventListener('wheel', e => { e.preventDefault(); rtZoom(e.deltaY < 0 ? 1 : -1); }, {passive:false});
+}
+function rtZoom(d){ const R = ui.rt; R.v.z = Math.max(3, Math.min(18, R.v.z + d)); rtUpdate(false); rtSaveView(); }
+function rtSaveView(){ try { localStorage.setItem('cc2s-rtvue', JSON.stringify(ui.rt.v)); } catch(e){} }
+function rtSave(){
+  const R = ui.rt, pts = rtPts(R); if (pts.length < 2){ toast('Posez au moins deux points sur la carte'); return; }
+  if (R.busy){ toast('Calcul de l\'itinéraire en cours, un instant…'); return; }
+  const km = Math.round(rtLen(pts) * 100) / 100, simp = rtSimplify(pts);
+  const route = {wp:R.wp.map(rtRound), pts:simp, dist:km, dplus:R.dplus || 0, ele:R.ele || null, follow:R.follow};
+  const ttl = ((document.getElementById('rt-title') || {}).value || '').trim();
+  const autoTitle = `Parcours · ${String(Math.round(km)).replace('.', ',')} km${route.dplus ? ` · ${route.dplus} m D+` : ''}`;
+  if (R.sid){ const s = getSession(R.sid); if (!s) return; s.route = route; if (ttl) s.title = ttl; else if (!s.title || /^Parcours · /.test(s.title)) s.title = autoTitle;
+    save(); closeModal(); ui.rt = null; render(); toast('Parcours enregistré'); return; }
+  const m = rtDurMin(km, route.dplus), stp = step(minStr(m), INT_BY.I2.z, {autre:`${String(Math.round(km * 10) / 10).replace('.', ',')} km${route.dplus ? ' · ' + route.dplus + ' m D+' : ''} — parcours sur la carte`}); stp.int = 'I2';
+  const ns = {id:newId(), athleteId:curAid(), date:R.date || todayStr(), sport:'bike', title:ttl || autoTitle, blocks:[block('Parcours', 1, [stp])], bilan:emptyBilan(), route, terrain:{lieu:'ext'}};
+  state.sessions.push(ns); save(); closeModal(); ui.rt = null; ui.sessionId = ns.id; ui.sfull = true; ui.tab = 'agenda'; ui.week = mondayOf(ns.date); render();
+  toast('Séance créée avec son parcours : durée et intensité restent modifiables');
+}
+document.addEventListener('change', e => {
+  const el = e.target;
+  if (el.id === 'rt-follow' && ui.rt) ui.rt.follow = el.checked;
+  if (el.id === 'rt-file' && ui.rt && el.files && el.files[0]){
+    const f = el.files[0]; if (f.size > 15e6){ toast('Fichier trop gros'); return; }
+    f.text().then(t => { const g = rtParseGPX(t); if (g.pts.length < 2){ toast('Aucun tracé trouvé dans ce fichier'); return; }
+      const R = ui.rt, el2 = document.getElementById('rtmap'); R.wp = [g.pts[0], g.pts[g.pts.length - 1]]; R.segs = [g.pts]; R.imported = true; R.routeFail = false;
+      if (g.name && !document.getElementById('rt-title').value) document.getElementById('rt-title').value = g.name;
+      const v = rtFitView(g.pts, el2.clientWidth, el2.clientHeight); if (v) R.v = v; rtUpdate(); toast(`Tracé importé : ${g.pts.length} points`); });
+  }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'rt-q'){ e.preventDefault(); rtSearch(); } });
+async function rtSearch(){
+  const q = ((document.getElementById('rt-q') || {}).value || '').trim(); if (q.length < 2 || !ui.rt) return;
+  try { const r = await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&accept-language=fr&q=' + encodeURIComponent(q)); const j = await r.json();
+    if (!j || !j[0]){ toast('Lieu introuvable'); return; }
+    ui.rt.v = {c:[+j[0].lat, +j[0].lon], z:13}; rtUpdate(false); rtSaveView();
+  } catch(e){ toast('Recherche indisponible'); }
 }
 function detailHTML(s, mode){   // mode : 'read' (page principale) ou 'edit' (fenêtre de modification)
   const ro = canEdit(s) ? '' : 'disabled';
@@ -4305,7 +4513,7 @@ function privacyHTML(){
     <p><b>Strava</b> (seulement si vous le reliez) : l'application reçoit vos activités (date, sport, durée, distance, allure, puissance, fréquence cardiaque, tours) pour les ranger dans votre agenda. Les clés d'accès à Strava restent sur le serveur, jamais dans le navigateur ni dans les sauvegardes. Les données issues de Strava ne sont montrées qu'à vous et au coach avec qui vous partagez votre entraînement. Vous pouvez délier Strava à tout moment (Réglages › Montres & applis › Délier Strava, ou dans Strava › Paramètres › Mes applications) : l'import s'arrête, l'accès est supprimé et les activités importées sont effacées sous 48 heures. Une activité supprimée sur Strava est aussi effacée de l'application.</p>
     <p><b>Base légale</b> : votre consentement, recueilli à l'inscription. La fréquence cardiaque et le ressenti peuvent être des données de santé : ils ne sont traités qu'avec votre <b>consentement explicite</b>, que vous pouvez retirer en supprimant votre compte.</p>
     <p><b>Qui y a accès</b> : vous ; la personne abonnée Coach avec qui <b>vous</b> choisissez de partager votre entraînement (partage retirable à tout moment) ; le responsable technique de l'application, uniquement pour l'administration (il voit aussi des statistiques d'usage par compte : dernière connexion et nombre de séances, sans leur contenu). Aucune donnée n'est vendue ni utilisée à des fins publicitaires.</p>
-    <p><b>Hébergement et sous-traitants</b> : base de données Supabase (serveurs dans l'Union européenne) ; site hébergé par Vercel (États-Unis) ; bibliothèque technique chargée depuis jsDelivr ; Strava et Stripe seulement si vous utilisez ces services. Vercel et jsDelivr reçoivent l'adresse IP des visiteurs pour afficher le site ; ces transferts hors de l'Union européenne sont encadrés par le Data Privacy Framework et les clauses contractuelles types de la Commission européenne.</p>
+    <p><b>Hébergement et sous-traitants</b> : base de données Supabase (serveurs dans l'Union européenne) ; site hébergé par Vercel (États-Unis) ; bibliothèque technique chargée depuis jsDelivr ; Strava et Stripe seulement si vous utilisez ces services. Le tracé de parcours vélo affiche des cartes OpenStreetMap et, quand vous l'utilisez, envoie les points du tracé (sans votre nom) aux services libres d'itinéraire FOSSGIS (routing.openstreetmap.de), d'altitude Open-Meteo et de recherche de lieu Nominatim (OpenStreetMap). Vercel et jsDelivr reçoivent l'adresse IP des visiteurs pour afficher le site ; ces transferts hors de l'Union européenne sont encadrés par le Data Privacy Framework et les clauses contractuelles types de la Commission européenne.</p>
     <p><b>Durée de conservation</b> : tant que le compte est actif ; un compte inactif depuis ${rule('rgpd_conservation').annees || 3} ans est supprimé avec toutes ses données.</p>
     <p><b>Cookies</b> : aucun cookie publicitaire ni de mesure d'audience. Le navigateur garde uniquement votre session de connexion, indispensable au service.</p>
     <p><b>Vos droits</b> : accès, rectification, effacement, portabilité, limitation et opposition. Dans <b>Paramétrage › Mon compte</b>, vous pouvez télécharger toutes vos données et supprimer votre compte. Pour toute demande : ${esc(mail)}. Vous pouvez aussi saisir la CNIL (cnil.fr).</p>
@@ -7060,6 +7268,7 @@ function openNewChooser(step){
     return openModal(`${head(true)}<div class="pkhead" style="color:${sp.color}">${icon(ui.newSport, 30)} ${sp.label}</div>
     <div class="bigopts">
       <button class="bo bo-simple" data-a="newsimple"><span class="boi">✏️</span><b>Manuelle</b><small>${ui.newSport === 'strength' ? 'exercices et durées' : 'choisir un type de séance et ses valeurs'}</small></button>
+      ${ui.newSport === 'bike' ? '<button class="bo bo-route" data-a="newroute"><span class="boi">🗺️</span><b>Parcours</b><small>tracer sur la carte, fichier GPX</small></button>' : ''}
       <button class="bo bo-lib ${has('createLib') ? '' : 'bo-lock'}" data-a="newlib"><span class="boi">📚</span><b>Bibliothèque${has('createLib') ? '' : ' 🔒'}</b><small>${has('createLib') ? 'partir d\'une séance type' : 'avec l\'abonnement Standard'}</small></button>
       ${has('createImport') ? `<label class="bo bo-file"><span class="boi">📂</span><b>Importer un fichier</b><small>GPX / TCX : séance réalisée</small><input type="file" id="newfile" accept=".gpx,.tcx" style="display:none"></label>`
         : `<button class="bo bo-file bo-lock" data-a="lockimport"><span class="boi">📂</span><b>Importer un fichier 🔒</b><small>avec l'abonnement Standard</small></button>`}
@@ -8008,6 +8217,17 @@ document.addEventListener('click', e => {
     case 'sfopen': ui.sfull = true; ui.dpart = 'prevu'; render(); break;
     case 'sfclose': brewAbort(); ui.sfull = false; render(); { const c = ui.sessionId && document.getElementById('chip-' + ui.sessionId); if (c) c.focus(); } break;
     case 'notifs': openNotifs(); break;
+    case 'newroute': closeModal(); openRouteEditor(null); break;
+    case 'rtedit': openRouteEditor(el.dataset.id); break;
+    case 'rtgpx': { const x = getSession(el.dataset.id); if (x) rtDownload(x); break; }
+    case 'rtdel': { const x = getSession(el.dataset.id); if (!x || !canEdit(x)) break; confirmBox('Retirer le parcours de cette séance ?', () => { delete x.route; x.route = undefined; save(); render(); }); break; }
+    case 'rtzoom': if (ui.rt) rtZoom(+el.dataset.v); break;
+    case 'rtsearch': rtSearch(); break;
+    case 'rtundo': if (ui.rt && ui.rt.wp.length){ ui.rt.wp.pop(); ui.rt.segs.pop(); if (ui.rt.imported){ ui.rt.wp = []; ui.rt.segs = []; ui.rt.imported = false; } rtUpdate(); } break;
+    case 'rtclear': if (ui.rt){ ui.rt.wp = []; ui.rt.segs = []; ui.rt.routeFail = false; ui.rt.imported = false; rtUpdate(); } break;
+    case 'rtloop': if (ui.rt && ui.rt.wp.length > 1) rtAdd(ui.rt.wp[0]); break;
+    case 'rtar': if (ui.rt && ui.rt.segs.length){ const R = ui.rt, back = R.segs.slice().reverse().map(sg => sg.slice().reverse()), wb = R.wp.slice(0, -1).reverse(); R.segs.push(...back); R.wp.push(...wb); R.imported = false; rtUpdate(); } break;
+    case 'rtsave': if (ui.rt) rtSave(); break;
     case 'pushon': closeModal(); pushActiver(); break;
     case 'pushoff': pushDesactiver(); break;
     case 'pushtest': sb.functions.invoke('notify', { body:{type:'test'} }).then(({data, error}) => toast(error ? 'Échec : ' + error.message : (data && data.sent ? 'Notification d\'essai envoyée' : 'Aucun appareil abonné : réactivez les notifications'))); break;
