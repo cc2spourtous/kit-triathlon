@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-3Oz8H0iJ0RP2kP7lzwcopbbZ3dm2VyBFsNGs4tZCUyU='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-0BgNz07siMbiVHADRCw9/mLKKEOaDyyhT87HnBBWVuE='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit Triathlon — suivi coach & athlètes</title>
@@ -940,6 +940,24 @@ table.st tr.stc td{padding:0 2px 4px;border-bottom:1px solid #eef2f5}
 .pkind{display:flex;flex-direction:column;gap:6px;margin:2px 0 8px}
 .pkind .seg{align-self:flex-start;font-size:.86rem}
 .pkind .seg button{padding:6px 14px;font-weight:600}
+.pwnav{margin:4px 0 8px}.pwhead{margin:4px 0 10px}.pwhead h3{margin:0 0 2px;font-size:1.08rem}
+.pwgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:10px}.pwgrid.two{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.pwcard{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;border:1.5px solid var(--line,#dfe3ea);background:#fff;border-radius:14px;padding:12px 14px;cursor:pointer;font:inherit;color:inherit}
+.pwcard:hover,.pwplan:hover{border-color:#c0392b;box-shadow:0 2px 10px rgba(0,0,0,.06)}.pwcard .pwic{font-size:1.5rem;line-height:1}.pwcard.big{padding:16px}.pwcard.big .pwic{font-size:2rem}
+.pwcard small,.pwplan small{color:#6b7280;font-size:.8rem}
+.pwchips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 8px}.pwcl{font-weight:700;font-size:.85rem;min-width:56px}
+.pwchips button{border:1.5px solid var(--line,#dfe3ea);background:#fff;border-radius:999px;padding:5px 12px;font:inherit;font-size:.86rem;cursor:pointer}.pwchips button.on{background:#c0392b;border-color:#c0392b;color:#fff;font-weight:700}
+.pwlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;margin-bottom:10px}
+.pwplan{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;border:1.5px solid var(--line,#dfe3ea);background:#fff;border-radius:12px;padding:10px 12px;cursor:pointer;font:inherit;color:inherit}
+.pwmeta{font-size:.8rem;font-weight:600;color:#374151}.pwwarn{font-size:.78rem;color:#8a5a00;background:#fff6dd;border-radius:6px;padding:2px 6px}
+.pwsec{font-weight:700;margin:6px 0 6px}.pwsec small{font-weight:400;color:#6b7280}.pwmore{margin-top:10px}
+.pwsum{display:flex;flex-wrap:wrap;gap:14px;margin:0 0 8px;font-size:.92rem}
+.pwapply{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:10px 0;padding:10px;border-radius:12px;background:#f7f8fa}.pwapply label{display:flex;align-items:center;gap:6px;font-weight:600;font-size:.88rem}
+.pwweek{border:1px solid var(--line,#dfe3ea);border-radius:10px;margin-bottom:6px;background:#fff}.pwweek summary{display:flex;align-items:center;gap:8px;padding:8px 10px;cursor:pointer;flex-wrap:wrap}
+.pwph{color:#fff;font-size:.72rem;font-weight:700;border-radius:999px;padding:1px 8px}.pwws{margin-left:auto;font-size:.82rem;color:#4b5563}
+.pwsess{padding:0 10px 8px}.pwrow{display:grid;grid-template-columns:34px 10px 1fr auto 90px;align-items:center;gap:8px;padding:4px 0;border-top:1px dashed #eceff3;font-size:.86rem}
+.pwday{font-weight:700;color:#6b7280}.pwdot{width:10px;height:10px;border-radius:50%}.pwd{font-weight:600;white-space:nowrap}.pwg{height:16px;overflow:hidden}
+@media (max-width:560px){.pwrow{grid-template-columns:32px 10px 1fr auto}.pwg{display:none}}
 .iawarn{border:1.5px solid #f1d998;background:#fffbef;color:#6b4e00;border-radius:10px;padding:6px 10px;font-size:.82rem}
 .tag.iatag{background:#eef1fd;color:#3f4fb3;border-color:#c9d1f5}
 
@@ -1705,7 +1723,15 @@ function builtinLibrary(){
         TH('bat-a', 'deb', 'battements', 'Thème battements : jambes tendues, depuis la hanche. Puis allure.',
           [['Battements avec planche', 'chevilles souples'], ['Battements sur le dos', 'bras le long du corps, genoux sous l\'eau'], ['Battements sur le côté', 'bras devant']], 'a100', '8 × 100 allure'),
         TH('pos-a', 'int', 'position', 'Thème position du corps : tête dans l\'axe, bassin haut. Puis allure.',
-          [['Superman', 'regard vers le fond, nuque relâchée'], ['Battements sur le côté', 'tête posée dans l\'axe'], ['Rattrapé', 'bassin à la surface']], 'a150', '5 × 150 allure')
+          [['Superman', 'regard vers le fond, nuque relâchée'], ['Battements sur le côté', 'tête posée dans l\'axe'], ['Rattrapé', 'bassin à la surface']], 'a150', '5 × 150 allure'),
+        TH('owr-v', 'deb', 'respiration en eau libre', 'Thème respiration en eau libre : lever les yeux pour s\'orienter sans casser la nage, respirer des deux côtés. Puis vitesse.',
+          [['Regard crocodile', 'lever seulement les yeux, puis respirer sur le côté'], ['Respiration 3-5-3', 'alterner 3 et 5 temps, expirer complètement'], ['Orientation toutes les 6 coulées', 'viser un repère au bout du bassin']], 'v50', '12 × 50 vitesse'),
+        TH('owr-a', 'int', 'respiration en eau libre', 'Thème respiration en eau libre puis allure longue en s\'orientant régulièrement.',
+          [['Respiration bilatérale', 'tous les 3 temps, garder la tête basse'], ['Orientation + 3 coulées vite', 'relancer après chaque visée'], ['Nage en eau agitée', 'battre l\'eau à plusieurs, respirer du côté abrité']], 'a300', '3 × 300 allure'),
+        TH('owd-v', 'int', 'départs et bouées', 'Thème eau libre : départs groupés, virages de bouée et nage dans les pieds. Puis vitesse.',
+          [['Départ dans l\'eau', '5 coups de jambes puissants, fréquence haute sur 15 m'], ['Virage de bouée', 'dos crawlé d\'un mouvement puis repartir (ligne d\'eau ou plot)'], ['Nage dans les pieds', 'par deux, rester dans les bulles du premier']], 'v25', '20 × 25 vitesse'),
+        TH('owd-a', 'conf', 'départs et bouées', 'Thème eau libre : départ rapide, placement, puis allure de course.',
+          [['Départ + placement', '50 m vite puis caler son rythme'], ['Virages serrés', 'tourner au plus près, sans s\'arrêter'], ['Changement de rythme', '25 m vite pour sortir d\'un groupe']], 'a200', '4 × 200 allure')
       ];
     })(),
     T('s-mixte','swim','technique','int','Palmes et plaquettes','Travail technique avec matériel.',[k('Échauffement',1,[d(300,'m','I2')]),k('Palmes',6,[d(100,'m','I2','palmes, battements'),rec('0:20')]),k('Plaquettes',6,[d(100,'m','I3','plaquettes'),rec('0:20')]),k('Retour au calme',1,[d(200,'m','I1')])]),
@@ -2865,7 +2891,7 @@ function render(){
 const pendingCount = () => state ? state.users.filter(u => u.role === 'utilisateur' && !u.approved).length : 0;
 // Date et heure de la version (mise à jour à chaque livraison)
 const APP_VERSION = '1.0';
-const APP_BUILD = '24/12/2026 à 12:30';
+const APP_BUILD = '24/12/2026 à 15:00';
 function loginView(){
   const m = ui.authMode || 'login';
   const f = m === 'signup' ? `
@@ -3426,8 +3452,8 @@ function athleteView(){
     if (!has('stats') && !ui.ssub) ui.ssub = 'mois';
     body = subNav('ssub', [['evol','Évolution'],['mois','Bilan du mois']]) + (ui.ssub === 'mois' ? monthBilanView(aid) : (has('stats') ? statsView(aid) : lockBox('stats')));
   } else if (ui.tab === 'biblio'){
-    body = subNav('bsub', [['seances','Séances types'],['plans','Plans'],['exercices','Exercices'],['astuces','Astuces']]) +
-      (ui.bsub === 'astuces' ? tipsView() : ui.bsub === 'plans' ? (has('plans') ? '' : '<div class="lockbox sm"><b>👀 Plans en consultation</b><span>Avec l\'offre Basic, vous pouvez consulter tous les plans proposés. Pour les ajouter à votre agenda, passez à l\'offre Standard. <a href="#" data-a="upgrade" data-v="standard">Passer en Standard</a></span></div>') + libPlansView(aid) : ui.bsub === 'exercices' ? (has('exercises') ? '' : lockBox('exercises', true)) + exercisesView() : (has('library') ? '' : lockBox('library', true)) + libSessionsView(aid));
+    body = subNav('bsub', [['accueil','Accueil'],['seances','Séances types'],['plans','Plans'],['exercices','Exercices'],['astuces','Astuces']]) +
+      (ui.bsub === 'accueil' ? libHomeView() : ui.bsub === 'astuces' ? tipsView() : ui.bsub === 'plans' ? (has('plans') ? '' : '<div class="lockbox sm"><b>👀 Plans en consultation</b><span>Avec l\'offre Basic, vous pouvez consulter tous les plans proposés. Pour les ajouter à votre agenda, passez à l\'offre Standard. <a href="#" data-a="upgrade" data-v="standard">Passer en Standard</a></span></div>') + pwView(aid) : ui.bsub === 'exercices' ? (has('exercises') ? '' : lockBox('exercises', true)) + exercisesView() : (has('library') ? '' : lockBox('library', true)) + libSessionsView(aid));
     if (!has('library') && ui.bsub !== 'astuces') body = subNav('bsub', [['seances','Bibliothèque'],['astuces','Astuces']]) + libPromoView();
   } else if (ui.tab === 'param'){
     body = subNav('psub', [['profil','Profil & zones'],['strava','Montres & applis'],['abo','Abonnement'],['partage','Partage'],['compte','Mon compte']]) + (ui.psub === 'partage' ? (aid === me.id ? shareView() : '<div class="pane dense"><p class="ztxt" style="margin:0">Le partage se règle depuis le compte de la personne.</p></div>') : (ui.psub === 'compte' ? (aid === me.id ? pwFormHTML() + myDataHTML() + installHTML() : '<div class="pane dense"><p class="ztxt" style="margin:0">Le mot de passe se change depuis le compte de la personne.</p></div>') : ui.psub === 'strava' ? (has('stravaAuto') ? stravaView(aid) : lockBox('stravaAuto')) : ui.psub === 'abo' ? aboView(aid) : profileView(aid)));
@@ -6339,7 +6365,7 @@ function profileView(aid){
 /* ===================== Générateur de plans ===================== */
 // Catalogue : discipline → objectif. w = semaines, per = séances / semaine, pour les 4 niveaux (débutant, intermédiaire, avancé, performance).
 // base = minutes à charge 1 (ef : endurance, long : sortie longue, bike : vélo long, swim : natation, cap : plafond de la sortie longue).
-const PLAN_DISC = [['tri','Triathlon'],['run','Course à pied'],['trail','Trail'],['indef','Distance indéfinie'],['challenge','Challenge'],['bike','Vélo'],['swim','Natation']];
+const PLAN_DISC = [['tri','Triathlon'],['duathlon','Duathlon'],['swimrun','Swimrun'],['run','Course à pied'],['trail','Trail'],['bike','Vélo'],['swim','Natation'],['renfo','Renforcement'],['indef','Distance indéfinie'],['challenge','Challenge']];
 const PLAN_SPECS = {
   tri: {
     xs:  {label:'XS — découverte', d:'400 m · 10 km · 2,5 km', w:[8,8,8,8], per:[3,4,5,5], base:{ef:30, long:40, bike:50, swim:30}},
@@ -6389,6 +6415,27 @@ const PLAN_SPECS = {
     p1500: {label:'1 500 m bassin', d:'compétition en piscine', w:[8,10,10,12], per:[3,4,5,6], base:{ef:45, long:50}},
     ow5:   {label:'Eau libre 5 km', d:'lac ou mer', w:[10,12,12,14], per:[3,4,5,6], base:{ef:50, long:80}},
     ow10:  {label:'Eau libre 10 km', d:'traversée, marathon de nage', w:[14,16,16,18], per:[4,4,5,6], base:{ef:55, long:120}}
+  },
+  duathlon: {
+    xs: {label:'XS — découverte', d:'2,5 km · 10 km · 1,25 km', w:[6,8,8,8], per:[3,4,5,5], base:{ef:30, long:45, bike:50}},
+    s:  {label:'S — sprint', d:'5 km · 20 km · 2,5 km', w:[8,10,10,12], per:[3,4,5,6], base:{ef:35, long:55, bike:75}},
+    m:  {label:'M — standard', d:'10 km · 40 km · 5 km', w:[10,12,12,14], per:[4,5,5,6], base:{ef:40, long:70, bike:110}},
+    l:  {label:'L — longue distance', d:'10 km · 60 km · 10 km', w:[12,14,16,16], per:[4,5,6,6], base:{ef:45, long:85, bike:160}},
+    xl: {label:'XL — Powerman', d:'10 km · 150 km · 30 km', w:[16,18,20,20], per:[5,6,6,7], base:{ef:50, long:110, bike:240}}
+  },
+  swimrun: {
+    dec:    {label:'Découverte', d:'≈ 10 km dont 1,5 km de nage', w:[8,8,10,10], per:[3,4,5,5], base:{ef:35, long:60, swim:40, cap:120, dplus:300}},
+    sprint: {label:'Sprint', d:'≈ 15 km dont 2 km de nage', w:[8,10,10,12], per:[3,4,5,6], base:{ef:40, long:70, swim:45, cap:140, dplus:400}},
+    court:  {label:'Court (S)', d:'≈ 20 à 25 km dont 3 km de nage', w:[10,12,12,14], per:[4,4,5,6], base:{ef:40, long:85, swim:50, cap:170, dplus:600}},
+    moyen:  {label:'Moyen (M)', d:'≈ 35 km dont 5 km de nage', w:[12,14,16,16], per:[4,5,6,6], base:{ef:45, long:110, swim:60, cap:220, dplus:900}},
+    long:   {label:'Long (type ÖtillÖ)', d:'≈ 75 km dont 10 km de nage', w:[16,18,20,20], per:[5,5,6,7], base:{ef:50, long:150, swim:70, cap:300, dplus:1500}}
+  },
+  renfo: {
+    gainage: {label:'Gainage et posture', d:'tronc solide, dos protégé', w:[4,6,8,8], per:[3,3,4,4], base:{ef:30}},
+    coureur: {label:'Renfo coureur', d:'foulée, appuis, explosivité', w:[6,8,8,10], per:[3,3,4,4], base:{ef:30}},
+    tri:     {label:'Renfo triathlète', d:'épaules, jambes et tronc pour les 3 sports', w:[6,8,8,10], per:[3,3,4,4], base:{ef:30}},
+    prev:    {label:'Prévention des blessures', d:'chevilles, genoux, épaules', w:[4,6,8,8], per:[3,3,4,4], base:{ef:30}},
+    force:   {label:'Force générale', d:'tout le corps, progressif', w:[8,8,10,12], per:[3,3,4,5], base:{ef:30}}
   }
 };
 const GEN_OBJ = Object.fromEntries(Object.entries(PLAN_SPECS).map(([t, o]) => [t, Object.entries(o).map(([k, v]) => [k, v.label])]));
@@ -6408,8 +6455,25 @@ const GEN_DAYS = {
   bike: {3:[[1,'bq'],[3,'be'],[6,'bl']], 4:[[1,'bq'],[3,'be'],[4,'bf'],[6,'bl']], 5:[[1,'bq'],[2,'be'],[3,'st'],[4,'bf'],[6,'bl']],
         6:[[1,'bq'],[2,'be'],[3,'st'],[4,'bf'],[5,'bl2'],[6,'bl']], 7:[[0,'rx'],[1,'bq'],[2,'be'],[3,'st'],[4,'bf'],[5,'bl2'],[6,'bl']]},
   swim: {3:[[1,'sq'],[3,'sx'],[5,'sl']], 4:[[1,'sq'],[2,'sx'],[4,'ss'],[6,'sl']], 5:[[1,'sq'],[2,'sx'],[3,'sst'],[4,'ss'],[6,'sl']],
-        6:[[0,'se'],[1,'sq'],[2,'sx'],[3,'sst'],[4,'ss'],[6,'sl']], 7:[[0,'se'],[1,'sq'],[2,'sx'],[3,'sst'],[4,'ss'],[5,'rx'],[6,'sl']]}
+        6:[[0,'se'],[1,'sq'],[2,'sx'],[3,'sst'],[4,'ss'],[6,'sl']], 7:[[0,'se'],[1,'sq'],[2,'sx'],[3,'sst'],[4,'ss'],[5,'rx'],[6,'sl']]},
+  duathlon: {3:[[1,'rq'],[3,'bq'],[5,'bl',1],[5,'rb']], 4:[[1,'rq'],[3,'bq'],[5,'bl',1],[5,'rb'],[6,'rl']], 5:[[1,'rq'],[2,'be'],[3,'bq'],[5,'bl',1],[5,'rb'],[6,'rl']],
+        6:[[0,'ref'],[1,'rq'],[2,'be'],[3,'bq'],[5,'bl',1],[5,'rb'],[6,'rl']], 7:[[0,'ref'],[1,'rq'],[2,'be'],[3,'bq'],[4,'st'],[5,'bl',1],[5,'rb'],[6,'rl']]},
+  swimrun: {3:[[1,'sq'],[3,'rq'],[5,'srs',1],[5,'srr']], 4:[[1,'sq'],[2,'rq'],[5,'srs',1],[5,'srr'],[6,'tl']], 5:[[1,'sq'],[2,'rq'],[3,'se'],[5,'srs',1],[5,'srr'],[6,'tl']],
+        6:[[0,'ref'],[1,'sq'],[2,'rq'],[3,'se'],[5,'srs',1],[5,'srr'],[6,'tl']], 7:[[0,'ref'],[1,'sq'],[2,'rq'],[3,'se'],[4,'st'],[5,'srs',1],[5,'srr'],[6,'tl']]},
+  renfo: {3:[[0,'r1'],[2,'r2'],[4,'r3']], 4:[[0,'r1'],[2,'r2'],[4,'r3'],[6,'r4']], 5:[[0,'r1'],[1,'r2'],[3,'r3'],[4,'r4'],[6,'r5']],
+        6:[[0,'r1'],[1,'r2'],[2,'r5'],[3,'r3'],[4,'r4'],[6,'r5']], 7:[[0,'r1'],[1,'r2'],[2,'r5'],[3,'r3'],[4,'r4'],[5,'r2'],[6,'r5']]}
 };
+// Renforcement : séances choisies selon l'objectif (r1 … r5)
+const RENFO_MIX = {gainage:['rgg','rmo','rgg','rfi','rpr'], coureur:['rfi','rgg','rpl','rpr','rmo'], tri:['rfs','rfi','rgg','rpl','rmo'], prev:['rpr','rgg','rmo','rfi','rpr'], force:['rfi','rfs','rgg','rpl','rmo']};
+const RENFO_EX = {
+  rgg:['Gainage ventral|t', 'Gainage latéral droit|t', 'Gainage latéral gauche|t', 'Superman', 'Dead bug', 'Bird dog'],
+  rfi:['Squats', 'Fentes avant', 'Soulevé de terre jambes tendues', 'Montées sur banc', 'Mollets debout', 'Pont fessier'],
+  rfs:['Pompes', 'Tirage élastique', 'Développé épaules', 'Rotation externe élastique', 'Dips sur chaise', 'Gainage dynamique|t'],
+  rpl:['Sauts squat', 'Bonds alternés', 'Corde à sauter|t', 'Skipping|t', 'Fentes sautées'],
+  rpr:['Équilibre unipodal|t', 'Mollets excentriques', 'Ischios nordiques', 'Rotation externe élastique', 'Gainage latéral|t', 'Pont fessier une jambe'],
+  rmo:['Mobilité des hanches|t', 'Mobilité des chevilles|t', 'Ouverture thoracique|t', 'Chat-vache|t', 'Étirement des fléchisseurs de hanche|t', 'Respiration ventrale|t']
+};
+const RENFO_T = {rgg:'Gainage et posture', rfi:'Force bas du corps', rfs:'Force haut du corps', rpl:'Pliométrie et explosivité', rpr:'Prévention des blessures', rmo:'Mobilité et souplesse'};
 const LEVELS = [['deb','Débutant',0.75],['int','Intermédiaire',0.9],['av','Avancé',1.05],['perf','Performance',1.2]];
 const LEVEL_OLD = {int1:'int', int2:'av', conf:'perf'};
 const PHASES = {base:['Foncier','#2f9461'], build:['Développement','#d9822b'], spec:['Spécifique','#c0392b'], rec:['Récupération','#7f8c8d'], taper:['Affûtage','#1f7fbf']};
@@ -6435,7 +6499,7 @@ function genSession(role, phase, f, g){
       return ['run', 'Sortie longue', blocks]; }
     case 'rq': {
       if (obj === 'debut') return ['run', 'Marche-course', [block('Marche-course', R(5*f,4,8), [S(minStr(Math.min((phase === 'base' ? 2 : 4) * f + 1, 10)), 'I2', {autre:'trot facile'}), S('1:30', 'I1', {autre:'marche active'})])]];
-      const k = type === 'tri' ? 'tri' : type === 'challenge' ? B.q : obj;
+      const k = ['tri','duathlon','swimrun'].includes(type) ? 'tri' : type === 'challenge' ? B.q : obj;
       if (k === 'trail') return ['run', ...q1('Côtes', R(8*f,6,14), '1:00', 'I5', '1:30', {autre:'en montée, retour en descente'})];
       if (phase === 'rec') return ['run', ...q1('Fartlek léger', 6, '1:00', 'I4', '1:00')];
       if (phase === 'taper') return ['run', ...q1('Rappel d\'allure', 6, '1:00', 'I5', '1:00')];
@@ -6448,7 +6512,7 @@ function genSession(role, phase, f, g){
       }[phase][k] || ['Seuil', R(3*f,2,5), '8:00','I4','2:00'];
       return ['run', ...q1(Q[0], Q[1], Q[2], Q[3], Q[4])]; }
     case 'rb': { // course enchaînée après le vélo
-      const m = Math.min(10 + 15*f*(hard ? 1.4 : 1), type === 'tri' && ['l','xl','xxl'].includes(obj) ? 45 : 30);
+      const m = Math.min(10 + 15*f*(hard ? 1.4 : 1), ['tri','duathlon'].includes(type) && ['l','xl','xxl'].includes(obj) ? 45 : 30);
       return ['run', 'Course enchaînée', [block('Mise en jambes', 1, [S('5:00','I2',{autre:'foulée courte, cadence élevée'})]), block('Allure course', 1, [S(minStr(m), hard ? (['l','xl','xxl'].includes(obj) ? 'I3' : 'I4') : 'I2')])]]; }
     case 'st': return ['strength', 'Renforcement', [block('Circuit gainage', 3, [S('0:45','I3',{autre:'gainage ventral'}), S('0:45','I3',{autre:'latéral'}), S('0:45','I3',{autre:'squats'}), S('1:00','I1',{autre:'récup'})])]];
     // ---------- trail
@@ -6507,6 +6571,24 @@ function genSession(role, phase, f, g){
     case 'sl': {
       const m = Math.min(B.long * f * (phase === 'rec' ? 0.7 : 1), 150), ow = !['p1500','p400'].includes(obj);
       return ['swim', ow ? 'Nage continue / eau libre' : 'Endurance longue', [wu(10), block(ow ? 'Nage continue' : 'Endurance', 1, [S(minStr(m), 'I2', {autre: ow ? 'lever la tête toutes les 6 coulées, ravitaillement liquide' : 'nage régulière'})]), cd(5)]]; }
+    // ---------- swimrun : natation avec le matériel puis course mouillée (enchaînées)
+    case 'srs': return ['swim', 'Natation swimrun', [wu(10), block('Nage équipée', R(4*f,3,8), [S('5:00', hard ? 'I3' : 'I2', {autre: phase === 'base' ? '≈ 250 m avec pull-buoy' : '≈ 250 m avec chaussures, pull-buoy et plaquettes'}), rec('0:30')])]];
+    case 'srr': return ['run', 'Course mouillée', [block('Alternances course', R(3*f,2,6), [S('8:00', hard ? 'I4' : 'I3', {autre:'course en sortie d\'eau, chaussures mouillées'}), S('2:00','I1',{autre:'transition : entrée dans l\'eau ou marche'})])]];
+    // ---------- renforcement
+    case 'r1': case 'r2': case 'r3': case 'r4': case 'r5': {
+      let k = (RENFO_MIX[obj] || RENFO_MIX.force)[+role[1] - 1];
+      if (k === 'rpl' && !hard) k = 'rgg';
+      const P = phase === 'base' ? {n:3, r:15, t:30, rest:'1:00'} : phase === 'build' ? {n:4, r:10, t:40, rest:'1:30'} : phase === 'spec' ? {n:4, r:8, t:45, rest:'2:00'} : {n:2, r:12, t:30, rest:'1:00'};
+      const n = R(P.n * f / 0.9, 2, 5), sec = x => Math.floor(x/60) + ':' + String(x%60).padStart(2,'0');
+      const ex = RENFO_EX[k].slice(0, k === 'rmo' ? 6 : f >= 1 ? 5 : 4).map(e => {
+        const [t, tm] = e.split('|');
+        if (k === 'rmo') return S('1:00', 'I1', {autre:t});
+        if (tm) return S(sec(Math.round(P.t * f / 0.9 / 5) * 5), 'I3', {autre:t});
+        const r = Math.round(P.r * (k === 'rpl' ? 0.6 : 1));
+        return S(sec(Math.max(10, r*3)), 'I3', {autre:`${t} · ${r} rép.`});
+      });
+      if (k === 'rmo') return ['strength', RENFO_T[k], [block('Mobilité', R(2*f,1,3), ex)]];
+      return ['strength', RENFO_T[k], [block('Échauffement articulaire', 1, [S('5:00','I1',{autre:'chevilles, hanches, épaules'})]), block('Circuit', n, [...ex, rec(P.rest)]), block('Retour au calme', 1, [S('5:00','I1',{autre:'étirements doux'})])]]; }
     case 'sst': return ['strength', 'Renfo nageur', [block('Circuit', 3, [S('0:45','I3',{autre:'rotation externe élastique'}), S('0:45','I3',{autre:'tirage élastique'}), S('0:45','I3',{autre:'pompes'}), S('0:45','I3',{autre:'gainage dynamique'}), rec('1:00')])]];
   }
   return ['run', 'Footing endurance', [block('Footing', 1, [S(minStr(B.ef*f), 'I2')])]];
@@ -6905,6 +6987,100 @@ function libPlansView(aid){
       <div class="ztxt" style="margin:2px 0 4px">Ajustez les semaines, les séances et la date de début, puis appliquez.</div>
       ${generatorHTML()}
     </div></section>` : ''}`;
+}
+// ===== Plans : écrans intermédiaires (IA / persos → type → durée et niveau → aperçu)
+const PW_TYPES = [['tri','Triathlon','🏊🚴🏃'],['duathlon','Duathlon','🏃🚴🏃'],['swimrun','Swimrun','🏊🏃'],['run','Course à pied','🏃'],['trail','Trail','⛰️'],['bike','Vélo','🚴'],['swim','Natation','🏊'],['renfo','Renforcement','💪'],['indef','Backyard','🔁'],['challenge','Challenges','🏅']];
+const PW_W = [4, 8, 12, 16], PW_LV = ['deb', 'int', 'av'];
+const PW_IA = '<div class="iawarn">🤖 <b>Plans générés par IA</b> : ils peuvent contenir des erreurs. L\'application est une aide à la programmation : vous restez responsable de l\'adaptation du plan à votre niveau et à votre état de santé.</div>';
+const SWIM_CYCLES = [
+  {id:'resp', label:'Respiration', d:'expirer dans l\'eau, respirer des deux côtés', th:['resp-v','resp-a']},
+  {id:'glisse', label:'Glisse et relâchement', d:'nager souple et long, épaules détendues', th:['rel-v','pos-a','rel-a']},
+  {id:'allong', label:'Entrée dans l\'eau et allongement', d:'entrer la main loin devant, corps aligné', th:['all-v','all-a']},
+  {id:'roulis', label:'Roulis', d:'rotation des épaules et des hanches ensemble', th:['roul-v','roul-a']},
+  {id:'catch', label:'Catch et poussée', d:'appui coude haut, poussée jusqu\'à la cuisse', th:['catch-v','pou-a','catch-a','pou-v']},
+  {id:'owresp', label:'Respiration en eau libre', d:'s\'orienter, respirer des deux côtés, gérer les vagues', th:['owr-v','owr-a'], ow:1},
+  {id:'owdep', label:'Eau libre : départs et bouées', d:'départs groupés, virages de bouée, nager dans les pieds', th:['owd-v','owd-a'], ow:1}
+];
+function genCycle(c, level){
+  const i = Math.max(0, LEVELS.findIndex(l => l[0] === level)), lvl = LEVELS[i][2], per = [3,4,5,5][i];
+  const g = {type:'swim', obj:c.ow ? 'ow15' : 'p1500', level, weeks:4, per};
+  const th = k => { const t = state.library.sessions.find(x => x.id === 's-th-' + k) || builtinLibrary().find(x => x.id === 's-th-' + k);
+    return t ? {sport:'swim', title:c.label + ' · ' + t.title.replace(/^Éducs [^+]+\+\s*/, 'éducs + '), blocks:cloneBlocks(t.blocks)} : null; };
+  const weeks = [];
+  for (let w = 0; w < 4; w++){
+    const phase = w === 3 ? 'rec' : w === 0 ? 'base' : 'build', f = lvl * (w === 3 ? 0.7 : 1 + 0.06*w);
+    const gen = role => { const [sport, title, blocks] = genSession(role, phase, f, g); return {sport, title, blocks}; };
+    const days = [[1, th(c.th[w % c.th.length])], [3, gen(w === 3 ? 'se' : 'sq')], [5, th(c.th[(w + 1) % c.th.length])]];
+    if (per >= 4 && w < 3) days.push([6, gen(c.ow ? 'sl' : 'se')]);
+    if (per >= 5 && w < 3) days.push([2, gen('sx')]);
+    weeks.push({w, phase, f, sessions:days.filter(d => d[1]).sort((a, b) => a[0] - b[0]).map(([day, x]) => ({day, ...x, chain:false, ord:0}))});
+  }
+  return weeks;
+}
+const pwVisible = (t, o, lv) => isDevUser() || catalogVisible(planKey(t, o, lv));
+const pwCount = t => Object.keys(PLAN_SPECS[t]).length * PW_W.length * PW_LV.length + (t === 'swim' ? SWIM_CYCLES.length * PW_LV.length : 0);
+function pwG(){ const p = ui.pw, P = PLAN_SPECS[p.type][p.obj], i = Math.max(0, LEVELS.findIndex(l => l[0] === p.level)); return {type:p.type, obj:p.obj, level:p.level, weeks:p.weeks, per:P.per[i]}; }
+function pwPlan(){
+  const p = ui.pw;
+  if (p.kind === 'perso'){ const pl = state.library.plans.find(x => x.id === p.pid); return pl ? pl.weeks.map((w, wi) => ({w:wi, phase:null, sessions:planItems(w).map(it => ({...it, chain:!!it.chain, ord:it.ord || 0}))})) : []; }
+  if (p.cyc) return genCycle(SWIM_CYCLES.find(c => c.id === p.cyc), p.level);
+  return generatePlan(pwG());
+}
+function pwWeeksHTML(weeks){
+  return weeks.map(wk => { const ph = PHASES[wk.phase];
+    return `<details class="pwweek" ${wk.w < 2 ? 'open' : ''}><summary><b>Semaine ${wk.w + 1}</b>${ph ? `<span class="pwph" style="background:${ph[1]}">${ph[0]}</span>` : ''}<span class="pwws">${wk.sessions.length} séance${wk.sessions.length > 1 ? 's' : ''} · ${fmtC(weekSecs(wk.sessions))}</span></summary>
+      <div class="pwsess">${wk.sessions.map(x => `<div class="pwrow"><span class="pwday">${DAYS[x.day]}</span><span class="pwdot" style="background:${SPORTS[x.sport].color}"></span><span class="pwt">${esc(x.title)}${x.chain ? ' <small>↪ enchaîné</small>' : ''}</span><span class="pwd">${fmtC(weekSecs([x]))}</span><div class="pwg">${sessionGraph(x, 16)}</div></div>`).join('')}</div></details>`; }).join('');
+}
+function pwView(aid){
+  const p = ui.pw = ui.pw || {step:'kind'};
+  if (!PW_W.includes(+p.weeks)) p.weeks = 8;
+  if (!PW_LV.includes(p.level)) p.level = 'int';
+  const back = (v, l) => `<div class="pwnav"><button class="btn sm" data-a="pwgo" data-v="${v}">◀ ${l}</button></div>`;
+  const tl = t => (PW_TYPES.find(x => x[0] === t) || ['', t])[1], lvl = l => (LEVELS.find(x => x[0] === l) || ['', l])[1];
+  const persos = state.library.plans.filter(isUserPlan);
+  if (p.step === 'expert') return back('kind', 'Retour au choix des plans') + libPlansView(aid);
+  if (p.step === 'type') return back('kind', 'Plans IA ou persos') + `<div class="pwhead"><h3>🤖 Plans IA · quel sport ?</h3></div>
+    <div class="pwgrid">${PW_TYPES.map(([t, l, ic]) => `<button class="pwcard" data-a="pwtype" data-v="${t}"><span class="pwic">${ic}</span><b>${l}</b><small>${pwCount(t)} plans</small></button>`).join('')}</div>${PW_IA}`;
+  if (p.step === 'list'){
+    const i = LEVELS.findIndex(l => l[0] === p.level);
+    const chips = (lab, act, list, cur, f) => `<div class="pwchips"><span class="pwcl">${lab}</span>${list.map(v => `<button class="${String(v) === String(cur) ? 'on' : ''}" data-a="${act}" data-v="${v}">${f(v)}</button>`).join('')}</div>`;
+    const cards = Object.entries(PLAN_SPECS[p.type]).filter(([o]) => pwVisible(p.type, o, p.level)).map(([o, P]) => {
+      const g = {type:p.type, obj:o, level:p.level, weeks:p.weeks, per:P.per[i]}, ld = planLoad(g), short = p.weeks < P.w[i] * 0.6;
+      return `<button class="pwplan" data-a="pwobj" data-v="${o}"><b>${esc(P.label)}</b><small>${esc(P.d)}</small><span class="pwmeta">${p.weeks} sem. · ${P.per[i]} séances/sem. · ⌀ ${fmtC(ld.avg)} / sem.</span>${short ? `<span class="pwwarn">⚠️ Court pour cet objectif : ${P.w[i]} semaines conseillées</span>` : ''}</button>`; }).join('');
+    const cyc = p.type === 'swim' ? `<div class="pwsec">🏊 Cycles techniques de 4 semaines <small>(1 thème, 2 séances à thème par semaine, la 4e semaine allégée)</small></div>
+      <div class="pwlist">${SWIM_CYCLES.map(c => `<button class="pwplan" data-a="pwcyc" data-v="${c.id}"><b>Cycle ${esc(c.label.toLowerCase())}</b><small>${esc(c.d)}</small><span class="pwmeta">4 sem. · ${[3,4,5][i]} séances/sem.</span></button>`).join('')}</div>
+      <div class="pwsec">🎯 Plans par objectif</div>` : '';
+    return back('type', 'Choix du sport') + `<div class="pwhead"><h3>🤖 ${esc(tl(p.type))}</h3></div>
+      ${chips('Durée', 'pwweeks', PW_W, p.weeks, v => v + ' sem.')}${chips('Niveau', 'pwlevel', PW_LV, p.level, lvl)}
+      ${cyc}<div class="pwlist">${cards || '<div class="empty">Aucun plan disponible.</div>'}</div>${PW_IA}`;
+  }
+  if (p.step === 'plist') return back('kind', 'Plans IA ou persos') + `<div class="pwhead"><h3>👤 Mes plans persos</h3></div>
+    <div class="pwlist">${persos.map(pl => `<button class="pwplan" data-a="pwperso" data-v="${pl.id}"><b>${esc(pl.title)}</b><small>${esc(pl.desc || '')}</small><span class="pwmeta">${pl.weeks.length} sem. · ⌀ ${fmtC(savedPlanLoad(pl).avg)} / sem.</span></button>`).join('') || '<div class="empty">Aucun plan perso. Pour en créer un : onglet Semaine → « ★ Enregistrer comme plan type ».</div>'}</div>`;
+  if (p.step === 'prev'){
+    const weeks = pwPlan(), n = weeks.reduce((a, w) => a + w.sessions.length, 0), avg = weeks.reduce((a, w) => a + weekSecs(w.sessions), 0) / (weeks.length || 1);
+    let title, sub = '';
+    if (p.kind === 'perso'){ const pl = state.library.plans.find(x => x.id === p.pid) || {}; title = pl.title || 'Plan'; sub = pl.desc || ''; }
+    else if (p.cyc){ const c = SWIM_CYCLES.find(x => x.id === p.cyc); title = `Natation · cycle ${c.label.toLowerCase()} · 4 sem. · ${lvl(p.level)}`; sub = c.d; }
+    else { const P = PLAN_SPECS[p.type][p.obj]; title = `${tl(p.type)} · ${P.label} · ${p.weeks} sem. · ${lvl(p.level)}`; sub = P.d; }
+    const ok = p.kind === 'perso' || planFull(p.cyc ? 'swim' : p.type);
+    return back(p.kind === 'perso' ? 'plist' : 'list', 'Retour à la liste') + `<div class="pwhead"><h3>${p.kind === 'perso' ? '👤' : '🤖'} ${esc(title)}</h3>${sub ? `<div class="ztxt">${esc(sub)}</div>` : ''}</div>
+      <div class="pwsum"><span><b>${weeks.length}</b> semaines</span><span><b>${n}</b> séances</span><span>⌀ <b>${fmtC(avg)}</b> / semaine</span></div>
+      ${p.kind === 'perso' ? '' : PW_IA}
+      <div class="pwapply"><label>Début <input type="date" id="pw-start" value="${nextMonday()}"></label>
+        ${teamIds().length > 1 ? `<details class="apdet"><summary>👥 Pour plusieurs athlètes</summary>${athletePickHTML('pw', [curAid()])}</details>` : ''}
+        <button class="btn primary" data-a="pwapply">${ok ? '' : '🔒 '}Ajouter à l'agenda</button></div>
+      <div class="pwweeks">${pwWeeksHTML(weeks)}</div>`;
+  }
+  const nIA = PW_TYPES.reduce((a, [t]) => a + pwCount(t), 0);
+  return `<div class="pwhead"><h3>Plans d'entraînement</h3><div class="ztxt">Quel type de plan ?</div></div>
+    <div class="pwgrid two"><button class="pwcard big" data-a="pwkind" data-v="ia"><span class="pwic">🤖</span><b>Plans IA</b><small>${nIA} plans prêts à l'emploi, de 4 à 16 semaines</small></button>
+    <button class="pwcard big" data-a="pwkind" data-v="perso"><span class="pwic">👤</span><b>Mes plans persos</b><small>${persos.length} plan${persos.length > 1 ? 's' : ''} enregistré${persos.length > 1 ? 's' : ''}</small></button></div>
+    ${PW_IA}<div class="pwmore"><button class="btn sm" data-a="pwgo" data-v="expert">Tableau complet${has('customPlans') ? ' et plan sur mesure' : ''} ›</button></div>`;
+}
+function libHomeView(){
+  const c = (v, ic, t, d) => `<button class="pwcard big" data-a="sub" data-k="bsub" data-v="${v}"><span class="pwic">${ic}</span><b>${t}</b><small>${d}</small></button>`;
+  return `<div class="pwhead"><h3>Bibliothèque</h3><div class="ztxt">Que cherchez-vous ?</div></div>
+    <div class="pwgrid two">${c('seances', '⏱️', 'Séances types', 'séances prêtes à ajouter')}${c('plans', '🗓️', 'Plans d\'entraînement', 'plans IA et plans persos, de 4 à 16 semaines')}${c('exercices', '🏋️', 'Exercices', 'éducatifs de natation, renforcement…')}${c('astuces', '💡', 'Astuces', 'conseils d\'entraînement')}</div>`;
 }
 function libSessionsView(aid){
   ui.lf = ui.lf || {sport:'all', cat:'all', int:'all', lvl:'all', dur:'all', q:''};
@@ -7630,7 +7806,7 @@ document.addEventListener('click', e => {
     case 'usagerefresh': loadUsage().then(render); break;
     case 'accounts': ui.view = 'accounts'; ui.sessionId = null; render(); break;
     case 'openath': ui.view = 'athlete'; ui.athleteId = el.dataset.id; ui.tab = 'agenda'; render(); break;
-    case 'tab': ui.tab = el.dataset.v; render(); break;
+    case 'tab': if (el.dataset.v === 'biblio' && ui.tab !== 'biblio') ui.bsub = 'accueil'; ui.tab = el.dataset.v; render(); break;
     case 'mode': ui.mode = el.dataset.v; render(); break;
     case 'agv': ui.agv = el.dataset.v; if (ui.agv !== 'week') ui.mstart = ui.week.slice(0, 7) + '-01'; render(); break;
     case 'mprev': case 'mnext': { const d = parseYmd(ui.mstart || ui.week.slice(0, 7) + '-01'); d.setMonth(d.getMonth() + (a === 'mprev' ? -1 : 1) * (ui.agv === '2m' ? 2 : 1)); ui.mstart = ymd(d).slice(0, 7) + '-01'; render(); break; }
@@ -7695,7 +7871,26 @@ document.addEventListener('click', e => {
       break; }
     case 'pksp': ui.newSport = el.dataset.v; if (!document.getElementById('tpllist')){ openNewChooser('how'); break; } if (ui.pf){ ui.pf.sport = el.dataset.v; ui.pf.cat = 'all'; }
       document.querySelectorAll('#pkSports button').forEach(x => x.classList.toggle('on', x.dataset.v === ui.newSport)); if (document.getElementById('tpllist')) refreshPicker(); break;
-    case 'newplan': closeModal(); ui.tab = 'biblio'; ui.bsub = 'plans'; ui.sessionId = null; ui.sfull = false; render(); window.scrollTo(0, 0); break;
+    case 'pwgo': ui.pw = Object.assign(ui.pw || {}, {step:el.dataset.v}); render(); window.scrollTo(0, 0); break;
+    case 'pwkind': ui.pw = Object.assign(ui.pw || {}, {kind:el.dataset.v, step:el.dataset.v === 'ia' ? 'type' : 'plist'}); render(); window.scrollTo(0, 0); break;
+    case 'pwtype': Object.assign(ui.pw, {type:el.dataset.v, step:'list'}); render(); window.scrollTo(0, 0); break;
+    case 'pwweeks': ui.pw.weeks = +el.dataset.v; render(); break;
+    case 'pwlevel': ui.pw.level = el.dataset.v; render(); break;
+    case 'pwobj': Object.assign(ui.pw, {obj:el.dataset.v, cyc:null, step:'prev'}); render(); window.scrollTo(0, 0); break;
+    case 'pwcyc': Object.assign(ui.pw, {cyc:el.dataset.v, step:'prev'}); render(); window.scrollTo(0, 0); break;
+    case 'pwperso': Object.assign(ui.pw, {pid:el.dataset.v, step:'prev'}); render(); window.scrollTo(0, 0); break;
+    case 'pwapply': {
+      const p = ui.pw;
+      if (p.kind !== 'perso' && !planFull(p.cyc ? 'swim' : p.type)){ lockedModal(p.type === 'tri' && !p.cyc ? 'plansTri' : 'plans'); break; }
+      const weeks = pwPlan(), sel = pickedAthletes('pw'), aids = sel.length ? sel : [curAid()];
+      const start = mondayOf((document.getElementById('pw-start') || {}).value || nextMonday()), n = weeks.reduce((a, wk) => a + wk.sessions.length, 0);
+      if (!n) break;
+      confirmBox(`Ajouter ${n} séances sur ${weeks.length} semaines à partir du ${longDate(start)}${aids.length > 1 ? ` pour ${aids.length} athlètes` : ''} ?`, () => {
+        aids.forEach(aid => weeks.forEach(wk => wk.sessions.forEach(x => state.sessions.push({id:(typeof newId === 'function' ? newId() : uid()), athleteId:aid, date:addDays(start, wk.w*7 + x.day), sport:x.sport, title:x.title, blocks:cloneBlocks(x.blocks), bilan:emptyBilan(), chain:!!x.chain, ord:x.ord || 0}))));
+        save(); ui.week = start; ui.tab = 'agenda'; ui.sessionId = null; render(); toast(`Plan ajouté : ${n * aids.length} séances`);
+      });
+      break; }
+    case 'newplan': closeModal(); ui.tab = 'biblio'; ui.bsub = 'plans'; ui.pw = {step:'kind'}; ui.sessionId = null; ui.sfull = false; render(); window.scrollTo(0, 0); break;
     case 'newsft': { ui.newSfType = el.dataset.v; ui.nsfTpl = null; ui.nsfTdef = null; const sp = ui.newSport || 'run', D = (SF_TYPES[sp] || {})[ui.newSfType] || {};
       if (D.ef){ ui.nsf = null; openNewChooser('sftime'); break; }
       const F = sfDefault(sp, ui.newSfType), h = v => hms3(parseMS(v || '0'));
