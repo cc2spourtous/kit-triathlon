@@ -19,7 +19,7 @@
 <meta name="twitter:title" content="CC2S Kit Triathlon">
 <meta name="twitter:description" content="Kit Triathlon de CC2S : suivi d'entraînement natation, vélo, course à pied et renforcement. Séances, bilans, plans d'entraînement, coach et club, sur téléphone et ordinateur.">
 <meta name="twitter:image" content="https://kit-triathlon.vercel.app/icons/og-image.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-tUUg4+Il2VySjK4BiW39+eTPctqJfqGOQE9Z0cmZB9M='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-j2xtoa1z9MyEN+la/hZgdXo6afK3qr+1SIVYe08UbrA='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit Triathlon — suivi coach & athlètes</title>
@@ -1003,6 +1003,7 @@ table.st tr.stc td{padding:0 2px 4px;border-bottom:1px solid #eef2f5}
 .blk .bh b,.blk [style*="--bkc"]{color:color-mix(in srgb,var(--bkc) 65%,#000)}
 .btab.on,.btab.on small,.bll tr.blr td{color:color-mix(in srgb,var(--bkc) 62%,#000)}.blk .bh .n{color:color-mix(in srgb,var(--bkc) 62%,#000)!important}
 body:has(.login){padding-bottom:0!important;background:#0f5c8c}
+.pkcats{margin:0 0 6px;flex-wrap:wrap}.pkcats button small{opacity:.7}
 .iawarn{border:1.5px solid #f1d998;background:#fffbef;color:#6b4e00;border-radius:10px;padding:6px 10px;font-size:.82rem}
 .tag.iatag{background:#eef1fd;color:#3f4fb3;border-color:#c9d1f5}
 
@@ -2507,7 +2508,7 @@ const setPath = (o, k, v) => { const p = k.split('.'); let x = o; for (let i = 0
   else if (d.rf && ui.rf){ setPath(ui.rf, d.rf, e.target.value); rfRefresh(); }
   else if (e.target.id === 'nsf-title'){ const N = ui.newStep && ui.newStep.startsWith('rf') ? ui.rf : ui.nsf; if (N){ N.title = e.target.value; N.titleEd = !!e.target.value.trim(); } }
   else if (e.target.id === 'nsf-t' && ui.newStep === 'sftime') sftRefresh();
-  else if (e.target.id === 'pksearch'){ const q = e.target.value.trim().toLowerCase(); document.querySelectorAll('.pkex').forEach(r => { r.style.display = !q || r.dataset.q.includes(q) ? '' : 'none'; });
+  else if (e.target.id === 'pksearch'){ pkFilter();
     document.querySelectorAll('.pkexcat').forEach(c => { c.style.display = [...c.querySelectorAll('.pkex')].some(r => r.style.display !== 'none') ? '' : 'none'; }); }
 }));
 function sfFit(s, T){
@@ -2960,7 +2961,7 @@ function render(){
 const pendingCount = () => state ? state.users.filter(u => u.role === 'utilisateur' && !u.approved).length : 0;
 // Date et heure de la version (mise à jour à chaque livraison)
 const APP_VERSION = '1.0';
-const APP_BUILD = '24/12/2026 à 23:00';
+const APP_BUILD = '24/12/2026 à 23:30';
 function loginView(){
   const m = ui.authMode || 'login';
   const f = m === 'signup' ? `
@@ -4068,15 +4069,15 @@ function asHTML(s, ro){
 function sessFullHTML(s){
   const sp = SPORTS[s.sport];
   return `<div class="sfull" role="dialog" aria-modal="true" aria-label="Séance"><div class="sfwin">
-    <div class="sfhead" style="border-bottom-color:${sp.color}"><button class="btn" data-a="sfclose">← Semaine</button>
-      <div class="sft">${icon(s.sport, 18)} <b>${esc(s.title || sp.label)}</b><small>${longDate(s.date)}</small></div>
-      <button class="mx" data-a="sfclose" title="Fermer (Échap)">✕</button></div>
+    <div class="sfhead" style="border-bottom-color:${sp.color}">${ui.draft === s.id ? '<button class="btn primary" data-a="draftok">✓ Enregistrer</button>' : '<button class="btn" data-a="sfclose">← Semaine</button>'}
+      <div class="sft">${icon(s.sport, 18)} <b>${esc(s.title || sp.label)}</b><small>${ui.draft === s.id ? 'nouvelle séance · ' : ''}${longDate(s.date)}</small></div>
+      <button class="mx" data-a="sfclose" title="${ui.draft === s.id ? 'Annuler cette nouvelle séance (Échap)' : 'Fermer (Échap)'}">✕</button></div>
     <div class="sfbody">${viewStravaHTML(s)}${routeCardHTML(s)}${detailHTML(s, ui.sfull === 'read' ? 'read' : 'edit')}</div></div></div>`;
 }
 // clic sur le fond assombri (ordinateur) : ferme la fenêtre de séance
 // fermer la fenêtre pendant la modification d'une séance réalisée = annuler cette modification
 function brewAbort(){ if (!ui.brew) return; const s = getSession(ui.brew), o = JSON.parse(ui.brewSnap || '{}'); if (s && o.blocks){ s.blocks = o.blocks; if (o.simpleForm) s.simpleForm = o.simpleForm; else delete s.simpleForm; save(); } ui.brew = null; }
-document.addEventListener('mousedown', e => { if (e.target.classList && e.target.classList.contains('sfull')){ brewAbort(); ui.sfull = false; render(); } });
+document.addEventListener('mousedown', e => { if (e.target.classList && e.target.classList.contains('sfull')){ if (ui.draft && ui.draft === ui.sessionId){ draftCancel(); return; } brewAbort(); ui.sfull = false; render(); } });
 
 // Bouton 👁 pour afficher ou masquer chaque champ mot de passe (connexion, création de compte, changement de mot de passe)
 function addPwEyes(){
@@ -4092,7 +4093,16 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
   i.type = show ? 'text' : 'password'; b.textContent = show ? '🙈' : '👁'; const l = show ? 'Masquer le mot de passe' : 'Afficher le mot de passe'; b.title = l; b.setAttribute('aria-label', l); i.focus(); }, true);
 new MutationObserver(() => addPwEyes()).observe(document.documentElement, {childList:true, subtree:true});
 // Échap : ferme d'abord une fenêtre ouverte par-dessus, puis la séance en plein écran
-document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (document.querySelector('.modal-bg')){ closeModal(); return; } if (ui.sfull && document.querySelector('.sfull')){ brewAbort(); ui.sfull = false; render(); } });
+document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (document.querySelector('.modal-bg')){ closeModal(); return; } if (ui.sfull && document.querySelector('.sfull')){ if (ui.draft && ui.draft === ui.sessionId){ draftCancel(); return; } brewAbort(); ui.sfull = false; render(); } });
+// Fermer une séance qui vient d'être créée = annuler sa création (après confirmation)
+function draftCancel(){
+  const s = getSession(ui.draft);
+  if (!s){ ui.draft = null; ui.sfull = false; render(); return; }
+  confirmBox('Annuler cette nouvelle séance ? Elle ne sera pas ajoutée à l\'agenda.', () => {
+    state.sessions = state.sessions.filter(x => x.id !== s.id); state.messages = (state.messages || []).filter(m => m.sessionId !== s.id);
+    ui.draft = null; ui.sfull = false; ui.sessionId = null; save(); render(); toast('Saisie annulée');
+  });
+}
 // Sélecteur d'exercice : filtres par type (groupe musculaire ou objectif de nage), matériel et recherche
 function exPickList(){
   const F = ui.epf, q = noAcc(F.q || '');
@@ -4243,7 +4253,7 @@ function routeCardHTML(s){
   if (!r || !r.pts || r.pts.length < 2) return s.sport === 'bike' && ed ? `<div class="rtadd"><button class="btn sm" data-a="rtedit" data-id="${s.id}">🗺️ Ajouter un parcours</button></div>` : '';
   return `<div class="rtcard"><div class="rthead"><b>🗺️ Parcours</b><span>${String(Math.round(r.dist * 10) / 10).replace('.', ',')} km${r.dplus ? ` · ${r.dplus} m D+` : ''} · ≈ ${fmtC(rtDurMin(r.dist, r.dplus) * 60)}</span></div>
     <div class="rtmap rtmini" data-rt="${s.id}"></div>${rtProfileSVG(r.ele, 48)}
-    <div class="row rtbtns">${ed ? `<button class="btn sm" data-a="rtedit" data-id="${s.id}">✏️ Modifier le parcours</button>` : ''}<button class="btn sm" data-a="rtgpx" data-id="${s.id}">⬇️ Fichier GPX</button>${ed ? `<button class="ib red" title="Retirer le parcours" data-a="rtdel" data-id="${s.id}">✕</button>` : ''}</div></div>`;
+    <div class="row rtbtns">${ed ? `<button class="btn sm" data-a="rtedit" data-id="${s.id}">✏️ Modifier le parcours</button>` : ''}<button class="btn sm primary" data-a="rtgpx" data-id="${s.id}">⬇️ Exporter en GPX</button>${ed ? `<button class="ib red" title="Retirer le parcours" data-a="rtdel" data-id="${s.id}">✕</button>` : ''}</div></div>`;
 }
 function rtDrawMinis(){
   document.querySelectorAll('.rtmini').forEach(el => {
@@ -4291,7 +4301,7 @@ function openRouteEditor(sid){
   if (r && r.pts){ ui.rt.wp = r.wp && r.wp.length >= 2 ? r.wp.slice() : [r.pts[0], r.pts[r.pts.length - 1]]; ui.rt.segs = [r.pts.slice()]; ui.rt.imported = true; }
   openModal(`<div class="rted"><div class="rthd"><h3>🗺️ ${sid ? 'Modifier le parcours' : 'Nouveau parcours vélo'}</h3><button class="ib" data-a="mclose" title="Fermer">✕</button></div>
     <div class="rtbar"><input id="rt-q" placeholder="Rechercher un lieu (ville, col…)" autocomplete="off"><button class="btn sm" data-a="rtsearch">🔎</button>
-      <label class="btn sm rtfile">📂 Importer un GPX<input type="file" id="rt-file" accept=".gpx" style="display:none"></label></div>
+      <label class="btn sm rtfile">📂 Importer un GPX<input type="file" id="rt-file" accept=".gpx" style="display:none"></label><button class="btn sm" data-a="rtgpxed">⬇️ Exporter en GPX</button></div>
     <div class="rtmap rtbig" id="rtmap"><div class="rtzoom"><button data-a="rtzoom" data-v="1" title="Zoomer">+</button><button data-a="rtzoom" data-v="-1" title="Dézoomer">−</button></div></div>
     <div class="rttools"><label class="chk"><input type="checkbox" id="rt-follow" ${ui.rt.follow ? 'checked' : ''}> Suivre les routes</label>
       <button class="btn sm" data-a="rtundo">↩︎ Dernier point</button><button class="btn sm" data-a="rtloop">🔁 Retour au départ</button><button class="btn sm" data-a="rtar">⇄ Aller-retour</button><button class="btn sm" data-a="rtclear">🗑️ Effacer</button></div>
@@ -4357,8 +4367,8 @@ function rtSave(){
     save(); closeModal(); ui.rt = null; render(); toast('Parcours enregistré'); return; }
   const m = rtDurMin(km, route.dplus), stp = step(minStr(m), INT_BY.I2.z, {autre:`${String(Math.round(km * 10) / 10).replace('.', ',')} km${route.dplus ? ' · ' + route.dplus + ' m D+' : ''} — parcours sur la carte`}); stp.int = 'I2';
   const ns = {id:newId(), athleteId:curAid(), date:R.date || todayStr(), sport:'bike', title:ttl || autoTitle, blocks:[block('Parcours', 1, [stp])], bilan:emptyBilan(), route, terrain:{lieu:'ext'}};
-  state.sessions.push(ns); save(); closeModal(); ui.rt = null; ui.sessionId = ns.id; ui.sfull = true; ui.tab = 'agenda'; ui.week = mondayOf(ns.date); render();
-  toast('Séance créée avec son parcours : durée et intensité restent modifiables');
+  state.sessions.push(ns); save(); closeModal(); ui.rt = null; ui.sessionId = ns.id; ui.sfull = false; ui.tab = 'agenda'; ui.week = mondayOf(ns.date); render();
+  toast('Séance ajoutée avec son parcours : durée et intensité restent modifiables');
 }
 document.addEventListener('change', e => {
   const el = e.target;
@@ -7251,6 +7261,12 @@ function indSave(){
   u.params.indispo = [...L.filter(x => x.id !== row.id), row].sort((a, b) => a.du < b.du ? -1 : 1).slice(-200);
   save(); closeModal(); ui.ind = null; ui.week = mondayOf(row.du); render(); toast('🚫 Indisponibilité enregistrée');
 }
+// filtre de la liste des éducatifs / exercices : catégorie choisie + recherche
+function pkFilter(){
+  const i = document.getElementById('pksearch'), q = i ? i.value.trim().toLowerCase() : '', c = ui.pkcat || 'all';
+  document.querySelectorAll('.pkex').forEach(r => { r.style.display = (c === 'all' || r.dataset.cat === c) && (!q || r.dataset.q.includes(q)) ? '' : 'none'; });
+  document.querySelectorAll('.pkcats button').forEach(b => b.classList.toggle('on', b.dataset.v === c));
+}
 function openNewChooser(step){
   ui.newStep = step || 'sport'; ui.newSport = ui.newSport || 'run';
   const aid = curAid(), okInd = canIndispo(aid);
@@ -7268,9 +7284,10 @@ function openNewChooser(step){
   const titleRow = () => `<div class="nsfcard nsftitle"><b>Titre de la séance</b><input id="nsf-title" value="${esc((ui.nsf && ui.nsf.title) || (ui.rf && ui.newStep.startsWith('rf') && ui.rf.title) || '')}" maxlength="80" autocomplete="off"><small class="ztxt">Proposé d'après le type et le corps de séance : vous pouvez le modifier.</small></div>`;
   const tplKeep = ui.nsfTpl ? '<button class="btn" data-a="nsftpl" title="Ajouter la séance de la bibliothèque sans la modifier">📚 Garder telle quelle</button>' : '';
   const animOk = e => has('exercises') || FREE_EX.has(e.id);
-  const pickList = (list, sel, act) => { const cats = [...new Set(list.map(e => e.cat))];
+  const pickList = (list, sel, act) => { const cats = [...new Set(list.map(e => e.cat))]; if (!cats.includes(ui.pkcat)) ui.pkcat = 'all';
     return `<input id="pksearch" class="pksearch" placeholder="🔎 Rechercher" autocomplete="off">
-    <div class="pkexlist">${cats.map(c => `<div class="pkexcat"><h5>${esc(c)}</h5>${list.filter(e => e.cat === c).map(e => `<div class="pkex" data-q="${esc((e.title + ' ' + e.cat + ' ' + (e.desc || '')).toLowerCase())}">
+    <div class="filt pkcats">${[['all', 'Toutes'], ...cats.map(c => [c, c])].map(([k, l]) => `<button class="${ui.pkcat === k ? 'on' : ''}" data-a="pkcat" data-v="${esc(k)}">${esc(l)} <small>${k === 'all' ? list.length : list.filter(e => e.cat === k).length}</small></button>`).join('')}</div>
+    <div class="pkexlist">${cats.map(c => `<div class="pkexcat">${list.filter(e => e.cat === c).map(e => `<div class="pkex" data-cat="${esc(e.cat)}" ${ui.pkcat !== 'all' && e.cat !== ui.pkcat ? 'style="display:none"' : ''} data-q="${esc((e.title + ' ' + e.cat + ' ' + (e.desc || '')).toLowerCase())}">
       <button class="pkexb ${sel.includes(e.title) ? 'on' : ''}" data-a="${act}" data-v="${esc(e.title)}" title="Choisir ou retirer"><span class="pkck">${sel.includes(e.title) ? '✓' : '+'}</span><span><b>${esc(e.title)}</b> <small>${LVL_LABEL[e.lvl] || ''}</small><span class="pkexd">${esc(e.desc || '')}</span></span></button>
       ${animOk(e) ? `<button class="lk pkanim" data-a="exanim" data-id="${e.id}">▶ voir l'animation</button><div class="pkexanim" id="ea-${e.id}"></div>` : ''}</div>`).join('')}</div>`).join('')}</div>`; };
   if (ui.newStep === 'sfedupick'){ const N = ui.nsf, sel = N.edusSel || [];
@@ -7291,8 +7308,8 @@ function openNewChooser(step){
     return openModal(`${head(true, 'sfedupick')}<div class="pkhead" style="color:${SPORTS.swim.color}">${icon('swim', 30)} ${esc(sfLab('swim', ui.newSfType))} · réglage des éducatifs</div>
     <div class="nsfgrid">${(N.edus || []).map(card).join('')}</div>
     <p class="ztxt" style="font-size:.72rem;margin:4px 0">Temps : 0:00:20 = 20 s · 0:03 = 3 min. L'échauffement (500 m + accélérations) et la récupération (200 m) sont ajoutés, modifiables ensuite.</p>
-    ${titleRow()}<div id="nsf-prev" class="nsfprev"></div>
-    <div class="mfoot" style="justify-content:space-between">${tplKeep}<button class="btn" data-a="nsfdet">☰ Saisie détaillée</button>${only ? '<button class="btn primary" data-a="nsfgo">Créer la séance ✓</button>' : '<button class="btn primary" data-a="newstep" data-v="sfstruct">Suivant : blocs d\'allure →</button>'}</div>`, true), nsfRefresh(); }
+    <div id="nsf-prev" class="nsfprev" hidden></div>
+    <div class="mfoot" style="justify-content:space-between">${tplKeep}<button class="btn" data-a="nsfdet">☰ Saisie détaillée</button>${only ? '<button class="btn primary" data-a="newstep" data-v="nsfrecap">Suivant : titre et résumé →</button>' : '<button class="btn primary" data-a="newstep" data-v="sfstruct">Suivant : blocs d\'allure →</button>'}</div>`, true), nsfRefresh(); }
   if (ui.newStep === 'sfstruct'){ const sp = SPORTS[ui.newSport], N = ui.nsf, sw = ui.newSport === 'swim';
     const seg = (w, cur) => `<div class="seg sfmode"><button class="${cur !== 'dist' ? 'on' : ''}" data-a="nsfmode" data-w="${w}" data-v="dur">⏱ Temps</button><button class="${cur === 'dist' ? 'on' : ''}" data-a="nsfmode" data-w="${w}" data-v="dist">📏 Distance</button></div>`;
     const tIn = (k, ph) => `<input data-nsf="${k}" value="${esc(N[k])}" placeholder="${ph}" autocomplete="off" inputmode="text"><small class="nsfr" id="nsfr-${k}"></small>`;
@@ -7313,8 +7330,14 @@ function openNewChooser(step){
         <textarea data-nsf="note" rows="3" placeholder="ex. en côte, sur piste, départ toutes les 2'…">${esc(N.note || '')}</textarea></div>
     </div>
     <p class="ztxt" style="font-size:.72rem;margin:4px 0">Temps : 0:00:30 = 30 s · 0:01:30 = 1 min 30 · 0:04 = 4 min.</p>
+    <div id="nsf-prev" class="nsfprev" hidden></div>
+    <div class="mfoot" style="justify-content:space-between">${tplKeep}<button class="btn" data-a="nsfdet">☰ Saisie détaillée</button><button class="btn primary" data-a="newstep" data-v="nsfrecap">Suivant : titre et résumé →</button></div>`, true), nsfRefresh(); }
+  if (ui.newStep === 'nsfrecap' || ui.newStep === 'rfrecap'){ const rf = ui.newStep === 'rfrecap', sp = SPORTS[ui.newSport];
+    const from = rf ? 'rflist' : (ui.newSport === 'swim' && ((SF_TYPES.swim || {})[ui.newSfType] || {}).edusOnly ? 'sfedu' : 'sfstruct');
+    return openModal(`${head(true, from)}<div class="pkhead" style="color:${sp.color}">${icon(ui.newSport, 30)} ${rf ? 'Renforcement' : esc(sfLab(ui.newSport, ui.newSfType))} · titre et résumé</div>
     ${titleRow()}<div id="nsf-prev" class="nsfprev"></div>
-    <div class="mfoot" style="justify-content:space-between">${tplKeep}<button class="btn" data-a="nsfdet">☰ Saisie détaillée</button><button class="btn primary" data-a="nsfgo">Créer la séance ✓</button></div>`, true), nsfRefresh(); }
+    <p class="ztxt" style="font-size:.75rem;margin:4px 0">Vérifiez le résumé, modifiez le titre si besoin, puis créez la séance. « ← Retour » permet de corriger les valeurs.</p>
+    <div class="mfoot" style="justify-content:space-between">${tplKeep}<button class="btn" data-a="${rf ? 'rfdet' : 'nsfdet'}">☰ Saisie détaillée</button><button class="btn primary" data-a="${rf ? 'rfgo' : 'nsfgo'}">Créer la séance ✓</button></div>`, true), rf ? rfRefresh() : nsfRefresh(); }
   if (ui.newStep === 'rfpick'){ const R = ui.rf, list = EXERCISES.filter(e => e.sport === 'strength' && (has('exercises') || FREE_EX.has(e.id)));
     return openModal(`${head(true, 'how')}<div class="pkhead" style="color:${SPORTS.strength.color}">${icon('strength', 30)} Renforcement · choix des exercices</div>
     ${has('exercises') ? '' : '<p class="ztxt" style="margin:0 0 6px">Offre Basic : 3 exercices proposés. Tous les exercices sont dans l\'offre Standard.</p>'}${pickList(list, R.sel, 'rftog')}
@@ -7329,8 +7352,8 @@ function openNewChooser(step){
     <div class="nsfcard rflist">${R.ex.map(row).join('')}
       <div class="nsfrow" style="margin-top:6px"><span class="nsfl">Récup entre séries</span><input data-rf="rec" value="${esc(R.rec)}" placeholder="h:mm:ss" style="width:84px!important"></div></div>
     <p class="ztxt" style="font-size:.72rem;margin:4px 0">Échauffement (2 × 5 min) et mobilité (5 min) ajoutés, modifiables ensuite. Temps : 0:00:30 = 30 s.</p>
-    ${titleRow()}<div id="nsf-prev" class="nsfprev"></div>
-    <div class="mfoot" style="justify-content:space-between">${tplKeep}<button class="btn" data-a="rfdet">☰ Saisie détaillée</button><button class="btn primary" data-a="rfgo">Créer la séance ✓</button></div>`, true), rfRefresh(); }
+    <div id="nsf-prev" class="nsfprev" hidden></div>
+    <div class="mfoot" style="justify-content:space-between">${tplKeep}<button class="btn" data-a="rfdet">☰ Saisie détaillée</button><button class="btn primary" data-a="newstep" data-v="rfrecap">Suivant : titre et résumé →</button></div>`, true), rfRefresh(); }
   if (ui.newStep === 'sftime'){ const sp = SPORTS[ui.newSport], k = ui.newSfType;
     const tmp = {sport:ui.newSport, athleteId:aid, simpleForm:sfDefault(ui.newSport, k), blocks:[]}; tmp.blocks = sfBlocks(tmp);
     const def = ui.nsfTdef || Math.round(sum(plannedZones(tmp)) / 300) * 300 || 3600;
@@ -8316,7 +8339,8 @@ document.addEventListener('click', e => {
     case 'open': ui.sessionId = el.dataset.id; ui.sfull = 'read'; ui.dpartSid = el.dataset.id; ui.dpart = 'prevu'; markSeen(el.dataset.id); render(); break;   // la séance s'ouvre dans une fenêtre, en lecture
     case 'sfsave': if (s){ save(); ui.sfull = false; ui.sessionId = null; ui.tab = 'agenda'; render(); window.scrollTo({top:0, behavior:'smooth'}); toast('Séance enregistrée'); } break;   // retour à l'agenda, fenêtre fermée
     case 'sfopen': ui.sfull = true; ui.dpart = 'prevu'; render(); break;
-    case 'sfclose': brewAbort(); ui.sfull = false; render(); { const c = ui.sessionId && document.getElementById('chip-' + ui.sessionId); if (c) c.focus(); } break;
+    case 'draftok': ui.draft = null; ui.sfull = false; save(); render(); toast('Séance enregistrée'); break;
+    case 'sfclose': if (ui.draft && ui.draft === ui.sessionId){ draftCancel(); break; } brewAbort(); ui.sfull = false; render(); { const c = ui.sessionId && document.getElementById('chip-' + ui.sessionId); if (c) c.focus(); } break;
     case 'notifs': openNotifs(); break;
     case 'clubaud': { const id = el.dataset.id; el.disabled = true; loadAudience(id).then(d => { ui.clubAud = {id, data:d}; render(); }); break; }
     case 'newroute': closeModal(); openRouteEditor(null); break;
@@ -8330,6 +8354,9 @@ document.addEventListener('click', e => {
     case 'rtloop': if (ui.rt && ui.rt.wp.length > 1) rtAdd(ui.rt.wp[0]); break;
     case 'rtar': if (ui.rt && ui.rt.segs.length){ const R = ui.rt, back = R.segs.slice().reverse().map(sg => sg.slice().reverse()), wb = R.wp.slice(0, -1).reverse(); R.segs.push(...back); R.wp.push(...wb); R.imported = false; rtUpdate(); } break;
     case 'rtsave': if (ui.rt) rtSave(); break;
+    case 'rtgpxed': { const R = ui.rt; if (!R) break; const pts = rtPts(R); if (pts.length < 2){ toast('Tracez d\'abord le parcours'); break; }
+      const ttl = ((document.getElementById('rt-title') || {}).value || '').trim() || 'Parcours';
+      rtDownload({title:ttl, route:{pts:rtSimplify(pts, 5000), ele:R.ele, dist:rtLen(pts)}}); break; }
     case 'pushon': closeModal(); pushActiver(); break;
     case 'pushoff': pushDesactiver(); break;
     case 'pushtest': sb.functions.invoke('notify', { body:{type:'test'} }).then(({data, error}) => toast(error ? 'Échec : ' + error.message : (data && data.sent ? 'Notification d\'essai envoyée' : 'Aucun appareil abonné : réactivez les notifications'))); break;
@@ -8391,6 +8418,7 @@ document.addEventListener('click', e => {
     case 'newlib': openTplPicker('new'); break;
     case 'newback': openNewChooser(ui.newStep || 'sport'); break;
     case 'newstep': openNewChooser(el.dataset.v); break;
+    case 'pkcat': ui.pkcat = el.dataset.v; pkFilter(); break;
     case 'stravarecalc': if (isDevUser()){ const u = el.dataset.id ? state.users.find(x => x.id === el.dataset.id) : null;
       confirmBox(u ? `Recalculer les séances Strava de ${u.name} avec les règles actuelles ? Les blocs créés par l'import sont reconstruits ; RPE et commentaires sont gardés.` : 'Recalculer les séances Strava de tous les comptes reliés (25 par lot) ? Les blocs créés par l\'import sont reconstruits ; RPE et commentaires sont gardés.', () => stravaRecalc(u ? u.id : '')); } break;
     case 'newracego': ui.newStep = 'race'; ui.rtab = el.dataset.v; ui.rf = null; openRaceChooser(); break;
@@ -8420,7 +8448,7 @@ document.addEventListener('click', e => {
           if (cv.rf) ui.rf = cv.rf; else ui.nsf = cv.nsf;
           openNewChooser(cv.step); break; }
         const aid = curAid(), ns = addFromTemplate(aid, t, pendingDate);
-        save(); closeModal(); ui.sessionId = ns.id; ui.sfull = true; ui.tab = 'agenda'; ui.week = mondayOf(pendingDate); render();
+        save(); closeModal(); ui.sessionId = ns.id; ui.draft = ns.id; ui.sfull = true; ui.tab = 'agenda'; ui.week = mondayOf(pendingDate); render();
       }
       break; }
     case 'pksp': ui.newSport = el.dataset.v; if (!document.getElementById('tpllist')){ openNewChooser('how'); break; } if (ui.pf){ ui.pf.sport = el.dataset.v; ui.pf.cat = 'all'; }
@@ -8475,15 +8503,17 @@ document.addEventListener('click', e => {
     case 'rfgo': case 'rfdet': { if (!ui.rf || !ui.rf.ex.length) break;
       const ns = rfBuild(); ns.id = newId(); ns.date = pendingDate; ns.title = ''; ns.bilan = emptyBilan(); nsfApplyTitle(ns, ui.rf);
       if (a === 'rfdet'){ delete ns.simpleForm; ui.sessEdit = ns.id; ui.sessRead = null; ui.dpart = 'prevu'; }
-      state.sessions.push(ns); save(); closeModal(); ui.sessionId = ns.id; ui.sfull = true; ui.tab = 'agenda'; ui.week = mondayOf(pendingDate); render(); break; }
+      state.sessions.push(ns); save(); closeModal(); ui.sessionId = ns.id; ui.tab = 'agenda'; ui.week = mondayOf(pendingDate);
+      if (a === 'rfdet'){ ui.draft = ns.id; ui.sfull = true; } else { ui.sfull = false; toast('Séance ajoutée à l\'agenda'); } render(); break; }
     case 'nsftpl': { const t = state.library.sessions.find(x => x.id === ui.nsfTpl); if (!t) break;
-      const ns = addFromTemplate(curAid(), t, pendingDate); save(); closeModal(); ui.sessionId = ns.id; ui.sfull = true; ui.tab = 'agenda'; ui.week = mondayOf(pendingDate); render(); break; }
+      const ns = addFromTemplate(curAid(), t, pendingDate); save(); closeModal(); ui.sessionId = ns.id; ui.sfull = false; toast('Séance ajoutée à l\'agenda'); ui.tab = 'agenda'; ui.week = mondayOf(pendingDate); render(); break; }
     case 'nsfmode': if (ui.nsf){ ui.nsf[el.dataset.w] = el.dataset.v; openNewChooser(ui.newStep); } break;
     case 'nsfgo': case 'nsfdet': { if (!ui.nsf) break;
       const ns = nsfBuild(); ns.id = newId(); ns.date = pendingDate; ns.title = ''; ns.bilan = emptyBilan(); nsfApplyTitle(ns, ui.nsf);
       const tp = ui.nsfTpl && state.library.sessions.find(x => x.id === ui.nsfTpl); if (tp && tp.desc) ns.note = tp.desc;
       if (a === 'nsfdet'){ delete ns.simpleForm; ui.sessEdit = ns.id; ui.sessRead = null; ui.dpart = 'prevu'; }
-      state.sessions.push(ns); save(); closeModal(); ui.sessionId = ns.id; ui.sfull = true; ui.tab = 'agenda'; ui.week = mondayOf(pendingDate); render();
+      state.sessions.push(ns); save(); closeModal(); ui.sessionId = ns.id; ui.tab = 'agenda'; ui.week = mondayOf(pendingDate);
+      if (a === 'nsfdet'){ ui.draft = ns.id; ui.sfull = true; } else { ui.sfull = false; toast('Séance ajoutée à l\'agenda'); } render();
       break; }
     case 'newsfchip': { const i = document.getElementById('nsf-t'); if (i) i.value = hms3(+el.dataset.v).replace(/:00$/, ''); }
       // passe directement à la saisie
@@ -8493,7 +8523,7 @@ document.addEventListener('click', e => {
       const ns = {id:newId(), athleteId:aid, date:pendingDate, sport, title:'', blocks:[], bilan:emptyBilan(), simpleForm:sfDefault(sport, ui.newSfType)};
       sfFit(ns, T); nsfApplyTitle(ns, ui.nsf);
       const tp = ui.nsfTpl && state.library.sessions.find(x => x.id === ui.nsfTpl); if (tp && tp.desc) ns.note = tp.desc;
-      state.sessions.push(ns); save(); closeModal(); ui.sessionId = ns.id; ui.sfull = true; ui.tab = 'agenda'; ui.week = mondayOf(pendingDate); render();
+      state.sessions.push(ns); save(); closeModal(); ui.sessionId = ns.id; ui.draft = ns.id; ui.sfull = true; ui.tab = 'agenda'; ui.week = mondayOf(pendingDate); render();
       toast('Séance ajustée à ' + fmtC(sum(plannedZones(ns))) + ' : modifiez les valeurs si besoin.');
       break; }
     case 'newsimple': case 'newdetail': {
@@ -8505,14 +8535,14 @@ document.addEventListener('click', e => {
       if (sform){ ns.simpleForm = sform; ns.blocks = sfBlocks(ns); } else ns.blocks = a === 'newsimple' ? [simpleBlock()] : defaultBlocks();
       if (a === 'newdetail'){ ns.dtype = 'Autre'; ns.dsig = JSON.stringify(ns.blocks.map(b => [b.title, b.reps, b.steps.map(x => [x.dur, x.dist, x.int])])); }
       syncAutoTitle(ns);
-      state.sessions.push(ns); save(); closeModal(); ui.sessionId = ns.id; ui.sfull = true; ui.tab = 'agenda'; ui.week = mondayOf(pendingDate); render();
+      state.sessions.push(ns); save(); closeModal(); ui.sessionId = ns.id; ui.draft = ns.id; ui.sfull = true; ui.tab = 'agenda'; ui.week = mondayOf(pendingDate); render();
       const t = document.querySelector(a === 'newsimple' ? '[data-f="simple"], [data-f="sf"]' : '[data-f="title"]'); if (t) t.focus();
       break; }
     case 'pick': {
       const aid = curAid();
       const ns = {id:newId(), athleteId:aid, date:pendingDate, sport:el.dataset.v, title:'', blocks:defaultBlocks(), bilan:emptyBilan()};
       state.sessions.push(ns); save(); closeModal();
-      ui.sessionId = ns.id; ui.sfull = true; ui.tab = 'agenda'; render();
+      ui.sessionId = ns.id; ui.draft = ns.id; ui.sfull = true; ui.tab = 'agenda'; render();
       const t = document.querySelector('[data-f="title"]'); if (t) t.focus();
       break; }
     case 'mvday': moveSession(s, addDays(s.date, +el.dataset.v), false); break;
@@ -8985,7 +9015,7 @@ document.addEventListener('change', e => {
   if (el.id === 'newfile' && el.files.length){
     const aid = curAid(), file = el.files[0];
     const ns = {id:newId(), athleteId:aid, date:pendingDate, sport:ui.newSport || 'run', title:'', blocks:[], bilan:emptyBilan()};
-    state.sessions.push(ns); closeModal(); ui.sessionId = ns.id; ui.sfull = true; ui.dpartSid = ns.id; ui.dpart = 'bilan'; ui.tab = 'agenda'; ui.week = mondayOf(pendingDate);
+    state.sessions.push(ns); closeModal(); ui.sessionId = ns.id; ui.draft = ns.id; ui.sfull = true; ui.dpartSid = ns.id; ui.dpart = 'bilan'; ui.tab = 'agenda'; ui.week = mondayOf(pendingDate);
     importIntoSession(file, true).then(ok => { if (!ok){ state.sessions = state.sessions.filter(x => x !== ns); ui.sessionId = null; save(); render(); } });
   }
   if (el.id === 'defSport') ui.defSport = el.value;
