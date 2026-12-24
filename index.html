@@ -2,8 +2,24 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-tDNzfSghf4ptA8U/klHht0S8MF9qCSsrYhzYwTUXdjo='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="robots" content="index, follow, max-image-preview:large, noai, noimageai">
+<meta name="description" content="Kit Triathlon de CC2S : suivi d'entraînement natation, vélo, course à pied et renforcement. Séances, bilans, plans d'entraînement, coach et club, sur téléphone et ordinateur.">
+<link rel="canonical" href="https://kit-triathlon.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CC2S Kit Triathlon">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="CC2S Kit Triathlon — suivi d'entraînement pour coachs, athlètes et clubs">
+<meta property="og:description" content="Kit Triathlon de CC2S : suivi d'entraînement natation, vélo, course à pied et renforcement. Séances, bilans, plans d'entraînement, coach et club, sur téléphone et ordinateur.">
+<meta property="og:url" content="https://kit-triathlon.vercel.app/">
+<meta property="og:image" content="https://kit-triathlon.vercel.app/icons/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo CC2S Kit Triathlon : natation, vélo, course à pied et renforcement">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CC2S Kit Triathlon">
+<meta name="twitter:description" content="Kit Triathlon de CC2S : suivi d'entraînement natation, vélo, course à pied et renforcement. Séances, bilans, plans d'entraînement, coach et club, sur téléphone et ordinateur.">
+<meta name="twitter:image" content="https://kit-triathlon.vercel.app/icons/og-image.png">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-tUUg4+Il2VySjK4BiW39+eTPctqJfqGOQE9Z0cmZB9M='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit Triathlon — suivi coach & athlètes</title>
@@ -23,10 +39,11 @@
 @font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(fonts/inter-SemiBold.woff) format('woff')}
 @font-face{font-family:Inter;font-weight:700;font-display:swap;src:url(fonts/inter-Bold.woff) format('woff')}
 :root{
-  --ink:#16202b; --muted:#5d6b7a; --line:#dfe5eb; --bg:#f4f6f8; --card:#fff; --accent:#0f5c8c;
+  --ink:#16202b; --muted:#55626f; --line:#dfe5eb; --bg:#f4f6f8; --card:#fff; --accent:#0f5c8c;
   --swim:#1f7fbf; --swim-bg:#e3f1fb; --bike:#d9822b; --bike-bg:#fdf0e2;
   --run:#2f9461; --run-bg:#e2f4ea; --strength:#7c4dcc; --strength-bg:#efe8fb;
-  --z1:#7cc4a4; --z2:#f2c14e; --z3:#e2654f; --radius:10px;
+  --swim-ink:#17669c; --bike-ink:#94520f; --run-ink:#1f6b44; --strength-ink:#6338b0;
+  --z1:#7cc4a4; --z2:#f2c14e; --z3:#c9452f; --radius:10px;
 }
 *{box-sizing:border-box}
 body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:15px}
@@ -78,7 +95,7 @@ input,select,textarea{font:inherit;color:inherit}
 .sess .meta{font-size:.8rem;color:var(--muted);display:flex;justify-content:space-between;gap:4px}
 .sess:hover{filter:brightness(.97)}
 .done{color:var(--run);font-weight:600}
-.off{color:#9aa6b2;font-style:italic;font-size:.85rem;text-align:center;margin:auto 0}
+.off{color:#5d6b7a;font-style:italic;font-size:.85rem;text-align:center;margin:auto 0}
 .add{border:1px dashed #c5ced7;background:none;border-radius:8px;padding:6px;color:var(--muted);font-size:.85rem;margin-top:auto}
 .add:hover{color:var(--accent);border-color:var(--accent)}
 .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:.85rem;color:var(--muted)}
@@ -364,7 +381,7 @@ table.stt tfoot td{font-weight:700;background:#f7f9fa}
 .excard h5{margin:8px 0 2px;font-size:.66rem;text-transform:uppercase;letter-spacing:.5px;color:var(--muted)}
 .excard ul{margin:0;padding-left:16px;font-size:.78rem;line-height:1.5}
 .excard ul.ko li::marker{content:'✕  ';color:#b3261e}
-.excard .dos{display:inline-block;margin-top:6px;padding:3px 8px;border-radius:6px;background:#e2f4ea;color:var(--run);font-weight:700;font-size:.78rem}
+.excard .dos{display:inline-block;margin-top:6px;padding:3px 8px;border-radius:6px;background:#e2f4ea;color:var(--run-ink);font-weight:700;font-size:.78rem}
 .excard .acts{display:flex;gap:6px;align-items:center;margin-top:8px;flex-wrap:wrap}
 @media (max-width:700px){.exgrid{grid-template-columns:1fr}.excard{grid-template-columns:120px 1fr}}
 /* Sous-onglets, presets, fenêtres de saisie */
@@ -434,7 +451,7 @@ table.it td.na{color:#c3ccd5}
 .rep{font-size:.78rem;width:100%;border-collapse:collapse;margin-top:6px}
 .rep td,.rep th{padding:3px 5px;border-bottom:1px solid #eef2f5;text-align:left}
 .rep th{font-size:.66rem;text-transform:uppercase;color:var(--muted)}
-.ok{color:var(--run);font-weight:600}.warn{color:#b26a00}
+.ok{color:var(--run-ink);font-weight:600}.warn{color:#8f5300}
 .steps-help{font-size:.76rem;color:var(--muted);line-height:1.5;margin:4px 0 0;padding-left:16px}
 .toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:8px 14px;border-radius:8px;font-size:.85rem;z-index:20;box-shadow:0 4px 14px rgba(0,0,0,.2)}
 @media (max-width:900px){.detail{grid-template-columns:1fr}.cols2{grid-template-columns:1fr}.lrow{grid-template-columns:4px 1fr auto}.lrow .zbar,.lrow .du2{display:none}}
@@ -590,7 +607,7 @@ table.it td.na{color:#c3ccd5}
 .wcmp thead th{font-size:.64rem;text-transform:uppercase;letter-spacing:.04em;font-weight:700;color:var(--muted);border-bottom:1px solid var(--line)}
 .wcmp td{font-family:Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;font-size:.98rem;color:var(--ink)}
 .wcmp td.wr{font-weight:700}
-.wcmp td.wp{color:#6b7785}
+.wcmp td.wp{color:#55626f}
 .wcmp tr.wtot td{font-size:1.2rem}
 .wcmp tr.wtot th{color:var(--ink);font-weight:700}
 .wcmp tr.wsp th{color:inherit}
@@ -686,7 +703,7 @@ body{background:linear-gradient(180deg,#e6eff8 0,#f4f7fa 360px) no-repeat,#f4f7f
 .shello{display:flex;gap:10px;align-items:center;background:#fff;border-radius:16px;padding:10px 12px;box-shadow:0 3px 12px rgba(20,50,80,.07);margin-bottom:6px}
 .shello b{display:block;font-size:.95rem}.shello small{color:var(--muted);font-size:.76rem}
 .sav{flex:0 0 40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#1769aa,#2a9d8f);color:#fff;display:grid;place-items:center;font-weight:700;font-size:1.1rem}
-.ssec{font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:#7a8896;font-weight:700;margin:10px 10px 3px}
+.ssec{font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:#55626f;font-weight:700;margin:10px 10px 3px}
 .snav{display:flex;align-items:center;gap:11px;width:100%;border:0;background:transparent;padding:7px 9px;border-radius:13px;color:#2b3a48;font-weight:600;font-size:.93rem;text-align:left;transition:background .15s,box-shadow .15s}
 .snav:hover{background:rgba(255,255,255,.75)}
 .snav.on{background:#fff;color:var(--accent);box-shadow:0 3px 12px rgba(23,105,170,.13)}
@@ -933,7 +950,7 @@ table.st tr.stc td{padding:0 2px 4px;border-bottom:1px solid #eef2f5}
 .tsstab th{position:sticky;top:0;background:#f4f0fa;color:#5b3394;font-size:.66rem;text-transform:uppercase;letter-spacing:.03em;padding:4px 6px;text-align:right;cursor:help}
 .tsstab th:first-child,.tsstab td:first-child{text-align:left}
 .tsstab td{padding:3px 6px;text-align:right;border-top:1px solid #f0f2f5}
-.tsstab td.tp{color:#6b7785}
+.tsstab td.tp{color:#55626f}
 .tsstab tr{cursor:pointer}.tsstab tbody tr:hover{background:#faf7fd}
 .tsstab tr.cur td{background:#fdf8e8}
 
@@ -972,6 +989,20 @@ table.st tr.stc td{padding:0 2px 4px;border-bottom:1px solid #eef2f5}
 .rttools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}.rtstats{font-size:.9rem;min-height:22px}.rtinfo{font-size:.75rem;margin:6px 0}
 .rtprof{display:block;width:100%;height:56px;margin-top:4px}.rtprofl{display:flex;justify-content:space-between;font-size:.7rem;color:#6b7280}
 .rtcard{border:1px solid var(--line,#dfe3ea);border-radius:12px;padding:8px 10px;margin:0 0 8px;background:#fff}.rthead{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.9rem}.rtbtns{gap:6px;flex-wrap:wrap;margin-top:4px}.rtadd{margin:0 0 8px}
+.hpot{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0}
+.lpres{max-width:420px;margin:14px auto 0;background:rgba(255,255,255,.92);border-radius:14px;padding:12px 16px;font-size:.88rem;color:#1f2937}.lpres h2{font-size:1rem;margin:0 0 6px}.lpres ul{margin:0 0 6px;padding-left:18px}.lpres li{margin:2px 0}
+.cgubox{max-height:42vh;overflow:auto;border:1px solid var(--line,#dfe3ea);border-radius:10px;padding:6px 10px;margin:8px 0;background:#fafbfc;font-size:.85rem}
+.audk{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.88rem;margin:2px 0 6px}.audch{display:block;width:100%;height:auto;max-height:170px}
+.c2 .t{color:color-mix(in srgb,var(--c) 62%,#000)}
+.tag[style*="background"]{color:#1d2a36}
+.login{flex-wrap:wrap;align-content:center;gap:0}.lpres{flex-basis:100%;box-sizing:border-box}
+.predt{display:block;overflow-x:auto;max-width:100%}.lictab{display:block;overflow-x:auto;max-width:100%}
+@media (max-width:400px){.excard{grid-template-columns:1fr!important}.lpres{padding:10px 12px}}
+.planpane>.pph{color:color-mix(in srgb,var(--spc) 65%,#000)!important}
+.bigpick .bp b{color:color-mix(in srgb,var(--c,#334155) 65%,#000)}
+.blk .bh b,.blk [style*="--bkc"]{color:color-mix(in srgb,var(--bkc) 65%,#000)}
+.btab.on,.btab.on small,.bll tr.blr td{color:color-mix(in srgb,var(--bkc) 62%,#000)}.blk .bh .n{color:color-mix(in srgb,var(--bkc) 62%,#000)!important}
+body:has(.login){padding-bottom:0!important;background:#0f5c8c}
 .iawarn{border:1.5px solid #f1d998;background:#fffbef;color:#6b4e00;border-radius:10px;padding:6px 10px;font-size:.82rem}
 .tag.iatag{background:#eef1fd;color:#3f4fb3;border-color:#c9d1f5}
 
@@ -1036,9 +1067,9 @@ body:has(.sfull){overflow:hidden}
 .blk::before{content:attr(data-kind);position:absolute;top:-10px;left:10px;background:var(--bkc,#cfd8e1);color:#fff;font-size:.66rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:1px 9px;border-radius:999px}
 .blk .bh{background:var(--bkbg,#f7f9fa)!important;border-bottom:1px solid var(--bkc,#e8edf1)!important;border-radius:6px 6px 0 0;padding:8px 6px 4px!important}
 .blk .bh .n{color:var(--bkc)!important}
-.blk-wu{--bkc:#3e9a62;--bkbg:#effaf3}
-.blk-main{--bkc:#e07b39;--bkbg:#fff5ec}
-.blk-cd{--bkc:#3b82c4;--bkbg:#eef5fc}
+.blk-wu{--bkc:#2b7a4b;--bkbg:#effaf3}
+.blk-main{--bkc:#b0561a;--bkbg:#fff5ec}
+.blk-cd{--bkc:#2a6aa6;--bkbg:#eef5fc}
 
 /* onglets des blocs */
 .btabs{display:flex;gap:6px;margin:10px 0 0;border-bottom:2px solid #e3e9ef}
@@ -1079,7 +1110,7 @@ body:has(.sfull){overflow:hidden}
 .mrow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr)) 74px}
 .mrow.agmhead div{font-size:.66rem;text-transform:uppercase;color:var(--muted);padding:3px 6px;text-align:center;border-bottom:1px solid var(--line)}
 .mcell{min-height:70px;border-right:1px solid #eef2f5;border-bottom:1px solid #eef2f5;padding:2px 3px;display:flex;flex-direction:column;gap:2px;min-width:0}
-.mcell.out{background:#fafbfc;color:#b4bec8}.mcell.today{background:#fffbea}.mcell.over{outline:2px dashed #1769aa;outline-offset:-2px}
+.mcell.out{background:#fafbfc;color:#7d8894}.mcell.today{background:#fffbea}.mcell.over{outline:2px dashed #1769aa;outline-offset:-2px}
 .mch{display:flex;justify-content:space-between;align-items:center;font-size:.72rem;font-weight:600}
 .mch button{border:0;background:none;color:#1769aa;cursor:pointer;font-size:.9rem;line-height:1;padding:0 2px;opacity:.5}.mcell:hover .mch button{opacity:1}
 .mchip{display:flex;align-items:center;gap:3px;font-size:.68rem;background:var(--b);border-left:3px solid var(--c);border-radius:4px;padding:1px 4px;cursor:pointer;color:#26313b;min-width:0}
@@ -1165,7 +1196,7 @@ tr.streal td{padding:2px 6px 6px!important}
 .bll .bpace{font-size:.74rem;color:#1d5f99;font-weight:600;margin-top:2px}
 .bll .realin{margin:0}.bll .realin .rl{display:none}
 
-.buildv{margin-top:10px;text-align:center;font-size:.72rem;color:#8a94a3}
+.buildv{margin-top:10px;text-align:center;font-size:.72rem;color:#55626f}
 
 .bll .bcons{display:none}
 @media (max-width:760px){ .bll thead th:first-child,.bll tbody tr:not(.blr) > td:first-child{display:none} .bll .bcons{display:block;font-size:.72rem;color:#5b6573;font-style:italic}
@@ -1261,7 +1292,7 @@ input.inval-soft{border-color:#e9a23b!important}
 .bigpick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0 4px}.bigpick.four{grid-template-columns:repeat(4,1fr)}
 .bigpick .bp-plan{--c:#4338ca;--b:#eef2ff}
 .bigpick .bp{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:104px;border:2px solid var(--c,#cbd5e1);background:var(--b,#f8fafc);color:var(--c,#334155);border-radius:12px;font-size:1rem;cursor:pointer;padding:10px}
-.bigpick .bp b{font-size:1.02rem}.bigpick .bp small{color:#64748b;font-size:.72rem;text-align:center}
+.bigpick .bp b{font-size:1.02rem}.bigpick .bp small{color:#4b5563;font-size:.72rem;text-align:center}
 .bigpick .bp:hover{filter:brightness(.97);transform:translateY(-1px)}
 .bigpick .bpi{font-size:1.9rem;line-height:1}
 .bigpick .bp-race{--c:#b45309;--b:#fff7ed}.bigpick .bp-off{--c:#475569;--b:#f1f5f9}
@@ -1321,7 +1352,11 @@ input.inval-soft{border-color:#e9a23b!important}
 </style>
 </head>
 <body>
-<div id="app"></div>
+<div id="app"><main class="static-intro" style="font-family:sans-serif;max-width:640px;margin:40px auto;padding:0 16px;color:#1f2937">
+<h1>CC2S Kit Triathlon</h1>
+<p>Suivi d'entraînement natation, vélo, course à pied et renforcement, proposé par l'association CC2S — Coach Consultant Santé &amp; Sport pour tous.</p>
+<ul><li>Séances simples ou détaillées, bilans, statistiques et import Strava.</li><li>Bibliothèque de séances, d'exercices et de plans d'entraînement de 4 à 16 semaines.</li><li>Suivi par un coach, événements et messages du club, notifications sur le téléphone.</li><li>Parcours vélo sur carte et fichiers GPX.</li></ul>
+<p>Chargement de l'application… Si rien ne s'affiche, activez JavaScript.</p></main></div>
 <div id="modal"></div>
 <script>
 /* ----- Anti-aspiration : navigateurs pilotés par un robot ----- */
@@ -1335,10 +1370,10 @@ input.inval-soft{border-color:#e9a23b!important}
 
 /* ===================== Constantes ===================== */
 const SPORTS = {
-  swim:     {label:'Natation', color:'var(--swim)',     bg:'var(--swim-bg)'},
-  bike:     {label:'Vélo',     color:'var(--bike)',     bg:'var(--bike-bg)'},
-  run:      {label:'CAP',      color:'var(--run)',      bg:'var(--run-bg)'},
-  strength: {label:'Renfo',    color:'var(--strength)', bg:'var(--strength-bg)'}
+  swim:     {label:'Natation', color:'var(--swim)', ink:'var(--swim-ink)',     bg:'var(--swim-bg)'},
+  bike:     {label:'Vélo',     color:'var(--bike)', ink:'var(--bike-ink)',     bg:'var(--bike-bg)'},
+  run:      {label:'CAP',      color:'var(--run)', ink:'var(--run-ink)',      bg:'var(--run-bg)'},
+  strength: {label:'Renfo',    color:'var(--strength)', ink:'var(--strength-ink)', bg:'var(--strength-bg)'}
 };
 const SPORT_KEYS = Object.keys(SPORTS);
 const SPORT_ICONS = {
@@ -1446,7 +1481,7 @@ const INTS = [
   {k:'I3', n:'Endurance active (tempo)',z:'Z2', run:[76,80],   bike:[76,90],   swim:[88,95],   hr:[85,92],    c:'#f8df9a'},
   {k:'I4', n:'Seuil',                   z:'Z2', run:[81,90],   bike:[91,105],  swim:[95,102],  hr:[92,100],   c:'#f2c14e'},
   {k:'I5', n:'PMA / VMA longue',        z:'Z3', run:[91,105],  bike:[106,120], swim:[102,108], hr:[100,106],  c:'#f0a080'},
-  {k:'I6', n:'VMA courte / anaérobie',  z:'Z3', run:[106,115], bike:[121,150], swim:[108,115], hr:[106,null], c:'#e2654f'},
+  {k:'I6', n:'VMA courte / anaérobie',  z:'Z3', run:[106,115], bike:[121,150], swim:[108,115], hr:[106,null], c:'#c9452f'},
   {k:'I7', n:'Sprint / force max',      z:'Z3', run:[115,null],bike:[150,null],swim:[115,null],hr:null,       c:'#b83a2a'}
 ];
 const INT_BY = Object.fromEntries(INTS.map(i => [i.k, i]));
@@ -2190,7 +2225,7 @@ async function loadAll(){
   try { const tp = await sb.from('tips').select('*').order('id'); state.tips = tp.error ? null : tp.data; } catch(e){ state.tips = null; }
   try { const inf = await sb.from('infos').select('*').eq('id', 'main').maybeSingle(); state.info = inf.error ? null : inf.data; } catch(e){ state.info = null; }
   try { const mg = await sb.from('messages').select('*'); state.messages = mg.error ? [] : (mg.data || []).map(msgFrom); } catch(e){ state.messages = []; }
-  if ((realMe || me) && (realMe || me).role === 'developpeur'){ await loadUsage(); await loadBackups(); }
+  if ((realMe || me) && (realMe || me).role === 'developpeur'){ await loadUsage(); await loadBackups(); state.audience = await loadAudience(null); }
   await loadCourses();
   await loadClubs();
   try { const sh = await sb.from('shares').select('*'); state.sharesErr = sh.error ? sh.error.message : ''; state.shares = sh.error ? [] : (sh.data || []).map(r => ({ownerId:r.owner_id, viewerId:r.viewer_id})); } catch(e){ state.shares = []; state.sharesErr = String(e && e.message || e); }
@@ -2897,6 +2932,7 @@ function render(){
   if (me.role !== 'developpeur' && !me.approved){ $app.innerHTML = pendingView(); return; }
   if (me.pwTemp && !realMe){ $app.innerHTML = pwTempView(); return; }
   if (needsConsent()){ $app.innerHTML = consentView(); return; }
+  if (needsCGU()){ $app.innerHTML = cguView(); return; }
   if (needsSportProfile()){ $app.innerHTML = sportProfileView(); return; }
   armIdle();
   let body = '';
@@ -2924,7 +2960,7 @@ function render(){
 const pendingCount = () => state ? state.users.filter(u => u.role === 'utilisateur' && !u.approved).length : 0;
 // Date et heure de la version (mise à jour à chaque livraison)
 const APP_VERSION = '1.0';
-const APP_BUILD = '24/12/2026 à 21:00';
+const APP_BUILD = '24/12/2026 à 23:00';
 function loginView(){
   const m = ui.authMode || 'login';
   const f = m === 'signup' ? `
@@ -2932,7 +2968,7 @@ function loginView(){
       <div class="field"><label for="lg">E-mail</label><input id="lg" type="email" autocomplete="email" required></div>
       <div class="field"><label for="pw">Mot de passe (10 caractères minimum, lettres et chiffres)</label><input id="pw" type="password" minlength="10" autocomplete="new-password" required></div>
       <div class="field"><label for="pw2">Confirmer le mot de passe</label><input id="pw2" type="password" minlength="10" autocomplete="new-password" required></div>
-      <label class="chk2"><input type="checkbox" id="su-cgu" required> J'accepte la <a href="#" data-a="privacy">politique de confidentialité</a> et le traitement de mes données, y compris de santé (fréquence cardiaque, ressenti), pour le suivi de mon entraînement.</label>
+      <input id="su-site" name="site_web" class="hpot" tabindex="-1" autocomplete="off" aria-hidden="true"><label class="chk2"><input type="checkbox" id="su-cgu" required> J'accepte les <a href="#" data-a="cgu">conditions d'utilisation</a>, la <a href="#" data-a="privacy">politique de confidentialité</a> et le traitement de mes données, y compris de santé (fréquence cardiaque, ressenti), pour le suivi de mon entraînement.</label>
       <button class="btn primary" style="width:100%;padding:10px">Créer mon compte</button>`
     : m === 'reset' ? `
       <div class="field"><label for="lg">E-mail du compte</label><input id="lg" type="email" required></div>
@@ -2956,8 +2992,15 @@ function loginView(){
     <div class="msg" id="msg">${esc(ui.authMsg || '')}</div>
     <div class="pwrd"><a href="#" data-a="privacy">Confidentialité et données personnelles</a></div>
     ${isStandalone() ? '' : '<a href="#" class="instlink" data-a="installinfo">📲 Installer l\'application sur votre smartphone</a>'}
+    <div class="pwrd"><a href="#" data-a="cgu">Conditions d'utilisation</a></div>
     <div class="buildv" title="Date de mise en ligne de cette version">Version ${APP_VERSION} du ${APP_BUILD}</div>
-  </form></div>`;
+  </form>
+  <section class="lpres"><h2>Kit Triathlon, l'entraînement suivi simplement</h2>
+    <ul><li>🏊 🚴 🏃 💪 Séances de natation, vélo, course à pied et renforcement, en mode simple ou détaillé.</li>
+      <li>📚 Bibliothèque de séances, d'exercices et de plans de 4 à 16 semaines.</li>
+      <li>🤝 Un coach suit et programme vos séances ; votre club partage ses événements et ses messages.</li>
+      <li>⌚ Import Strava, fichiers GPX, notifications sur le téléphone.</li></ul>
+    <p class="ztxt">Proposé par l'association CC2S — Coach Consultant Santé &amp; Sport pour tous. L'application est une aide à la programmation : chacun reste responsable de sa pratique.</p></section></div>`;
 }
 function pendingView(){
   return `<div class="login"><div class="card">
@@ -3045,7 +3088,7 @@ const isCoachTier = u => !!u && ['coach','admin'].includes(subStatus(u));
 // Partager son entraînement : abonnement Standard ou Coach (pas en Basic)
 const canShare = u => !!u;   // toutes les offres, Basic compris, peuvent partager avec un coach
 const STATUS_LABEL = {admin:'Développeur', coach:'Coach', standard:'Standard', gratuit:'Basic'};
-const STATUS_COLOR = {admin:'#1f3f5f', coach:'#1f7fbf', standard:'#2f9461', gratuit:'#7d8b99'};
+const STATUS_COLOR = {admin:'#1f3f5f', coach:'#17669c', standard:'#1f6b44', gratuit:'#5f6b78'};
 const statusBadge = u => { const st = subStatus(u), c = clubOf(u); return `<span class="stbadge" style="background:${STATUS_COLOR[st]}">${STATUS_LABEL[st]}</span>${c ? ` <span class="stbadge" style="background:${clubOk(c) ? '#8e44ad' : '#b8a4c4'}" title="Club ${esc(c.nom)} (n° ${esc(c.numero)})${clubOk(c) ? '' : ' : licence club expirée'}">${u.clubRole === 'membre' ? 'Club' : CLUB_ROLE[u.clubRole]}</span>` : ''}${false ? ' <span class="stbadge" style="background:#8e44ad">Partage</span>' : ''}`; };
 function refreshLicense(){ const st = subStatus(me); LIC = licFor(st); }
 const has = f => LIC.features.has(f);
@@ -3188,6 +3231,7 @@ function clubView(aid){
       <div class="field"><label>Précisions (facultatif)</label><textarea id="ce-note" rows="2" maxlength="1000"></textarea></div>
       <div style="text-align:right"><button class="btn sm primary" data-a="clubevadd">Ajouter l'événement</button></div></div></details>` : ''}
   </div>
+  ${lead ? (ui.clubAud && ui.clubAud.id === c.id ? audienceHTML(ui.clubAud.data, 'Activité du club', 'membres') : `<div style="margin-top:8px"><button class="btn sm" data-a="clubaud" data-id="${c.id}">📈 Voir l'activité du club</button></div>`) : ''}
   <div class="pane dense" style="margin-top:8px"><h4>📣 Messages du club</h4>
     ${lead ? `<details class="clubform"><summary>✉️ Écrire à tous les membres</summary><div class="frm dense">
       <div class="field"><label>Objet</label><input id="cm-titre" maxlength="120"></div>
@@ -3404,7 +3448,7 @@ function openNotifs(){
     ${!l.length && (na.length || pc.length || cm.length || dv.length) ? `<div style="text-align:right;margin-top:8px">${na.length ? '<button class="btn sm" data-a="allseen">Tout marquer comme lu</button> ' : ''}<button class="btn sm" data-a="mclose">Fermer</button></div>` : ''}
     ${!l.length && (na.length || pc.length || cm.length || dv.length) ? '' : l.length ? `<div class="nlist">${l.map(m => { const s = getSession(m.sessionId), au = getUser(m.authorId);
       return `<button class="nrow" data-a="gomsg" data-id="${m.id}">
-        <span class="nicon" style="color:${SPORTS[s.sport].color}">${icon(s.sport, 16)}</span>
+        <span class="nicon" style="color:${SPORTS[s.sport].ink}">${icon(s.sport, 16)}</span>
         <span class="ntxt"><b>${esc(au ? au.name : '?')}</b> ${m.kind === 'bilan' ? 'a commenté son bilan' : 'vous a écrit'} · <span class="ztxt">${esc(s.title || SPORTS[s.sport].label)}, ${longDate(s.date)}</span>
           <span class="nbody">${esc(String(m.body).slice(0, 140))}${String(m.body).length > 140 ? '…' : ''}</span></span>
         <span class="ngo">Ouvrir ›</span></button>`; }).join('')}</div>
@@ -3679,7 +3723,7 @@ function zoneTableHTML(t){
   const max = Math.max(1, ...ZONES.flatMap(z => SPORT_KEYS.map(sp => t[z][sp])));
   const cell = (v, color) => v ? `<td style="background:color-mix(in srgb, ${color} ${Math.round(12 + 50*v/max)}%, white)">${fmtC(v)}</td>` : '<td class="e">–</td>';
   return `<table class="cmp">
-      <thead><tr><th></th>${SPORT_KEYS.map(sp=>`<th style="color:${SPORTS[sp].color}">${SPORTS[sp].label}</th>`).join('')}<th>Total</th></tr></thead>
+      <thead><tr><th></th>${SPORT_KEYS.map(sp=>`<th style="color:${SPORTS[sp].ink}">${SPORTS[sp].label}</th>`).join('')}<th>Total</th></tr></thead>
       <tbody>${ZONES.map(z=>`<tr><th><span class="zchip z${z}">${z}</span></th>${SPORT_KEYS.map(sp=>cell(t[z][sp], SPORTS[sp].color)).join('')}<td class="t">${fmtC(rowTot(z))}</td></tr>`).join('')}</tbody>
       <tfoot><tr><th>Total</th>${SPORT_KEYS.map(sp=>`<td>${fmtC(colTot(sp))}</td>`).join('')}<td>${fmtC(tTotal(t))}</td></tr></tfoot>
     </table>`;
@@ -3767,15 +3811,15 @@ function sessOptsHTML(s, ro){
   const chainedFrom = pv && pv.chain;
   if (!nx && !pv) return '';
   return `<div class="sopts">
-    ${nx ? `<label class="chk"><input type="checkbox" data-o="chain" ${s.chain ? 'checked' : ''} ${ro}> ⛓ Enchaînée avec la suivante : <b style="color:${SPORTS[nx.sport].color}">${icon(nx.sport, 12)} ${esc(nx.title || SPORTS[nx.sport].label)}</b></label>`
+    ${nx ? `<label class="chk"><input type="checkbox" data-o="chain" ${s.chain ? 'checked' : ''} ${ro}> ⛓ Enchaînée avec la suivante : <b style="color:${SPORTS[nx.sport].ink}">${icon(nx.sport, 12)} ${esc(nx.title || SPORTS[nx.sport].label)}</b></label>`
          : ''}
-    ${pv ? `<label class="chk"><input type="checkbox" data-o="chainprev" ${chainedFrom ? 'checked' : ''} ${ro}> ⛓ Enchaînée après : <b style="color:${SPORTS[pv.sport].color}">${icon(pv.sport, 12)} ${esc(pv.title || SPORTS[pv.sport].label)}</b></label>` : ''}
+    ${pv ? `<label class="chk"><input type="checkbox" data-o="chainprev" ${chainedFrom ? 'checked' : ''} ${ro}> ⛓ Enchaînée après : <b style="color:${SPORTS[pv.sport].ink}">${icon(pv.sport, 12)} ${esc(pv.title || SPORTS[pv.sport].label)}</b></label>` : ''}
     ${sib && !ro ? `<span class="ztxt" style="margin-left:auto">Ordre dans la journée <button class="ib" title="Plus tôt" data-a="ordup">↑</button><button class="ib" title="Plus tard" data-a="orddown">↓</button></span>` : ''}
   </div>`;
 }
 function chipInner(s){
   const sp = SPORTS[s.sport], done = isDone(s);
-  return `${canEdit(s) ? `<span class="vchk ${done?'on':''}" title="${done?'Séance validée — cliquer pour annuler':'Valider la séance réalisée'}" data-a="validate" data-id="${s.id}">✓</span>` : ''}<div class="t" style="color:${sp.color}">${icon(s.sport, 12)}${esc(s.title || sp.label)}</div>
+  return `${canEdit(s) ? `<span class="vchk ${done?'on':''}" title="${done?'Séance validée — cliquer pour annuler':'Valider la séance réalisée'}" data-a="validate" data-id="${s.id}">✓</span>` : ''}<div class="t" style="color:${sp.ink}">${icon(s.sport, 12)}${esc(s.title || sp.label)}</div>
     ${canEdit(s) ? `<span class="cdel" role="button" title="Supprimer cette séance" data-a="chipdel" data-id="${s.id}">🗑</span>` : ''}<div class="m"><span>${s.optional ? '<span class="fac" title="Séance facultative">☆</span>' : '<span class="obl" title="Séance obligatoire">★</span>'} ${chipMsgIcon(s)}${fmtC(sum(plannedZones(s)))}</span>${done ? `<span class="done">✓ ${fmtC(sum(realZones(s)))}</span>` : ''}</div>`;
 }
 // Totaux de la semaine affichés à droite de l'agenda (le graphique reste dans Statistiques)
@@ -3805,7 +3849,7 @@ function weekSide(aid){
   const tsr = weekTSS(aid, ui.week, 'realise'), tsp = weekTSS(aid, ui.week, 'prevu');
   return `<div class="wsh">Total semaine</div>
     <table class="wcmp"><thead><tr><th></th><th class="wr">Réalisé</th><th class="wp">Prévu</th></tr></thead><tbody>
-      ${SPORT_KEYS.map(sp => row(`${icon(sp, 11)} ${SPORTS[sp].label}`, dz(spT(real.t, sp)), dz(spT(plan.t, sp)), 'wsp', `color:${SPORTS[sp].color}`)).join('')}
+      ${SPORT_KEYS.map(sp => row(`${icon(sp, 11)} ${SPORTS[sp].label}`, dz(spT(real.t, sp)), dz(spT(plan.t, sp)), 'wsp', `color:${SPORTS[sp].ink}`)).join('')}
       ${row('Total', dz(R), dz(P), 'wtot')}
       ${row('<abbr title="Training Stress Score : charge d\'entraînement">TSS</abbr>', tsr || '–', tsp || '–', 'wtss wsep')}
       ${row('<abbr title="Part du temps en endurance fondamentale (I1-I2) : entraînement polarisé">Polarisé</abbr>', polarCell(polarPct(plan.list, 'realise')), polarCell(polarPct(plan.list, 'prevu')), 'wpol')}
@@ -3826,7 +3870,7 @@ function weekMini(aid){
       <div class="seg" style="font-size:.74rem"><button class="${ui.mode==='realise'?'on':''}" data-a="mode" data-v="realise">Réalisé</button><button class="${ui.mode==='prevu'?'on':''}" data-a="mode" data-v="prevu">Prévu</button></div>
       <span>Réalisé<b>${fmtC(tTotal(real.t))}</b></span><span>Prévu<b>${fmtC(tTotal(plan.t))}</b></span>
       <span>Séances<b>${seancesTxt(plan.list)}</b></span><span>Jours off<b>${real.off}</b></span>
-      <div class="sp">${SPORT_KEYS.map(sp=>`<span style="color:${SPORTS[sp].color}">${icon(sp,12)} ${fmtC(spT(real.t,sp))} / ${fmtC(spT(plan.t,sp))}</span>`).join('')}</div>
+      <div class="sp">${SPORT_KEYS.map(sp=>`<span style="color:${SPORTS[sp].ink}">${icon(sp,12)} ${fmtC(spT(real.t,sp))} / ${fmtC(spT(plan.t,sp))}</span>`).join('')}</div>
     </div>`;
 }
 function weekPage(aid){
@@ -4515,6 +4559,7 @@ function privacyHTML(){
     <p><b>Qui y a accès</b> : vous ; la personne abonnée Coach avec qui <b>vous</b> choisissez de partager votre entraînement (partage retirable à tout moment) ; le responsable technique de l'application, uniquement pour l'administration (il voit aussi des statistiques d'usage par compte : dernière connexion et nombre de séances, sans leur contenu). Aucune donnée n'est vendue ni utilisée à des fins publicitaires.</p>
     <p><b>Hébergement et sous-traitants</b> : base de données Supabase (serveurs dans l'Union européenne) ; site hébergé par Vercel (États-Unis) ; bibliothèque technique chargée depuis jsDelivr ; Strava et Stripe seulement si vous utilisez ces services. Le tracé de parcours vélo affiche des cartes OpenStreetMap et, quand vous l'utilisez, envoie les points du tracé (sans votre nom) aux services libres d'itinéraire FOSSGIS (routing.openstreetmap.de), d'altitude Open-Meteo et de recherche de lieu Nominatim (OpenStreetMap). Vercel et jsDelivr reçoivent l'adresse IP des visiteurs pour afficher le site ; ces transferts hors de l'Union européenne sont encadrés par le Data Privacy Framework et les clauses contractuelles types de la Commission européenne.</p>
     <p><b>Durée de conservation</b> : tant que le compte est actif ; un compte inactif depuis ${rule('rgpd_conservation').annees || 3} ans est supprimé avec toutes ses données.</p>
+    <p><b>Mesure d'audience</b> : l'application compte, sans cookie ni service extérieur, les jours où chaque compte se connecte. Seuls des totaux sont affichés (au développeur, et aux dirigeants d'un club pour leurs membres). Ces relevés sont effacés après 13 mois.</p>
     <p><b>Cookies</b> : aucun cookie publicitaire ni de mesure d'audience. Le navigateur garde uniquement votre session de connexion, indispensable au service.</p>
     <p><b>Vos droits</b> : accès, rectification, effacement, portabilité, limitation et opposition. Dans <b>Paramétrage › Mon compte</b>, vous pouvez télécharger toutes vos données et supprimer votre compte. Pour toute demande : ${esc(mail)}. Vous pouvez aussi saisir la CNIL (cnil.fr).</p>
     <p><b>Contenus de l'application et extraction automatique</b> : les séances types, plans, exercices, animations et textes de l'application sont protégés (droit d'auteur et droit du producteur de base de données). Ils sont réservés à votre usage personnel dans l'application. Il est interdit de les copier ou de les extraire en masse, par un robot, un script, un aspirateur de site ou un agent d'intelligence artificielle, et de les utiliser pour entraîner une IA, quel que soit votre abonnement. Un compte qui le fait peut être suspendu.</p>
@@ -4564,6 +4609,38 @@ function fillSportEstimates(P){
   const t4 = parseMS(P.swim.t400);
   if (!parseMS(P.swim.css) && t4 > 0) P.swim.css = mmss(t4 / 4 + 2);
 }
+const CGU_VERSION = '2026-12';
+const cguOf = u => (u && u.params && u.params.cgu) || null;
+const needsCGU = () => { if (realMe || !me || me.role === 'developpeur') return false; const c = cguOf(me);
+  return !c || c.v !== CGU_VERSION || !c.at || (Date.now() - new Date(c.at).getTime()) > 365 * 864e5; };
+function cguText(){
+  const org = CFG.organisation || 'l\'association CC2S (Coach Consultant Santé & Sport pour tous)', mail = CFG.contactRgpd || 'cc2spourtous@gmail.com';
+  return `<div class="privacy">
+    <p class="ztxt">Version ${CGU_VERSION}. Ces conditions sont à accepter à l'inscription, puis chaque année et à chaque modification importante.</p>
+    <p><b>1. Objet</b> : CC2S Kit Triathlon est un service de ${esc(org)} qui aide à programmer et à suivre l'entraînement (natation, vélo, course à pied, renforcement), seul, avec un coach ou au sein d'un club.</p>
+    <p><b>2. Compte</b> : le compte est personnel. Vous donnez des informations exactes et gardez votre mot de passe secret. Les jeunes de moins de 15 ans utilisent l'application avec l'accord d'un parent.</p>
+    <p><b>3. Santé et responsabilité</b> : l'application est une <b>aide à la programmation</b>. Elle ne remplace ni un avis médical, ni un entraîneur diplômé présent sur place. Consultez un médecin avant de reprendre ou d'intensifier une activité, et arrêtez l'effort en cas de douleur, de malaise ou d'essoufflement anormal. <b>Vous restez responsable de votre pratique</b> et de l'adaptation des séances à votre niveau et à votre état de santé.</p>
+    <p><b>4. Contenus générés par IA</b> : les plans d'entraînement, séances types et exercices proposés par l'application ont été générés à l'aide de l'intelligence artificielle, puis relus. Ils peuvent contenir des erreurs ou ne pas convenir à votre situation : vérifiez-les et adaptez-les avant de les suivre.</p>
+    <p><b>5. Coach et club</b> : vous choisissez de partager votre entraînement avec un coach, et vous pouvez retirer ce partage à tout moment. Le coach programme vos séances sous sa propre responsabilité. Les dirigeants d'un club peuvent publier des événements et des messages destinés à ses membres.</p>
+    <p><b>6. Offres</b> : l'offre Basic est gratuite. Les offres Standard, Coach et Club sont proposées sur devis, pour la durée indiquée. À l'échéance, le compte revient à l'offre Basic, sans perte de vos données.</p>
+    <p><b>7. Services liés</b> : Strava, OpenStreetMap et les autres services utilisés à votre demande restent soumis à leurs propres conditions.</p>
+    <p><b>8. Bon usage</b> : il est interdit de perturber le service, d'en extraire les contenus de façon automatisée (robots, aspiration, entraînement d'IA), ou de publier des messages illicites, injurieux ou publicitaires. Un compte qui ne respecte pas ces règles peut être suspendu.</p>
+    <p><b>9. Disponibilité</b> : le service est fourni sans garantie de disponibilité permanente. Les données sont sauvegardées chaque jour.</p>
+    <p><b>10. Propriété</b> : vos séances et vos données vous appartiennent. Les contenus de l'application (bibliothèques, animations, textes, logo) appartiennent à CC2S et ne peuvent pas être copiés.</p>
+    <p><b>11. Données personnelles</b> : voir la <a href="#" data-a="privacy">politique de confidentialité</a>.</p>
+    <p><b>12. Droit applicable</b> : droit français. Contact : <a href="mailto:${esc(mail)}">${esc(mail)}</a>.</p></div>`;
+}
+const cguHTML = () => `<div class="mhead"><h3>📜 Conditions d'utilisation</h3><button class="mx" data-a="mclose" title="Fermer">✕</button></div>${cguText()}<div style="text-align:right;margin-top:8px"><button class="btn" data-a="mclose">Fermer</button></div>`;
+function cguView(){
+  const c = cguOf(me);
+  return `<div class="login"><div class="card consentcard">
+    <h1>Conditions d'utilisation</h1>
+    <p>${c ? 'Comme chaque année (ou après une mise à jour), merci de relire et d\'accepter les conditions d\'utilisation.' : 'Avant de commencer, merci de lire et d\'accepter les conditions d\'utilisation.'}</p>
+    <div class="cgubox">${cguText()}</div>
+    <label class="chk2"><input type="checkbox" id="cgu1"> J'ai lu et j'accepte les conditions d'utilisation. Je sais que l'application est une aide à la programmation et que je reste responsable de ma pratique.</label>
+    <div class="row" style="margin-top:14px"><button class="btn primary" data-a="cguok">Accepter et continuer</button><button class="btn" data-a="logout">Refuser et me déconnecter</button></div>
+  </div></div>`;
+}
 function consentView(){
   return `<div class="login"><div class="card consentcard">
     <h1>Avant de commencer</h1>
@@ -4584,7 +4661,7 @@ function pwTempView(){
 }
 function myDataHTML(){
   return `<div class="pane dense mydata"><h4>🔒 Mes données personnelles</h4>
-    <p class="ztxt" style="margin:0 0 8px">Conformément au RGPD, vous pouvez télécharger toutes vos données ou supprimer votre compte. <a href="#" data-a="privacy">Politique de confidentialité</a></p>
+    <p class="ztxt" style="margin:0 0 8px">Conformément au RGPD, vous pouvez télécharger toutes vos données ou supprimer votre compte. <a href="#" data-a="cgu">Conditions d'utilisation</a>${cguOf(me) && cguOf(me).at ? ` (acceptées le ${frDate(cguOf(me).at.slice(0, 10))})` : ''} · <a href="#" data-a="privacy">Politique de confidentialité</a></p>
     <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn sm" data-a="exportdata">⬇ Télécharger mes données</button><button class="btn sm danger-ghost" data-a="deleteme">Supprimer mon compte</button></div></div>`;
 }
 function exportMyData(){
@@ -4949,7 +5026,7 @@ function statsView(aid){
   const rows = data.slice().reverse().map(d => { const dt = parseYmd(d.ws);
     return `<tr class="${d.ws === cur ? 'cur' : ''}"><td>${dt.getDate()} ${MONTHS[dt.getMonth()]}</td>${STACK.map(k => `<td>${fmtC(d.tot[k])}</td>`).join('')}<td><b>${fmtC(d.total)}</b></td>${AS_TYPES.map(([k]) => `<td>${fmtC(d.as[k])}</td>`).join('')}${LONG3.map(k => `<td>${fmtC(d.lng[k])}</td>`).join('')}</tr>`; }).join('');
   const tssT = data.reduce((a, d) => a + d.tss, 0);
-  const kstrip = `<div class="kstrip"><span>Total ${n} sem. <b>${fmtC(tot)}</b></span><span>Moy. / sem. <b>${fmtC(tot / n)}</b></span><span class="ktss">TSS moy. / sem. <b>${Math.round(tssT / n)}</b></span><span class="ktss">TSS max <b>${Math.max(0, ...data.map(d => d.tss))}</b></span>${LONG3.map(k => `<span style="color:${SPORTS[k].color}">${icon(k, 12)} + longue <b>${fmtC(maxL(k))}</b></span>`).join('')}</div>`;
+  const kstrip = `<div class="kstrip"><span>Total ${n} sem. <b>${fmtC(tot)}</b></span><span>Moy. / sem. <b>${fmtC(tot / n)}</b></span><span class="ktss">TSS moy. / sem. <b>${Math.round(tssT / n)}</b></span><span class="ktss">TSS max <b>${Math.max(0, ...data.map(d => d.tss))}</b></span>${LONG3.map(k => `<span style="color:${SPORTS[k].ink}">${icon(k, 12)} + longue <b>${fmtC(maxL(k))}</b></span>`).join('')}</div>`;
   return `<div class="row" style="margin:2px 0 6px;gap:8px">
       <div class="seg"><button class="${mode==='realise'?'on':''}" data-a="mode" data-v="realise">Réalisé</button><button class="${mode==='prevu'?'on':''}" data-a="mode" data-v="prevu">Prévu</button></div>
       <div class="seg">${[8,12,26,52].map(k => `<button class="${n===k?'on':''}" data-a="statn" data-v="${k}">${k} sem.</button>`).join('')}</div>
@@ -6668,7 +6745,7 @@ function exCardHTML(e, withAdd){
   return `<div class="excard">
     <div class="exanim">${e.svg()}${e.svg2 ? '<div style="height:6px"></div>' + e.svg2() : ''}<button class="pp" data-a="expause" title="Pause / lecture">❚❚</button></div>
     <div>
-      <h3><span style="color:${SPORTS[e.sport].color}">${icon(e.sport, 18)}</span>${esc(e.title)}</h3>${isDevUser() ? `<div class="exmod">${e.nouveau ? '<span class="modb new">🆕 nouveau</span>' : ''}${modBadge(exKey(e))}${modButtons(exKey(e))}</div>` : ''}
+      <h3><span style="color:${SPORTS[e.sport].ink}">${icon(e.sport, 18)}</span>${esc(e.title)}</h3>${isDevUser() ? `<div class="exmod">${e.nouveau ? '<span class="modb new">🆕 nouveau</span>' : ''}${modBadge(exKey(e))}${modButtons(exKey(e))}</div>` : ''}
       <div><span class="tag" style="margin:0">${esc(e.cat)}</span><span class="tag">${LVL_LABEL[e.lvl] || ''}</span><span class="tag">${esc(e.muscles)}</span><span class="tag mattag">🎒 ${(e.mat || []).length ? e.mat.map(esc).join(', ') : 'sans matériel'}</span></div>
       <div class="d">${esc(e.desc)}</div>
       <h5>Consignes</h5><ul>${e.steps.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
@@ -6679,13 +6756,14 @@ function exCardHTML(e, withAdd){
     </div>
   </div>`;
 }
+const IA_EXO = '<div class="iawarn" style="margin:4px 0 8px">🤖 <b>Contenus générés par IA</b> : ces exercices et séances ont été générés à l\'aide de l\'IA puis relus. Ils peuvent contenir des erreurs : adaptez-les à votre niveau. L\'application est une aide à la programmation, vous restez responsable de votre pratique.</div>';
 function exercisesView(){
   ui.xf = ui.xf || {sport:'strength', q:'', cat:'all'};
   const q = noAcc(ui.xf.q || ''), groups = EX_GROUPS[ui.xf.sport] || [], cat = groups.includes(ui.xf.cat) ? ui.xf.cat : 'all';
   const list = EXERCISES.filter(e => exVisible(e) && has('exercises') && (ui.xf.sport === 'all' || e.sport === ui.xf.sport) && (cat === 'all' || e.cat === cat) && (!ui.xf.mat || (ui.xf.mat === 'aucun' ? !(e.mat || []).length : (e.mat || []).includes(ui.xf.mat))) && (!q || noAcc(e.title + ' ' + e.cat + ' ' + e.desc + ' ' + e.muscles).includes(q)));
   const nOf = g => EXERCISES.filter(e => e.sport === ui.xf.sport && e.cat === g).length;
   const s = ui.sessionId ? getSession(ui.sessionId) : null;
-  return `<div class="lfilt" style="margin-top:4px">
+  return `${IA_EXO}<div class="lfilt" style="margin-top:4px">
       <div class="filt">${[['all','Tous'],['strength','Renfo'],['swim','Natation'],['run','CAP'],['bike','Vélo']].map(([k,l]) => `<button class="${ui.xf.sport===k?'on':''}" data-a="exsport" data-v="${k}">${k==='all'?'':icon(k,12)}${l}</button>`).join('')}</div>
       <span class="cnt">${list.length} exercice${list.length>1?'s':''} · ${s ? `ajout dans « ${esc(s.title || SPORTS[s.sport].label)} »` : 'ouvrez une séance dans l\'onglet Semaine pour y ajouter un exercice'}</span>
     </div>
@@ -6865,7 +6943,7 @@ const RENFO_EX = {
 const RENFO_T = {rgg:'Gainage et posture', rfi:'Force bas du corps', rfs:'Force haut du corps', rpl:'Pliométrie et explosivité', rpr:'Prévention des blessures', rmo:'Mobilité et souplesse'};
 const LEVELS = [['deb','Débutant',0.75],['int','Intermédiaire',0.9],['av','Avancé',1.05],['perf','Performance',1.2]];
 const LEVEL_OLD = {int1:'int', int2:'av', conf:'perf'};
-const PHASES = {base:['Foncier','#2f9461'], build:['Développement','#d9822b'], spec:['Spécifique','#c0392b'], rec:['Récupération','#7f8c8d'], taper:['Affûtage','#1f7fbf']};
+const PHASES = {base:['Foncier','#1f6b44'], build:['Développement','#94520f'], spec:['Spécifique','#b03224'], rec:['Récupération','#5f6b6c'], taper:['Affûtage','#17669c']};
 function minStr(min){ min = Math.max(5, Math.round(min/5)*5); return min >= 60 ? Math.floor(min/60) + ':' + String(min%60).padStart(2,'0') + ':00' : min + ':00'; }
 const S = (dur, int, extra={}) => { const st = step(dur, INT_BY[int].z, extra); st.int = int; return st; };
 const R = (x, min=2, max=40) => Math.max(min, Math.min(max, Math.round(x)));
@@ -7065,7 +7143,7 @@ function generatorHTML(){
 /* ===================== Bibliothèque ===================== */
 function nextMonday(){ const t = todayStr(), m = mondayOf(t); return m === t ? t : addDays(m, 7); }
 function tplDur(t){ return t.parts ? t.parts.reduce((a, p) => a + p.blocks.reduce((x, b) => x + blockDur(b, p), 0), 0) : t.blocks.reduce((a,b)=>a+blockDur(b, t),0); }
-const tplIcons = (t, n) => tplSports(t).map(sp => `<span style="color:${SPORTS[sp].color}">${icon(sp, n)}</span>`).join('');
+const tplIcons = (t, n) => tplSports(t).map(sp => `<span style="color:${SPORTS[sp].ink}">${icon(sp, n)}</span>`).join('');
 function tplPreview(t){
   return t.blocks.map(b => {
     const inner = b.steps.map(st => [st.dur, st.int ? st.int + ' (' + st.zone + ')' : st.zone, st.puiss, st.fc, st.autre].filter(Boolean).join(' ')).join(' ; ');
@@ -7286,7 +7364,7 @@ function openTplPicker(mode){
   const head = mode === 'replace'
     ? `<div class="mhead"><h3>📚 Charger une séance type</h3><button class="mx" data-a="mclose" title="Fermer">✕</button></div><p class="ztxt" style="margin:0 0 6px">Le contenu de la séance sera remplacé par celui de la séance type.</p>`
     : `<div class="mhead"><button class="btn sm" data-a="newback">← Retour</button><h3>📚 Bibliothèque</h3><button class="mx" data-a="mclose" title="Fermer">✕</button></div>
-       <div class="pkhead" style="color:${SPORTS[ui.newSport || 'run'].color}">${icon(ui.newSport || 'run', 30)} ${SPORTS[ui.newSport || 'run'].label}</div>
+       <div class="pkhead" style="color:${SPORTS[ui.newSport || 'run'].ink}">${icon(ui.newSport || 'run', 30)} ${SPORTS[ui.newSport || 'run'].label}</div>
        <div class="mdate">📅 ${longDate(pendingDate)}</div>`;
   const cur = mode === 'replace' && ui.sessionId ? getSession(ui.sessionId) : null;
   ui.newSport = ui.newSport || 'run';
@@ -7488,7 +7566,7 @@ function libSessionsView(aid){
       <select data-a="modf" id="modf">${[['all','Tout'],['pend','À valider'],['valide','Validées'],['supprime','Supprimées']].map(([k, l]) => `<option value="${k}" ${(ui.modf || 'all') === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
       ${nPend ? `<button class="btn sm" data-a="modbulk">✓ Valider les ${nPend} séances affichées à valider</button>` : ''}
       <span class="ztxt">Visible par les utilisateurs : ${rule('catalogue_mode').mode === 'valides' ? 'uniquement les éléments validés' : 'tout sauf les éléments supprimés'}</span></div>` : '';
-  return `${filtersHTML(ui.lf, 'lib', tpls.length)}${modbar}
+  return `${IA_EXO}${filtersHTML(ui.lf, 'lib', tpls.length)}${modbar}
     ${rows || '<div class="empty">Aucune séance type ne correspond à ces filtres.</div>'}
     ${me.role === 'developpeur' ? '<div class="hint">Pour ajouter une séance à cette bibliothèque : ouvrez-la dans l\'onglet Semaine, puis bouton ★ (titre, type, niveau).</div>' : ''}`;
 }
@@ -7920,6 +7998,26 @@ async function devCall(body){
 async function loadUsage(){
   try { const r = await sb.rpc('stats_utilisation'); state.usage = r.error ? {err:r.error.message} : (r.data || []); } catch(e){ state.usage = {err:String(e.message || e)}; }
 }
+function audienceChart(J, lab){
+  if (!J || !J.length) return '';
+  const W = 600, H = 120, mx = Math.max(1, ...J.map(x => x.v)), bw = W / J.length;
+  return `<svg class="audch" viewBox="0 0 ${W} ${H + 18}" role="img" aria-label="${esc(lab)} sur 30 jours">
+    <line x1="0" y1="${H}" x2="${W}" y2="${H}" stroke="#cfd6dd" stroke-width="1"/>
+    ${J.map((x, i) => { const h = Math.round(x.v / mx * (H - 14)); return `<g><title>${frDate(x.j)} : ${x.v} ${lab.toLowerCase()}${x.n ? ` · ${x.n} nouveau${x.n > 1 ? 'x' : ''} compte${x.n > 1 ? 's' : ''}` : ''}</title><rect x="${(i * bw + 2).toFixed(1)}" y="${H - h}" width="${(bw - 4).toFixed(1)}" height="${Math.max(h, x.v ? 2 : 0)}" rx="3" fill="#1f7fbf"/>${x.n ? `<circle cx="${(i * bw + bw / 2).toFixed(1)}" cy="${H - h - 6}" r="3" fill="#c0392b"/>` : ''}</g>`; }).join('')}
+    <text x="0" y="${H + 14}" font-size="11" fill="#6b7280">${frDate(J[0].j)}</text><text x="${W}" y="${H + 14}" font-size="11" fill="#6b7280" text-anchor="end">${frDate(J[J.length - 1].j)}</text>
+    <text x="2" y="11" font-size="11" fill="#6b7280">max ${mx}</text></svg>`;
+}
+function audienceHTML(A, titre, qui){
+  if (!A) return '';
+  if (A.err) return `<div class="pane dense" style="margin-top:8px"><h4>📈 ${titre}</h4><p class="ztxt" style="margin:0">Statistiques indisponibles (${esc(A.err)}).</p></div>`;
+  return `<div class="pane dense" style="margin-top:8px"><h4>📈 ${titre}</h4>
+    <div class="audk"><span><b>${A.membres}</b> ${qui}</span><span><b>${A.actifs7}</b> actifs sur 7 jours</span><span><b>${A.actifs30}</b> actifs sur 30 jours</span><span><b>${A.nouveaux30}</b> nouveaux sur 30 jours</span></div>
+    ${audienceChart(A.jours, 'Visiteurs')}
+    <p class="ztxt" style="margin:4px 0 0">Visiteurs par jour (barres bleues) et nouveaux comptes (points rouges). Mesure interne, sans cookie : seuls des totaux sont affichés.</p></div>`;
+}
+async function loadAudience(club){
+  try { const { data, error } = await sb.rpc('stats_audience', club ? {p_club:club} : {}); return error ? {err:error.message} : data; } catch(e){ return {err:String(e && e.message || e)}; }
+}
 function usageAdminHTML(){
   const U = state.usage;
   if (!U) return '';
@@ -8023,6 +8121,7 @@ function accountsView(){
   ${clubsAdminHTML()}
   ${devisAdminHTML()}
   ${coursesAdminHTML()}
+  ${audienceHTML(state.audience, 'Audience de l\'application', 'comptes (hors développeur)')}
   ${usageAdminHTML()}
   ${backupsHTML()}
   ${infoAdminHTML()}
@@ -8146,7 +8245,9 @@ async function authSubmit(mode){
     } else if (mode === 'signup'){
       if (pwProblem(v('pw'))) throw new Error('Mot de passe : ' + pwProblem(v('pw')));
       if (v('pw') !== v('pw2')) throw new Error('Les deux mots de passe sont différents.');
-      if (!document.getElementById('su-cgu').checked) throw new Error('Merci d\'accepter la politique de confidentialité.');
+      if (!document.getElementById('su-cgu').checked) throw new Error('Merci d\'accepter les conditions d\'utilisation et la politique de confidentialité.');
+      // piège à robots : champ invisible rempli, ou formulaire envoyé en moins de 4 secondes
+      if ((document.getElementById('su-site') || {}).value || Date.now() - (ui.signupT0 || 0) < 4000){ ui.authMode = 'login'; ui.authMsg = 'Compte créé. Cliquez sur le lien reçu par e-mail pour le confirmer, puis connectez-vous.'; render(); return; }
       const { data, error } = await sb.auth.signUp({ email:v('lg').trim(), password:v('pw'), options:{ data:{ name:v('su-name').trim(), consent_at:new Date().toISOString(), consent_version:PRIVACY_VERSION }, emailRedirectTo:SITE_URL } });
       if (error) throw error;
       if (data.session) await startSession();
@@ -8217,6 +8318,7 @@ document.addEventListener('click', e => {
     case 'sfopen': ui.sfull = true; ui.dpart = 'prevu'; render(); break;
     case 'sfclose': brewAbort(); ui.sfull = false; render(); { const c = ui.sessionId && document.getElementById('chip-' + ui.sessionId); if (c) c.focus(); } break;
     case 'notifs': openNotifs(); break;
+    case 'clubaud': { const id = el.dataset.id; el.disabled = true; loadAudience(id).then(d => { ui.clubAud = {id, data:d}; render(); }); break; }
     case 'newroute': closeModal(); openRouteEditor(null); break;
     case 'rtedit': openRouteEditor(el.dataset.id); break;
     case 'rtgpx': { const x = getSession(el.dataset.id); if (x) rtDownload(x); break; }
@@ -8487,6 +8589,9 @@ document.addEventListener('click', e => {
       toast(`${P.label} · ${LEVELS[i][1]} : réglez la date de début puis « Appliquer »`); break; }
     case 'stravasync': stravaSync(); break;
     case 'privacy': openModal(privacyHTML(), true); break;
+    case 'cgu': openModal(cguHTML(), true); break;
+    case 'cguok': { if (!document.getElementById('cgu1').checked){ toast('Cochez la case pour accepter les conditions'); break; }
+      me.params = me.params || {}; me.params.cgu = {v:CGU_VERSION, at:new Date().toISOString()}; save(); render(); toast('Conditions d\'utilisation acceptées'); break; }
     case 'terlieu': if (s && canEdit(s)){ const v = el.dataset.v; s.terrain = v ? Object.assign({type:'plat'}, s.terrain || {}, {lieu:v}) : null; save(); render(); } break;
     case 'modset': if (!isDevUser()) break; setMods([[el.dataset.k, el.dataset.v]]); render(); toast(el.dataset.v === 'valide' ? 'Validé' : el.dataset.v === 'supprime' ? 'Supprimé du catalogue (masqué pour les utilisateurs)' : 'Remis « à valider »'); break;
     case 'modbulk': { if (!isDevUser()) break; const ks = filterTpls(ui.lf).filter(x => x.builtin && !modOf(tplKey(x))).map(x => [tplKey(x), 'valide']);
@@ -8787,7 +8892,7 @@ document.addEventListener('click', e => {
       closeModal(); brewAbort(); ui.sfull = false; ui.sessionId = null; ui.bline = null; save(); render();
       toast('Séance validée : ' + fmtC(sum(realZones(t)))); break; }
     case 'rpe': s.bilan.rpe = s.bilan.rpe === el.dataset.v ? '' : el.dataset.v; save(); render(); break;
-    case 'authmode': ui.authMode = el.dataset.v; ui.authErr = ''; ui.authMsg = ''; render(); break;
+    case 'authmode': if (el.dataset.v === 'signup') ui.signupT0 = Date.now(); ui.authMode = el.dataset.v; ui.authErr = ''; ui.authMsg = ''; render(); break;
     case 'stravalogin': stravaAuthorize('login'); break;
     case 'stravalink': stravaAuthorize('link'); break;
     case 'stravaunlink': confirmBox('Délier votre compte Strava ? L\'application n\'aura plus accès à Strava et n\'importera plus vos activités. Les activités importées depuis Strava seront effacées de votre agenda ; une séance prévue qui avait été remplacée par une activité Strava reprend son contenu prévu. Pensez aussi à retirer l\'application dans Strava › Paramètres › Mes applications.', async () => {

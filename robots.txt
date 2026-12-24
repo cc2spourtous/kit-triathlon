@@ -1,6 +1,10 @@
-# CC2S Kit Triathlon : application privée, contenus protégés.
-# Aucune exploration ni extraction automatique, en particulier pour entraîner des IA.
+# CC2S Kit Triathlon
+# Les moteurs de recherche peuvent référencer la page d'accueil. Les données des utilisateurs sont privées (connexion obligatoire).
+# L'exploration par les robots d'intelligence artificielle (entraînement, extraction) est refusée.
 User-agent: *
+Allow: /$
+Allow: /index.html
+Allow: /icons/
 Disallow: /
 
 User-agent: GPTBot
@@ -18,3 +22,5 @@ User-agent: Applebot-Extended
 User-agent: Meta-ExternalAgent
 User-agent: cohere-ai
 Disallow: /
+
+Sitemap: https://kit-triathlon.vercel.app/sitemap.xml

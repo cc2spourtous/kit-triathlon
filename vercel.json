@@ -33,7 +33,7 @@
         },
         {
           "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai"
+          "value": "noai, noimageai"
         }
       ]
     },
@@ -43,6 +43,15 @@
         {
           "key": "Cache-Control",
           "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/(robot-bloque.html|404.html)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noai, noimageai"
         }
       ]
     }
