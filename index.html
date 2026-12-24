@@ -19,7 +19,7 @@
 <meta name="twitter:title" content="CC2S Kit Triathlon">
 <meta name="twitter:description" content="Kit Triathlon de CC2S : suivi d'entraînement natation, vélo, course à pied et renforcement. Séances, bilans, plans d'entraînement, coach et club, sur téléphone et ordinateur.">
 <meta name="twitter:image" content="https://kit-triathlon.vercel.app/icons/og-image.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-WejqtLIcEkVKbZ3EAKB6yb2DnpDG+ygOkgntyW2abXs='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-D/e6l+eA6rpwE3Xt2yIj12rE+rODdGHHZUzjm6jAunU='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit Triathlon — suivi coach & athlètes</title>
@@ -1012,6 +1012,9 @@ body:has(.login){padding-bottom:0!important;background:#0f5c8c}
 .modal.big:has(.pkgrid){max-width:none!important}
 @media (max-width:760px){.mbigbtn{display:none}.modal-bg.bigbg{padding:0!important}.modal.big{width:100%;min-height:100vh;border:0;outline:0}.modal.big .rted{min-height:calc(100vh - 40px)}}
 .cdem,.cmem{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.cdbtn{margin-left:auto;display:flex;gap:6px;align-items:center}
+.greyed{opacity:.5;filter:grayscale(1)}.pane.greyed{pointer-events:none;user-select:none}.ib.greyed{cursor:not-allowed}
+.soon{display:inline-block;font-size:.66rem;font-weight:700;background:#e5e7eb;color:#374151;border-radius:999px;padding:1px 7px;margin-left:4px;vertical-align:middle}
+.dirchk{display:inline-flex;align-items:center;gap:4px;font-size:.82rem;white-space:nowrap}
 .iawarn{border:1.5px solid #f1d998;background:#fffbef;color:#6b4e00;border-radius:10px;padding:6px 10px;font-size:.82rem}
 .tag.iatag{background:#eef1fd;color:#3f4fb3;border-color:#c9d1f5}
 
@@ -1364,7 +1367,7 @@ input.inval-soft{border-color:#e9a23b!important}
 <div id="app"><main class="static-intro" style="font-family:sans-serif;max-width:640px;margin:40px auto;padding:0 16px;color:#1f2937">
 <h1>CC2S Kit Triathlon</h1>
 <p>Suivi d'entraînement natation, vélo, course à pied et renforcement, proposé par l'association CC2S — Coach Consultant Santé &amp; Sport pour tous.</p>
-<ul><li>Séances simples ou détaillées, bilans, statistiques et import Strava.</li><li>Bibliothèque de séances, d'exercices et de plans d'entraînement de 4 à 16 semaines.</li><li>Suivi par un coach, événements et messages du club, notifications sur le téléphone.</li><li>Parcours vélo sur carte et fichiers GPX.</li></ul>
+<ul><li>Séances de natation, vélo, course à pied et renforcement, en mode simple ou détaillé.</li><li>Bibliothèque de séances, d'exercices et de plans de 4 à 16 semaines générés par IA.</li><li>Un outil pour vous aider à planifier votre entraînement : devenez votre propre coach.</li></ul>
 <p>Chargement de l'application… Si rien ne s'affiche, activez JavaScript.</p></main></div>
 <div id="modal"></div>
 <script>
@@ -2193,7 +2196,7 @@ const SITE_URL = (CFG.siteUrl || (location.origin + location.pathname)).replace(
 let snap = {sessions:new Map(), users:new Map(), libS:new Map(), libP:new Map()};
 const J = o => JSON.stringify(o);
 
-const userFrom = r => ({id:r.id, clubId:r.club_id || null, clubRole:r.club_role || 'membre', name:r.name || 'Sans nom', role:r.role, approved:r.approved, strava:!!r.strava_id, hr:{z1:r.hr_z1, z2:r.hr_z2}, params:r.params || {}, lastSync:r.last_sync, license:r.license || 'basique', licenseUntil:r.license_until || null, trialUntil:r.trial_until || null, developer:r.role === 'developpeur', login:r.login || '', consentAt:r.consent_at || null, consentVersion:r.consent_version || null, pwTemp:!!r.pw_temp});
+const userFrom = r => ({id:r.id, clubId:r.club_id || null, clubRole:r.club_role === 'coach' ? 'coach' : 'membre', clubDir:!!r.club_dirigeant || r.club_role === 'dirigeant', name:r.name || 'Sans nom', role:r.role, approved:r.approved, strava:!!r.strava_id, hr:{z1:r.hr_z1, z2:r.hr_z2}, params:r.params || {}, lastSync:r.last_sync, license:r.license || 'basique', licenseUntil:r.license_until || null, trialUntil:r.trial_until || null, developer:r.role === 'developpeur', login:r.login || '', consentAt:r.consent_at || null, consentVersion:r.consent_version || null, pwTemp:!!r.pw_temp});
 const userTo = u => ({id:u.id, name:u.name, approved:u.approved, hr_z1:u.hr.z1, hr_z2:u.hr.z2, params:u.params || {}, license:u.license || 'basique', license_until:u.licenseUntil || null, trial_until:u.trialUntil || null});
 const sessFrom = r => ({route:(r.opts && r.opts.route) || undefined, id:r.id, athleteId:r.athlete_id, date:r.date, sport:r.sport, title:r.title, blocks:r.blocks || [], bilan:(r.bilan && r.bilan.zones) ? r.bilan : emptyBilan(), stravaId:r.strava_activity_id, optional:!!(r.opts && r.opts.optional), chain:!!(r.opts && r.opts.chain), note:(r.opts && r.opts.note) || '', terrain:(r.opts && r.opts.terrain) || null, mat:(r.opts && r.opts.mat) || [], simpleForm:(r.opts && r.opts.simpleForm) || undefined, autoT:(r.opts && r.opts.autoT) || undefined, ord:(r.opts && r.opts.ord != null) ? r.opts.ord : undefined, stravaOpt:!!(r.opts && r.opts.strava), prevu:(r.opts && r.opts.prevu) || undefined});
 const sessTo = s => ({id:s.id, athlete_id:s.athleteId, date:s.date, sport:s.sport, title:s.title, blocks:s.blocks, bilan:s.bilan, opts:{optional:!!s.optional, chain:!!s.chain, ord:s.ord ?? null, note:s.note || '', terrain:s.terrain || null, mat:s.mat && s.mat.length ? s.mat : undefined, simpleForm:s.simpleForm || undefined, autoT:s.autoT || undefined, strava:s.stravaOpt || undefined, prevu:s.prevu || undefined, route:s.route || undefined}});
@@ -2213,7 +2216,7 @@ async function loadClubAdh(){
   const m = realMe ? null : me; if (!m) return;
   try {
     if (!m.clubId){ const { data } = await sb.rpc('ma_demande_club'); state.maDemande = (data && data[0]) || null; }
-    else if (m.clubRole === 'dirigeant'){
+    else if (m.clubDir){
       const [a, b] = await Promise.all([sb.rpc('club_membres', {p_club:m.clubId}), sb.rpc('club_demandes_liste', {p_club:m.clubId})]);
       state.clubMembres = a.error ? [] : (a.data || []); state.clubDemandes = b.error ? [] : (b.data || []);
     }
@@ -2981,7 +2984,7 @@ function render(){
 const pendingCount = () => state ? state.users.filter(u => u.role === 'utilisateur' && !u.approved).length : 0;
 // Date et heure de la version (mise à jour à chaque livraison)
 const APP_VERSION = '1.0';
-const APP_BUILD = '25/12/2026 à 01:00';
+const APP_BUILD = '25/12/2026 à 01:30';
 function loginView(){
   const m = ui.authMode || 'login';
   const f = m === 'signup' ? `
@@ -3018,9 +3021,8 @@ function loginView(){
   </form>
   <section class="lpres"><h2>Kit Triathlon, l'entraînement suivi simplement</h2>
     <ul><li>🏊 🚴 🏃 💪 Séances de natation, vélo, course à pied et renforcement, en mode simple ou détaillé.</li>
-      <li>📚 Bibliothèque de séances, d'exercices et de plans de 4 à 16 semaines.</li>
-      <li>🤝 Un coach suit et programme vos séances ; votre club partage ses événements et ses messages.</li>
-      <li>⌚ Import Strava, fichiers GPX, notifications sur le téléphone.</li></ul>
+      <li>📚 Bibliothèque de séances, d'exercices et de plans de 4 à 16 semaines générés par IA.</li>
+      <li>🎯 Un outil pour vous aider à planifier votre entraînement : <b>devenez votre propre coach</b>.</li></ul>
     <p class="ztxt">Proposé par l'association CC2S — Coach Consultant Santé &amp; Sport pour tous. L'application est une aide à la programmation : chacun reste responsable de sa pratique.</p></section></div>`;
 }
 function pendingView(){
@@ -3093,8 +3095,9 @@ const frDate = d => new Date(d + 'T12:00:00').toLocaleDateString('fr-FR', {day:'
 // Clubs : un membre d'un club valide est au moins Standard ; Coach du club = Coach ; Dirigeant = Standard + événements et messages du club
 const clubOf = u => u && u.clubId ? (((state && state.clubs) || []).find(c => c.id === u.clubId) || null) : null;
 const clubOk = c => !!c && (!c.valide_jusqu || c.valide_jusqu >= todayYmd());
-const isDirigeant = u => !!u && u.clubRole === 'dirigeant' && clubOk(clubOf(u));
-const CLUB_ROLE = {membre:'Membre', coach:'Coach du club', dirigeant:'Dirigeant'};
+const isDirigeant = u => !!u && u.clubDir && clubOk(clubOf(u));
+const CLUB_ROLE = {membre:'Membre', coach:'Coach du club'};
+const clubRoleTxt = u => (u.clubRole === 'coach' ? 'Coach du club' : 'Membre') + (u.clubDir ? ' · Dirigeant' : '');
 // Statut d'un compte : admin (rôle coach de la structure), coach (licence), standard ou gratuit (Basic)
 function subStatus(u){
   if (!u) return 'gratuit';
@@ -3110,7 +3113,7 @@ const isCoachTier = u => !!u && ['coach','admin'].includes(subStatus(u));
 const canShare = u => !!u;   // toutes les offres, Basic compris, peuvent partager avec un coach
 const STATUS_LABEL = {admin:'Développeur', coach:'Coach', standard:'Standard', gratuit:'Basic'};
 const STATUS_COLOR = {admin:'#1f3f5f', coach:'#17669c', standard:'#1f6b44', gratuit:'#5f6b78'};
-const statusBadge = u => { const st = subStatus(u), c = clubOf(u); return `<span class="stbadge" style="background:${STATUS_COLOR[st]}">${STATUS_LABEL[st]}</span>${c ? ` <span class="stbadge" style="background:${clubOk(c) ? '#8e44ad' : '#b8a4c4'}" title="Club ${esc(c.nom)} (n° ${esc(c.numero)})${clubOk(c) ? '' : ' : licence club expirée'}">${u.clubRole === 'membre' ? 'Club' : CLUB_ROLE[u.clubRole]}</span>` : ''}${false ? ' <span class="stbadge" style="background:#8e44ad">Partage</span>' : ''}`; };
+const statusBadge = u => { const st = subStatus(u), c = clubOf(u); return `<span class="stbadge" style="background:${STATUS_COLOR[st]}">${STATUS_LABEL[st]}</span>${c ? ` <span class="stbadge" style="background:${clubOk(c) ? '#8e44ad' : '#b8a4c4'}" title="Club ${esc(c.nom)} (n° ${esc(c.numero)})${clubOk(c) ? '' : ' : licence club expirée'}">${u.clubRole === 'coach' ? 'Coach club' : 'Club'}${u.clubDir ? ' · Dirigeant' : ''}</span>` : ''}${false ? ' <span class="stbadge" style="background:#8e44ad">Partage</span>' : ''}`; };
 function refreshLicense(){ const st = subStatus(me); LIC = licFor(st); }
 const has = f => LIC.features.has(f);
 const tierFor = f => TIER_FEATURES.standard.includes(f) ? 'standard' : 'coach';
@@ -3148,7 +3151,7 @@ function aboView(aid){
       ${mine && st !== 'gratuit' && CFG.portailAbonnement ? `<a class="btn" href="${esc(CFG.portailAbonnement)}" target="_blank" rel="noopener">Gérer ou résilier</a>` : ''}
       ${!mine && me.role === 'developpeur' && u.role !== 'developpeur' ? '<span class="ztxt">L\'accès se modifie dans l\'écran Comptes.</span>' : ''}</div>
     ${mine && !CFG.paiementAbonnement && !CFG.paiementCoach ? `<p class="ztxt" style="margin:6px 0 0">ℹ️ Pour l'instant, le changement de formule se fait auprès de l'administrateur${CFG.contactRgpd ? ` (<a href="mailto:${esc(CFG.contactRgpd)}">${esc(CFG.contactRgpd)}</a>)` : ''}. Le paiement en ligne par carte (Stripe) arrivera bientôt.</p>` : ''}
-    ${mine && clubOf(u) ? `<p class="ztxt" style="margin:6px 0 0">🏟️ Club <b>${esc(clubOf(u).nom)}</b> : ${esc(CLUB_ROLE[u.clubRole])}${clubOk(clubOf(u)) ? (clubOf(u).valide_jusqu ? `, licence club jusqu'au ${frDate(clubOf(u).valide_jusqu)}` : '') : ' — licence club expirée'}. L'offre retenue est la plus haute entre la vôtre et celle du club.</p>` : ''}
+    ${mine && clubOf(u) ? `<p class="ztxt" style="margin:6px 0 0">🏟️ Club <b>${esc(clubOf(u).nom)}</b> : ${esc(clubRoleTxt(u))}${clubOk(clubOf(u)) ? (clubOf(u).valide_jusqu ? `, licence club jusqu'au ${frDate(clubOf(u).valide_jusqu)}` : '') : ' — licence club expirée'}. L'offre retenue est la plus haute entre la vôtre et celle du club.</p>` : ''}
     <div style="margin-top:8px">${offerTable(st)}</div>
   </div>${tarifsHTML()}`;
 }
@@ -3156,7 +3159,7 @@ const TARIFS = [
   ['basique', 'Basic', 'Gratuit', 'Agenda, séances simples et détaillées, bilans, statistiques, Strava, partage avec un coach.'],
   ['standard', 'Standard', '100 € / an', 'Tout Basic, plus les bibliothèques de séances, de plans et d\'exercices, la duplication et les plans types.'],
   ['coach', 'Coach', '200 € / an', 'Tout Standard, plus le suivi et la programmation des séances d\'autres sportifs.'],
-  ['club', 'Club', '300 € / an', 'Tous les membres du club en Standard, 2 licences Coach, et les licences Dirigeant (événements sur l\'agenda de tous les membres, messages du club).']];
+  ['club', 'Club', '300 € / an', '2 licences Coach, et les licences Dirigeant (événements sur l\'agenda de tous les membres, messages du club).']];
 function tarifsHTML(){
   return `<div class="pane dense" style="margin-top:8px"><h4>Offres et tarifs</h4>
     <div class="tarifs">${TARIFS.map(([k, l, p, d]) => `<div class="tarif ${k}"><b>${l}</b><span class="tprix">${p}</span><small>${d}</small>${k === 'basique' ? '' : `<button class="btn sm" data-a="devis" data-v="${k}">Demander un devis</button>`}</div>`).join('')}</div>
@@ -3181,17 +3184,26 @@ function licSelectHTML(u){
     <select data-lic="${u.id}" style="width:auto!important" title="Offre personnelle">${[['basique','Basic'],['standard','Standard'],['coach','Coach']].map(([v, l]) => `<option value="${v}" ${(u.license === 'complete' ? 'standard' : u.license || 'basique') === v ? 'selected' : ''}>${l}</option>`).join('')}</select>
     ${u.license && u.license !== 'basique' ? `<label class="ztxt" title="Fin de validité de l'offre personnelle (vide = sans limite)">jusqu'au <input type="date" data-licu="${u.id}" value="${u.licenseUntil || ''}" style="width:auto!important"></label><button class="ib" title="Prolonger d'un an" data-a="lic1y" data-id="${u.id}">+1 an</button>` : ''}
     ${(state.clubs || []).length ? `<select data-uclub="${u.id}" style="width:auto!important" title="Club"><option value="">— sans club —</option>${state.clubs.map(c => `<option value="${c.id}" ${u.clubId === c.id ? 'selected' : ''}>${esc(c.nom)}</option>`).join('')}</select>
-      ${u.clubId ? `<select data-urole="${u.id}" style="width:auto!important" title="Rôle dans le club">${Object.entries(CLUB_ROLE).map(([k, l]) => `<option value="${k}" ${u.clubRole === k ? 'selected' : ''}>${l}</option>`).join('')}</select>` : ''}` : ''}
+      ${u.clubId ? `<select data-urole="${u.id}" style="width:auto!important" title="Rôle dans le club">${Object.entries(CLUB_ROLE).map(([k, l]) => `<option value="${k}" ${u.clubRole === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
+        <label class="chk dirchk" title="Dirigeant du club : événements et messages, validation des membres"><input type="checkbox" data-udir="${u.id}" ${u.clubDir ? 'checked' : ''}> Dirigeant</label>` : ''}` : ''}
     <span title="Offre retenue (la plus haute entre l'offre personnelle et le club)">→ ${statusBadge(u)}</span></div>`;
 }
 async function setUserClub(u, clubId, role){
-  const r = await sb.from('profiles').update({club_id:clubId || null, club_role:clubId ? role : 'membre'}).eq('id', u.id);
+  const chg = clubId !== u.clubId, row = {club_id:clubId || null, club_role:clubId ? role : 'membre'}; if (chg) row.club_dirigeant = false;
+  const r = await sb.from('profiles').update(row).eq('id', u.id);
   if (r.error){ toast('Échec : ' + (/maximum de coachs/i.test(r.error.message) ? 'ce club a déjà son nombre maximum de coachs' : r.error.message)); render(); return; }
-  u.clubId = clubId || null; u.clubRole = clubId ? role : 'membre'; refreshLicense(); render();
-  toast(`${u.name} : ${clubId ? CLUB_ROLE[u.clubRole] + ' — ' + (clubOf(u) || {}).nom : 'retiré du club'}`);
+  u.clubId = clubId || null; u.clubRole = clubId ? role : 'membre'; if (chg) u.clubDir = false; refreshLicense(); render();
+  toast(`${u.name} : ${clubId ? clubRoleTxt(u) + ' — ' + (clubOf(u) || {}).nom : 'retiré du club'}`);
 }
 document.addEventListener('change', e => {
   const el = e.target;
+  if (el.dataset && el.dataset.cdir && me){ const on = el.checked; sb.rpc('club_dirigeant_set', {p_user:el.dataset.cdir, p_on:on}).then(async ({data, error}) => {
+    if (error) toast('Échec : ' + error.message);
+    else if (data === 'dernier') toast('Le club doit garder au moins un dirigeant');
+    else { toast(on ? 'Nommé dirigeant du club' : 'N\'est plus dirigeant du club'); if (el.dataset.cdir === me.id) me.clubDir = on; }
+    await loadClubAdh(); render(); }); return; }
+  if (el.dataset && el.dataset.udir && me && me.role === 'developpeur'){ const u = getUser(el.dataset.udir); if (!u) return; const on = el.checked;
+    sb.from('profiles').update({club_dirigeant:on}).eq('id', u.id).then(({error}) => { if (error){ toast('Échec : ' + error.message); render(); return; } u.clubDir = on; render(); toast(`${u.name} : ${on ? 'dirigeant du club' : 'n\'est plus dirigeant'}`); }); return; }
   if (el.dataset && el.dataset.crole && me){ sb.rpc('club_role_set', {p_user:el.dataset.crole, p_role:el.value}).then(async ({data, error}) => {
     if (error) toast('Échec : ' + (/maximum de coachs/i.test(error.message) ? 'le club a déjà son nombre maximum de coachs' : error.message));
     else if (data === 'dernier') toast('Le club doit garder au moins un dirigeant');
@@ -3208,7 +3220,7 @@ document.addEventListener('change', e => {
 function clubsAdminHTML(){
   if (!isDevUser()) return '';
   if (state.clubsErr) return `<div class="pane dense" style="margin-top:8px"><h4>🏟️ Clubs</h4><p class="warn" style="margin:0">Tables des clubs indisponibles (${esc(state.clubsErr)}) : appliquez la mise à jour SQL du lot 3.</p></div>`;
-  const C = state.clubs || [], nb = (c, r) => state.users.filter(u => u.clubId === c.id && (!r || u.clubRole === r)).length;
+  const C = state.clubs || [], nb = (c, r) => state.users.filter(u => u.clubId === c.id && (!r || (r === 'dirigeant' ? u.clubDir : u.clubRole === r))).length;
   return `<details class="pane dense" style="margin-top:8px" ${ui.clubsOpen ? 'open' : ''}><summary><b>🏟️ Clubs</b> <span class="ztxt">${C.length} club${C.length > 1 ? 's' : ''} — les membres d'un club valide sont au moins en Standard</span></summary>
     <table class="rep" style="margin-top:6px"><thead><tr><th>N°</th><th>Club</th><th>Licence valable jusqu'au</th><th>Coachs max.</th><th>Membres</th><th></th></tr></thead><tbody>
     ${C.map(c => `<tr><td>${esc(c.numero)}</td><td><b>${esc(c.nom)}</b>${clubOk(c) ? '' : ' <span class="warn">expirée</span>'}</td>
@@ -3262,21 +3274,22 @@ function clubAdminMembresHTML(c){
       <span class="cdbtn"><button class="btn sm primary" data-a="clubok" data-id="${d.id}">✓ Accepter</button><button class="btn sm" data-a="clubno" data-id="${d.id}">Refuser</button></span></div>`).join('')}</div>` : '<p class="ztxt" style="margin:0 0 6px">Aucune demande en attente.</p>'}
     <div class="lab">Liste des membres <span class="ztxt">(identifiants seulement)</span></div>
     <div class="clublist">${M.map(m => `<div class="clubrow cmem"><b>${esc(m.identifiant)}</b>${m.id === me.id ? ' <span class="ztxt">(vous)</span>' : ''}
-      <span class="cdbtn"><select data-crole="${m.id}" title="Rôle dans le club" style="width:auto!important">${Object.entries(CLUB_ROLE).map(([k, l]) => `<option value="${k}" ${m.role === k ? 'selected' : ''}>${l}</option>`).join('')}</select>${m.id === me.id ? '' : `<button class="ib red" title="Retirer du club" data-a="clubret" data-id="${m.id}" data-n="${esc(m.identifiant)}">✕</button>`}</span></div>`).join('')}</div>
-    <p class="ztxt" style="margin:4px 0 0">Coach du club : ${c.coach_max ?? 2} au plus. Vous ne voyez que les identifiants : chaque membre décide seul de partager son entraînement avec un coach.</p>
+      <span class="cdbtn"><select data-crole="${m.id}" title="Rôle dans le club" style="width:auto!important">${Object.entries(CLUB_ROLE).map(([k, l]) => `<option value="${k}" ${m.role === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
+      <label class="chk dirchk" title="Dirigeant : événements et messages du club, validation des membres"><input type="checkbox" data-cdir="${m.id}" ${m.dirigeant || m.role === 'dirigeant' ? 'checked' : ''}> Dirigeant</label>${m.id === me.id ? '' : `<button class="ib red" title="Retirer du club" data-a="clubret" data-id="${m.id}" data-n="${esc(m.identifiant)}">✕</button>`}</span></div>`).join('')}</div>
+    <p class="ztxt" style="margin:4px 0 0">Coach du club : ${c.coach_max ?? 2} au plus. Cochez « Dirigeant » pour donner à un membre les mêmes droits que vous (il faut au moins un dirigeant). Vous ne voyez que les identifiants : chaque membre décide seul de partager son entraînement avec un coach.</p>
   </div>`;
 }
 function clubView(aid){
   const u = getUser(aid), c = clubOf(u);
   if (!c) return aid === me.id && !realMe ? clubJoinHTML() : '<div class="pane dense"><p class="ztxt" style="margin:0">Aucun club.</p></div>';
-  const dirM = aid === me.id && u.clubRole === 'dirigeant';
+  const dirM = aid === me.id && u.clubDir;
   const lead = aid === me.id && isDirigeant(u) || isDevUser(), today = todayStr();
   const ev = (state.clubEvents || []).filter(x => x.club_id === c.id && (x.au || x.du) >= today).sort((a, b) => a.du < b.du ? -1 : 1);
   const ms = (state.clubMsgs || []).filter(x => x.club_id === c.id);
   if (aid === me.id) clubSeenNow();
   const inactif = !clubOk(c) ? `<div class="iawarn" style="margin:6px 0">🔒 <b>Licence Club ${c.valide_jusqu && c.created_by !== me.id ? 'expirée' : 'pas encore active'}</b> : les membres gardent leur offre personnelle, et les événements et messages du club sont désactivés. ${dirM ? '<button class="btn sm" data-a="devis" data-v="club">Demander un devis Club</button>' : ''}</div>` : '';
   return `<div class="pane dense"><h4>🏟️ ${esc(c.nom)} <span class="ztxt">n° ${esc(c.numero)}</span></h4>${inactif}
-    <p class="ztxt" style="margin:0 0 6px">${esc(CLUB_ROLE[u.clubRole])}${clubOk(c) ? (c.valide_jusqu ? ` · licence club jusqu'au ${frDate(c.valide_jusqu)}` : '') : ''}</p>
+    <p class="ztxt" style="margin:0 0 6px">${esc(clubRoleTxt(u))}${clubOk(c) ? (c.valide_jusqu ? ` · licence club jusqu'au ${frDate(c.valide_jusqu)}` : '') : ''}</p>
     <div class="lab">Événements à venir</div>
     ${ev.length ? `<div class="clublist">${ev.map(x => `<div class="clubrow"><span class="cdate">${frDate(x.du)}${x.au && x.au !== x.du ? ' → ' + frDate(x.au) : ''}</span><b>${esc(x.titre)}</b>${x.lieu ? ` <span class="ztxt">· ${esc(x.lieu)}</span>` : ''}${x.note ? `<div class="ztxt">${esc(x.note)}</div>` : ''}${lead ? ` <button class="ib red" title="Supprimer" data-a="clubevdel" data-id="${x.id}">✕</button>` : ''}</div>`).join('')}</div>` : '<p class="ztxt">Aucun événement prévu.</p>'}
     ${lead ? `<details class="clubform"><summary>➕ Ajouter un événement sur l'agenda de tous les membres</summary><div class="frm dense">
@@ -3477,7 +3490,7 @@ const unreadMsgs = () => ((state && state.messages) || []).filter(m => !m.seen &
   .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
 const hasUnread = sid => unreadMsgs().some(m => m.sessionId === sid);
 const newDevis = () => isDevUser() ? (state.devis || []).filter(d => d.statut === 'nouveau') : [];
-const clubDemN = () => (!realMe && me && me.clubRole === 'dirigeant') ? (state.clubDemandes || []).length : 0;
+const clubDemN = () => (!realMe && me && me.clubDir) ? (state.clubDemandes || []).length : 0;
 function bellHTML(){ const n = unreadMsgs().length + newAccounts().length + pendingCourses().length + clubUnread().length + newDevis().length + clubDemN(); return `🔔${n ? `<span class="badge">${n}</span>` : ''}`; }
 function chipMsgIcon(s){
   const l = msgsOf(s.id); if (!l.length) return '';
@@ -4079,7 +4092,7 @@ function readPlanHTML(s){
     <div class="rhead"><span style="color:${sp.color}">${icon(s.sport, 22)}</span>
       <div class="rtt"><b>${esc(s.title || sp.label)} ${s.optional ? '<span class="obbdg fac">☆ facultative</span>' : '<span class="obbdg obl">★ obligatoire</span>'}</b><span class="ztxt">${longDate(s.date)}${s.chain && nx ? ' · ⛓ enchaînée avec ' + esc(nx.title || SPORTS[nx.sport].label) : ''}${pv && pv.chain ? ' · ⛓ après ' + esc(pv.title || SPORTS[pv.sport].label) : ''}</span></div>
       <span class="rtot">${fmtC(sum(plannedZones(s)))}</span>
-      <button class="ib" title="Exporter la séance (FIT, TCX, GPX)" data-a="exportfit">⬇️</button>
+      <button class="ib greyed" title="Export vers la montre (FIT, TCX, GPX) : bientôt disponible" aria-disabled="true" data-a="exportsoon">⬇️</button>
       ${canEdit(s) ? '<button class="btn sm" data-a="editmode" title="Passer en mode édition">✏️ Modifier</button>' : ''}</div>
     <div class="sgframe"><div class="sgraph">${sessionGraph(s, 34, true)}</div></div>
     ${s.sport === 'bike' && s.terrain && s.terrain.lieu ? `<div class="terro">${esc(terrainTxt(s.terrain))}</div>` : ''}
@@ -7669,7 +7682,7 @@ const WATCHES = {
 };
 function watchPane(k, aid){
   const W = WATCHES[k], u = getUser(aid), on = !!(CFG[k] && CFG[k + 'Url']), linked = u && u[k];
-  return `<div class="pane conn"><h4>${W.label}</h4>
+  return `<div class="pane conn ${on ? '' : 'greyed'}" ${on ? '' : 'aria-disabled="true"'}><h4>${W.label}${on ? '' : ' <span class="soon">Bientôt disponible</span>'}</h4>
     ${on ? (linked ? `<p class="ztxt" style="margin:0 0 6px;font-size:.8rem">Compte ${W.label} relié : les activités arrivent automatiquement.</p>`
          : aid === me.id ? `<button class="btn sm primary" data-a="watchlink" data-v="${k}">Relier mon compte ${W.label}</button>` : `<p class="ztxt" style="margin:0;font-size:.8rem">${esc(u.name)} n'a pas relié de compte ${W.label}.</p>`)
       : `<p class="ztxt" style="margin:0 0 6px;font-size:.8rem">La connexion directe avec ${W.label} arrivera quand ${W.label} aura validé la demande de l'association.</p>
@@ -8421,6 +8434,7 @@ document.addEventListener('click', e => {
     case 'draftok': ui.draft = null; ui.sfull = false; save(); render(); toast('Séance enregistrée'); break;
     case 'sfclose': if (ui.draft && ui.draft === ui.sessionId){ draftCancel(); break; } brewAbort(); ui.sfull = false; render(); { const c = ui.sessionId && document.getElementById('chip-' + ui.sessionId); if (c) c.focus(); } break;
     case 'notifs': openNotifs(); break;
+    case 'exportsoon': toast('Export vers la montre (FIT, TCX, GPX) : bientôt disponible. Le fichier GPX des parcours vélo reste disponible dans la carte du parcours.'); break;
     case 'clubjoin': { const v = ((document.getElementById('cj-num') || {}).value || '').trim(); if (v.length < 2){ toast('Tapez le numéro de votre club'); break; }
       sb.rpc('club_demander', {p_numero:v}).then(async ({data, error}) => {
         if (error){ toast('Échec : ' + error.message); return; }
@@ -8435,7 +8449,7 @@ document.addEventListener('click', e => {
         if (error){ toast('Échec : ' + error.message); return; }
         const M = {autreclub:'Vous êtes déjà dans un club', existe:'Ce numéro de club existe déjà : demandez plutôt à le rejoindre', invalide:'Numéro ou nom invalide', trop:'Trop de clubs créés récemment'};
         if (data !== 'ok'){ toast(M[data] || data); return; }
-        const { data:pr } = await sb.from('profiles').select('club_id, club_role').eq('id', me.id).single(); if (pr){ me.clubId = pr.club_id; me.clubRole = pr.club_role; }
+        const { data:pr } = await sb.from('profiles').select('club_id, club_role, club_dirigeant').eq('id', me.id).single(); if (pr){ me.clubId = pr.club_id; me.clubRole = pr.club_role === 'coach' ? 'coach' : 'membre'; me.clubDir = !!pr.club_dirigeant; }
         await loadClubs(); await loadClubAdh(); refreshLicense(); render(); toast('Club créé : vous en êtes le dirigeant. Demandez un devis pour activer la licence Club.'); }));
       break; }
     case 'clubok': case 'clubno': { const ok = a === 'clubok'; el.disabled = true;
@@ -8450,7 +8464,7 @@ document.addEventListener('click', e => {
       break; }
     case 'clubquit': confirmBox('Quitter le club ? Vous perdrez les avantages du club (offre, événements, messages).', () => sb.rpc('club_retirer', {p_user:me.id}).then(async ({data, error}) => {
         if (error){ toast('Échec : ' + error.message); return; } if (data === 'dernier'){ toast('Vous êtes le seul dirigeant : nommez d\'abord un autre dirigeant'); return; }
-        me.clubId = null; me.clubRole = 'membre'; await loadClubs(); await loadClubAdh(); refreshLicense(); render(); toast('Vous avez quitté le club'); }));
+        me.clubId = null; me.clubRole = 'membre'; me.clubDir = false; await loadClubs(); await loadClubAdh(); refreshLicense(); render(); toast('Vous avez quitté le club'); }));
       break;
     case 'mbig': toggleModalBig(); break;
     case 'clubaud': { const id = el.dataset.id; el.disabled = true; loadAudience(id).then(d => { ui.clubAud = {id, data:d}; render(); }); break; }
@@ -8498,7 +8512,7 @@ document.addEventListener('click', e => {
       const nv = ymd(d); ui.clubsOpen = true; sb.from('clubs').update({valide_jusqu:nv}).eq('id', c.id).then(({error}) => { if (error){ toast('Échec : ' + error.message); return; } c.valide_jusqu = nv; refreshLicense(); render(); toast(`${c.nom} : licence club jusqu'au ${frDate(nv)}`); }); break; }
     case 'clubdel': { const c = (state.clubs || []).find(x => x.id === el.dataset.id); if (!c) break; ui.clubsOpen = true;
       confirmBox(`Supprimer le club « ${c.nom} » ? Ses membres ne seront plus rattachés à un club (leurs comptes et séances sont conservés), et ses événements et messages seront effacés.`, () =>
-        sb.from('clubs').delete().eq('id', c.id).then(({error}) => { if (error){ toast('Échec : ' + error.message); return; } state.clubs = state.clubs.filter(x => x !== c); state.users.forEach(u => { if (u.clubId === c.id){ u.clubId = null; u.clubRole = 'membre'; } }); refreshLicense(); render(); toast('Club supprimé'); }));
+        sb.from('clubs').delete().eq('id', c.id).then(({error}) => { if (error){ toast('Échec : ' + error.message); return; } state.clubs = state.clubs.filter(x => x !== c); state.users.forEach(u => { if (u.clubId === c.id){ u.clubId = null; u.clubRole = 'membre'; u.clubDir = false; } }); refreshLicense(); render(); toast('Club supprimé'); }));
       break; }
     case 'clubev': { const x = (state.clubEvents || []).find(e => e.id === el.dataset.id); if (!x) break; const c = (state.clubs || []).find(k => k.id === x.club_id);
       openModal(`<h3>🏟️ ${esc(x.titre)}</h3><p><b>${frDate(x.du)}${x.au && x.au !== x.du ? ' → ' + frDate(x.au) : ''}</b>${x.lieu ? ' · ' + esc(x.lieu) : ''}</p>${x.note ? `<p>${esc(x.note).replace(/\n/g, '<br>')}</p>` : ''}<p class="ztxt">Événement du club ${esc(c ? c.nom : '')}.</p><div style="text-align:right"><button class="btn" data-a="mclose">Fermer</button></div>`); break; }
