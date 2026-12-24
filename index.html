@@ -19,7 +19,7 @@
 <meta name="twitter:title" content="CC2S Kit Triathlon">
 <meta name="twitter:description" content="Kit Triathlon de CC2S : suivi d'entraînement natation, vélo, course à pied et renforcement. Séances, bilans, plans d'entraînement, coach et club, sur téléphone et ordinateur.">
 <meta name="twitter:image" content="https://kit-triathlon.vercel.app/icons/og-image.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-7c5CQrmO+GTMXo41k1YG/G9+fOSTvkObTpsF6EQvGz0='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-qKkAJyQCi3Qz8OW2tm0W7UpJ/eiRrvpy6QmD3wbgT9M='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit Triathlon — suivi coach & athlètes</title>
@@ -1017,6 +1017,7 @@ body:has(.login){padding-bottom:0!important;background:#0f5c8c}
 .dirchk{display:inline-flex;align-items:center;gap:4px;font-size:.82rem;white-space:nowrap}
 .sutype{display:flex;flex-direction:column;gap:4px}.sutype .chk2{margin:0}
 .lcoach{font-size:.72rem;font-weight:700;background:#e8f1fb;color:#17669c;border-radius:999px;padding:2px 8px;margin-left:6px;text-transform:none;letter-spacing:0}.lcoach.full{background:#fdecea;color:#b03224}
+.ccgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px 10px}.ccform{background:#f9fbfd}
 .iawarn{border:1.5px solid #f1d998;background:#fffbef;color:#6b4e00;border-radius:10px;padding:6px 10px;font-size:.82rem}
 .tag.iatag{background:#eef1fd;color:#3f4fb3;border-color:#c9d1f5}
 
@@ -2986,12 +2987,11 @@ function render(){
 const pendingCount = () => state ? state.users.filter(u => u.role === 'utilisateur' && !u.approved).length : 0;
 // Date et heure de la version (mise à jour à chaque livraison)
 const APP_VERSION = '1.0';
-const APP_BUILD = '25/12/2026 à 02:00';
+const APP_BUILD = '25/12/2026 à 02:30';
 function loginView(){
   const m = ui.authMode || 'login';
   const f = m === 'signup' ? `
-      <div class="field"><label>Type de compte</label><div class="sutype"><label class="chk2"><input type="radio" name="su-type" value="sportif" checked> 🏃 Sportif (athlète ou coach)</label><label class="chk2"><input type="radio" name="su-type" value="club"> 🏟️ Club (gestion des membres et de l'agenda du club)</label></div></div>
-      <div class="field"><label for="su-name">Prénom et nom <span class="ztxt">(ou nom du club)</span></label><input id="su-name" required></div>
+      <div class="field"><label for="su-name">Prénom et nom</label><input id="su-name" required></div>
       <div class="field"><label for="lg">E-mail</label><input id="lg" type="email" autocomplete="email" required></div>
       <div class="field"><label for="pw">Mot de passe (10 caractères minimum, lettres et chiffres)</label><input id="pw" type="password" minlength="10" autocomplete="new-password" required></div>
       <div class="field"><label for="pw2">Confirmer le mot de passe</label><input id="pw2" type="password" minlength="10" autocomplete="new-password" required></div>
@@ -3236,9 +3236,16 @@ function clubsAdminHTML(){
       <td><input type="number" min="0" max="50" data-clubu="${c.id}" data-k="coach_max" value="${c.coach_max ?? 2}" style="width:64px!important"></td>
       <td>${nb(c)} <span class="ztxt">(${nb(c, 'coach')} coach, ${nb(c, 'dirigeant')} dirigeant)</span></td>
       <td><button class="btn sm danger" data-a="clubdel" data-id="${c.id}">Supprimer</button></td></tr>`).join('') || '<tr><td colspan="6" class="ztxt">Aucun club.</td></tr>'}</tbody></table>
-    <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:6px;align-items:flex-end"><input id="cl-num" placeholder="N° de club" style="width:120px!important"><input id="cl-nom" placeholder="Nom du club" style="width:220px!important">
-      <label class="ztxt">valable jusqu'au <input type="date" id="cl-until" value="${plusDays(365)}" style="width:auto!important"></label><button class="btn sm primary" data-a="clubadd">Créer le club</button></div>
-    <p class="ztxt" style="margin:6px 0 0">Rattachez ensuite chaque athlète à son club dans le tableau des comptes (colonne Abonnement) et choisissez son rôle : membre, coach du club ou dirigeant.</p></details>`;
+    <div class="pane dense ccform" style="margin-top:8px"><h4>➕ Créer un compte club</h4>
+      <p class="ztxt" style="margin:0 0 6px">Crée le club et son compte de gestion (membres, licences Coach, dirigeants, agenda et messages du club). Seul le développeur peut le faire.</p>
+      <div class="ccgrid"><div class="field"><label>N° du club</label><input id="cl-num" maxlength="40" placeholder="ex. n° FFTRI"></div>
+        <div class="field"><label>Nom du club</label><input id="cl-nom" maxlength="120"></div>
+        <div class="field"><label>Identifiant de connexion</label><input id="cl-login" maxlength="30" autocapitalize="none" autocomplete="off" placeholder="ex. triclubperigord"></div>
+        <div class="field"><label>Mot de passe provisoire</label><input id="cl-pw" type="password" autocomplete="new-password" placeholder="10 caractères, lettres et chiffres"></div>
+        <div class="field"><label>Confirmer le mot de passe</label><input id="cl-pw2" type="password" autocomplete="new-password"></div>
+        <div class="field"><label>Licence Club</label><select id="cl-duree"><option value="12" selected>1 an</option><option value="24">2 ans</option><option value="6">6 mois</option><option value="0">pas encore active</option></select></div></div>
+      <div style="text-align:right"><button class="btn sm primary" data-a="clubaccadd" ${ui.devBusy ? 'disabled' : ''}>${ui.devBusy ? 'Création…' : 'Créer le compte club'}</button></div>
+      <p class="ztxt" style="margin:6px 0 0">Le club changera son mot de passe à sa première connexion. Les sportifs le rejoignent ensuite avec le numéro du club.</p></div></details>`;
 }
 function devisAdminHTML(){
   if (!isDevUser()) return '';
@@ -3270,10 +3277,7 @@ function clubJoinHTML(clubAcc){
     : `<p class="ztxt" style="margin:0 0 6px">Tapez le numéro de votre club (donné par le club). Un dirigeant du club validera votre demande ; vous recevrez une notification.</p>
       <div class="row" style="gap:6px;flex-wrap:wrap"><input id="cj-num" placeholder="Numéro du club" maxlength="40" style="max-width:220px" autocomplete="off"><button class="btn primary sm" data-a="clubjoin">Envoyer la demande</button></div>`}
   </div>
-  <details class="pane dense" style="margin-top:8px" ${clubAcc ? 'open' : ''}><summary><b>➕ Créer un club</b> <span class="ztxt">pour les dirigeants et les comptes club</span></summary>
-    <p class="ztxt" style="margin:6px 0">Vous en deviendrez le dirigeant : vous validerez les demandes des membres et verrez la liste de leurs identifiants. Les avantages du club (2 licences Coach, licences Dirigeant, événements et messages) s'activent avec la licence Club, sur devis. Les adhérents gardent leur propre offre (Basic par défaut).</p>
-    <div class="row" style="gap:6px;flex-wrap:wrap;align-items:flex-end"><input id="cc-num" placeholder="Numéro du club (ex. n° FFTRI)" maxlength="40" style="max-width:220px"><input id="cc-nom" placeholder="Nom du club" maxlength="120" style="max-width:260px"><button class="btn sm" data-a="clubcreer">Créer le club</button></div>
-  </details>`;
+  <p class="ztxt" style="margin:8px 2px">Vous êtes dirigeant et votre club n'est pas encore inscrit ? Demandez la création du compte de votre club à CC2S : <button class="btn sm" data-a="devis" data-v="club">Demander un devis Club</button></p>`;
 }
 function clubAdminMembresHTML(c){
   const M = state.clubMembres || [], D = state.clubDemandes || [];
@@ -3290,7 +3294,7 @@ function clubAdminMembresHTML(c){
 }
 function clubManageView(){
   const u = me, c = clubOf(u);
-  if (!c) return `<div class="pane dense"><h4>🏟️ Gestion du club</h4><p class="ztxt" style="margin:0">${isClubAccount(me) ? 'Commencez par créer votre club (ou demandez à rejoindre un club existant avec son numéro).' : 'Aucun club.'}</p></div>` + (isClubAccount(me) ? clubJoinHTML(true) : '');
+  if (!c) return `<div class="pane dense"><h4>🏟️ Gestion du club</h4><p class="ztxt" style="margin:0">${isClubAccount(me) ? 'Ce compte club n\'est pas encore rattaché à un club. Contactez l\'administrateur de CC2S.' : 'Aucun club.'}</p></div>`;
   if (!ui.csub) ui.csub = 'membres';
   const nd = (state.clubDemandes || []).length, today = todayStr(), active = clubOk(c);
   const inactif = active ? '' : `<div class="iawarn" style="margin:6px 0">🔒 <b>Licence Club ${c.valide_jusqu && c.created_by !== me.id ? 'expirée' : 'pas encore active'}</b> : vous pouvez déjà valider les membres ; les licences Coach, l'agenda et les messages du club s'activent avec la licence Club. <button class="btn sm" data-a="devis" data-v="club">Demander un devis Club</button></div>`;
@@ -8415,7 +8419,7 @@ async function authSubmit(mode){
       if (!document.getElementById('su-cgu').checked) throw new Error('Merci d\'accepter les conditions d\'utilisation et la politique de confidentialité.');
       // piège à robots : champ invisible rempli, ou formulaire envoyé en moins de 4 secondes
       if ((document.getElementById('su-site') || {}).value || Date.now() - (ui.signupT0 || 0) < 4000){ ui.authMode = 'login'; ui.authMsg = 'Compte créé. Cliquez sur le lien reçu par e-mail pour le confirmer, puis connectez-vous.'; render(); return; }
-      const { data, error } = await sb.auth.signUp({ email:v('lg').trim(), password:v('pw'), options:{ data:{ name:v('su-name').trim(), consent_at:new Date().toISOString(), consent_version:PRIVACY_VERSION, compte_club:(document.querySelector('[name="su-type"]:checked') || {}).value === 'club' }, emailRedirectTo:SITE_URL } });
+      const { data, error } = await sb.auth.signUp({ email:v('lg').trim(), password:v('pw'), options:{ data:{ name:v('su-name').trim(), consent_at:new Date().toISOString(), consent_version:PRIVACY_VERSION }, emailRedirectTo:SITE_URL } });
       if (error) throw error;
       if (data.session) await startSession();
       else { ui.authMode = 'login'; ui.authMsg = 'Compte créé. Cliquez sur le lien reçu par e-mail pour le confirmer, puis connectez-vous.'; render(); }
@@ -8554,6 +8558,25 @@ document.addEventListener('click', e => {
       confirmBox(`Supprimer la demande de ${d.nom} ?`, () => sb.from('devis_demandes').delete().eq('id', d.id).then(({error}) => { if (error) toast('Échec : ' + error.message); else { state.devis = state.devis.filter(x => x !== d); render(); } })); break; }
     case 'lic1y': { const u = getUser(el.dataset.id); if (!u) break; const b = u.licenseUntil && u.licenseUntil > todayYmd() ? u.licenseUntil : todayYmd(), d = parseYmd(b); d.setFullYear(d.getFullYear() + 1);
       u.licenseUntil = ymd(d); save(); render(); toast(`${u.name} : offre valable jusqu'au ${frDate(u.licenseUntil)}`); break; }
+    case 'clubaccadd': {
+      const v = id => ((document.getElementById(id) || {}).value || '').trim(), num = v('cl-num'), nom = v('cl-nom'), login = v('cl-login').toLowerCase(), pw = (document.getElementById('cl-pw') || {}).value || '', mois = +v('cl-duree');
+      if (num.length < 2 || !nom){ toast('Indiquez le numéro et le nom du club'); break; }
+      if ((state.clubs || []).some(c => String(c.numero).trim().toLowerCase() === num.toLowerCase())){ toast('Ce numéro de club existe déjà'); break; }
+      if (!/^[a-z0-9._-]{3,30}$/.test(login)){ toast('Identifiant : 3 à 30 caractères, lettres sans accent, chiffres, . _ -'); break; }
+      if (pwProblem(pw)){ toast('Mot de passe : ' + pwProblem(pw)); break; }
+      if (pw !== (document.getElementById('cl-pw2') || {}).value){ toast('Les deux mots de passe sont différents'); break; }
+      const fin = mois ? (() => { const d = parseYmd(todayYmd()); d.setMonth(d.getMonth() + mois); return ymd(d); })() : addDays(todayStr(), -1);
+      ui.devBusy = true; ui.clubsOpen = true; render();
+      (async () => {
+        const r = await devCall({action:'createuser', name:nom, login, password:pw, license:'basique'});
+        const { data:club, error:e1 } = await sb.from('clubs').insert({numero:num, nom, valide_jusqu:fin}).select().single();
+        if (e1) throw new Error('compte créé, mais club non créé : ' + e1.message);
+        const { error:e2 } = await sb.from('profiles').update({club_id:club.id, club_role:'membre', club_dirigeant:true, params:{compteClub:true}}).eq('id', r.id);
+        if (e2) throw new Error('compte et club créés, mais rattachement impossible : ' + e2.message);
+        return club;
+      })().then(async club => { ui.devBusy = false; await loadAll(); render(); toast(`Compte club créé : ${club.nom} (n° ${club.numero}), identifiant « ${login} »${mois ? ', licence jusqu\'au ' + frDate(club.valide_jusqu) : ', licence pas encore active'}`); })
+        .catch(err => { ui.devBusy = false; render(); toast('Création impossible : ' + (err && err.message || err)); });
+      break; }
     case 'clubadd': {
       const v = id => ((document.getElementById(id) || {}).value || '').trim(), row = {numero:v('cl-num'), nom:v('cl-nom'), valide_jusqu:v('cl-until') || null};
       if (row.numero.length < 2){ toast('Indiquez le numéro du club'); break; } if (!row.nom){ toast('Indiquez le nom du club'); break; }
@@ -9224,7 +9247,6 @@ async function startSession(){
   const { data:prof, error } = await sb.from('profiles').select('*').eq('id', session.user.id).single(); ui.myEmail = /@/.test(session.user.email || '') && !session.user.email.endsWith('@' + LOGIN_DOMAIN) && !/@athletes\.example\.com$/.test(session.user.email) ? session.user.email : '';
   if (error || !prof){ ui.authErr = 'Profil introuvable. Réessayez dans un instant.'; me = null; render(); return; }
   me = userFrom(prof); state = null;
-  if (session.user.user_metadata && session.user.user_metadata.compte_club && !(me.params && me.params.compteClub)){ me.params = Object.assign({}, me.params, {compteClub:true}); sb.from('profiles').update({params:me.params}).eq('id', me.id).then(() => {}, () => {}); }
   render();
   try {
     sb.rpc('vu').then(() => {}, () => {});   // dernière visite (statistiques du développeur)
