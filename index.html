@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-0BgNz07siMbiVHADRCw9/mLKKEOaDyyhT87HnBBWVuE='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-HeREvoThjTFjv7yhKOPlg4tLLWhAFubvUfpWcEf7uc0='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit Triathlon — suivi coach & athlètes</title>
@@ -958,6 +958,12 @@ table.st tr.stc td{padding:0 2px 4px;border-bottom:1px solid #eef2f5}
 .pwsess{padding:0 10px 8px}.pwrow{display:grid;grid-template-columns:34px 10px 1fr auto 90px;align-items:center;gap:8px;padding:4px 0;border-top:1px dashed #eceff3;font-size:.86rem}
 .pwday{font-weight:700;color:#6b7280}.pwdot{width:10px;height:10px;border-radius:50%}.pwd{font-weight:600;white-space:nowrap}.pwg{height:16px;overflow:hidden}
 @media (max-width:560px){.pwrow{grid-template-columns:32px 10px 1fr auto}.pwg{display:none}}
+.tarifs{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}.tarif{display:flex;flex-direction:column;gap:4px;border:1.5px solid var(--line,#dfe3ea);border-radius:12px;padding:10px;background:#fff}
+.tarif .tprix{font-size:1.15rem;font-weight:800;color:#c0392b}.tarif small{color:#4b5563;flex:1}.tarif.club{border-color:#8e44ad}.tarif .btn{align-self:flex-start}
+.clubchip{display:block;width:100%;text-align:left;border:0;border-radius:6px;background:#f3e8fa;color:#5b2c83;font:inherit;font-size:.72rem;font-weight:700;padding:2px 5px;margin-bottom:3px;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.clublist{display:flex;flex-direction:column;gap:6px;margin:4px 0 8px}.clubrow{border:1px solid var(--line,#dfe3ea);border-radius:10px;padding:6px 10px;background:#fff}.clubrow .cdate{display:inline-block;min-width:120px;margin-right:8px;font-weight:700;color:#5b2c83;font-size:.85rem}
+.clubform{margin:6px 0}.clubform summary{cursor:pointer;font-weight:700;color:#5b2c83}
+.devis{border:1px solid var(--line,#dfe3ea);border-radius:10px;padding:6px 10px;margin-bottom:6px;background:#fff}.devis.nouveau{border-color:#c0392b;background:#fff7f5}
 .iawarn{border:1.5px solid #f1d998;background:#fffbef;color:#6b4e00;border-radius:10px;padding:6px 10px;font-size:.82rem}
 .tag.iatag{background:#eef1fd;color:#3f4fb3;border-color:#c9d1f5}
 
@@ -2135,7 +2141,7 @@ const SITE_URL = (CFG.siteUrl || (location.origin + location.pathname)).replace(
 let snap = {sessions:new Map(), users:new Map(), libS:new Map(), libP:new Map()};
 const J = o => JSON.stringify(o);
 
-const userFrom = r => ({id:r.id, name:r.name || 'Sans nom', role:r.role, approved:r.approved, strava:!!r.strava_id, hr:{z1:r.hr_z1, z2:r.hr_z2}, params:r.params || {}, lastSync:r.last_sync, license:r.license || 'basique', licenseUntil:r.license_until || null, trialUntil:r.trial_until || null, developer:r.role === 'developpeur', login:r.login || '', consentAt:r.consent_at || null, consentVersion:r.consent_version || null, pwTemp:!!r.pw_temp});
+const userFrom = r => ({id:r.id, clubId:r.club_id || null, clubRole:r.club_role || 'membre', name:r.name || 'Sans nom', role:r.role, approved:r.approved, strava:!!r.strava_id, hr:{z1:r.hr_z1, z2:r.hr_z2}, params:r.params || {}, lastSync:r.last_sync, license:r.license || 'basique', licenseUntil:r.license_until || null, trialUntil:r.trial_until || null, developer:r.role === 'developpeur', login:r.login || '', consentAt:r.consent_at || null, consentVersion:r.consent_version || null, pwTemp:!!r.pw_temp});
 const userTo = u => ({id:u.id, name:u.name, approved:u.approved, hr_z1:u.hr.z1, hr_z2:u.hr.z2, params:u.params || {}, license:u.license || 'basique', license_until:u.licenseUntil || null, trial_until:u.trialUntil || null});
 const sessFrom = r => ({id:r.id, athleteId:r.athlete_id, date:r.date, sport:r.sport, title:r.title, blocks:r.blocks || [], bilan:(r.bilan && r.bilan.zones) ? r.bilan : emptyBilan(), stravaId:r.strava_activity_id, optional:!!(r.opts && r.opts.optional), chain:!!(r.opts && r.opts.chain), note:(r.opts && r.opts.note) || '', terrain:(r.opts && r.opts.terrain) || null, mat:(r.opts && r.opts.mat) || [], simpleForm:(r.opts && r.opts.simpleForm) || undefined, autoT:(r.opts && r.opts.autoT) || undefined, ord:(r.opts && r.opts.ord != null) ? r.opts.ord : undefined, stravaOpt:!!(r.opts && r.opts.strava), prevu:(r.opts && r.opts.prevu) || undefined});
 const sessTo = s => ({id:s.id, athlete_id:s.athleteId, date:s.date, sport:s.sport, title:s.title, blocks:s.blocks, bilan:s.bilan, opts:{optional:!!s.optional, chain:!!s.chain, ord:s.ord ?? null, note:s.note || '', terrain:s.terrain || null, mat:s.mat && s.mat.length ? s.mat : undefined, simpleForm:s.simpleForm || undefined, autoT:s.autoT || undefined, strava:s.stravaOpt || undefined, prevu:s.prevu || undefined}});
@@ -2149,6 +2155,18 @@ function takeSnapshot(){
   snap.users = new Map(state.users.map(u => [u.id, J(userTo(u))]));
   snap.libS = new Map(state.library.sessions.filter(t => !t.builtin).map(t => [t.id, J(libSTo(t))]));
   snap.libP = new Map(state.library.plans.filter(p => !p.builtin).map(p => [p.id, J(libPTo(p))]));
+}
+async function loadClubs(){
+  try {
+    const [cl, ce, cm] = await Promise.all([sb.from('clubs').select('*').order('nom'), sb.from('club_events').select('*').order('du'),
+      sb.from('club_messages').select('*').order('created_at', {ascending:false}).limit(200)]);
+    state.clubsErr = cl.error ? cl.error.message : '';
+    state.clubs = cl.error ? [] : (cl.data || []); state.clubEvents = ce.error ? [] : (ce.data || []); state.clubMsgs = cm.error ? [] : (cm.data || []);
+  } catch(e){ state.clubs = []; state.clubEvents = []; state.clubMsgs = []; state.clubsErr = String(e && e.message || e); }
+  state.devis = [];
+  if ((realMe || me) && (realMe || me).role === 'developpeur'){
+    try { const dv = await sb.from('devis_demandes').select('*').order('created_at', {ascending:false}).limit(200); state.devis = dv.error ? [] : (dv.data || []); } catch(e){}
+  }
 }
 async function loadAll(){
   const [p, s, ls, lp] = await Promise.all([
@@ -2166,6 +2184,7 @@ async function loadAll(){
   try { const mg = await sb.from('messages').select('*'); state.messages = mg.error ? [] : (mg.data || []).map(msgFrom); } catch(e){ state.messages = []; }
   if ((realMe || me) && (realMe || me).role === 'developpeur'){ await loadUsage(); await loadBackups(); }
   await loadCourses();
+  await loadClubs();
   try { const sh = await sb.from('shares').select('*'); state.sharesErr = sh.error ? sh.error.message : ''; state.shares = sh.error ? [] : (sh.data || []).map(r => ({ownerId:r.owner_id, viewerId:r.viewer_id})); } catch(e){ state.shares = []; state.sharesErr = String(e && e.message || e); }
   me = getUser(me.id) || me;
   if (realMe) realMe = getUser(realMe.id) || realMe;
@@ -2891,7 +2910,7 @@ function render(){
 const pendingCount = () => state ? state.users.filter(u => u.role === 'utilisateur' && !u.approved).length : 0;
 // Date et heure de la version (mise à jour à chaque livraison)
 const APP_VERSION = '1.0';
-const APP_BUILD = '24/12/2026 à 15:00';
+const APP_BUILD = '24/12/2026 à 17:00';
 function loginView(){
   const m = ui.authMode || 'login';
   const f = m === 'signup' ? `
@@ -2993,13 +3012,18 @@ let LIC = licFor('gratuit');
 const todayYmd = () => new Date().toISOString().slice(0, 10);
 const plusDays = n => { const d = new Date(); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
 const frDate = d => new Date(d + 'T12:00:00').toLocaleDateString('fr-FR', {day:'numeric', month:'long', year:'numeric'});
+// Clubs : un membre d'un club valide est au moins Standard ; Coach du club = Coach ; Dirigeant = Standard + événements et messages du club
+const clubOf = u => u && u.clubId ? (((state && state.clubs) || []).find(c => c.id === u.clubId) || null) : null;
+const clubOk = c => !!c && (!c.valide_jusqu || c.valide_jusqu >= todayYmd());
+const isDirigeant = u => !!u && u.clubRole === 'dirigeant' && clubOk(clubOf(u));
+const CLUB_ROLE = {membre:'Membre', coach:'Coach du club', dirigeant:'Dirigeant'};
 // Statut d'un compte : admin (rôle coach de la structure), coach (licence), standard ou gratuit (Basic)
 function subStatus(u){
   if (!u) return 'gratuit';
   if (u.role === 'developpeur') return 'admin';
-  const ok = !u.licenseUntil || u.licenseUntil >= todayYmd();
-  if (u.license === 'coach' && ok) return 'coach';
-  if (['standard','complete'].includes(u.license) && ok) return 'standard';
+  const ok = !u.licenseUntil || u.licenseUntil >= todayYmd(), cv = clubOk(clubOf(u));
+  if ((u.license === 'coach' && ok) || (cv && u.clubRole === 'coach')) return 'coach';
+  if ((['standard','complete'].includes(u.license) && ok) || cv) return 'standard';
   return 'gratuit';
 }
 // Suivre l'entraînement d'un autre utilisateur : réservé à l'abonnement Coach (et au compte développeur)
@@ -3008,7 +3032,7 @@ const isCoachTier = u => !!u && ['coach','admin'].includes(subStatus(u));
 const canShare = u => !!u;   // toutes les offres, Basic compris, peuvent partager avec un coach
 const STATUS_LABEL = {admin:'Développeur', coach:'Coach', standard:'Standard', gratuit:'Basic'};
 const STATUS_COLOR = {admin:'#1f3f5f', coach:'#1f7fbf', standard:'#2f9461', gratuit:'#7d8b99'};
-const statusBadge = u => { const st = subStatus(u); return `<span class="stbadge" style="background:${STATUS_COLOR[st]}">${STATUS_LABEL[st]}</span>${false ? ' <span class="stbadge" style="background:#8e44ad">Partage</span>' : ''}`; };
+const statusBadge = u => { const st = subStatus(u), c = clubOf(u); return `<span class="stbadge" style="background:${STATUS_COLOR[st]}">${STATUS_LABEL[st]}</span>${c ? ` <span class="stbadge" style="background:${clubOk(c) ? '#8e44ad' : '#b8a4c4'}" title="Club ${esc(c.nom)} (n° ${esc(c.numero)})${clubOk(c) ? '' : ' : licence club expirée'}">${u.clubRole === 'membre' ? 'Club' : CLUB_ROLE[u.clubRole]}</span>` : ''}${false ? ' <span class="stbadge" style="background:#8e44ad">Partage</span>' : ''}`; };
 function refreshLicense(){ const st = subStatus(me); LIC = licFor(st); }
 const has = f => LIC.features.has(f);
 const tierFor = f => TIER_FEATURES.standard.includes(f) ? 'standard' : 'coach';
@@ -3046,15 +3070,79 @@ function aboView(aid){
       ${mine && st !== 'gratuit' && CFG.portailAbonnement ? `<a class="btn" href="${esc(CFG.portailAbonnement)}" target="_blank" rel="noopener">Gérer ou résilier</a>` : ''}
       ${!mine && me.role === 'developpeur' && u.role !== 'developpeur' ? '<span class="ztxt">L\'accès se modifie dans l\'écran Comptes.</span>' : ''}</div>
     ${mine && !CFG.paiementAbonnement && !CFG.paiementCoach ? `<p class="ztxt" style="margin:6px 0 0">ℹ️ Pour l'instant, le changement de formule se fait auprès de l'administrateur${CFG.contactRgpd ? ` (<a href="mailto:${esc(CFG.contactRgpd)}">${esc(CFG.contactRgpd)}</a>)` : ''}. Le paiement en ligne par carte (Stripe) arrivera bientôt.</p>` : ''}
+    ${mine && clubOf(u) ? `<p class="ztxt" style="margin:6px 0 0">🏟️ Club <b>${esc(clubOf(u).nom)}</b> : ${esc(CLUB_ROLE[u.clubRole])}${clubOk(clubOf(u)) ? (clubOf(u).valide_jusqu ? `, licence club jusqu'au ${frDate(clubOf(u).valide_jusqu)}` : '') : ' — licence club expirée'}. L'offre retenue est la plus haute entre la vôtre et celle du club.</p>` : ''}
     <div style="margin-top:8px">${offerTable(st)}</div>
-  </div>`;
+  </div>${tarifsHTML()}`;
+}
+const TARIFS = [
+  ['basique', 'Basic', 'Gratuit', 'Agenda, séances simples et détaillées, bilans, statistiques, Strava, partage avec un coach.'],
+  ['standard', 'Standard', '100 € / an', 'Tout Basic, plus les bibliothèques de séances, de plans et d\'exercices, la duplication et les plans types.'],
+  ['coach', 'Coach', '200 € / an', 'Tout Standard, plus le suivi et la programmation des séances d\'autres sportifs.'],
+  ['club', 'Club', '300 € / an', 'Tous les membres du club en Standard, 2 licences Coach, et les licences Dirigeant (événements sur l\'agenda de tous les membres, messages du club).']];
+function tarifsHTML(){
+  return `<div class="pane dense" style="margin-top:8px"><h4>Offres et tarifs</h4>
+    <div class="tarifs">${TARIFS.map(([k, l, p, d]) => `<div class="tarif ${k}"><b>${l}</b><span class="tprix">${p}</span><small>${d}</small>${k === 'basique' ? '' : `<button class="btn sm" data-a="devis" data-v="${k}">Demander un devis</button>`}</div>`).join('')}</div>
+    <p class="ztxt" style="margin:6px 0 0">Dirigeant : inclus dans la licence Club. Les tarifs sont sur devis ; la licence est activée par l'administrateur pour la durée prévue.</p></div>`;
+}
+function openDevis(offre){
+  const mail = CFG.contactDevis || CFG.contactRgpd || '';
+  openModal(`<h3>Demande de devis</h3><div class="frm dense">
+    <div class="two"><div class="field"><label>Nom</label><input id="dv-nom" value="${esc(me.name || '')}"></div><div class="field"><label>E-mail de réponse</label><input id="dv-mail" type="email" value="${esc(ui.myEmail || '')}"></div></div>
+    <div class="two"><div class="field"><label>Offre</label><select id="dv-offre">${[['standard','Standard'],['coach','Coach'],['club','Club'],['autre','Autre / je ne sais pas']].map(([k, l]) => `<option value="${k}" ${k === offre ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
+      <div class="field"><label>Nombre de licences ou de membres</label><input id="dv-nb" type="number" min="1" max="10000" value="1"></div></div>
+    <div class="field"><label>Club ou structure (facultatif)</label><input id="dv-struct" maxlength="160"></div>
+    <div class="field"><label>Message (facultatif)</label><textarea id="dv-msg" rows="3" maxlength="2000"></textarea></div>
+    <p class="ztxt">Votre demande est transmise à l'administrateur de CC2S, qui vous répond par e-mail.${mail ? ` Vous pouvez aussi écrire à <a href="mailto:${esc(mail)}">${esc(mail)}</a>.` : ''}</p></div>
+    <div class="row" style="justify-content:flex-end;margin-top:8px"><button class="btn" data-a="mclose">Annuler</button><button class="btn primary" data-a="devissend">Envoyer la demande</button></div>`);
 }
 // Comptes (développeur) : Basic / Standard / Coach
 function licSelectHTML(u){
   if (u.role === 'developpeur') return statusBadge(u);
   const st = subStatus(u);
   return `<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
-    <select data-lic="${u.id}" style="width:auto!important" title="Accès">${[['basique','Basic','gratuit'],['standard','Standard','standard'],['coach','Coach','coach']].map(([v, l, s]) => `<option value="${v}" ${st === s ? 'selected' : ''}>${l}</option>`).join('')}</select></div>`;
+    <select data-lic="${u.id}" style="width:auto!important" title="Offre personnelle">${[['basique','Basic'],['standard','Standard'],['coach','Coach']].map(([v, l]) => `<option value="${v}" ${(u.license === 'complete' ? 'standard' : u.license || 'basique') === v ? 'selected' : ''}>${l}</option>`).join('')}</select>
+    ${u.license && u.license !== 'basique' ? `<label class="ztxt" title="Fin de validité de l'offre personnelle (vide = sans limite)">jusqu'au <input type="date" data-licu="${u.id}" value="${u.licenseUntil || ''}" style="width:auto!important"></label><button class="ib" title="Prolonger d'un an" data-a="lic1y" data-id="${u.id}">+1 an</button>` : ''}
+    ${(state.clubs || []).length ? `<select data-uclub="${u.id}" style="width:auto!important" title="Club"><option value="">— sans club —</option>${state.clubs.map(c => `<option value="${c.id}" ${u.clubId === c.id ? 'selected' : ''}>${esc(c.nom)}</option>`).join('')}</select>
+      ${u.clubId ? `<select data-urole="${u.id}" style="width:auto!important" title="Rôle dans le club">${Object.entries(CLUB_ROLE).map(([k, l]) => `<option value="${k}" ${u.clubRole === k ? 'selected' : ''}>${l}</option>`).join('')}</select>` : ''}` : ''}
+    <span title="Offre retenue (la plus haute entre l'offre personnelle et le club)">→ ${statusBadge(u)}</span></div>`;
+}
+async function setUserClub(u, clubId, role){
+  const r = await sb.from('profiles').update({club_id:clubId || null, club_role:clubId ? role : 'membre'}).eq('id', u.id);
+  if (r.error){ toast('Échec : ' + (/maximum de coachs/i.test(r.error.message) ? 'ce club a déjà son nombre maximum de coachs' : r.error.message)); render(); return; }
+  u.clubId = clubId || null; u.clubRole = clubId ? role : 'membre'; refreshLicense(); render();
+  toast(`${u.name} : ${clubId ? CLUB_ROLE[u.clubRole] + ' — ' + (clubOf(u) || {}).nom : 'retiré du club'}`);
+}
+document.addEventListener('change', e => {
+  const el = e.target; if (!me || me.role !== 'developpeur') return;
+  if (el.dataset.licu){ const u = getUser(el.dataset.licu); if (!u) return; u.licenseUntil = el.value || null; save(); render(); toast(`${u.name} : offre ${u.licenseUntil ? 'valable jusqu\'au ' + frDate(u.licenseUntil) : 'sans limite de durée'}`); }
+  else if (el.dataset.uclub !== undefined){ const u = getUser(el.dataset.uclub); if (u) setUserClub(u, el.value, 'membre'); }
+  else if (el.dataset.urole){ const u = getUser(el.dataset.urole); if (u) setUserClub(u, u.clubId, el.value); }
+  else if (el.dataset.clubu){ const c = (state.clubs || []).find(x => x.id === el.dataset.clubu); if (!c) return; const k = el.dataset.k, v = k === 'coach_max' ? Math.max(0, Math.min(50, +el.value || 0)) : (el.value || null);
+    sb.from('clubs').update({[k]:v}).eq('id', c.id).then(({error}) => { if (error){ toast('Échec : ' + error.message); return; } c[k] = v; refreshLicense(); render(); toast('Club mis à jour'); }); }
+});
+// Comptes : gestion des clubs et des demandes de devis
+function clubsAdminHTML(){
+  if (!isDevUser()) return '';
+  if (state.clubsErr) return `<div class="pane dense" style="margin-top:8px"><h4>🏟️ Clubs</h4><p class="warn" style="margin:0">Tables des clubs indisponibles (${esc(state.clubsErr)}) : appliquez la mise à jour SQL du lot 3.</p></div>`;
+  const C = state.clubs || [], nb = (c, r) => state.users.filter(u => u.clubId === c.id && (!r || u.clubRole === r)).length;
+  return `<details class="pane dense" style="margin-top:8px" ${ui.clubsOpen ? 'open' : ''}><summary><b>🏟️ Clubs</b> <span class="ztxt">${C.length} club${C.length > 1 ? 's' : ''} — les membres d'un club valide sont au moins en Standard</span></summary>
+    <table class="rep" style="margin-top:6px"><thead><tr><th>N°</th><th>Club</th><th>Licence valable jusqu'au</th><th>Coachs max.</th><th>Membres</th><th></th></tr></thead><tbody>
+    ${C.map(c => `<tr><td>${esc(c.numero)}</td><td><b>${esc(c.nom)}</b>${clubOk(c) ? '' : ' <span class="warn">expirée</span>'}</td>
+      <td><input type="date" data-clubu="${c.id}" data-k="valide_jusqu" value="${c.valide_jusqu || ''}" style="width:auto!important"> <button class="ib" data-a="club1y" data-id="${c.id}" title="Prolonger d'un an">+1 an</button></td>
+      <td><input type="number" min="0" max="50" data-clubu="${c.id}" data-k="coach_max" value="${c.coach_max ?? 2}" style="width:64px!important"></td>
+      <td>${nb(c)} <span class="ztxt">(${nb(c, 'coach')} coach, ${nb(c, 'dirigeant')} dirigeant)</span></td>
+      <td><button class="btn sm danger" data-a="clubdel" data-id="${c.id}">Supprimer</button></td></tr>`).join('') || '<tr><td colspan="6" class="ztxt">Aucun club.</td></tr>'}</tbody></table>
+    <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:6px;align-items:flex-end"><input id="cl-num" placeholder="N° de club" style="width:120px!important"><input id="cl-nom" placeholder="Nom du club" style="width:220px!important">
+      <label class="ztxt">valable jusqu'au <input type="date" id="cl-until" value="${plusDays(365)}" style="width:auto!important"></label><button class="btn sm primary" data-a="clubadd">Créer le club</button></div>
+    <p class="ztxt" style="margin:6px 0 0">Rattachez ensuite chaque athlète à son club dans le tableau des comptes (colonne Abonnement) et choisissez son rôle : membre, coach du club ou dirigeant.</p></details>`;
+}
+function devisAdminHTML(){
+  if (!isDevUser()) return '';
+  const D = state.devis || [], n = D.filter(d => d.statut === 'nouveau').length, OF = {standard:'Standard', coach:'Coach', club:'Club', autre:'Autre'};
+  return `<details class="pane dense" style="margin-top:8px" ${ui.devisOpen ? 'open' : ''}><summary><b>📨 Demandes de devis</b> <span class="ztxt">${D.length} demande${D.length > 1 ? 's' : ''}${n ? `, <b>${n} nouvelle${n > 1 ? 's' : ''}</b>` : ''}</span></summary>
+    ${D.length ? `<div class="nlist" style="margin-top:6px">${D.map(d => `<div class="devis ${d.statut}"><div><b>${esc(d.nom)}</b> · ${esc(OF[d.offre] || d.offre)}${d.nombre ? ' × ' + d.nombre : ''}${d.structure ? ' · ' + esc(d.structure) : ''} <span class="ztxt">${msgTimeTxt(d.created_at)}</span></div>
+      <div><a href="mailto:${esc(d.email)}?subject=${encodeURIComponent('Devis CC2S Kit Triathlon')}">${esc(d.email)}</a>${d.message ? ` — ${esc(d.message)}` : ''}</div>
+      <div style="text-align:right">${d.statut === 'nouveau' ? `<button class="btn sm" data-a="devisok" data-id="${d.id}">✓ Traité</button>` : '<span class="ok">traité</span>'} <button class="ib red" title="Supprimer" data-a="devisdel" data-id="${d.id}">✕</button></div></div>`).join('')}</div>` : '<p class="ztxt">Aucune demande.</p>'}</details>`;
 }
 document.addEventListener('change', e => {
   const el = e.target, id = el.dataset.lic; if (!id || !me || me.role !== 'developpeur') return;
@@ -3062,6 +3150,39 @@ document.addEventListener('change', e => {
   u.license = el.value; u.licenseUntil = null;
   save(); render(); toast(`${u.name} : ${STATUS_LABEL[subStatus(u)]}`);
 });
+
+/* ---------- Club : événements sur l'agenda des membres, messages du club ---------- */
+const clubEvFor = (aid, d) => { const u = getUser(aid); return u && u.clubId ? ((state && state.clubEvents) || []).filter(x => x.club_id === u.clubId && x.du <= d && d <= (x.au || x.du)) : []; };
+function clubChipsHTML(aid, d){ return clubEvFor(aid, d).map(x => `<button class="clubchip" data-a="clubev" data-id="${x.id}" title="${esc(x.titre + (x.lieu ? ' — ' + x.lieu : ''))}">🏟️ ${esc(x.titre)}</button>`).join(''); }
+const clubSeenKey = () => 'cc2s-clubvu-' + (me ? me.id : '');
+const clubUnread = () => { if (!me || !me.clubId) return []; let t = ''; try { t = localStorage.getItem(clubSeenKey()) || ''; } catch(e){}
+  return ((state && state.clubMsgs) || []).filter(m => m.club_id === me.clubId && m.author_id !== me.id && String(m.created_at) > t); };
+function clubSeenNow(){ try { localStorage.setItem(clubSeenKey(), new Date().toISOString()); } catch(e){} }
+function clubView(aid){
+  const u = getUser(aid), c = clubOf(u); if (!c) return '<div class="pane dense"><p class="ztxt" style="margin:0">Aucun club.</p></div>';
+  const lead = aid === me.id && isDirigeant(u) || isDevUser(), today = todayStr();
+  const ev = (state.clubEvents || []).filter(x => x.club_id === c.id && (x.au || x.du) >= today).sort((a, b) => a.du < b.du ? -1 : 1);
+  const ms = (state.clubMsgs || []).filter(x => x.club_id === c.id);
+  if (aid === me.id) clubSeenNow();
+  return `<div class="pane dense"><h4>🏟️ ${esc(c.nom)} <span class="ztxt">n° ${esc(c.numero)}</span></h4>
+    <p class="ztxt" style="margin:0 0 6px">${esc(CLUB_ROLE[u.clubRole])}${clubOk(c) ? (c.valide_jusqu ? ` · licence club jusqu'au ${frDate(c.valide_jusqu)}` : '') : ' · <span class="warn">licence club expirée</span>'}</p>
+    <div class="lab">Événements à venir</div>
+    ${ev.length ? `<div class="clublist">${ev.map(x => `<div class="clubrow"><span class="cdate">${frDate(x.du)}${x.au && x.au !== x.du ? ' → ' + frDate(x.au) : ''}</span><b>${esc(x.titre)}</b>${x.lieu ? ` <span class="ztxt">· ${esc(x.lieu)}</span>` : ''}${x.note ? `<div class="ztxt">${esc(x.note)}</div>` : ''}${lead ? ` <button class="ib red" title="Supprimer" data-a="clubevdel" data-id="${x.id}">✕</button>` : ''}</div>`).join('')}</div>` : '<p class="ztxt">Aucun événement prévu.</p>'}
+    ${lead ? `<details class="clubform"><summary>➕ Ajouter un événement sur l'agenda de tous les membres</summary><div class="frm dense">
+      <div class="two"><div class="field"><label>Du</label><input type="date" id="ce-du" value="${today}"></div><div class="field"><label>Au (facultatif)</label><input type="date" id="ce-au"></div></div>
+      <div class="two"><div class="field"><label>Titre</label><input id="ce-titre" maxlength="120" placeholder="ex. Assemblée générale, stage, course du club"></div><div class="field"><label>Lieu (facultatif)</label><input id="ce-lieu" maxlength="120"></div></div>
+      <div class="field"><label>Précisions (facultatif)</label><textarea id="ce-note" rows="2" maxlength="1000"></textarea></div>
+      <div style="text-align:right"><button class="btn sm primary" data-a="clubevadd">Ajouter l'événement</button></div></div></details>` : ''}
+  </div>
+  <div class="pane dense" style="margin-top:8px"><h4>📣 Messages du club</h4>
+    ${lead ? `<details class="clubform"><summary>✉️ Écrire à tous les membres</summary><div class="frm dense">
+      <div class="field"><label>Objet</label><input id="cm-titre" maxlength="120"></div>
+      <div class="field"><label>Message</label><textarea id="cm-corps" rows="4" maxlength="4000"></textarea></div>
+      <p class="ztxt">Le message apparaît dans les notifications 🔔 de chaque membre. L'envoi par e-mail et sur le téléphone arrive avec le lot « notifications ».</p>
+      <div style="text-align:right"><button class="btn sm primary" data-a="clubmsg">Envoyer</button></div></div></details>` : ''}
+    ${ms.length ? `<div class="clublist">${ms.map(m => `<div class="clubrow msgc"><div><b>${esc(m.titre)}</b> <span class="ztxt">${msgTimeTxt(m.created_at)}</span>${lead ? ` <button class="ib red" title="Supprimer" data-a="clubmsgdel" data-id="${m.id}">✕</button>` : ''}</div><div>${esc(m.corps).replace(/\n/g, '<br>')}</div></div>`).join('')}</div>` : '<p class="ztxt">Aucun message.</p>'}
+  </div>`;
+}
 
 /* ---------- Partage de l'entraînement avec un coach ---------- */
 const sharesOf = () => (state && state.shares) || [];
@@ -3242,7 +3363,8 @@ function iAmRecipient(m){
 const unreadMsgs = () => ((state && state.messages) || []).filter(m => !m.seen && iAmRecipient(m) && getSession(m.sessionId))
   .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
 const hasUnread = sid => unreadMsgs().some(m => m.sessionId === sid);
-function bellHTML(){ const n = unreadMsgs().length + newAccounts().length + pendingCourses().length; return `🔔${n ? `<span class="badge">${n}</span>` : ''}`; }
+const newDevis = () => isDevUser() ? (state.devis || []).filter(d => d.statut === 'nouveau') : [];
+function bellHTML(){ const n = unreadMsgs().length + newAccounts().length + pendingCourses().length + clubUnread().length + newDevis().length; return `🔔${n ? `<span class="badge">${n}</span>` : ''}`; }
 function chipMsgIcon(s){
   const l = msgsOf(s.id); if (!l.length) return '';
   return `<span class="mic ${hasUnread(s.id) ? 'new' : ''}" title="${l.length} message${l.length > 1 ? 's' : ''}${hasUnread(s.id) ? ' (non lu)' : ''}">💬</span>`;
@@ -3259,12 +3381,14 @@ function threadHTML(s){
 }
 // Liste des notifications
 function openNotifs(){
-  const l = unreadMsgs(), na = newAccounts(), pc = pendingCourses();
+  const l = unreadMsgs(), na = newAccounts(), pc = pendingCourses(), cm = clubUnread(), dv = newDevis();
   openModal(`<h3>🔔 Notifications</h3>
     ${pc.length ? `<div class="nlist"><button class="nrow" data-a="gocrs"><span class="nicon">🏁</span><span class="ntxt"><b>${pc.length} course(s) à valider</b> <span class="ztxt">dans le calendrier des courses : ${pc.slice(0, 3).map(c => esc(c.nom)).join(', ')}${pc.length > 3 ? '…' : ''}</span></span><span class="ngo">Valider ›</span></button></div>` : ''}
+    ${cm.length ? `<div class="nlist"><button class="nrow" data-a="goclub"><span class="nicon">📣</span><span class="ntxt"><b>${cm.length} message${cm.length > 1 ? 's' : ''} du club</b> <span class="ztxt">${cm.slice(0, 2).map(m => esc(m.titre)).join(', ')}${cm.length > 2 ? '…' : ''}</span></span><span class="ngo">Lire ›</span></button></div>` : ''}
+    ${dv.length ? `<div class="nlist"><button class="nrow" data-a="godevis"><span class="nicon">📨</span><span class="ntxt"><b>${dv.length} demande${dv.length > 1 ? 's' : ''} de devis</b> <span class="ztxt">${dv.slice(0, 3).map(d => esc(d.nom)).join(', ')}</span></span><span class="ngo">Voir ›</span></button></div>` : ''}
     ${newAccRows(na)}
-    ${!l.length && (na.length || pc.length) ? `<div style="text-align:right;margin-top:8px">${na.length ? '<button class="btn sm" data-a="allseen">Tout marquer comme lu</button> ' : ''}<button class="btn sm" data-a="mclose">Fermer</button></div>` : ''}
-    ${!l.length && (na.length || pc.length) ? '' : l.length ? `<div class="nlist">${l.map(m => { const s = getSession(m.sessionId), au = getUser(m.authorId);
+    ${!l.length && (na.length || pc.length || cm.length || dv.length) ? `<div style="text-align:right;margin-top:8px">${na.length ? '<button class="btn sm" data-a="allseen">Tout marquer comme lu</button> ' : ''}<button class="btn sm" data-a="mclose">Fermer</button></div>` : ''}
+    ${!l.length && (na.length || pc.length || cm.length || dv.length) ? '' : l.length ? `<div class="nlist">${l.map(m => { const s = getSession(m.sessionId), au = getUser(m.authorId);
       return `<button class="nrow" data-a="gomsg" data-id="${m.id}">
         <span class="nicon" style="color:${SPORTS[s.sport].color}">${icon(s.sport, 16)}</span>
         <span class="ntxt"><b>${esc(au ? au.name : '?')}</b> ${m.kind === 'bilan' ? 'a commenté son bilan' : 'vous a écrit'} · <span class="ztxt">${esc(s.title || SPORTS[s.sport].label)}, ${longDate(s.date)}</span>
@@ -3456,7 +3580,7 @@ function athleteView(){
       (ui.bsub === 'accueil' ? libHomeView() : ui.bsub === 'astuces' ? tipsView() : ui.bsub === 'plans' ? (has('plans') ? '' : '<div class="lockbox sm"><b>👀 Plans en consultation</b><span>Avec l\'offre Basic, vous pouvez consulter tous les plans proposés. Pour les ajouter à votre agenda, passez à l\'offre Standard. <a href="#" data-a="upgrade" data-v="standard">Passer en Standard</a></span></div>') + pwView(aid) : ui.bsub === 'exercices' ? (has('exercises') ? '' : lockBox('exercises', true)) + exercisesView() : (has('library') ? '' : lockBox('library', true)) + libSessionsView(aid));
     if (!has('library') && ui.bsub !== 'astuces') body = subNav('bsub', [['seances','Bibliothèque'],['astuces','Astuces']]) + libPromoView();
   } else if (ui.tab === 'param'){
-    body = subNav('psub', [['profil','Profil & zones'],['strava','Montres & applis'],['abo','Abonnement'],['partage','Partage'],['compte','Mon compte']]) + (ui.psub === 'partage' ? (aid === me.id ? shareView() : '<div class="pane dense"><p class="ztxt" style="margin:0">Le partage se règle depuis le compte de la personne.</p></div>') : (ui.psub === 'compte' ? (aid === me.id ? pwFormHTML() + myDataHTML() + installHTML() : '<div class="pane dense"><p class="ztxt" style="margin:0">Le mot de passe se change depuis le compte de la personne.</p></div>') : ui.psub === 'strava' ? (has('stravaAuto') ? stravaView(aid) : lockBox('stravaAuto')) : ui.psub === 'abo' ? aboView(aid) : profileView(aid)));
+    body = subNav('psub', [['profil','Profil & zones'],['strava','Montres & applis'],['abo','Abonnement'],['partage','Partage'],...(clubOf(getUser(aid)) ? [['club','Club']] : []),['compte','Mon compte']]) + (ui.psub === 'club' ? clubView(aid) : ui.psub === 'partage' ? (aid === me.id ? shareView() : '<div class="pane dense"><p class="ztxt" style="margin:0">Le partage se règle depuis le compte de la personne.</p></div>') : (ui.psub === 'compte' ? (aid === me.id ? pwFormHTML() + myDataHTML() + installHTML() : '<div class="pane dense"><p class="ztxt" style="margin:0">Le mot de passe se change depuis le compte de la personne.</p></div>') : ui.psub === 'strava' ? (has('stravaAuto') ? stravaView(aid) : lockBox('stravaAuto')) : ui.psub === 'abo' ? aboView(aid) : profileView(aid)));
   } else body = weekPage(aid);
   return `${head}
     ${body}
@@ -6756,8 +6880,8 @@ const indUser = aid => (state.users || []).find(u => u.id === aid);
 const indList = aid => { const u = indUser(aid); return (u && u.params && Array.isArray(u.params.indispo)) ? u.params.indispo : []; };
 const indOn = (aid, d) => indList(aid).find(x => x.du <= d && d <= (x.au || x.du));
 function indChipHTML(aid, d){
-  const x = indOn(aid, d); if (!x) return '';
-  return `<button class="indchip" data-a="indopen" data-id="${esc(x.id)}" title="${esc(indLab(x.motif) + (x.note ? ' — ' + x.note : '') + ' : du ' + frDate(x.du) + ' au ' + frDate(x.au || x.du))}">${indLab(x.motif)}</button>`;
+  const x = indOn(aid, d), cl = clubChipsHTML(aid, d); if (!x) return cl;
+  return cl + `<button class="indchip" data-a="indopen" data-id="${esc(x.id)}" title="${esc(indLab(x.motif) + (x.note ? ' — ' + x.note : '') + ' : du ' + frDate(x.du) + ' au ' + frDate(x.au || x.du))}">${indLab(x.motif)}</button>`;
 }
 function openIndispo(id){
   const aid = curAid(), cur = id ? indList(aid).find(x => x.id === id) : null, ro = !canIndispo(aid);
@@ -7630,6 +7754,8 @@ function accountsView(){
   const others = state.users.filter(u => u.id !== me.id).sort((a,b) => (a.approved - b.approved) || a.name.localeCompare(b.name));
   return `<h2 style="margin-top:6px">Comptes</h2>
   ${testAccountsHTML()}
+  ${clubsAdminHTML()}
+  ${devisAdminHTML()}
   ${coursesAdminHTML()}
   ${usageAdminHTML()}
   ${backupsHTML()}
@@ -7638,7 +7764,7 @@ function accountsView(){
   ${rgpdAdminHTML()}
   ${devFormHTML()}
   
-  <p class="ztxt">Les utilisateurs créent leur compte eux-mêmes (e-mail ou identifiant), en offre Basic. Ici, vous changez leur formule (Basic, Standard, Coach) ; le paiement en ligne par Stripe viendra ensuite.</p>
+  <p class="ztxt">Les utilisateurs créent leur compte eux-mêmes (e-mail ou identifiant), en offre Basic. Ici, vous changez leur formule (Basic, Standard, Coach), sa date de fin, et leur club. L'offre retenue est la plus haute entre l'offre personnelle et celle du club.</p>
   ${STRAVA_ON() && isDevUser() ? `<div class="row" style="margin-top:8px;align-items:center;gap:8px"><button class="btn sm" data-a="stravarecalc" data-id="">🔄 Recalculer toutes les séances Strava</button><span class="ztxt" id="recalcMsg">${ui.recalcMsg || 'reconstruit blocs et intensités des séances importées avec les règles actuelles (25 par clic)'}</span></div>` : ''}
   <div class="pane dense acctab" style="margin-top:8px"><table class="rep">
     <thead><tr><th>Nom</th><th>Rôle</th><th>Abonnement</th><th title="Coachs avec qui cet utilisateur partage son entraînement (et utilisateurs qui le partagent avec lui)">Partagé avec</th>${STRAVA_ON() ? '<th>Strava</th>' : ''}<th>Statut</th><th></th></tr></thead>
@@ -7825,6 +7951,51 @@ document.addEventListener('click', e => {
     case 'sfopen': ui.sfull = true; ui.dpart = 'prevu'; render(); break;
     case 'sfclose': brewAbort(); ui.sfull = false; render(); { const c = ui.sessionId && document.getElementById('chip-' + ui.sessionId); if (c) c.focus(); } break;
     case 'notifs': openNotifs(); break;
+    case 'goclub': closeModal(); clubSeenNow(); if (me.role === 'developpeur') ui.view = 'athlete'; ui.viewAs = null; ui.tab = 'param'; ui.psub = 'club'; render(); break;
+    case 'godevis': closeModal(); ui.view = 'accounts'; ui.devisOpen = true; ui.sessionId = null; render(); break;
+    case 'devis': openDevis(el.dataset.v); break;
+    case 'devissend': {
+      const v = id => ((document.getElementById(id) || {}).value || '').trim(), row = {nom:v('dv-nom'), email:v('dv-mail'), offre:v('dv-offre') || 'autre', nombre:Math.max(1, Math.min(10000, +v('dv-nb') || 1)), structure:v('dv-struct') || null, message:v('dv-msg') || null};
+      if (!row.nom){ document.getElementById('dv-nom').focus(); break; }
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(row.email)){ toast('Indiquez une adresse e-mail valide'); document.getElementById('dv-mail').focus(); break; }
+      sb.from('devis_demandes').insert(row).then(({error}) => { if (error){ toast('Échec : ' + (/trop de demandes/i.test(error.message) ? 'trop de demandes aujourd\'hui, réessayez demain' : error.message)); return; } closeModal(); toast('Demande envoyée : réponse par e-mail'); });
+      break; }
+    case 'devisok': { const d = (state.devis || []).find(x => x.id === el.dataset.id); if (!d) break; ui.devisOpen = true;
+      sb.from('devis_demandes').update({statut:'traite'}).eq('id', d.id).then(({error}) => { if (error) toast('Échec : ' + error.message); else { d.statut = 'traite'; render(); } }); break; }
+    case 'devisdel': { const d = (state.devis || []).find(x => x.id === el.dataset.id); if (!d) break; ui.devisOpen = true;
+      confirmBox(`Supprimer la demande de ${d.nom} ?`, () => sb.from('devis_demandes').delete().eq('id', d.id).then(({error}) => { if (error) toast('Échec : ' + error.message); else { state.devis = state.devis.filter(x => x !== d); render(); } })); break; }
+    case 'lic1y': { const u = getUser(el.dataset.id); if (!u) break; const b = u.licenseUntil && u.licenseUntil > todayYmd() ? u.licenseUntil : todayYmd(), d = parseYmd(b); d.setFullYear(d.getFullYear() + 1);
+      u.licenseUntil = ymd(d); save(); render(); toast(`${u.name} : offre valable jusqu'au ${frDate(u.licenseUntil)}`); break; }
+    case 'clubadd': {
+      const v = id => ((document.getElementById(id) || {}).value || '').trim(), row = {numero:v('cl-num'), nom:v('cl-nom'), valide_jusqu:v('cl-until') || null};
+      if (row.numero.length < 2){ toast('Indiquez le numéro du club'); break; } if (!row.nom){ toast('Indiquez le nom du club'); break; }
+      ui.clubsOpen = true;
+      sb.from('clubs').insert(row).select().single().then(({data, error}) => { if (error){ toast('Échec : ' + (/duplicate|unique/i.test(error.message) ? 'ce numéro de club existe déjà' : error.message)); return; } state.clubs = [...(state.clubs || []), data]; render(); toast(`Club ${data.nom} créé`); });
+      break; }
+    case 'club1y': { const c = (state.clubs || []).find(x => x.id === el.dataset.id); if (!c) break; const b = c.valide_jusqu && c.valide_jusqu > todayYmd() ? c.valide_jusqu : todayYmd(), d = parseYmd(b); d.setFullYear(d.getFullYear() + 1);
+      const nv = ymd(d); ui.clubsOpen = true; sb.from('clubs').update({valide_jusqu:nv}).eq('id', c.id).then(({error}) => { if (error){ toast('Échec : ' + error.message); return; } c.valide_jusqu = nv; refreshLicense(); render(); toast(`${c.nom} : licence club jusqu'au ${frDate(nv)}`); }); break; }
+    case 'clubdel': { const c = (state.clubs || []).find(x => x.id === el.dataset.id); if (!c) break; ui.clubsOpen = true;
+      confirmBox(`Supprimer le club « ${c.nom} » ? Ses membres ne seront plus rattachés à un club (leurs comptes et séances sont conservés), et ses événements et messages seront effacés.`, () =>
+        sb.from('clubs').delete().eq('id', c.id).then(({error}) => { if (error){ toast('Échec : ' + error.message); return; } state.clubs = state.clubs.filter(x => x !== c); state.users.forEach(u => { if (u.clubId === c.id){ u.clubId = null; u.clubRole = 'membre'; } }); refreshLicense(); render(); toast('Club supprimé'); }));
+      break; }
+    case 'clubev': { const x = (state.clubEvents || []).find(e => e.id === el.dataset.id); if (!x) break; const c = (state.clubs || []).find(k => k.id === x.club_id);
+      openModal(`<h3>🏟️ ${esc(x.titre)}</h3><p><b>${frDate(x.du)}${x.au && x.au !== x.du ? ' → ' + frDate(x.au) : ''}</b>${x.lieu ? ' · ' + esc(x.lieu) : ''}</p>${x.note ? `<p>${esc(x.note).replace(/\n/g, '<br>')}</p>` : ''}<p class="ztxt">Événement du club ${esc(c ? c.nom : '')}.</p><div style="text-align:right"><button class="btn" data-a="mclose">Fermer</button></div>`); break; }
+    case 'clubevadd': {
+      const v = id => ((document.getElementById(id) || {}).value || '').trim(), c = clubOf(getUser(curAid()));
+      if (!c) break; const row = {club_id:c.id, du:v('ce-du'), au:v('ce-au') || null, titre:v('ce-titre'), lieu:v('ce-lieu') || null, note:v('ce-note') || null};
+      if (!row.du || !row.titre){ toast('Indiquez la date et le titre'); break; } if (row.au && row.au < row.du){ toast('La date de fin est avant la date de début'); break; }
+      sb.from('club_events').insert(row).select().single().then(({data, error}) => { if (error){ toast('Échec : ' + error.message); return; } state.clubEvents = [...(state.clubEvents || []), data]; render(); toast('Événement ajouté sur l\'agenda des membres'); });
+      break; }
+    case 'clubevdel': { const x = (state.clubEvents || []).find(e => e.id === el.dataset.id); if (!x) break;
+      confirmBox(`Supprimer l'événement « ${x.titre} » de l'agenda de tous les membres ?`, () => sb.from('club_events').delete().eq('id', x.id).then(({error}) => { if (error) toast('Échec : ' + error.message); else { state.clubEvents = state.clubEvents.filter(e => e !== x); render(); } })); break; }
+    case 'clubmsg': {
+      const v = id => ((document.getElementById(id) || {}).value || '').trim(), c = clubOf(getUser(curAid()));
+      if (!c) break; const row = {club_id:c.id, titre:v('cm-titre'), corps:v('cm-corps')};
+      if (!row.titre || !row.corps){ toast('Indiquez l\'objet et le message'); break; }
+      sb.from('club_messages').insert(row).select().single().then(({data, error}) => { if (error){ toast('Échec : ' + error.message); return; } state.clubMsgs = [data, ...(state.clubMsgs || [])]; render(); toast('Message envoyé aux membres du club'); });
+      break; }
+    case 'clubmsgdel': { const m = (state.clubMsgs || []).find(x => x.id === el.dataset.id); if (!m) break;
+      confirmBox(`Supprimer le message « ${m.titre} » ?`, () => sb.from('club_messages').delete().eq('id', m.id).then(({error}) => { if (error) toast('Échec : ' + error.message); else { state.clubMsgs = state.clubMsgs.filter(x => x !== m); render(); } })); break; }
     case 'gomsg': { const m = (state.messages || []).find(x => x.id === el.dataset.id); closeModal(); if (m) goToSession(m.sessionId); break; }
     case 'allseen': markSeen(null); accSeenNow(); closeModal(); render(); break;
     case 'goacc': accSeenNow(); closeModal(); ui.view = 'accounts'; ui.sessionId = null; render(); break;
@@ -8192,7 +8363,7 @@ document.addEventListener('click', e => {
       break; }
     case 'upgrade': {
       const v = el.dataset.v, url = v === 'coach' ? CFG.paiementCoach : (CFG.paiementAbonnement || CFG.paiementStandard);
-      if (!url){ toast('Pour l\'instant, le changement de formule se fait auprès de l\'administrateur' + (CFG.contactRgpd ? ' (' + CFG.contactRgpd + ')' : '') + '. Le paiement en ligne arrivera bientôt.'); break; }
+      if (!url){ openDevis(v); break; }
       location.href = url + (url.includes('?') ? '&' : '?') + 'client_reference_id=' + encodeURIComponent(me.id);
       break; }
     case 'apundo': { const u = getUser(el.dataset.id); if (u && apUndo(u, +el.dataset.i)){ save(); render(); toast('Valeur précédente rétablie'); } break; }
@@ -8454,7 +8625,7 @@ document.addEventListener('drop', e => { const z = e.target.closest && e.target.
 async function startSession(){
   const { data:{ session } } = await sb.auth.getSession();
   if (!session){ me = null; state = null; render(); return; }
-  const { data:prof, error } = await sb.from('profiles').select('*').eq('id', session.user.id).single();
+  const { data:prof, error } = await sb.from('profiles').select('*').eq('id', session.user.id).single(); ui.myEmail = /@/.test(session.user.email || '') && !session.user.email.endsWith('@' + LOGIN_DOMAIN) && !/@athletes\.example\.com$/.test(session.user.email) ? session.user.email : '';
   if (error || !prof){ ui.authErr = 'Profil introuvable. Réessayez dans un instant.'; me = null; render(); return; }
   me = userFrom(prof); state = null; render();
   try {
