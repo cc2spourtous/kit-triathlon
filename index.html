@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-fiBBRdzIImeFUr1ZvQYdx8hHzHZMKuZi6cPjCLBaqGM='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-3Oz8H0iJ0RP2kP7lzwcopbbZ3dm2VyBFsNGs4tZCUyU='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit Triathlon — suivi coach & athlètes</title>
@@ -743,6 +743,18 @@ input,select,textarea{border-radius:9px}
 .sportpick button{display:flex;align-items:center;gap:8px;font-size:.95rem}
 /* 4 grands choix */
 .nsfedu{border:1px solid var(--line);border-radius:10px;padding:6px 10px;display:flex;flex-direction:column;gap:6px}.nsfedu>b{font-size:.9rem;color:#0e7490}.nsfedu .nsfrow input{width:auto}.sfnote input{text-align:left}
+.nsfgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.nsfcard{border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:6px;background:#fff}
+.nsfcard>b{font-size:.86rem;color:#0f3b5c}.nsfcard textarea{width:100%;font-size:.92rem;resize:vertical}.nsfl{min-width:86px;font-size:.84rem;color:#475569}.nsftitle{margin:6px 0}.nsftitle input{width:100%;font-size:1rem;font-weight:600}
+.matchips{display:flex;flex-wrap:wrap;gap:4px}.matchips button{border:1px solid var(--line);background:#fff;border-radius:14px;padding:3px 9px;font-size:.8rem;cursor:pointer}.matchips button.on{background:#0e7490;color:#fff;border-color:#0e7490}
+.pksearch{width:100%;margin:0 0 6px}.pkexlist{max-height:46vh;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:4px 8px}.pkexcat h5{margin:8px 0 4px;color:#0f3b5c;font-size:.82rem;text-transform:uppercase;letter-spacing:.03em}
+.pkex{border-bottom:1px solid #f1f5f9;padding:3px 0}.pkexb{display:flex;gap:8px;align-items:flex-start;text-align:left;width:100%;background:none;border:0;padding:4px 2px;cursor:pointer;font:inherit;color:inherit}
+.pkexb .pkck{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid #94a3b8;display:flex;align-items:center;justify-content:center;font-weight:700;color:#64748b}.pkexb.on .pkck{background:#16a34a;border-color:#16a34a;color:#fff}
+.pkexd{display:block;font-size:.76rem;color:#64748b;margin-top:1px}.pkanim{font-size:.76rem;margin-left:32px}.pkexanim svg{max-width:260px;height:auto}
+.rflist{gap:4px}.rfrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;border-bottom:1px solid #f1f5f9;padding:4px 0}.rfn{flex:1 1 180px}
+.qv2{display:flex;flex-wrap:wrap;gap:14px}.qv2>div{display:flex;flex-direction:column;gap:4px}
+.wcmp tr.wtss th,.wcmp tr.wtss td,.wcmp tr.wpol th,.wcmp tr.wpol td{background:#f5f3ff}.wcmp tr.wtss th,.wcmp tr.wtss td{border-top:2px solid #7c3aed!important}
+.wcmp tr.wpol th,.wcmp tr.wpol td{border-bottom:2px solid #7c3aed}.wcmp tr.wtss th,.wcmp tr.wpol th{border-left:2px solid #7c3aed}.wcmp tr.wtss td.wp,.wcmp tr.wpol td.wp{border-right:2px solid #7c3aed}
+@media(max-width:560px){.nsfgrid{grid-template-columns:1fr}}
 .nsf{display:flex;flex-direction:column;gap:8px;margin:10px 0 6px}.nsfrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.nsfrow>b{min-width:120px;font-size:.92rem}.nsfrow input{width:110px!important;font-size:1.05rem!important;text-align:center}
 .nsfr{color:#64748b;font-size:.78rem}.nsfr.warn{color:#b91c1c;font-weight:600}.nsfprev{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:6px 0;background:#fbfdff}.nsfsum{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-size:.85rem;margin-top:6px}
 .qv .qvrow{margin:10px 0}.qv .qvrow>b{display:block;margin-bottom:6px}.rpechips{display:flex;flex-wrap:wrap;gap:4px}.rpechips button{width:31px;height:31px;padding:0;font-size:.85rem;border-radius:50%;border:2px solid var(--c);background:#fff;color:#0f172a;font-weight:700;cursor:pointer}.rpechips button.on{background:var(--c);color:#fff}
@@ -1338,7 +1350,7 @@ function parseMS(v){
    1 → 1 h · 1:30 → 1 h 30 · 1:30:15 → 1 h 30 min 15 s · 0:00:30 → 30 s (1,5 → 1 h 30).
    Les durées « min:s » déjà enregistrées sont affichées en h:mm:ss, et toute saisie est enregistrée en h:mm:ss,
    écriture que le reste de l'application lit sans ambiguïté. Les champs en h:mm (bilans, volumes) restent en h:mm. */
-const TIN_MS = '[data-f="sf"][data-k="wu"],[data-f="sf"][data-k="wu1"],[data-f="sf"][data-k="wu2"],[data-f="sf"][data-k="rec"],[data-f="sf"][data-k="cd"],[data-f="sf"][data-k="dur"],[data-f="sf"][data-k="setRec"],[data-f="sf"][data-k="ef"],[data-f="sf"][data-k$=".dur"],'
+const TIN_MS = '[data-f="sf"][data-k="wu"],[data-f="sf"][data-k="wu1"],[data-f="sf"][data-k="wu2"],[data-f="sf"][data-k="rec"],[data-f="sf"][data-k="cd"],[data-f="sf"][data-k="dur"],[data-f="sf"][data-k="setRec"],[data-f="sf"][data-k="ef"],[data-f="sf"][data-k$=".dur"],[data-f="sf"][data-k$=".rec"],'
   + '[data-f="step"][data-k="dur"],#bl-dur,[data-k="stime"],[data-f="bas"][data-k="dur"],[data-p="run.rec10k"],[data-sp="run.rec10k"],[data-p="swim.t400"],[data-sp="swim.t400"]';
 const TIN_HM = '[data-f="bi"][data-k="time"],[data-f="simple"],[data-p="hist.slDur"],[data-sp="hist.slDur"],[data-p^="hist.vol_"],[data-sp^="hist.vol_"]';
 const hms3 = sec => { sec = Math.round(sec); return Math.floor(sec / 3600) + ':' + String(Math.floor(sec % 3600 / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0'); };
@@ -2225,14 +2237,27 @@ const tDur = v => { const x = typeof v === 'number' ? Math.round(v) : parseMS(v)
   if (x >= 3600){ const h = Math.floor(x / 3600), m = Math.round(x % 3600 / 60); return h + 'h' + (m ? String(m).padStart(2, '0') : ''); }
   const m = Math.floor(x / 60), r = x % 60; return m && r ? m + "'" + String(r).padStart(2, '0') : m ? m + "'" : r + "''"; };
 const tDist = d => { const m = parseFloat(String(d || '').replace(',', '.')); return !m ? '' : m >= 1000 && m % 500 === 0 ? String(m / 1000).replace('.', ',') + ' km' : Math.round(m) + ' m'; };
+// Résumé du corps de séance d'une séance simple : « 2 éducs · 4×400 », « 2×10×30'' »
+function sfSummary(s){
+  const F = s.simpleForm, D = (SF_TYPES[s.sport] || {})[F.type] || {}, parts = [];
+  if (s.sport === 'swim'){
+    const ne = Array.isArray(F.edus) ? F.edus.filter(e => e.t && parseInt(e.sets)).length : ((parseInt(F.eduSets) || 0) > 0 ? 1 : 0) + ((parseInt(F.edu2Sets) || 0) > 0 ? 1 : 0);
+    if (ne) parts.push(ne + ' éduc' + (ne > 1 ? 's' : ''));
+  }
+  if (!D.edusOnly){
+    const w = F.mode === 'dist' && F.dist ? (s.sport === 'swim' ? String(Math.round(parseFloat(F.dist) || 0)) : tDist(F.dist)) : tDur(F.dur), n = parseInt(F.sets) || 1, r = parseInt(F.reps) || 1;
+    if (w) parts.push((n > 1 ? n + '×' : '') + (r > 1 ? r + '×' : '') + w);
+  }
+  return parts.join(' · ');
+}
 function autoTitle(s){
   const F = s.simpleForm;
   if (F){
-    if (F.type === 'Renfo'){ const n = (F.ex || []).filter(e => e.t && parseInt(e.sets)).length; return 'Renfo - ' + n + ' exercice' + (n > 1 ? 's' : ''); }
-    if (sfIsEF(s)) return sfLab(s.sport, F.type) + ' - ' + (F.efMode === 'dist' && F.efDist ? String(F.efDist).replace('.', ',') + (s.sport === 'swim' ? ' m' : ' km') : tDur(F.ef || '45:00'));
+    if (F.type === 'Renfo'){ const n = (F.ex || []).filter(e => e.t && parseInt(e.sets)).length; return 'Renfo · ' + n + ' exercice' + (n > 1 ? 's' : ''); }
+    if (sfIsEF(s)) return sfLab(s.sport, F.type) + ' · ' + (F.efMode === 'dist' && F.efDist ? String(F.efDist).replace('.', ',') + (s.sport === 'swim' ? ' m' : ' km') : tDur(F.ef || '45:00'));
     const w = F.mode === 'dist' && F.dist ? tDist(F.dist) : tDur(F.dur), n = parseInt(F.sets) || 1, r = parseInt(F.reps) || 1;
-    if ((SF_TYPES[s.sport] || {})[F.type] && SF_TYPES[s.sport][F.type].edusOnly) return 'Éducatifs - ' + tDist((+F.wuDist || 0) + (+F.eduSets || 0) * ((+F.eduDist || 0) + (+F.eduRec || 0)) + (+F.edu2Sets || 0) * ((+F.edu2Dist || 0) + (+F.edu2Rec || 0)) + (+F.cdDist || 0) + (+F.accReps || 0) * ((+F.accDist || 0) + (+F.relDist || 0)));
-    return sfLab(s.sport, F.type) + (w ? ' - ' + (n > 1 ? n + '×' : '') + (r > 1 ? r + '×' : '') + w : '');
+    const sum0 = sfSummary(s), lab0 = s.sport === 'swim' ? ({Blocs:'Natation', Educs:'Éducatifs'})[F.type] || sfLab(s.sport, F.type) : sfLab(s.sport, F.type);
+    return lab0 + (sum0 ? ' · ' + sum0 : '');
   }
   // séance détaillée : partie principale = l'effort le plus intense hors échauffement, récupération et pauses
   const main = (s.blocks || []).filter(b => !/échauff|r[ée]cup|retour au calme|pause/i.test(b.title || '') && (b.steps || []).length);
@@ -2282,6 +2307,71 @@ const SF_HINT = {'run.EF':'allure facile, en continu', 'run.SL':'longue durée e
   'bike.Recup':'très facile, pour récupérer', 'bike.PMA':'fractionné à puissance max', 'bike.FTP':'blocs au seuil', 'bike.Vélocité':'cadence élevée', 'bike.Force':'cadence basse, gros braquet', 'bike.EF':'longue durée en endurance',
   'swim.EF':'nage facile en continu', 'swim.Blocs':'éducatifs puis blocs à allure', 'swim.Educs':'technique uniquement'};
 // Ajuste une séance simple à une durée totale : footing / sortie longue → durée continue ; fractionné → nombre de répétitions, puis échauffement et retour au calme
+// Titre choisi dans les écrans intermédiaires (sinon titre automatique)
+function nsfApplyTitle(ns, N){
+  const T = N && N.titleEd && String(N.title || '').trim();
+  if (T){ ns.title = T; ns.autoT = null; } else syncAutoTitle(ns);
+}
+function nsfTitleSync(s, N){
+  if (!N || N.titleEd) return; const t = autoTitle(s); N.title = t;
+  const ti = document.getElementById('nsf-title'); if (ti && document.activeElement !== ti) ti.value = t;
+}
+// écran « durée totale » : titre proposé selon la durée saisie
+function sftRefresh(){
+  const i = document.getElementById('nsf-t'); if (!i || !ui.nsf) return;
+  const T = tSec(i.value) || 3600, s = {sport:ui.newSport, athleteId:curAid(), simpleForm:sfDefault(ui.newSport, ui.newSfType), blocks:[]};
+  sfFit(s, T); nsfTitleSync(s, ui.nsf);
+}
+// renfo : séance construite à partir des deux écrans (choix des exercices, séries et répétitions)
+function rfBuild(){
+  const R = ui.rf, F = sfRenfo();
+  F.ex = R.ex.map(e => ({t:e.t, sets:String(Math.max(1, parseInt(e.sets) || 1)), mode:e.mode === 'dur' ? 'dur' : 'reps', reps:String(Math.max(1, parseInt(e.reps) || 12)), dur:(tSec(e.dur) ? hms3(tSec(e.dur)) : '0:00:30')}));
+  F.rec = tSec(R.rec) ? hms3(tSec(R.rec)) : '';
+  const s = {sport:'strength', athleteId:curAid(), simpleForm:F, blocks:[]}; s.blocks = sfBlocks(s); return s;
+}
+function rfRefresh(){
+  const box = document.getElementById('nsf-prev'); if (!box || !ui.rf || !ui.rf.ex.length) return;
+  const s = rfBuild(); nsfTitleSync(s, ui.rf);
+  box.innerHTML = `<div class="sgraph">${sessionGraph(s, 60, true)}</div><div class="nsfsum"><span>${s.simpleForm.ex.length} exercices</span><span>Durée totale ≈ <b>${fmtC(sum(plannedZones(s)))}</b></span></div>`;
+}
+// Bibliothèque → écrans intermédiaires préremplis (séances à structure simple : footing, fractionné, éducatifs, renfo)
+function tplToNsf(t){
+  try {
+    if (!t || t.parts || !(t.blocks || []).length) return null;
+    const sp = t.sport, B = t.blocks, isWu = b => /échauff/i.test(b.title || ''), isCd = (b, i) => i === B.length - 1 && /r[ée]cup|retour au calme|calme/i.test(b.title || '');
+    const isPause = b => /pause/i.test(b.title || ''), isEdu = b => sp === 'swim' && /^[ÉE]duc|technique/i.test(b.title || '');
+    const iv = st => parseInt(String(st.int || 'I2').slice(1)) || 2, meters = st => { const d = parseFloat(String(st.dist || '').replace(',', '.')) || 0; return st.unit === 'km' ? d * 1000 : d; };
+    if (sp === 'strength'){
+      const ex = B.filter((b, i) => !isWu(b) && !isCd(b, i) && !isPause(b)).map(b => { const w = b.steps[0] || {}; return {t:(String(w.autre || b.title || '').split(' · ')[0]) || b.title, sets:String(b.reps || 1), mode:'dur', reps:'12', dur:hms3(parseMS(w.dur) || 30)}; }).filter(e => e.t);
+      if (!ex.length) return null;
+      const rs = B.map(b => b.steps[1]).find(x => x && parseMS(x.dur));
+      return {type:'Renfo', step:'rflist', rf:{sel:ex.map(e => e.t), ex, rec:rs ? hms3(parseMS(rs.dur)) : '0:00:30', title:t.title.replace(/^[^—]+—\s*/, ''), titleEd:true}};
+    }
+    const grp = tplGroup(t, sp); let type = grp === 'Theme' ? 'Blocs' : grp;
+    const T = SF_TYPES[sp] || {}; if (!T[type]) return null;
+    const title = t.title.replace(/^[^—]+—\s*/, '');
+    if (T[type].ef) return {type, step:'sftime', tdef:Math.round(B.reduce((a, b) => a + blockDur(b, {sport:sp, blocks:B}), 0) / 60) * 60, nsf:{forT:type, title, titleEd:true}};
+    const main = B.filter((b, i) => !isWu(b) && !isCd(b, i) && !isPause(b) && !isEdu(b));
+    const edus = B.filter(isEdu).map(b => { const w = b.steps[0] || {}, r = b.steps[1];
+      return {t:String(w.autre || b.title).split(' — ')[0].replace(/^.*·\s*/, ''), mode:w.mode === 'dist' ? 'dist' : 'dur', dist:String(meters(w) || 150), dur:hms3(parseMS(w.dur) || 180),
+        recMode:r && r.mode === 'dist' ? 'dist' : 'dur', recDist:String(r && r.mode === 'dist' ? meters(r) : 50), rec:hms3(r && r.mode !== 'dist' ? parseMS(r.dur) : 20), sets:String(b.reps || 2), mat:[]}; });
+    if (!main.length){ if (sp !== 'swim' || !edus.length) return null;
+      return {type:'Educs', step:'sfedu', nsf:{edus, edusSel:edus.map(e => e.t), crit:'pct', pct:'90', int:'I2', title, titleEd:true}}; }
+    const sig = b => JSON.stringify(b.steps.map(x => [x.dur, x.dist, x.int, x.cval]));
+    if (!main.every(b => sig(b) === sig(main[0]) && b.reps === main[0].reps)) return null;   // pyramides, séances composées : ajoutées telles quelles
+    const mb = main[0], work = mb.steps.reduce((a, x) => iv(x) > iv(a) ? x : a, mb.steps[0]), rec = mb.steps.find(x => x !== work);
+    if (mb.steps.length > 2) return null;
+    const pause = B.find(isPause), wu = B.filter(isWu).reduce((a, b) => a + (parseInt(b.reps) || 1) * b.steps.reduce((c, x) => c + parseMS(x.dur), 0), 0), cdb = B[B.length - 1];
+    const nsf = {crit:work.crit === 'pct' && work.cval ? 'pct' : 'int', pct:String(work.cval || PCT_DEF[work.int] || 90), int:work.int || 'I4', note:'',
+      em:work.mode === 'dist' ? 'dist' : 'dur', dur:hms3(parseMS(work.dur) || 60), dist:String(meters(work) || 400),
+      rm:rec && rec.mode === 'dist' ? 'dist' : 'dur', rec:hms3(rec && rec.mode !== 'dist' ? parseMS(rec.dur) : 0), recDist:String(rec && rec.mode === 'dist' ? meters(rec) : 200),
+      reps:String(mb.reps || 1), sets:String(main.length), setRec:hms3(pause ? parseMS((pause.steps[0] || {}).dur) || 180 : 180), title, titleEd:true};
+    if (sp !== 'swim' && wu) nsf.wu = hms3(wu);
+    if (sp !== 'swim' && isCd(cdb, B.length - 1)) nsf.cd = hms3(cdb.steps.reduce((c, x) => c + parseMS(x.dur), 0) || 600);
+    if (sp === 'swim'){ nsf.edus = edus; nsf.edusSel = edus.map(e => e.t); return {type, step:edus.length ? 'sfedu' : 'sfstruct', nsf}; }
+    return {type, step:'sfstruct', nsf};
+  } catch (e) { return null; }
+}
 // séance fractionnée construite à partir de l'écran « structure » (effort, récup, répétitions, séries)
 function nsfBuild(){
   const N = ui.nsf, sport = ui.newSport || 'run', F = sfDefault(sport, ui.newSfType), t = v => { const x = tSec(v); return x ? hms3(x) : null; }, n = v => Math.max(1, Math.min(60, parseInt(v) || 1));
@@ -2293,6 +2383,9 @@ function nsfBuild(){
   if (N.crit === 'pct'){ F.crit = 'pct'; F.pctSet = String(parseFloat(String(N.pct).replace(',', '.')) || 90); }
   else if (N.crit === 'int'){ F.crit = 'int'; F.int = N.int || F.int; F.intSet = true; }
   F.note = String(N.note || '').trim();
+  if (N.wu && tSec(N.wu)) F.wu = hms3(tSec(N.wu)); if (N.cd && tSec(N.cd)) F.cd = hms3(tSec(N.cd));
+  if (sport === 'swim' && Array.isArray(N.edus)){ F.edus = N.edus.map(e => ({t:e.t, mode:e.mode === 'dur' ? 'dur' : 'dist', dist:String(parseInt(e.dist) || 150), dur:t(e.dur) || '0:03:00',
+      recMode:e.recMode === 'dist' ? 'dist' : 'dur', rec:t(e.rec) || '', recDist:String(parseInt(e.recDist) || 0), sets:String(Math.max(0, parseInt(e.sets) || 0)), mat:(e.mat || []).slice()})); F.eduSets = 0; F.edu2Sets = 0; }
   if (sport === 'swim') ['eduSets', 'eduDist', 'eduNote', 'eduRec', 'edu2Sets', 'edu2Dist', 'edu2Note', 'edu2Rec'].forEach(k => { if (N[k] !== undefined && String(N[k]).trim() !== '') F[k] = /Note$/.test(k) ? N[k] : String(parseInt(N[k]) || 0); });
   const s = {sport, athleteId:curAid(), simpleForm:F, blocks:[]}; s.blocks = sfBlocks(s); return s;
 }
@@ -2306,13 +2399,23 @@ function nsfRefresh(){
   const box = document.getElementById('nsf-prev'); if (!box || !ui.nsf) return;
   ['dur', 'rec', 'setRec'].forEach(k => { const e = document.getElementById('nsfr-' + k); if (e){ const v = tSec(ui.nsf[k]); e.textContent = v === null ? '⚠ format' : '= ' + secLong(v); e.classList.toggle('warn', v === null || v > 3 * 3600); } });
   const sr = document.getElementById('nsf-setrec'); if (sr) sr.style.display = (parseInt(ui.nsf.sets) || 1) > 1 ? '' : 'none';
+  document.querySelectorAll('[data-nsfr]').forEach(e => { const v = tSec(e.dataset.nsfr.split('.').reduce((o, x) => o && o[x], ui.nsf)); e.textContent = v === null ? '⚠ format' : '= ' + secLong(v); e.classList.toggle('warn', v === null || v > 3 * 3600); });
   const s = nsfBuild(), T = sum(plannedZones(s)), D = estDistM(s), F = s.simpleForm;
+  nsfTitleSync(s, ui.nsf);
   const P = sfPct(s), eff = (F.mode === 'dist' ? F.dist + ' m' : secLong(parseMS(F.dur))) + ' à ' + (P ? P + ' ' + (PCT_LAB[s.sport] || '%') : sfWorkInt(s)), rc = F.recMode === 'dist' ? F.recDist + ' m' : secLong(parseMS(F.rec));
-  const only = ((SF_TYPES[s.sport] || {})[F.type] || {}).edusOnly, edu = s.sport === 'swim' ? `éducatifs ${F.eduSets} × ${F.eduDist} m${parseInt(F.edu2Sets) ? ' + ' + F.edu2Sets + ' × ' + F.edu2Dist + ' m' : ''}` : '';
+  const only = ((SF_TYPES[s.sport] || {})[F.type] || {}).edusOnly, edu = s.sport === 'swim' ? (Array.isArray(F.edus) ? F.edus.filter(e => e.t && parseInt(e.sets)).map(e => `${e.sets} × ${e.mode === 'dur' ? secLong(parseMS(e.dur)) : e.dist + ' m'} ${e.t}`).join(' + ') : `éducatifs ${F.eduSets} × ${F.eduDist} m${parseInt(F.edu2Sets) ? ' + ' + F.edu2Sets + ' × ' + F.edu2Dist + ' m' : ''}`) : '';
   box.innerHTML = `<div class="sgraph">${sessionGraph(s, 60, true)}</div>
     <div class="nsfsum"><span>${only ? esc(edu) : `${edu ? esc(edu) + ' · ' : ''}${F.sets > 1 ? F.sets + ' séries × ' : ''}${F.reps} × ${esc(eff)} · récup ${esc(rc)}`}</span><span>Durée totale ≈ <b>${fmtC(T)}</b>${D > 500 ? ` · ≈ <b>${(D / 1000).toFixed(1).replace('.', ',')} km</b>` : ''}</span></div>`;
 }
-['input', 'change'].forEach(ev => document.addEventListener(ev, e => { const k = e.target.dataset && e.target.dataset.nsf; if (k && ui.nsf){ ui.nsf[k] = e.target.value; nsfRefresh(); } }));
+const setPath = (o, k, v) => { const p = k.split('.'); let x = o; for (let i = 0; i < p.length - 1; i++){ x = x && x[p[i]]; } if (x) x[p[p.length - 1]] = v; };
+['input', 'change'].forEach(ev => document.addEventListener(ev, e => { const d = e.target.dataset || {};
+  if (d.nsf && ui.nsf){ setPath(ui.nsf, d.nsf, e.target.value); nsfRefresh(); }
+  else if (d.rf && ui.rf){ setPath(ui.rf, d.rf, e.target.value); rfRefresh(); }
+  else if (e.target.id === 'nsf-title'){ const N = ui.newStep && ui.newStep.startsWith('rf') ? ui.rf : ui.nsf; if (N){ N.title = e.target.value; N.titleEd = !!e.target.value.trim(); } }
+  else if (e.target.id === 'nsf-t' && ui.newStep === 'sftime') sftRefresh();
+  else if (e.target.id === 'pksearch'){ const q = e.target.value.trim().toLowerCase(); document.querySelectorAll('.pkex').forEach(r => { r.style.display = !q || r.dataset.q.includes(q) ? '' : 'none'; });
+    document.querySelectorAll('.pkexcat').forEach(c => { c.style.display = [...c.querySelectorAll('.pkex')].some(r => r.style.display !== 'none') ? '' : 'none'; }); }
+}));
 function sfFit(s, T){
   const F = s.simpleForm, est = () => { s.blocks = sfBlocks(s); return sum(plannedZones(s)); };
   if (sfIsEF(s)){ F.efMode = 'dur'; F.ef = hms3(T); return est(); }
@@ -2343,8 +2446,10 @@ function sfBlocks0(s){
     : parseMS(F.rec) ? st(F.rec, 'I1', {autre:'Récupération'}) : null;
   if (F.type === 'Renfo'){
     const B = [block('Échauffement', 1, [st(F.wu1 || '5:00', 'I2', {autre:F.wu1Note || ''})]), block('Échauffement cardio', 1, [st(F.wu2 || '5:00', 'I3', {autre:F.wu2Note || ''})])];
-    F.ex.forEach(e => { const n = parseInt(e.sets) || 0; if (!e.t || !n || !parseMS(e.dur)) return;
-      B.push(block(e.t, n, parseMS(F.rec) ? [st(e.dur, 'I4', {autre:e.t}), st(F.rec, 'I1', {autre:'récupération'})] : [st(e.dur, 'I4', {autre:e.t})])); });
+    F.ex.forEach(e => { const n = parseInt(e.sets) || 0, rp = e.mode === 'reps' ? Math.max(1, parseInt(e.reps) || 0) : 0;
+      const d = rp ? hms3(Math.max(10, rp * 3)) : e.dur, lab = rp ? `${e.t} · ${rp} rép.` : e.t;   // en répétitions : environ 3 s par répétition pour la durée
+      if (!e.t || !n || !parseMS(d)) return;
+      B.push(block(e.t, n, parseMS(F.rec) ? [st(d, 'I4', {autre:lab}), st(F.rec, 'I1', {autre:'récupération'})] : [st(d, 'I4', {autre:lab})])); });
     B.push(block('Récupération', 1, [st(F.cd || '5:00', 'I1', {autre:F.cdNote || 'Mobilité'})]));
     return B;
   }
@@ -2356,8 +2461,15 @@ function sfBlocks0(s){
     const m = (d, i, autre) => st('', i, {mode:'dist', dist:String(d), unit:'m', autre:autre || ''});
     const B = [block('Échauffement', 1, [m(F.wuDist || 500, 'I2', F.wuNote)])];
     if ((parseInt(F.accReps) || 0) > 0) B.push(block('Échauffement · accélérations', parseInt(F.accReps), [m(F.accDist || 25, 'I4', 'accélération progressive'), m(F.relDist || 25, 'I1', 'relâché')]));
+    if (Array.isArray(F.edus) && F.edus.length) F.edus.forEach((e, i) => { const n = parseInt(e.sets) || 0; if (!n || !e.t) return;
+      const lab = e.t + ((e.mat || []).length ? ' — avec ' + e.mat.join(', ') : '');
+      const w = e.mode === 'dur' && parseMS(e.dur) ? st(e.dur, 'I2', {autre:lab}) : m(e.dist || 150, 'I2', lab);
+      const r = e.recMode === 'dist' ? ((parseInt(e.recDist) || 0) > 0 ? m(e.recDist, 'I1', 'récupération') : null) : (parseMS(e.rec) ? st(e.rec, 'I1', {autre:'récupération'}) : null);
+      B.push(block(`Éducatif ${i + 1} · ${e.t}`, n, [w, r].filter(Boolean))); });
+    else {
     if ((parseInt(F.eduSets) || 0) > 0) B.push(block('Corps de séance · technique', parseInt(F.eduSets), [m(F.eduDist || 150, 'I2', F.eduNote), m(F.eduRec || 50, 'I1', 'récupération')]));
     if ((parseInt(F.edu2Sets) || 0) > 0) B.push(block('Corps de séance · technique 2', parseInt(F.edu2Sets), [m(F.edu2Dist || 150, 'I2', F.edu2Note), m(F.edu2Rec || 50, 'I1', 'récupération')]));
+    }
     const P = sfPct(s), wl = 'Effort ' + L + (F.note ? ' · ' + F.note : ''), crit = y => { if (P){ y.crit = 'pct'; y.cval = String(P); applyCrit(y, s.sport, ctxUser(s)); } return y; };
     const n = only ? 0 : Math.max(1, parseInt(F.sets) || 1), r = Math.max(1, parseInt(F.reps) || 1), work = () => crit(F.mode === 'dist' && F.dist ? m(F.dist, F.int, wl) : st(F.dur, F.int, {autre:wl}));
     for (let i = 1; i <= n; i++){
@@ -2405,7 +2517,7 @@ function sfRenfoHTML(s, ro){
   return `<div class="sfwrap">
     ${part('wu', '🔥', 'Échauffement', `<div class="sfrow">${ich('I2')}<label>${inp('wu1', F.wu1, 'm:ss')}</label><label>${inp('wu1Note', F.wu1Note, 'consigne', 330)}</label></div>
       <div class="sfrow">${ich('I3')}<label>${inp('wu2', F.wu2, 'm:ss')}</label><label>${inp('wu2Note', F.wu2Note, 'consigne', 330)}</label></div>`)}
-    ${part('main', '💪', 'Corps de séance', F.ex.map((e, i) => `<div class="sfrow"><span class="ztxt" style="width:16px">${i + 1}</span>${sel(i, e.t)}<label>${inp(`ex${i}.sets`, e.sets, '4', 40)} ×</label><label>${inp(`ex${i}.dur`, e.dur, 'm:ss')}</label>${exFor(e.t) ? `<button class="ib" title="Voir l'exercice animé" data-a="exshow" data-id="${exFor(e.t).id}">🎬</button>` : ''}</div>`).join('')
+    ${part('main', '💪', 'Corps de séance', F.ex.map((e, i) => `<div class="sfrow"><span class="ztxt" style="width:16px">${i + 1}</span>${sel(i, e.t)}<label>${inp(`ex${i}.sets`, e.sets, '4', 40)} ×</label>${e.mode === 'reps' ? `<label>${inp(`ex${i}.reps`, e.reps, '12', 44)} rép.</label>` : `<label>${inp(`ex${i}.dur`, e.dur, 'm:ss')}</label>`}${exFor(e.t) ? `<button class="ib" title="Voir l'exercice animé" data-a="exshow" data-id="${exFor(e.t).id}">🎬</button>` : ''}</div>`).join('')
       + `<div class="sfrow"><label>Récup entre les séries ${inp('rec', F.rec, 'm:ss')}</label></div>`)}
     ${part('cd', '🧘', 'Récupération', `${ich('I1')}<label>${inp('cd', F.cd, 'm:ss')}</label><label>${inp('cdNote', F.cdNote, 'Mobilité', 200)}</label>`)}
   </div>
@@ -2487,8 +2599,9 @@ function sfEditorHTML(s, ro){
     const edu2Row = `<div class="sfrow"><label>${inp('edu2Sets', F.edu2Sets, '0', 40)} séries ×</label><label>(${inp('edu2Dist', F.edu2Dist, 'm', 50)} m ${ich('I2')}</label>${eduSelK('edu2Note', F.edu2Note || 'Poings fermés')}<label>, ${inp('edu2Rec', F.edu2Rec, 'm', 44)} m ${ich('I1')} récup)</label></div>`;
     body = part('wu', '🔥', 'Échauffement', `<div class="sfrow">${ich('I2')}<label>${inp('wuDist', F.wuDist, 'm', 56)} m</label><label>Consigne ${inp('wuNote', F.wuNote, '3-4 nages', 120)}</label></div>
         <div class="sfrow"><label>${inp('accReps', F.accReps, '5', 40)} ×</label><label>(${inp('accDist', F.accDist, 'm', 44)} m ${ich('I4')} accélération progressive,</label><label>${inp('relDist', F.relDist, 'm', 44)} m ${ich('I1')} relâché)</label></div>`)
-      + part('main', '💪', 'Corps de séance', `<div class="sfrow"><label>${inp('eduSets', F.eduSets, '2', 40)} séries ×</label><label>(${inp('eduDist', F.eduDist, 'm', 50)} m ${ich('I2')}</label>${eduSel}<label>, ${inp('eduRec', F.eduRec, 'm', 44)} m ${ich('I1')} récup)</label></div>
-        ${edu2Row}
+      + part('main', '💪', 'Corps de séance', `${Array.isArray(F.edus) ? F.edus.map((e, i) => `<div class="sfrow"><label>${inp(`ed${i}.sets`, e.sets, '2', 40)} séries ×</label><label>(${e.mode === 'dur' ? inp(`ed${i}.dur`, e.dur, 'h:mm:ss') : inp(`ed${i}.dist`, e.dist, 'm', 50) + ' m'} ${ich('I2')}</label>${eduSelK(`ed${i}.t`, e.t)}${(e.mat || []).length ? `<small class="ztxt">avec ${esc(e.mat.join(', '))}</small>` : ''}<label>, ${e.recMode === 'dist' ? inp(`ed${i}.recDist`, e.recDist, 'm', 44) + ' m' : inp(`ed${i}.rec`, e.rec, 'h:mm:ss')} ${ich('I1')} récup)</label></div>`).join('')
+        : `<div class="sfrow"><label>${inp('eduSets', F.eduSets, '2', 40)} séries ×</label><label>(${inp('eduDist', F.eduDist, 'm', 50)} m ${ich('I2')}</label>${eduSel}<label>, ${inp('eduRec', F.eduRec, 'm', 44)} m ${ich('I1')} récup)</label></div>
+        ${edu2Row}`}
         ${D.edusOnly ? '' : `<div class="sfrow"><label>${inp('reps', F.reps, '5', 40)} ×</label><label>${inp('dist', F.dist, 'm', 50)} m</label>${critCtl(F.int || D.int)}${noteIn}<label>${F.type === 'Blocs' ? 'blocs d\'allure' : esc(sfLab(s.sport, F.type))}</label><label>récup ${inp('rec', F.rec, 'm:ss')}</label>${D.sets ? `<label>· ${inp('sets', F.sets, '2', 40)} séries, récup ${inp('setRec', F.setRec, 'm:ss')}</label>` : ''}</div>`}`)
       + part('cd', '🧘', 'Récupération', `${ich('I1')}<label>${inp('cdDist', F.cdDist, 'm', 56)} m souple</label>`);
   }
@@ -2632,22 +2745,49 @@ function asRows(s){
   return r;
 }
 // Validation rapide : durée réelle (les temps par intensité du prévu sont mis à l'échelle), RPE et commentaire
+// travail principal d'une séance : blocs répétés de même structure (hors échauffement, éducatifs, pauses, récupération)
+function mainWork(t){
+  const B = t.blocks || [], iv = st => parseInt(String(st.int || 'I2').slice(1)) || 2;
+  const idx = B.map((b, i) => i).filter(i => !/échauff|r[ée]cup[ée]ration|retour au calme|pause|^[ÉE]duc|technique/i.test(B[i].title || '') && (B[i].steps || []).length);
+  if (!idx.length) return null;
+  const sig = b => JSON.stringify(b.steps.map(x => [x.dur, x.dist, x.int]));
+  const first = B[idx[0]], same = idx.filter(i => sig(B[i]) === sig(first));
+  const work = first.steps.reduce((a, x) => iv(x) > iv(a) ? x : a, first.steps[0]);
+  return {idx:same, sets:same.length, reps:parseInt(first.reps) || 1, wi:first.steps.indexOf(work), work};
+}
 function openQuickVal(t){
   ensurePrefill(t);
   const cur = sum(realZones(t)) || sum(plannedZones(t));
-  ui.qv = {id:t.id, rpe:t.bilan.rpe || ''};
+  ui.qv = {id:t.id, rpe:t.bilan.rpe || '', t0:cur ? hmStr(cur) : ''};
+  const MW = mainWork(t), rep1 = MW && MW.sets === 1, many = MW && (MW.sets > 1 || MW.reps > 1);
+  const wlab = MW ? (MW.work.mode === 'dist' ? `Temps moyen par répétition (${tDist(distMeters(MW.work))})` : 'Allure moyenne sur l\'effort') : '';
+  const wph = MW ? (MW.work.mode === 'dist' ? 'h:mm:ss' : ((stepInfo(MW.work, t).pace || '').replace(/\s*(\/km|\/100 m|W)$/, '') || '')) : '';
   const RC = ['#22c55e', '#4ade80', '#a3e635', '#facc15', '#fbbf24', '#f59e0b', '#f97316', '#ef4444', '#dc2626', '#991b1b'];
   openModal(`<div class="mhead"><h3>✓ Valider la séance</h3><button class="mx" data-a="mclose" title="Fermer">✕</button></div>
     <div class="mdate">${icon(t.sport, 16)} ${esc(t.title || SPORTS[t.sport].label)} · ${longDate(t.date)}</div>
     <div class="qv">
       <div class="qvrow"><b>Durée totale</b><div class="sftime" style="justify-content:flex-start;margin:0"><input id="qv-t" value="${cur ? hmStr(cur) : ''}" placeholder="h:mm" autocomplete="off" inputmode="text"><span class="ztxt">prévu ${fmtC(sum(plannedZones(t))) || '—'} · 1 = 1 h, 0:45 = 45 min</span></div></div>
+      ${many ? `<div class="qvrow qv2"><div><b>${rep1 ? 'Répétitions réalisées' : 'Séries réalisées'}</b><input id="qv-sets" inputmode="numeric" value="${rep1 ? MW.reps : MW.sets}" style="width:70px"> <span class="ztxt">/ ${rep1 ? MW.reps : MW.sets} prévue${(rep1 ? MW.reps : MW.sets) > 1 ? 's' : ''}</span></div>
+        <div><b>${esc(wlab)}</b><input id="qv-avg" placeholder="${esc(wph)}" autocomplete="off" style="width:100px"> <span class="ztxt" id="qv-avgr">${MW.work.mode === 'dist' ? '0:01:32 = 1 min 32 s' : (REAL_LAB[t.sport] || REAL_LAB.run)[1]}</span></div></div>` : ''}
       <div class="qvrow"><b>Ressenti (RPE)</b><div class="rpechips">${RC.map((c, i) => `<button style="--c:${c}" class="${String(i + 1) === ui.qv.rpe ? 'on' : ''}" data-a="qvrpe" data-v="${i + 1}" title="${['très facile', 'facile', 'facile', 'modéré', 'modéré', 'un peu dur', 'dur', 'très dur', 'très dur', 'maximal'][i]}">${i + 1}</button>`).join('')}</div><span class="ztxt" style="font-size:.72rem">1 = très facile · 10 = effort maximal</span></div>
       <div class="qvrow"><b>Commentaire</b><textarea id="qv-c" rows="3" placeholder="Sensations, conditions, douleurs…" style="width:100%">${esc(t.bilan.comment || '')}</textarea></div>
     </div>
     <div class="mfoot" style="justify-content:space-between"><button class="btn" data-a="qvdetail">📊 Accéder au bilan détaillé</button><button class="btn primary" data-a="qvok">✓ Valider</button></div>`, true);
 }
-function quickValidate(t, T, rpe, comment){
-  const b = t.bilan;
+function quickValidate(t, T, rpe, comment, X){
+  const b = t.bilan; X = X || {};
+  const MW = mainWork(t); let changed = false;
+  if (MW && String(X.sets || '').trim() !== ''){ const k = Math.max(0, parseInt(X.sets) || 0), R = b.reps = b.reps || {};
+    if (MW.sets === 1){ if (k < MW.reps){ R[MW.idx[0]] = k; changed = true; } }
+    else MW.idx.forEach((bi, j) => { if (j >= k){ R[bi] = 0; changed = true; } }); }
+  if (MW && String(X.avg || '').trim()){ const w = MW.work, real = {};
+    if (w.mode === 'dist'){ const sec = tSec(X.avg), m = distMeters(w);
+      if (sec && m){ if (t.sport === 'swim'){ real.stime = mmss(sec); } else if (t.sport === 'run') real.pace = mmss(sec / (m / 1000)); } }
+    else real.pace = String(X.avg).trim();
+    if (Object.keys(real).length){ changed = true;
+      if (t.simpleForm){ const RR = t.simpleForm.real = t.simpleForm.real || {}; RR.main = Object.assign({}, RR.main, real); t.blocks = sfBlocks(t); }
+      MW.idx.forEach(bi => { const st = t.blocks[bi] && t.blocks[bi].steps[MW.wi]; if (st){ st.real = Object.assign({}, st.real, real); if (real.stime && typeof swimPaceFromTime === 'function') swimPaceFromTime(st, st.real); } }); } }
+  if (changed){ b.ints = plannedBilanInts(t); if (X.keepT) T = sum(Object.values(b.ints).map(x => parseHM(x.time) || 0)) || T; }
   if (!b.ints) b.ints = plannedBilanInts(t);
   const keys = Object.keys(b.ints || {}), secs = keys.map(k => parseHM(b.ints[k].time) || 0), cur = secs.reduce((x, y) => x + y, 0);
   if (!cur){ const k = keys.includes('I2') ? 'I2' : keys[0]; if (k) b.ints[k].time = hmStr(T); }
@@ -2725,7 +2865,7 @@ function render(){
 const pendingCount = () => state ? state.users.filter(u => u.role === 'utilisateur' && !u.approved).length : 0;
 // Date et heure de la version (mise à jour à chaque livraison)
 const APP_VERSION = '1.0';
-const APP_BUILD = '23/12/2026 à 12:10';
+const APP_BUILD = '24/12/2026 à 12:30';
 function loginView(){
   const m = ui.authMode || 'login';
   const f = m === 'signup' ? `
@@ -6576,42 +6716,83 @@ function openNewChooser(step){
   if (ui.newStep === 'sftype'){ const sp = SPORTS[ui.newSport];
     return openModal(`${head(true, 'how')}<div class="pkhead" style="color:${sp.color}">${icon(ui.newSport, 30)} ${sp.label} · type de séance</div>
     <div class="bigopts">${sfKeys(ui.newSport).map(k => `<button class="bo bo-simple" data-a="newsft" data-v="${esc(k)}"><b>${esc(sfLab(ui.newSport, k))}</b><small>${esc(SF_HINT[ui.newSport + '.' + k] || '')}</small></button>`).join('')}</div>${foot}`, true); }
-  if (ui.newStep === 'sfedu'){ const sp = SPORTS.swim, N = ui.nsf, only = ((SF_TYPES.swim || {})[ui.newSfType] || {}).edusOnly;
-    const edus = [...new Set([N.eduNote, N.edu2Note, ...EXERCISES.filter(e => e.sport === 'swim').map(e => e.title)].filter(Boolean))];
-    const sel = k => `<select data-nsf="${k}" style="width:auto!important;max-width:210px">${edus.map(x => `<option ${x === N[k] ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select>`;
-    const num = (k, w) => `<input data-nsf="${k}" value="${esc(N[k])}" inputmode="numeric" style="width:${w || 64}px!important">`;
-    const line = (i, p) => `<div class="nsfedu"><b>Éducatif ${i}</b><div class="nsfrow">${num(p + 'Sets', 52)}<span>séries ×</span>${num(p + 'Dist', 64)}<small>m</small>${sel(p + 'Note')}</div><div class="nsfrow"><span>récup</span>${num(p + 'Rec', 56)}<small>m entre chaque</small></div></div>`;
-    return openModal(`${head(true, 'sftype')}<div class="pkhead" style="color:${sp.color}">${icon('swim', 30)} ${esc(sfLab('swim', ui.newSfType))} · éducatifs</div>
-    <div class="nsf">${line(1, 'edu')}${line(2, 'edu2')}<p class="ztxt" style="font-size:.72rem;margin:0">0 série = pas de 2ᵉ éducatif. L'échauffement (500 m + accélérations) et la récupération (200 m) sont ajoutés, modifiables ensuite.</p></div>
-    <div id="nsf-prev" class="nsfprev"></div>
-    <div class="mfoot" style="justify-content:space-between"><button class="btn" data-a="nsfdet">☰ Saisie détaillée</button>${only ? '<button class="btn primary" data-a="nsfgo">Continuer →</button>' : '<button class="btn primary" data-a="newstep" data-v="sfstruct">Suivant : blocs d\'allure →</button>'}</div>`, true), nsfRefresh(); }
+  const titleRow = () => `<div class="nsfcard nsftitle"><b>Titre de la séance</b><input id="nsf-title" value="${esc((ui.nsf && ui.nsf.title) || (ui.rf && ui.newStep.startsWith('rf') && ui.rf.title) || '')}" maxlength="80" autocomplete="off"><small class="ztxt">Proposé d'après le type et le corps de séance : vous pouvez le modifier.</small></div>`;
+  const tplKeep = ui.nsfTpl ? '<button class="btn" data-a="nsftpl" title="Ajouter la séance de la bibliothèque sans la modifier">📚 Garder telle quelle</button>' : '';
+  const animOk = e => has('exercises') || FREE_EX.has(e.id);
+  const pickList = (list, sel, act) => { const cats = [...new Set(list.map(e => e.cat))];
+    return `<input id="pksearch" class="pksearch" placeholder="🔎 Rechercher" autocomplete="off">
+    <div class="pkexlist">${cats.map(c => `<div class="pkexcat"><h5>${esc(c)}</h5>${list.filter(e => e.cat === c).map(e => `<div class="pkex" data-q="${esc((e.title + ' ' + e.cat + ' ' + (e.desc || '')).toLowerCase())}">
+      <button class="pkexb ${sel.includes(e.title) ? 'on' : ''}" data-a="${act}" data-v="${esc(e.title)}" title="Choisir ou retirer"><span class="pkck">${sel.includes(e.title) ? '✓' : '+'}</span><span><b>${esc(e.title)}</b> <small>${LVL_LABEL[e.lvl] || ''}</small><span class="pkexd">${esc(e.desc || '')}</span></span></button>
+      ${animOk(e) ? `<button class="lk pkanim" data-a="exanim" data-id="${e.id}">▶ voir l'animation</button><div class="pkexanim" id="ea-${e.id}"></div>` : ''}</div>`).join('')}</div>`).join('')}</div>`; };
+  if (ui.newStep === 'sfedupick'){ const N = ui.nsf, sel = N.edusSel || [];
+    const list = EXERCISES.filter(e => e.sport === 'swim');
+    return openModal(`${head(true, 'sftype')}<div class="pkhead" style="color:${SPORTS.swim.color}">${icon('swim', 30)} ${esc(sfLab('swim', ui.newSfType))} · choix des éducatifs</div>
+    <p class="ztxt" style="margin:0 0 6px">Choisissez 2 ou 3 éducatifs (3 au maximum).</p>${pickList(list, sel, 'edutog')}
+    <div class="mfoot" style="justify-content:space-between"><span class="ztxt" id="pkcount">${sel.length} / 3 choisi${sel.length > 1 ? 's' : ''}</span><button class="btn primary" data-a="edunext" ${sel.length ? '' : 'disabled'}>Suivant : réglages →</button></div>`, true); }
+  if (ui.newStep === 'sfedu'){ const N = ui.nsf, only = ((SF_TYPES.swim || {})[ui.newSfType] || {}).edusOnly;
+    const MAT = ['pull', 'planche', 'plaquettes', 'tuba', 'palmes'];
+    const segE = (i, w, cur) => `<div class="seg sfmode"><button class="${cur !== 'dist' ? 'on' : ''}" data-a="nsfedumode" data-i="${i}" data-w="${w}" data-v="dur">⏱ Temps</button><button class="${cur === 'dist' ? 'on' : ''}" data-a="nsfedumode" data-i="${i}" data-w="${w}" data-v="dist">📏 Distance</button></div>`;
+    const tI = k => `<input data-nsf="${k}" value="${esc(k.split('.').reduce((o, x) => o && o[x], N) || '')}" placeholder="h:mm:ss" autocomplete="off" inputmode="text"><small class="nsfr" data-nsfr="${k}"></small>`;
+    const dI = k => `<input data-nsf="${k}" value="${esc(k.split('.').reduce((o, x) => o && o[x], N) || '')}" inputmode="numeric" autocomplete="off" style="width:70px!important"> <small>m</small>`;
+    const card = (e, i) => `<div class="nsfcard"><b>Éducatif ${i + 1} · ${esc(e.t)}</b>
+      <div class="nsfrow"><span class="nsfl">Effort</span>${segE(i, 'mode', e.mode)}${e.mode === 'dist' ? dI(`edus.${i}.dist`) : tI(`edus.${i}.dur`)}</div>
+      <div class="nsfrow"><span class="nsfl">Récup</span>${segE(i, 'recMode', e.recMode)}${e.recMode === 'dist' ? dI(`edus.${i}.recDist`) : tI(`edus.${i}.rec`)}</div>
+      <div class="nsfrow"><span class="nsfl">Séries</span><input data-nsf="edus.${i}.sets" value="${esc(e.sets)}" inputmode="numeric" style="width:60px!important"></div>
+      <div class="nsfrow"><span class="nsfl">Matériel</span><div class="matchips">${MAT.map(x => `<button class="${(e.mat || []).includes(x) ? 'on' : ''}" data-a="nsfmat" data-i="${i}" data-v="${x}">${x}</button>`).join('')}</div></div></div>`;
+    return openModal(`${head(true, 'sfedupick')}<div class="pkhead" style="color:${SPORTS.swim.color}">${icon('swim', 30)} ${esc(sfLab('swim', ui.newSfType))} · réglage des éducatifs</div>
+    <div class="nsfgrid">${(N.edus || []).map(card).join('')}</div>
+    <p class="ztxt" style="font-size:.72rem;margin:4px 0">Temps : 0:00:20 = 20 s · 0:03 = 3 min. L'échauffement (500 m + accélérations) et la récupération (200 m) sont ajoutés, modifiables ensuite.</p>
+    ${titleRow()}<div id="nsf-prev" class="nsfprev"></div>
+    <div class="mfoot" style="justify-content:space-between">${tplKeep}<button class="btn" data-a="nsfdet">☰ Saisie détaillée</button>${only ? '<button class="btn primary" data-a="nsfgo">Créer la séance ✓</button>' : '<button class="btn primary" data-a="newstep" data-v="sfstruct">Suivant : blocs d\'allure →</button>'}</div>`, true), nsfRefresh(); }
   if (ui.newStep === 'sfstruct'){ const sp = SPORTS[ui.newSport], N = ui.nsf, sw = ui.newSport === 'swim';
-    const seg = (w, cur) => sw ? '' : `<div class="seg sfmode"><button class="${cur !== 'dist' ? 'on' : ''}" data-a="nsfmode" data-w="${w}" data-v="dur">⏱ Temps</button><button class="${cur === 'dist' ? 'on' : ''}" data-a="nsfmode" data-w="${w}" data-v="dist">📏 Distance</button></div>`;
+    const seg = (w, cur) => `<div class="seg sfmode"><button class="${cur !== 'dist' ? 'on' : ''}" data-a="nsfmode" data-w="${w}" data-v="dur">⏱ Temps</button><button class="${cur === 'dist' ? 'on' : ''}" data-a="nsfmode" data-w="${w}" data-v="dist">📏 Distance</button></div>`;
     const tIn = (k, ph) => `<input data-nsf="${k}" value="${esc(N[k])}" placeholder="${ph}" autocomplete="off" inputmode="text"><small class="nsfr" id="nsfr-${k}"></small>`;
     const dIn = k => `<input data-nsf="${k}" value="${esc(N[k])}" inputmode="numeric" autocomplete="off" style="width:80px!important"> <small>m</small>`;
-    return openModal(`${head(true, sw ? 'sfedu' : 'sftype')}<div class="pkhead" style="color:${sp.color}">${icon(ui.newSport, 30)} ${esc(sfLab(ui.newSport, ui.newSfType))}${sw ? ' · blocs d\'allure' : ''}</div>
-    <div class="nsf">
-      <div class="nsfrow"><b>Effort à allure</b>${seg('em', N.em)}${N.em === 'dist' ? dIn('dist') : tIn('dur', 'h:mm:ss')}</div>
-      <div class="nsfrow"><b>Récupération</b>${seg('rm', N.rm)}${N.rm === 'dist' ? dIn('recDist') : tIn('rec', 'h:mm:ss')}</div>
-      <div class="nsfrow"><b>Intensité</b><div class="seg sfmode"><button class="${N.crit !== 'pct' ? 'on' : ''}" data-a="nsfmode" data-w="crit" data-v="int">Intensité</button><button class="${N.crit === 'pct' ? 'on' : ''}" data-a="nsfmode" data-w="crit" data-v="pct">${PCT_LAB[ui.newSport] || '%'}</button></div>
-        ${N.crit === 'pct' ? `<input data-nsf="pct" value="${esc(N.pct)}" inputmode="decimal" style="width:70px!important"> <small>%</small>` : `<select data-nsf="int" style="width:auto!important">${INTS.map(it => `<option value="${it.k}" ${N.int === it.k ? 'selected' : ''}>${it.k} · ${INT_SHORT[it.k]}</option>`).join('')}</select>`}</div>
-      <div class="nsfrow"><b>Commentaire</b><input data-nsf="note" value="${esc(N.note || '')}" placeholder="ex. en côte, sur piste, départ toutes les 2'" style="width:240px!important;text-align:left;font-size:.92rem!important"></div>
-      <div class="nsfrow"><b>Répétitions</b><input data-nsf="reps" value="${esc(N.reps)}" inputmode="numeric" style="width:70px!important"></div>
-      <div class="nsfrow"><b>Séries</b><input data-nsf="sets" value="${esc(N.sets)}" inputmode="numeric" style="width:70px!important"></div>
-      <div class="nsfrow" id="nsf-setrec"><b>Récup entre séries</b>${tIn('setRec', 'h:mm:ss')}</div>
-      <p class="ztxt" style="font-size:.72rem;margin:2px 0 0">Temps : 0:00:30 = 30 s · 0:01:30 = 1 min 30 · 0:04 = 4 min.</p>
+    return openModal(`${head(true, sw ? 'sfedu' : 'sftype')}<div class="pkhead" style="color:${sp.color}">${icon(ui.newSport, 30)} ${sw ? 'Natation · blocs d\'allure' : esc(sfLab(ui.newSport, ui.newSfType))}</div>
+    <div class="nsfgrid">
+      <div class="nsfcard"><b>1 · Allure de l'effort et intensité</b>
+        <div class="nsfrow"><span class="nsfl">Effort</span>${sw ? '' : seg('em', N.em)}${N.em === 'dist' || sw ? dIn('dist') : tIn('dur', 'h:mm:ss')}</div>
+        <div class="nsfrow"><span class="nsfl">Intensité</span><div class="seg sfmode"><button class="${N.crit !== 'pct' ? 'on' : ''}" data-a="nsfmode" data-w="crit" data-v="int">I1…I7</button><button class="${N.crit === 'pct' ? 'on' : ''}" data-a="nsfmode" data-w="crit" data-v="pct">${PCT_LAB[ui.newSport] || '%'}</button></div>
+          ${N.crit === 'pct' ? `<input data-nsf="pct" value="${esc(N.pct)}" inputmode="decimal" style="width:64px!important"> <small>%</small>` : `<select data-nsf="int" style="width:auto!important">${INTS.map(it => `<option value="${it.k}" ${N.int === it.k ? 'selected' : ''}>${it.k} · ${INT_SHORT[it.k]}</option>`).join('')}</select>`}</div></div>
+      <div class="nsfcard"><b>2 · Récupération</b>
+        <div class="nsfrow">${seg('rm', N.rm)}${N.rm === 'dist' ? dIn('recDist') : tIn('rec', 'h:mm:ss')}</div></div>
+      <div class="nsfcard"><b>3 · Répétitions et séries</b>
+        <div class="nsfrow"><span class="nsfl">Répétitions</span><input data-nsf="reps" value="${esc(N.reps)}" inputmode="numeric" style="width:64px!important"></div>
+        <div class="nsfrow"><span class="nsfl">Séries</span><input data-nsf="sets" value="${esc(N.sets)}" inputmode="numeric" style="width:64px!important"></div>
+        <div class="nsfrow" id="nsf-setrec"><span class="nsfl">Récup entre séries</span>${tIn('setRec', 'h:mm:ss')}</div></div>
+      <div class="nsfcard"><b>4 · Commentaire</b>
+        <textarea data-nsf="note" rows="3" placeholder="ex. en côte, sur piste, départ toutes les 2'…">${esc(N.note || '')}</textarea></div>
     </div>
-    <div id="nsf-prev" class="nsfprev"></div>
-    <div class="mfoot" style="justify-content:space-between"><button class="btn" data-a="nsfdet">☰ Saisie détaillée</button><button class="btn primary" data-a="nsfgo">Continuer →</button></div>`, true), nsfRefresh(); }
+    <p class="ztxt" style="font-size:.72rem;margin:4px 0">Temps : 0:00:30 = 30 s · 0:01:30 = 1 min 30 · 0:04 = 4 min.</p>
+    ${titleRow()}<div id="nsf-prev" class="nsfprev"></div>
+    <div class="mfoot" style="justify-content:space-between">${tplKeep}<button class="btn" data-a="nsfdet">☰ Saisie détaillée</button><button class="btn primary" data-a="nsfgo">Créer la séance ✓</button></div>`, true), nsfRefresh(); }
+  if (ui.newStep === 'rfpick'){ const R = ui.rf, list = EXERCISES.filter(e => e.sport === 'strength' && (has('exercises') || FREE_EX.has(e.id)));
+    return openModal(`${head(true, 'how')}<div class="pkhead" style="color:${SPORTS.strength.color}">${icon('strength', 30)} Renforcement · choix des exercices</div>
+    ${has('exercises') ? '' : '<p class="ztxt" style="margin:0 0 6px">Offre Basic : 3 exercices proposés. Tous les exercices sont dans l\'offre Standard.</p>'}${pickList(list, R.sel, 'rftog')}
+    <div class="mfoot" style="justify-content:space-between"><span class="ztxt" id="pkcount">${R.sel.length} exercice${R.sel.length > 1 ? 's' : ''}</span><button class="btn primary" data-a="rfnext" ${R.sel.length ? '' : 'disabled'}>Suivant : séries et répétitions →</button></div>`, true); }
+  if (ui.newStep === 'rflist'){ const R = ui.rf;
+    const row = (e, i) => `<div class="rfrow"><span class="rfn">${i + 1}. <b>${esc(e.t)}</b></span>
+      <label><input data-rf="ex.${i}.sets" value="${esc(e.sets)}" inputmode="numeric" style="width:50px!important"> séries ×</label>
+      <div class="seg sfmode"><button class="${e.mode !== 'dur' ? 'on' : ''}" data-a="rfmode" data-i="${i}" data-v="reps">Répétitions</button><button class="${e.mode === 'dur' ? 'on' : ''}" data-a="rfmode" data-i="${i}" data-v="dur">⏱ Durée</button></div>
+      ${e.mode === 'dur' ? `<label><input data-rf="ex.${i}.dur" value="${esc(e.dur)}" placeholder="h:mm:ss" style="width:84px!important"></label>` : `<label><input data-rf="ex.${i}.reps" value="${esc(e.reps)}" inputmode="numeric" style="width:54px!important"> rép.</label>`}
+      <button class="ib" data-a="rfdel" data-i="${i}" title="Retirer">✕</button></div>`;
+    return openModal(`${head(true, 'rfpick')}<div class="pkhead" style="color:${SPORTS.strength.color}">${icon('strength', 30)} Renforcement · séries et répétitions</div>
+    <div class="nsfcard rflist">${R.ex.map(row).join('')}
+      <div class="nsfrow" style="margin-top:6px"><span class="nsfl">Récup entre séries</span><input data-rf="rec" value="${esc(R.rec)}" placeholder="h:mm:ss" style="width:84px!important"></div></div>
+    <p class="ztxt" style="font-size:.72rem;margin:4px 0">Échauffement (2 × 5 min) et mobilité (5 min) ajoutés, modifiables ensuite. Temps : 0:00:30 = 30 s.</p>
+    ${titleRow()}<div id="nsf-prev" class="nsfprev"></div>
+    <div class="mfoot" style="justify-content:space-between">${tplKeep}<button class="btn" data-a="rfdet">☰ Saisie détaillée</button><button class="btn primary" data-a="rfgo">Créer la séance ✓</button></div>`, true), rfRefresh(); }
   if (ui.newStep === 'sftime'){ const sp = SPORTS[ui.newSport], k = ui.newSfType;
     const tmp = {sport:ui.newSport, athleteId:aid, simpleForm:sfDefault(ui.newSport, k), blocks:[]}; tmp.blocks = sfBlocks(tmp);
-    const def = Math.round(sum(plannedZones(tmp)) / 300) * 300 || 3600;
+    const def = ui.nsfTdef || Math.round(sum(plannedZones(tmp)) / 300) * 300 || 3600;
+    if (!ui.nsf || ui.nsf.forT !== k) ui.nsf = {forT:k, title:'', titleEd:false};
     const chips = [1800, 2700, 3600, 4500, 5400, 7200, 9000, 10800];
     return openModal(`${head(true, 'sftype')}<div class="pkhead" style="color:${sp.color}">${icon(ui.newSport, 30)} ${esc(sfLab(ui.newSport, k))}</div>
     <div class="sect" style="text-align:center">Durée totale de la séance</div>
     <div class="sftime"><input id="nsf-t" value="${hms3(def).replace(/:00$/, '')}" inputmode="text" autocomplete="off" title="1 = 1 h · 0:45 = 45 min · 1:15 = 1 h 15"><button class="btn primary" data-a="newsfgo">Continuer →</button></div>
     <div class="tchips">${chips.map(c => `<button data-a="newsfchip" data-v="${c}">${fmtC(c)}</button>`).join('')}</div>
-    <p class="ztxt" style="text-align:center;font-size:.75rem;margin:6px 0 0">1 = 1 h · 0:45 = 45 min · 1:15 = 1 h 15. Échauffement, répétitions et récupération sont ajustés à cette durée, et restent modifiables.</p>${foot}`, true); }
+    <p class="ztxt" style="text-align:center;font-size:.75rem;margin:6px 0 0">1 = 1 h · 0:45 = 45 min · 1:15 = 1 h 15. Échauffement, répétitions et récupération sont ajustés à cette durée, et restent modifiables.</p>
+    ${titleRow()}${ui.nsfTpl ? `<div class="mfoot">${tplKeep}</div>` : foot}`, true), sftRefresh(); }
   if (ui.newStep === 'how'){ const sp = SPORTS[ui.newSport];
     return openModal(`${head(true)}<div class="pkhead" style="color:${sp.color}">${icon(ui.newSport, 30)} ${sp.label}</div>
     <div class="bigopts">
@@ -7344,8 +7525,8 @@ document.addEventListener('input', e => {
       const e2 = document.getElementById(`lx-${id}`); if (e2) e2.innerHTML = stepInfoText(st, s); }
   }
   else if (f === 'simple'){ const st = s.blocks[0].steps[+el.dataset.i]; if (st) st.dur = secToDur(parseHM(el.value)); }
-  else if (f === 'sf' && s.simpleForm){ const k = el.dataset.k, v = el.value.trim(), m = k.match(/^ex(\d)\.(\w+)$/);
-    if (m){ const e = s.simpleForm.ex[+m[1]]; e[m[2]] = m[2] === 'dur' ? sfNorm('dur', v) : v; } else s.simpleForm[k] = sfNorm(k === 'wu1' || k === 'wu2' ? 'wu' : k, v);
+  else if (f === 'sf' && s.simpleForm){ const k = el.dataset.k, v = el.value.trim(), m0 = k.match(/^(ex|ed)(\d+)\.(\w+)$/), m = m0 && [m0[0], m0[2], m0[3]];
+    if (m0){ const e = (m0[1] === 'ex' ? s.simpleForm.ex : s.simpleForm.edus || [])[+m0[2]]; if (e) e[m0[3]] = m0[3] === 'dur' ? sfNorm('dur', v) : v; } else s.simpleForm[k] = sfNorm(k === 'wu1' || k === 'wu2' ? 'wu' : k, v);
     if (k === 'int'){ s.simpleForm.intSet = true; if (s.simpleForm.crit === 'pct') s.simpleForm.crit = 'int'; }
     if (k === 'crit'){ const F = s.simpleForm, TD = (SF_TYPES[s.sport] || {})[F.type] || {};
       if (v === 'pct'){ F.pctSet = F.pctSet || String(TD.pct || PCT_DEF[sfWorkInt(s)] || 90); } else { F.intSet = true; F.int = sfWorkInt(s); } }
@@ -7504,6 +7685,10 @@ document.addEventListener('click', e => {
         if (!isDone(s)) s.bilan = emptyBilan();
         save(); closeModal(); render(); toast('Séance type chargée');
       } else {
+        const cv = tplToNsf(t);
+        if (cv){ ui.newSport = t.sport; ui.newSfType = cv.type; ui.nsfTpl = t.id; ui.nsfTdef = cv.tdef || null;
+          if (cv.rf) ui.rf = cv.rf; else ui.nsf = cv.nsf;
+          openNewChooser(cv.step); break; }
         const aid = curAid(), ns = addFromTemplate(aid, t, pendingDate);
         save(); closeModal(); ui.sessionId = ns.id; ui.sfull = true; ui.tab = 'agenda'; ui.week = mondayOf(pendingDate); render();
       }
@@ -7511,17 +7696,43 @@ document.addEventListener('click', e => {
     case 'pksp': ui.newSport = el.dataset.v; if (!document.getElementById('tpllist')){ openNewChooser('how'); break; } if (ui.pf){ ui.pf.sport = el.dataset.v; ui.pf.cat = 'all'; }
       document.querySelectorAll('#pkSports button').forEach(x => x.classList.toggle('on', x.dataset.v === ui.newSport)); if (document.getElementById('tpllist')) refreshPicker(); break;
     case 'newplan': closeModal(); ui.tab = 'biblio'; ui.bsub = 'plans'; ui.sessionId = null; ui.sfull = false; render(); window.scrollTo(0, 0); break;
-    case 'newsft': { ui.newSfType = el.dataset.v; const sp = ui.newSport || 'run', D = (SF_TYPES[sp] || {})[ui.newSfType] || {};
-      if (D.ef){ openNewChooser('sftime'); break; }
+    case 'newsft': { ui.newSfType = el.dataset.v; ui.nsfTpl = null; ui.nsfTdef = null; const sp = ui.newSport || 'run', D = (SF_TYPES[sp] || {})[ui.newSfType] || {};
+      if (D.ef){ ui.nsf = null; openNewChooser('sftime'); break; }
       const F = sfDefault(sp, ui.newSfType), h = v => hms3(parseMS(v || '0'));
       const W = sfWorkInt({sport:sp, simpleForm:F});
       ui.nsf = {crit: D.pct ? 'pct' : 'int', int: W, pct: String(D.pct || PCT_DEF[W] || 90), note: '', em: sp === 'swim' || F.mode === 'dist' ? 'dist' : 'dur', dur: h(F.dur || '1:00'), dist: String(F.dist || '400'), rm: 'dur', rec: h(F.rec || '1:00'), recDist: sp === 'swim' ? '50' : '200',
         reps: String(F.reps || 5), sets: String(F.sets || 1), setRec: h(F.setRec || '3:00')};
-      if (sp === 'swim') Object.assign(ui.nsf, {eduSets:String(F.eduSets ?? 2), eduDist:String(F.eduDist || 150), eduNote:F.eduNote || '', eduRec:String(F.eduRec || 50), edu2Sets:String(F.edu2Sets ?? 2), edu2Dist:String(F.edu2Dist || 150), edu2Note:F.edu2Note || '', edu2Rec:String(F.edu2Rec || 50)});
-      openNewChooser(sp === 'swim' ? 'sfedu' : 'sfstruct'); break; }
-    case 'nsfmode': if (ui.nsf){ ui.nsf[el.dataset.w] = el.dataset.v; openNewChooser('sfstruct'); } break;
+      if (sp === 'swim'){ ui.nsf.crit = 'pct'; ui.nsf.edusSel = []; ui.nsf.edus = []; }
+      ui.nsf.title = ''; ui.nsf.titleEd = false;
+      openNewChooser(sp === 'swim' ? 'sfedupick' : 'sfstruct'); break; }
+    case 'exanim': { const e = EX_BY[el.dataset.id], box = document.getElementById('ea-' + el.dataset.id); if (!e || !box) break;
+      if (box.innerHTML){ box.innerHTML = ''; el.textContent = '▶ voir l\'animation'; } else { box.innerHTML = e.svg() + (e.svg2 ? e.svg2() : ''); el.textContent = '▲ masquer'; } break; }
+    case 'edutog': case 'rftog': { const L = a === 'edutog' ? ui.nsf.edusSel : ui.rf.sel, v = el.dataset.v, i = L.indexOf(v);
+      if (i >= 0) L.splice(i, 1); else { if (a === 'edutog' && L.length >= 3){ toast('3 éducatifs au maximum'); break; } L.push(v); }
+      el.classList.toggle('on', L.includes(v)); const ck = el.querySelector('.pkck'); if (ck) ck.textContent = L.includes(v) ? '✓' : '+';
+      const c = document.getElementById('pkcount'); if (c) c.textContent = a === 'edutog' ? `${L.length} / 3 choisi${L.length > 1 ? 's' : ''}` : `${L.length} exercice${L.length > 1 ? 's' : ''}`;
+      const nx = document.querySelector(`[data-a="${a === 'edutog' ? 'edunext' : 'rfnext'}"]`); if (nx) nx.disabled = !L.length; break; }
+    case 'edunext': { const N = ui.nsf, old = N.edus || [];
+      N.edus = N.edusSel.map(t => old.find(e => e.t === t) || {t, mode:'dist', dist:'150', dur:'0:03:00', recMode:'dur', rec:'0:00:20', recDist:'50', sets:'2', mat:[]});
+      openNewChooser('sfedu'); break; }
+    case 'nsfedumode': { const e = ui.nsf && ui.nsf.edus[+el.dataset.i]; if (e){ e[el.dataset.w] = el.dataset.v; openNewChooser('sfedu'); } break; }
+    case 'nsfmat': { const e = ui.nsf && ui.nsf.edus[+el.dataset.i]; if (!e) break; e.mat = e.mat || []; const v = el.dataset.v, i = e.mat.indexOf(v);
+      if (i >= 0) e.mat.splice(i, 1); else e.mat.push(v); el.classList.toggle('on', e.mat.includes(v)); nsfRefresh(); break; }
+    case 'rfnext': { const R = ui.rf, old = R.ex || [];
+      R.ex = R.sel.map(t => old.find(e => e.t === t) || {t, sets:'3', mode:'reps', reps:'12', dur:'0:00:30'}); openNewChooser('rflist'); break; }
+    case 'rfmode': { const e = ui.rf && ui.rf.ex[+el.dataset.i]; if (e){ e.mode = el.dataset.v; openNewChooser('rflist'); } break; }
+    case 'rfdel': { const R = ui.rf, e = R.ex[+el.dataset.i]; if (!e) break; R.ex.splice(+el.dataset.i, 1); R.sel = R.sel.filter(t => t !== e.t);
+      if (!R.ex.length){ openNewChooser('rfpick'); break; } openNewChooser('rflist'); break; }
+    case 'rfgo': case 'rfdet': { if (!ui.rf || !ui.rf.ex.length) break;
+      const ns = rfBuild(); ns.id = newId(); ns.date = pendingDate; ns.title = ''; ns.bilan = emptyBilan(); nsfApplyTitle(ns, ui.rf);
+      if (a === 'rfdet'){ delete ns.simpleForm; ui.sessEdit = ns.id; ui.sessRead = null; ui.dpart = 'prevu'; }
+      state.sessions.push(ns); save(); closeModal(); ui.sessionId = ns.id; ui.sfull = true; ui.tab = 'agenda'; ui.week = mondayOf(pendingDate); render(); break; }
+    case 'nsftpl': { const t = state.library.sessions.find(x => x.id === ui.nsfTpl); if (!t) break;
+      const ns = addFromTemplate(curAid(), t, pendingDate); save(); closeModal(); ui.sessionId = ns.id; ui.sfull = true; ui.tab = 'agenda'; ui.week = mondayOf(pendingDate); render(); break; }
+    case 'nsfmode': if (ui.nsf){ ui.nsf[el.dataset.w] = el.dataset.v; openNewChooser(ui.newStep); } break;
     case 'nsfgo': case 'nsfdet': { if (!ui.nsf) break;
-      const ns = nsfBuild(); ns.id = newId(); ns.date = pendingDate; ns.title = ''; ns.bilan = emptyBilan(); syncAutoTitle(ns);
+      const ns = nsfBuild(); ns.id = newId(); ns.date = pendingDate; ns.title = ''; ns.bilan = emptyBilan(); nsfApplyTitle(ns, ui.nsf);
+      const tp = ui.nsfTpl && state.library.sessions.find(x => x.id === ui.nsfTpl); if (tp && tp.desc) ns.note = tp.desc;
       if (a === 'nsfdet'){ delete ns.simpleForm; ui.sessEdit = ns.id; ui.sessRead = null; ui.dpart = 'prevu'; }
       state.sessions.push(ns); save(); closeModal(); ui.sessionId = ns.id; ui.sfull = true; ui.tab = 'agenda'; ui.week = mondayOf(pendingDate); render();
       break; }
@@ -7531,13 +7742,15 @@ document.addEventListener('click', e => {
       if (!T || T < 600){ toast('Durée totale : par exemple 1 (1 h), 0:45 (45 min) ou 1:15 (1 h 15).'); break; }
       const aid = curAid(), sport = ui.newSport || 'run';
       const ns = {id:newId(), athleteId:aid, date:pendingDate, sport, title:'', blocks:[], bilan:emptyBilan(), simpleForm:sfDefault(sport, ui.newSfType)};
-      sfFit(ns, T); syncAutoTitle(ns);
+      sfFit(ns, T); nsfApplyTitle(ns, ui.nsf);
+      const tp = ui.nsfTpl && state.library.sessions.find(x => x.id === ui.nsfTpl); if (tp && tp.desc) ns.note = tp.desc;
       state.sessions.push(ns); save(); closeModal(); ui.sessionId = ns.id; ui.sfull = true; ui.tab = 'agenda'; ui.week = mondayOf(pendingDate); render();
       toast('Séance ajustée à ' + fmtC(sum(plannedZones(ns))) + ' : modifiez les valeurs si besoin.');
       break; }
     case 'newsimple': case 'newdetail': {
       const aid = curAid();
-      if (a === 'newsimple' && SF_TYPES[ui.newSport || 'run']){ openNewChooser('sftype'); break; }
+      if (a === 'newsimple' && SF_TYPES[ui.newSport || 'run']){ ui.nsfTpl = null; openNewChooser('sftype'); break; }
+      if (a === 'newsimple' && ui.newSport === 'strength'){ ui.nsfTpl = null; ui.rf = {sel:[], ex:[], rec:'0:00:30', title:'', titleEd:false}; openNewChooser('rfpick'); break; }
       const sport = ui.newSport || 'run', sform = a !== 'newsimple' ? null : SF_TYPES[sport] ? sfDefault(sport) : sport === 'strength' ? sfRenfo() : null;
       const ns = {id:newId(), athleteId:aid, date:pendingDate, sport, title:'', blocks:[], bilan:emptyBilan()};
       if (sform){ ns.simpleForm = sform; ns.blocks = sfBlocks(ns); } else ns.blocks = a === 'newsimple' ? [simpleBlock()] : defaultBlocks();
@@ -7922,7 +8135,8 @@ document.addEventListener('click', e => {
     case 'qvok': { const t = ui.qv && getSession(ui.qv.id); if (!t || !canEdit(t)) break;
       const T = tSec((document.getElementById('qv-t') || {}).value || '');
       if (T === null || T < 60){ toast('Durée totale : par exemple 1 (1 h), 0:45 (45 min) ou 1:15 (1 h 15).'); break; }
-      quickValidate(t, T, ui.qv.rpe, (document.getElementById('qv-c') || {}).value || '');
+      const qs = document.getElementById('qv-sets'), qa = document.getElementById('qv-avg'), tIn0 = (document.getElementById('qv-t') || {}).value || '';
+      quickValidate(t, T, ui.qv.rpe, (document.getElementById('qv-c') || {}).value || '', {sets:qs ? qs.value : '', avg:qa ? qa.value : '', keepT:tIn0.trim() === String(ui.qv.t0)});
       closeModal(); brewAbort(); ui.sfull = false; ui.sessionId = null; ui.bline = null; save(); render();
       toast('Séance validée : ' + fmtC(sum(realZones(t)))); break; }
     case 'rpe': s.bilan.rpe = s.bilan.rpe === el.dataset.v ? '' : el.dataset.v; save(); render(); break;
