@@ -1,12 +1,13 @@
 // CC2S Kit Triathlon : service worker (application installable, ouverture même sans réseau)
 // Les données (Supabase) passent toujours par le réseau ; seul l'écran de l'application est mis en cache.
-const CACHE = 'cc2s-v102';
+const CACHE = 'cc2s-v103';
 const SHELL = ['./', './index.html', './config.js', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './icons/logo-entete.png', './icons/logo-complet.png', './icons/strava-connect.svg', './icons/strava-powered.svg', './fonts/inter-Regular.woff', './fonts/inter-Medium.woff', './fonts/inter-SemiBold.woff', './fonts/inter-Bold.woff'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
   const req = e.request, url = new URL(req.url);
   if (req.method !== 'GET' || url.origin !== location.origin) return;   // Supabase, Strava, CDN : réseau direct
+  if (url.pathname.includes('/videos/')) return;   // vidéos : lues par morceaux par le navigateur, pas de mise en cache
   // réseau d'abord (pour recevoir les mises à jour), cache si hors ligne
   e.respondWith(fetch(req).then(res => { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); return res; })
     .catch(() => caches.match(req).then(r => r || caches.match('./index.html'))));

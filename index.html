@@ -19,7 +19,7 @@
 <meta name="twitter:title" content="CC2S Kit Triathlon">
 <meta name="twitter:description" content="Kit Triathlon de CC2S : suivi d'entraînement natation, vélo, course à pied et renforcement. Séances, bilans, plans d'entraînement, coach et club, sur téléphone et ordinateur.">
 <meta name="twitter:image" content="https://kit-triathlon.vercel.app/icons/og-image.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-2HuoAhFhobQpL/6ktyYSvnxmJZN14T5UHafdQxyieOk='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-al4ciKFFeWYJyoS68DFxLrAt/hBZ8Ncrl7vxYlgY9H0='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit Triathlon — suivi coach & athlètes</title>
@@ -379,6 +379,13 @@ table.stt tfoot td{font-weight:700;background:#f7f9fa}
 .excard{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:12px;display:grid;grid-template-columns:180px minmax(0,1fr);gap:14px}
 .exanim{position:relative;align-self:start}
 .exanim svg{display:block;width:100%;height:auto;border-radius:12px}
+.exvid{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:12px;background:#dbe9f4;object-fit:cover}
+.excard.nomedia{grid-template-columns:minmax(0,1fr)}
+.exthumb{width:78px;height:44px;object-fit:cover;border-radius:6px;display:block}
+.exnoimg{width:78px;height:44px;border-radius:6px;background:#eef3f7;display:flex;align-items:center;justify-content:center}
+.expk .exnoimg svg,.exnoimg svg{width:24px;height:24px;border-radius:0;color:var(--muted);opacity:.75}
+.pkexanim video{max-width:320px}
+.exanim:has(video) .pp{top:auto;right:auto;bottom:6px;left:6px}
 .exanim .pp{position:absolute;right:5px;top:5px;border:0;border-radius:50%;width:22px;height:22px;background:rgba(22,32,43,.45);color:#fff;font-size:.6rem;cursor:pointer;line-height:22px;padding:0}
 .excard h3{margin:0 0 3px;font-size:1.25rem;display:flex;align-items:center;gap:6px}
 .excard .d{font-size:.82rem;color:var(--ink);line-height:1.45;margin:4px 0 6px}
@@ -387,7 +394,8 @@ table.stt tfoot td{font-weight:700;background:#f7f9fa}
 .excard ul.ko li::marker{content:'✕  ';color:#b3261e}
 .excard .dos{display:inline-block;margin-top:6px;padding:3px 8px;border-radius:6px;background:#e2f4ea;color:var(--run-ink);font-weight:700;font-size:.78rem}
 .excard .acts{display:flex;gap:6px;align-items:center;margin-top:8px;flex-wrap:wrap}
-@media (max-width:700px){.exgrid{grid-template-columns:1fr}.excard{grid-template-columns:120px 1fr}}
+.excard:has(.exvid){grid-template-columns:minmax(0,1fr)}
+@media (max-width:700px){.exgrid{grid-template-columns:1fr}.excard{grid-template-columns:120px 1fr}.excard:has(.exvid),.excard.nomedia{grid-template-columns:minmax(0,1fr)}}
 /* Sous-onglets, presets, fenêtres de saisie */
 .subnav{margin:4px 0 10px}
 .subnav button{padding:6px 14px;font-weight:600}
@@ -2991,7 +2999,7 @@ function render(){
 const pendingCount = () => state ? state.users.filter(u => u.role === 'utilisateur' && !u.approved).length : 0;
 // Date et heure de la version (mise à jour à chaque livraison)
 const APP_VERSION = '1.0';
-const APP_BUILD = '25/12/2026 à 04:00';
+const APP_BUILD = '24/12/2026 à 19:30';
 function loginView(){
   const m = ui.authMode || 'login';
   const f = m === 'signup' ? `
@@ -3166,8 +3174,8 @@ function aboView(aid){
 }
 const TARIFS = [
   ['basique', 'Basic', 'Gratuit', 'Agenda, séances simples et détaillées, bilans, statistiques, Strava, partage avec un coach.'],
-  ['standard', 'Standard', '100 € / an', 'Tout Basic, plus les bibliothèques de séances, de plans et d\'exercices, la duplication et les plans types.'],
-  ['coach', 'Coach', '200 € / an', 'Tout Standard, plus le suivi et la programmation des séances d\'autres sportifs.'],
+  ['standard', 'Standard', '80 € / an', 'Tout Basic, plus les bibliothèques de séances, de plans et d\'exercices, la duplication et les plans types.'],
+  ['coach', 'Coach', '180 € / an', 'Tout Standard, plus le suivi et la programmation des séances d\'autres sportifs.'],
   ['club', 'Club', '300 € / an', '2 licences Coach, et les licences Dirigeant (événements sur l\'agenda de tous les membres, messages du club). Les adhérents gardent l\'offre Basic, sauf ceux qui ont pris un abonnement Standard de leur côté.']];
 function tarifsHTML(){
   return `<div class="pane dense" style="margin-top:8px"><h4>Offres et tarifs</h4>
@@ -4254,7 +4262,7 @@ function exPickFiltersHTML(){
 }
 function exPickRowsHTML(){
   const L = exPickList();
-  return L.length ? L.map(e => `<button data-a="expick" data-id="${e.id}">${e.svg()}<span><b>${esc(e.title)}</b><span class="ztxt">${esc(e.cat)}${(e.mat || []).length ? ' · 🎒 ' + e.mat.map(esc).join(', ') : ''}</span><br><span class="ztxt">${esc(e.dose)}</span></span></button>`).join('') : '<div class="empty">Aucun exercice pour ces filtres.</div>';
+  return L.length ? L.map(e => `<button data-a="expick" data-id="${e.id}">${exThumbHTML(e)}<span><b>${esc(e.title)}</b><span class="ztxt">${esc(e.cat)}${(e.mat || []).length ? ' · 🎒 ' + e.mat.map(esc).join(', ') : ''}</span><br><span class="ztxt">${esc(e.dose)}</span></span></button>`).join('') : '<div class="empty">Aucun exercice pour ces filtres.</div>';
 }
 function refreshExPick(keepFocus){
   const fz = document.getElementById('epfilt'), lz = document.getElementById('expklist'); if (!lz) return;
@@ -5557,7 +5565,7 @@ const EXERCISES = [
    dose:'3 × 30" · récup 30"', line:{dur:'0:30', int:'I3'}},
   {id:'ex-giclee', sport:'swim', cat:'Éducatif crawl', lvl:'int', title:'Giclée', svg:svgGiclee,
    muscles:'Triceps, dorsaux · fin de poussée',
-   desc:'Insister sur la fin de la poussée sous l\'eau : la main accélère vers l\'arrière et fait « gicler » l\'eau au niveau de la cuisse avant de sortir pour le retour aérien.',
+   desc:'Aussi appelé « jet d\'eau ». Insister sur la fin de la poussée sous l\'eau : la main accélère vers l\'arrière et fait « gicler » l\'eau au niveau de la cuisse avant de sortir pour le retour aérien.',
    steps:['Nager le crawl avec une grande amplitude','Pousser l\'eau loin derrière, jusqu\'à la cuisse, bras presque tendu','Accélérer la main en fin de poussée : l\'eau doit jaillir vers l\'arrière','Sortir la main paume vers la cuisse, coude en premier','Garder un battement de jambes régulier'],
    errors:['Sortir la main trop tôt, à hauteur de la hanche','Pousser vers le haut au lieu de vers l\'arrière','Ralentir en fin de mouvement'],
    variants:['Bras par bras (un bras nage, l\'autre reste devant)','Avec plaquettes pour mieux sentir l\'appui','Avec pull-buoy pour se concentrer sur les bras'],
@@ -6890,12 +6898,25 @@ EXERCISES.push(
     'Déplacement latéral en croisant alternativement une jambe devant puis derrière, hanches mobiles.',
     ['Épaules face à l\'avant','Les hanches tournent, pas les épaules','Appuis légers et rapides'],
     ['Épaules qui tournent','Regarder ses pieds'], ['Genou haut quand il croise devant','Changer de sens à chaque aller'], '4 × 20 m (2 de chaque côté)'));
+// v103 : plus d'animations dessinées en natation et en renfo ; les vraies vidéos CC2S les remplacent au fur et à mesure
+const EX_VIDEOS = {
+  'ex-giclee': {src:'videos/educatif-jet-d-eau.mp4', poster:'videos/educatif-jet-d-eau.jpg', nom:'Jet d\'eau'},
+};
+EXERCISES.forEach(e => { if (e.sport === 'swim' || e.sport === 'strength'){ e.svg = null; e.svg2 = null; } if (EX_VIDEOS[e.id]) e.vid = EX_VIDEOS[e.id]; });
+const exHasMedia = e => !!(e.vid || e.svg);
+// vidéo (lecture en boucle, sans son) ou animation dessinée
+function exMediaHTML(e){
+  if (e.vid) return `<video class="exvid" src="${e.vid.src}" poster="${e.vid.poster}" autoplay muted loop playsinline preload="metadata" aria-label="Vidéo de l'éducatif ${esc(e.vid.nom || e.title)}"></video>`;
+  return e.svg ? e.svg() + (e.svg2 ? '<div style="height:6px"></div>' + e.svg2() : '') : '';
+}
+// vignette des listes : image fixe de la vidéo, animation, sinon l'icône du sport
+const exThumbHTML = e => e.vid ? `<img class="exthumb" src="${e.vid.poster}" alt="">` : e.svg ? e.svg() : `<span class="exnoimg" aria-hidden="true">${icon(e.sport, 26)}</span>`;
 const EX_BY = Object.fromEntries(EXERCISES.map(e => [e.id, e]));
 // le titre d'exercice le plus long contenu dans le texte (« Squat sauté » plutôt que « Squat »)
 const exFor = txt => { const t = noAcc(txt || ''); return t ? EXERCISES.filter(e => t.includes(noAcc(e.title))).sort((a, b) => b.title.length - a.title.length)[0] || null : null; };
 function exCardHTML(e, withAdd){
-  return `<div class="excard">
-    <div class="exanim">${e.svg()}${e.svg2 ? '<div style="height:6px"></div>' + e.svg2() : ''}<button class="pp" data-a="expause" title="Pause / lecture">❚❚</button></div>
+  return `<div class="excard ${exHasMedia(e) ? '' : 'nomedia'}">
+    ${exHasMedia(e) ? `<div class="exanim">${exMediaHTML(e)}<button class="pp" data-a="expause" title="Pause / lecture">❚❚</button></div>` : ''}
     <div>
       <h3><span style="color:${SPORTS[e.sport].ink}">${icon(e.sport, 18)}</span>${esc(e.title)}</h3>${isDevUser() ? `<div class="exmod">${e.nouveau ? '<span class="modb new">🆕 nouveau</span>' : ''}${modBadge(exKey(e))}${modButtons(exKey(e))}</div>` : ''}
       <div><span class="tag" style="margin:0">${esc(e.cat)}</span><span class="tag">${LVL_LABEL[e.lvl] || ''}</span><span class="tag">${esc(e.muscles)}</span><span class="tag mattag">🎒 ${(e.mat || []).length ? e.mat.map(esc).join(', ') : 'sans matériel'}</span></div>
@@ -7433,7 +7454,7 @@ function openNewChooser(step){
     <div class="filt pkcats">${[['all', 'Toutes'], ...cats.map(c => [c, c])].map(([k, l]) => `<button class="${ui.pkcat === k ? 'on' : ''}" data-a="pkcat" data-v="${esc(k)}">${esc(l)} <small>${k === 'all' ? list.length : list.filter(e => e.cat === k).length}</small></button>`).join('')}</div>
     <div class="pkexlist">${cats.map(c => `<div class="pkexcat">${list.filter(e => e.cat === c).map(e => `<div class="pkex" data-cat="${esc(e.cat)}" ${ui.pkcat !== 'all' && e.cat !== ui.pkcat ? 'style="display:none"' : ''} data-q="${esc((e.title + ' ' + e.cat + ' ' + (e.desc || '')).toLowerCase())}">
       <button class="pkexb ${sel.includes(e.title) ? 'on' : ''}" data-a="${act}" data-v="${esc(e.title)}" title="Choisir ou retirer"><span class="pkck">${sel.includes(e.title) ? '✓' : '+'}</span><span><b>${esc(e.title)}</b> <small>${LVL_LABEL[e.lvl] || ''}</small><span class="pkexd">${esc(e.desc || '')}</span></span></button>
-      ${animOk(e) ? `<button class="lk pkanim" data-a="exanim" data-id="${e.id}">▶ voir l'animation</button><div class="pkexanim" id="ea-${e.id}"></div>` : ''}</div>`).join('')}</div>`).join('')}</div>`; };
+      ${animOk(e) && exHasMedia(e) ? `<button class="lk pkanim" data-a="exanim" data-id="${e.id}">${e.vid ? '▶ voir la vidéo' : '▶ voir l\'animation'}</button><div class="pkexanim" id="ea-${e.id}"></div>` : ''}</div>`).join('')}</div>`).join('')}</div>`; };
   if (ui.newStep === 'sfedupick'){ const N = ui.nsf, sel = N.edusSel || [];
     const list = EXERCISES.filter(e => e.sport === 'swim');
     return openModal(`${head(true, 'sftype')}<div class="pkhead" style="color:${SPORTS.swim.color}">${icon('swim', 30)} ${esc(sfLab('swim', ui.newSfType))} · choix des éducatifs</div>
@@ -8697,7 +8718,7 @@ document.addEventListener('click', e => {
       ui.nsf.title = ''; ui.nsf.titleEd = false;
       openNewChooser(sp === 'swim' ? 'sfedupick' : 'sfstruct'); break; }
     case 'exanim': { const e = EX_BY[el.dataset.id], box = document.getElementById('ea-' + el.dataset.id); if (!e || !box) break;
-      if (box.innerHTML){ box.innerHTML = ''; el.textContent = '▶ voir l\'animation'; } else { box.innerHTML = e.svg() + (e.svg2 ? e.svg2() : ''); el.textContent = '▲ masquer'; } break; }
+      if (box.innerHTML){ box.innerHTML = ''; el.textContent = e.vid ? '▶ voir la vidéo' : '▶ voir l\'animation'; } else { box.innerHTML = exMediaHTML(e); el.textContent = '▲ masquer'; } break; }
     case 'edutog': case 'rftog': { const L = a === 'edutog' ? ui.nsf.edusSel : ui.rf.sel, v = el.dataset.v, i = L.indexOf(v);
       if (i >= 0) L.splice(i, 1); else { if (a === 'edutog' && L.length >= 3){ toast('3 éducatifs au maximum'); break; } L.push(v); }
       el.classList.toggle('on', L.includes(v)); const ck = el.querySelector('.pkck'); if (ck) ck.textContent = L.includes(v) ? '✓' : '+';
@@ -8933,7 +8954,9 @@ document.addEventListener('click', e => {
     case 'dpart': ui.dpart = el.dataset.v; render(); break;
     case 'exmat': ui.xf.mat = el.dataset.v; render(); break;
     case 'excat': ui.xf.cat = el.dataset.v; render(); break;
-    case 'expause': { const svgs = el.closest('.exanim').querySelectorAll('svg'), paused = svgs[0].animationsPaused();
+    case 'expause': { const box = el.closest('.exanim'), v = box.querySelector('video');
+      if (v){ if (v.paused){ v.play().catch(() => {}); el.textContent = '❚❚'; } else { v.pause(); el.textContent = '▶'; } break; }
+      const svgs = box.querySelectorAll('svg'); if (!svgs.length) break; const paused = svgs[0].animationsPaused();
       svgs.forEach(s => paused ? s.unpauseAnimations() : s.pauseAnimations()); el.textContent = paused ? '❚❚' : '▶'; break; }
     case 'exshow': { const ex = EX_BY[el.dataset.id]; if (ex) openModal(exCardHTML(ex, false) + '<div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn" data-a="mclose">Fermer</button></div>', true); break; }
     case 'exadd': {
