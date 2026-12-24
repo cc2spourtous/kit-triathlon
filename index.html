@@ -19,7 +19,7 @@
 <meta name="twitter:title" content="CC2S Kit Triathlon">
 <meta name="twitter:description" content="Kit Triathlon de CC2S : suivi d'entraînement natation, vélo, course à pied et renforcement. Séances, bilans, plans d'entraînement, coach et club, sur téléphone et ordinateur.">
 <meta name="twitter:image" content="https://kit-triathlon.vercel.app/icons/og-image.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-PKVOM8vYGzLSH9+caw2ocKX1E1AsCJ9cWgR16HjlK74='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-WejqtLIcEkVKbZ3EAKB6yb2DnpDG+ygOkgntyW2abXs='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit Triathlon — suivi coach & athlètes</title>
@@ -1011,6 +1011,7 @@ body:has(.login){padding-bottom:0!important;background:#0f5c8c}
 .modal.big .pkexlist{max-height:calc(100vh - 330px)}
 .modal.big:has(.pkgrid){max-width:none!important}
 @media (max-width:760px){.mbigbtn{display:none}.modal-bg.bigbg{padding:0!important}.modal.big{width:100%;min-height:100vh;border:0;outline:0}.modal.big .rted{min-height:calc(100vh - 40px)}}
+.cdem,.cmem{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.cdbtn{margin-left:auto;display:flex;gap:6px;align-items:center}
 .iawarn{border:1.5px solid #f1d998;background:#fffbef;color:#6b4e00;border-radius:10px;padding:6px 10px;font-size:.82rem}
 .tag.iatag{background:#eef1fd;color:#3f4fb3;border-color:#c9d1f5}
 
@@ -2207,6 +2208,17 @@ function takeSnapshot(){
   snap.libS = new Map(state.library.sessions.filter(t => !t.builtin).map(t => [t.id, J(libSTo(t))]));
   snap.libP = new Map(state.library.plans.filter(p => !p.builtin).map(p => [p.id, J(libPTo(p))]));
 }
+async function loadClubAdh(){
+  state.maDemande = null; state.clubMembres = []; state.clubDemandes = [];
+  const m = realMe ? null : me; if (!m) return;
+  try {
+    if (!m.clubId){ const { data } = await sb.rpc('ma_demande_club'); state.maDemande = (data && data[0]) || null; }
+    else if (m.clubRole === 'dirigeant'){
+      const [a, b] = await Promise.all([sb.rpc('club_membres', {p_club:m.clubId}), sb.rpc('club_demandes_liste', {p_club:m.clubId})]);
+      state.clubMembres = a.error ? [] : (a.data || []); state.clubDemandes = b.error ? [] : (b.data || []);
+    }
+  } catch(e){}
+}
 async function loadClubs(){
   try {
     const [cl, ce, cm] = await Promise.all([sb.from('clubs').select('*').order('nom'), sb.from('club_events').select('*').order('du'),
@@ -2214,6 +2226,7 @@ async function loadClubs(){
     state.clubsErr = cl.error ? cl.error.message : '';
     state.clubs = cl.error ? [] : (cl.data || []); state.clubEvents = ce.error ? [] : (ce.data || []); state.clubMsgs = cm.error ? [] : (cm.data || []);
   } catch(e){ state.clubs = []; state.clubEvents = []; state.clubMsgs = []; state.clubsErr = String(e && e.message || e); }
+  await loadClubAdh();
   state.devis = [];
   if ((realMe || me) && (realMe || me).role === 'developpeur'){
     try { const dv = await sb.from('devis_demandes').select('*').order('created_at', {ascending:false}).limit(200); state.devis = dv.error ? [] : (dv.data || []); } catch(e){}
@@ -2968,7 +2981,7 @@ function render(){
 const pendingCount = () => state ? state.users.filter(u => u.role === 'utilisateur' && !u.approved).length : 0;
 // Date et heure de la version (mise à jour à chaque livraison)
 const APP_VERSION = '1.0';
-const APP_BUILD = '25/12/2026 à 00:30';
+const APP_BUILD = '25/12/2026 à 01:00';
 function loginView(){
   const m = ui.authMode || 'login';
   const f = m === 'signup' ? `
@@ -3178,7 +3191,13 @@ async function setUserClub(u, clubId, role){
   toast(`${u.name} : ${clubId ? CLUB_ROLE[u.clubRole] + ' — ' + (clubOf(u) || {}).nom : 'retiré du club'}`);
 }
 document.addEventListener('change', e => {
-  const el = e.target; if (!me || me.role !== 'developpeur') return;
+  const el = e.target;
+  if (el.dataset && el.dataset.crole && me){ sb.rpc('club_role_set', {p_user:el.dataset.crole, p_role:el.value}).then(async ({data, error}) => {
+    if (error) toast('Échec : ' + (/maximum de coachs/i.test(error.message) ? 'le club a déjà son nombre maximum de coachs' : error.message));
+    else if (data === 'dernier') toast('Le club doit garder au moins un dirigeant');
+    else { toast('Rôle mis à jour'); if (el.dataset.crole === me.id){ me.clubRole = el.value; refreshLicense(); } }
+    await loadClubAdh(); render(); }); return; }
+  if (!me || me.role !== 'developpeur') return;
   if (el.dataset.licu){ const u = getUser(el.dataset.licu); if (!u) return; u.licenseUntil = el.value || null; save(); render(); toast(`${u.name} : offre ${u.licenseUntil ? 'valable jusqu\'au ' + frDate(u.licenseUntil) : 'sans limite de durée'}`); }
   else if (el.dataset.uclub !== undefined){ const u = getUser(el.dataset.uclub); if (u) setUserClub(u, el.value, 'membre'); }
   else if (el.dataset.urole){ const u = getUser(el.dataset.urole); if (u) setUserClub(u, u.clubId, el.value); }
@@ -3223,14 +3242,41 @@ const clubSeenKey = () => 'cc2s-clubvu-' + (me ? me.id : '');
 const clubUnread = () => { if (!me || !me.clubId) return []; let t = ''; try { t = localStorage.getItem(clubSeenKey()) || ''; } catch(e){}
   return ((state && state.clubMsgs) || []).filter(m => m.club_id === me.clubId && m.author_id !== me.id && String(m.created_at) > t); };
 function clubSeenNow(){ try { localStorage.setItem(clubSeenKey(), new Date().toISOString()); } catch(e){} }
+function clubJoinHTML(){
+  const d = state.maDemande;
+  return `<div class="pane dense"><h4>🏟️ Rejoindre mon club</h4>
+    ${d ? `<p style="margin:0 0 6px">⏳ Demande envoyée au club <b>${esc(d.nom)}</b> (n° ${esc(d.numero)}) le ${frDate(String(d.created_at).slice(0, 10))}. Un dirigeant du club doit l'accepter.</p>
+      <button class="btn sm" data-a="clubannul">Annuler ma demande</button>`
+    : `<p class="ztxt" style="margin:0 0 6px">Tapez le numéro de votre club (donné par le club). Un dirigeant du club validera votre demande ; vous recevrez une notification.</p>
+      <div class="row" style="gap:6px;flex-wrap:wrap"><input id="cj-num" placeholder="Numéro du club" maxlength="40" style="max-width:220px" autocomplete="off"><button class="btn primary sm" data-a="clubjoin">Envoyer la demande</button></div>`}
+  </div>
+  <details class="pane dense" style="margin-top:8px"><summary><b>➕ Créer un club</b> <span class="ztxt">pour les dirigeants</span></summary>
+    <p class="ztxt" style="margin:6px 0">Vous en deviendrez le dirigeant : vous validerez les demandes des membres et verrez la liste de leurs identifiants. Les avantages du club (offre Standard pour tous les membres, 2 licences Coach, événements et messages) s'activent avec la licence Club, sur devis.</p>
+    <div class="row" style="gap:6px;flex-wrap:wrap;align-items:flex-end"><input id="cc-num" placeholder="Numéro du club (ex. n° FFTRI)" maxlength="40" style="max-width:220px"><input id="cc-nom" placeholder="Nom du club" maxlength="120" style="max-width:260px"><button class="btn sm" data-a="clubcreer">Créer le club</button></div>
+  </details>`;
+}
+function clubAdminMembresHTML(c){
+  const M = state.clubMembres || [], D = state.clubDemandes || [];
+  return `<div class="pane dense" style="margin-top:8px"><h4>👥 Membres du club <span class="ztxt">${M.length}</span></h4>
+    ${D.length ? `<div class="lab">Demandes d'adhésion (${D.length})</div><div class="clublist">${D.map(d => `<div class="clubrow cdem"><b>${esc(d.identifiant)}</b> <span class="ztxt">le ${frDate(String(d.created_at).slice(0, 10))}</span>
+      <span class="cdbtn"><button class="btn sm primary" data-a="clubok" data-id="${d.id}">✓ Accepter</button><button class="btn sm" data-a="clubno" data-id="${d.id}">Refuser</button></span></div>`).join('')}</div>` : '<p class="ztxt" style="margin:0 0 6px">Aucune demande en attente.</p>'}
+    <div class="lab">Liste des membres <span class="ztxt">(identifiants seulement)</span></div>
+    <div class="clublist">${M.map(m => `<div class="clubrow cmem"><b>${esc(m.identifiant)}</b>${m.id === me.id ? ' <span class="ztxt">(vous)</span>' : ''}
+      <span class="cdbtn"><select data-crole="${m.id}" title="Rôle dans le club" style="width:auto!important">${Object.entries(CLUB_ROLE).map(([k, l]) => `<option value="${k}" ${m.role === k ? 'selected' : ''}>${l}</option>`).join('')}</select>${m.id === me.id ? '' : `<button class="ib red" title="Retirer du club" data-a="clubret" data-id="${m.id}" data-n="${esc(m.identifiant)}">✕</button>`}</span></div>`).join('')}</div>
+    <p class="ztxt" style="margin:4px 0 0">Coach du club : ${c.coach_max ?? 2} au plus. Vous ne voyez que les identifiants : chaque membre décide seul de partager son entraînement avec un coach.</p>
+  </div>`;
+}
 function clubView(aid){
-  const u = getUser(aid), c = clubOf(u); if (!c) return '<div class="pane dense"><p class="ztxt" style="margin:0">Aucun club.</p></div>';
+  const u = getUser(aid), c = clubOf(u);
+  if (!c) return aid === me.id && !realMe ? clubJoinHTML() : '<div class="pane dense"><p class="ztxt" style="margin:0">Aucun club.</p></div>';
+  const dirM = aid === me.id && u.clubRole === 'dirigeant';
   const lead = aid === me.id && isDirigeant(u) || isDevUser(), today = todayStr();
   const ev = (state.clubEvents || []).filter(x => x.club_id === c.id && (x.au || x.du) >= today).sort((a, b) => a.du < b.du ? -1 : 1);
   const ms = (state.clubMsgs || []).filter(x => x.club_id === c.id);
   if (aid === me.id) clubSeenNow();
-  return `<div class="pane dense"><h4>🏟️ ${esc(c.nom)} <span class="ztxt">n° ${esc(c.numero)}</span></h4>
-    <p class="ztxt" style="margin:0 0 6px">${esc(CLUB_ROLE[u.clubRole])}${clubOk(c) ? (c.valide_jusqu ? ` · licence club jusqu'au ${frDate(c.valide_jusqu)}` : '') : ' · <span class="warn">licence club expirée</span>'}</p>
+  const inactif = !clubOk(c) ? `<div class="iawarn" style="margin:6px 0">🔒 <b>Licence Club ${c.valide_jusqu && c.created_by !== me.id ? 'expirée' : 'pas encore active'}</b> : les membres gardent leur offre personnelle, et les événements et messages du club sont désactivés. ${dirM ? '<button class="btn sm" data-a="devis" data-v="club">Demander un devis Club</button>' : ''}</div>` : '';
+  return `<div class="pane dense"><h4>🏟️ ${esc(c.nom)} <span class="ztxt">n° ${esc(c.numero)}</span></h4>${inactif}
+    <p class="ztxt" style="margin:0 0 6px">${esc(CLUB_ROLE[u.clubRole])}${clubOk(c) ? (c.valide_jusqu ? ` · licence club jusqu'au ${frDate(c.valide_jusqu)}` : '') : ''}</p>
     <div class="lab">Événements à venir</div>
     ${ev.length ? `<div class="clublist">${ev.map(x => `<div class="clubrow"><span class="cdate">${frDate(x.du)}${x.au && x.au !== x.du ? ' → ' + frDate(x.au) : ''}</span><b>${esc(x.titre)}</b>${x.lieu ? ` <span class="ztxt">· ${esc(x.lieu)}</span>` : ''}${x.note ? `<div class="ztxt">${esc(x.note)}</div>` : ''}${lead ? ` <button class="ib red" title="Supprimer" data-a="clubevdel" data-id="${x.id}">✕</button>` : ''}</div>`).join('')}</div>` : '<p class="ztxt">Aucun événement prévu.</p>'}
     ${lead ? `<details class="clubform"><summary>➕ Ajouter un événement sur l'agenda de tous les membres</summary><div class="frm dense">
@@ -3247,7 +3293,8 @@ function clubView(aid){
       <p class="ztxt">Le message apparaît dans les notifications 🔔 de chaque membre. L'envoi par e-mail et sur le téléphone arrive avec le lot « notifications ».</p>
       <div style="text-align:right"><button class="btn sm primary" data-a="clubmsg">Envoyer</button></div></div></details>` : ''}
     ${ms.length ? `<div class="clublist">${ms.map(m => `<div class="clubrow msgc"><div><b>${esc(m.titre)}</b> <span class="ztxt">${msgTimeTxt(m.created_at)}</span>${lead ? ` <button class="ib red" title="Supprimer" data-a="clubmsgdel" data-id="${m.id}">✕</button>` : ''}</div><div>${esc(m.corps).replace(/\n/g, '<br>')}</div></div>`).join('')}</div>` : '<p class="ztxt">Aucun message.</p>'}
-  </div>`;
+  </div>${dirM ? clubAdminMembresHTML(c) : ''}
+  ${aid === me.id && !realMe ? `<div style="margin-top:10px;text-align:right"><button class="btn sm" data-a="clubquit">Quitter le club</button></div>` : ''}`;
 }
 
 /* ---------- Partage de l'entraînement avec un coach ---------- */
@@ -3430,7 +3477,8 @@ const unreadMsgs = () => ((state && state.messages) || []).filter(m => !m.seen &
   .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
 const hasUnread = sid => unreadMsgs().some(m => m.sessionId === sid);
 const newDevis = () => isDevUser() ? (state.devis || []).filter(d => d.statut === 'nouveau') : [];
-function bellHTML(){ const n = unreadMsgs().length + newAccounts().length + pendingCourses().length + clubUnread().length + newDevis().length; return `🔔${n ? `<span class="badge">${n}</span>` : ''}`; }
+const clubDemN = () => (!realMe && me && me.clubRole === 'dirigeant') ? (state.clubDemandes || []).length : 0;
+function bellHTML(){ const n = unreadMsgs().length + newAccounts().length + pendingCourses().length + clubUnread().length + newDevis().length + clubDemN(); return `🔔${n ? `<span class="badge">${n}</span>` : ''}`; }
 function chipMsgIcon(s){
   const l = msgsOf(s.id); if (!l.length) return '';
   return `<span class="mic ${hasUnread(s.id) ? 'new' : ''}" title="${l.length} message${l.length > 1 ? 's' : ''}${hasUnread(s.id) ? ' (non lu)' : ''}">💬</span>`;
@@ -3447,14 +3495,15 @@ function threadHTML(s){
 }
 // Liste des notifications
 function openNotifs(){
-  const l = unreadMsgs(), na = newAccounts(), pc = pendingCourses(), cm = clubUnread(), dv = newDevis();
+  const l = unreadMsgs(), na = newAccounts(), pc = pendingCourses(), cm = clubUnread(), dv = newDevis(), cd = clubDemN();
   openModal(`<h3>🔔 Notifications</h3>${pushOK() && !ui.pushOn && Notification.permission !== 'denied' ? '<button class="btn sm" style="margin:0 0 8px" data-a="pushon">📲 Recevoir les notifications sur cet appareil</button>' : ''}
     ${pc.length ? `<div class="nlist"><button class="nrow" data-a="gocrs"><span class="nicon">🏁</span><span class="ntxt"><b>${pc.length} course(s) à valider</b> <span class="ztxt">dans le calendrier des courses : ${pc.slice(0, 3).map(c => esc(c.nom)).join(', ')}${pc.length > 3 ? '…' : ''}</span></span><span class="ngo">Valider ›</span></button></div>` : ''}
     ${cm.length ? `<div class="nlist"><button class="nrow" data-a="goclub"><span class="nicon">📣</span><span class="ntxt"><b>${cm.length} message${cm.length > 1 ? 's' : ''} du club</b> <span class="ztxt">${cm.slice(0, 2).map(m => esc(m.titre)).join(', ')}${cm.length > 2 ? '…' : ''}</span></span><span class="ngo">Lire ›</span></button></div>` : ''}
+    ${cd ? `<div class="nlist"><button class="nrow" data-a="goclub"><span class="nicon">👋</span><span class="ntxt"><b>${cd} demande${cd > 1 ? 's' : ''} d'adhésion au club</b></span><span class="ngo">Voir ›</span></button></div>` : ''}
     ${dv.length ? `<div class="nlist"><button class="nrow" data-a="godevis"><span class="nicon">📨</span><span class="ntxt"><b>${dv.length} demande${dv.length > 1 ? 's' : ''} de devis</b> <span class="ztxt">${dv.slice(0, 3).map(d => esc(d.nom)).join(', ')}</span></span><span class="ngo">Voir ›</span></button></div>` : ''}
     ${newAccRows(na)}
-    ${!l.length && (na.length || pc.length || cm.length || dv.length) ? `<div style="text-align:right;margin-top:8px">${na.length ? '<button class="btn sm" data-a="allseen">Tout marquer comme lu</button> ' : ''}<button class="btn sm" data-a="mclose">Fermer</button></div>` : ''}
-    ${!l.length && (na.length || pc.length || cm.length || dv.length) ? '' : l.length ? `<div class="nlist">${l.map(m => { const s = getSession(m.sessionId), au = getUser(m.authorId);
+    ${!l.length && (na.length || pc.length || cm.length || dv.length || cd) ? `<div style="text-align:right;margin-top:8px">${na.length ? '<button class="btn sm" data-a="allseen">Tout marquer comme lu</button> ' : ''}<button class="btn sm" data-a="mclose">Fermer</button></div>` : ''}
+    ${!l.length && (na.length || pc.length || cm.length || dv.length || cd) ? '' : l.length ? `<div class="nlist">${l.map(m => { const s = getSession(m.sessionId), au = getUser(m.authorId);
       return `<button class="nrow" data-a="gomsg" data-id="${m.id}">
         <span class="nicon" style="color:${SPORTS[s.sport].ink}">${icon(s.sport, 16)}</span>
         <span class="ntxt"><b>${esc(au ? au.name : '?')}</b> ${m.kind === 'bilan' ? 'a commenté son bilan' : 'vous a écrit'} · <span class="ztxt">${esc(s.title || SPORTS[s.sport].label)}, ${longDate(s.date)}</span>
@@ -3697,7 +3746,7 @@ function athleteView(){
       (ui.bsub === 'accueil' ? libHomeView() : ui.bsub === 'astuces' ? tipsView() : ui.bsub === 'plans' ? (has('plans') ? '' : '<div class="lockbox sm"><b>👀 Plans en consultation</b><span>Avec l\'offre Basic, vous pouvez consulter tous les plans proposés. Pour les ajouter à votre agenda, passez à l\'offre Standard. <a href="#" data-a="upgrade" data-v="standard">Passer en Standard</a></span></div>') + pwView(aid) : ui.bsub === 'exercices' ? (has('exercises') ? '' : lockBox('exercises', true)) + exercisesView() : (has('library') ? '' : lockBox('library', true)) + libSessionsView(aid));
     if (!has('library') && ui.bsub !== 'astuces') body = subNav('bsub', [['seances','Bibliothèque'],['astuces','Astuces']]) + libPromoView();
   } else if (ui.tab === 'param'){
-    body = subNav('psub', [['profil','Profil & zones'],['strava','Montres & applis'],['abo','Abonnement'],['partage','Partage'],...(clubOf(getUser(aid)) ? [['club','Club']] : []),['compte','Mon compte']]) + (ui.psub === 'club' ? clubView(aid) : ui.psub === 'partage' ? (aid === me.id ? shareView() : '<div class="pane dense"><p class="ztxt" style="margin:0">Le partage se règle depuis le compte de la personne.</p></div>') : (ui.psub === 'compte' ? (aid === me.id ? notifHTML() + pwFormHTML() + myDataHTML() + installHTML() : '<div class="pane dense"><p class="ztxt" style="margin:0">Le mot de passe se change depuis le compte de la personne.</p></div>') : ui.psub === 'strava' ? (has('stravaAuto') ? stravaView(aid) : lockBox('stravaAuto')) : ui.psub === 'abo' ? aboView(aid) : profileView(aid)));
+    body = subNav('psub', [['profil','Profil & zones'],['strava','Montres & applis'],['abo','Abonnement'],['partage','Partage'],...(clubOf(getUser(aid)) || aid === me.id ? [['club','Club']] : []),['compte','Mon compte']]) + (ui.psub === 'club' ? clubView(aid) : ui.psub === 'partage' ? (aid === me.id ? shareView() : '<div class="pane dense"><p class="ztxt" style="margin:0">Le partage se règle depuis le compte de la personne.</p></div>') : (ui.psub === 'compte' ? (aid === me.id ? notifHTML() + pwFormHTML() + myDataHTML() + installHTML() : '<div class="pane dense"><p class="ztxt" style="margin:0">Le mot de passe se change depuis le compte de la personne.</p></div>') : ui.psub === 'strava' ? (has('stravaAuto') ? stravaView(aid) : lockBox('stravaAuto')) : ui.psub === 'abo' ? aboView(aid) : profileView(aid)));
   } else body = weekPage(aid);
   return `${head}
     ${body}
@@ -8372,6 +8421,37 @@ document.addEventListener('click', e => {
     case 'draftok': ui.draft = null; ui.sfull = false; save(); render(); toast('Séance enregistrée'); break;
     case 'sfclose': if (ui.draft && ui.draft === ui.sessionId){ draftCancel(); break; } brewAbort(); ui.sfull = false; render(); { const c = ui.sessionId && document.getElementById('chip-' + ui.sessionId); if (c) c.focus(); } break;
     case 'notifs': openNotifs(); break;
+    case 'clubjoin': { const v = ((document.getElementById('cj-num') || {}).value || '').trim(); if (v.length < 2){ toast('Tapez le numéro de votre club'); break; }
+      sb.rpc('club_demander', {p_numero:v}).then(async ({data, error}) => {
+        if (error){ toast('Échec : ' + error.message); return; }
+        const r = String(data || ''), M = {introuvable:'Aucun club avec ce numéro : vérifiez-le auprès de votre club', deja:'Vous êtes déjà membre de ce club', autreclub:'Vous êtes déjà dans un club : quittez-le d\'abord', trop:'Trop de demandes aujourd\'hui, réessayez demain'};
+        if (!r.startsWith('ok')){ toast(M[r] || r); return; }
+        await loadClubAdh(); render(); toast('Demande envoyée au club ' + r.slice(3) + ' : un dirigeant doit l\'accepter'); });
+      break; }
+    case 'clubannul': sb.rpc('club_annuler_demande').then(async () => { await loadClubAdh(); render(); toast('Demande annulée'); }); break;
+    case 'clubcreer': { const n = ((document.getElementById('cc-num') || {}).value || '').trim(), nm = ((document.getElementById('cc-nom') || {}).value || '').trim();
+      if (n.length < 2 || !nm){ toast('Indiquez le numéro et le nom du club'); break; }
+      confirmBox(`Créer le club « ${nm} » (n° ${n}) ? Vous en serez le dirigeant.`, () => sb.rpc('club_creer', {p_numero:n, p_nom:nm}).then(async ({data, error}) => {
+        if (error){ toast('Échec : ' + error.message); return; }
+        const M = {autreclub:'Vous êtes déjà dans un club', existe:'Ce numéro de club existe déjà : demandez plutôt à le rejoindre', invalide:'Numéro ou nom invalide', trop:'Trop de clubs créés récemment'};
+        if (data !== 'ok'){ toast(M[data] || data); return; }
+        const { data:pr } = await sb.from('profiles').select('club_id, club_role').eq('id', me.id).single(); if (pr){ me.clubId = pr.club_id; me.clubRole = pr.club_role; }
+        await loadClubs(); await loadClubAdh(); refreshLicense(); render(); toast('Club créé : vous en êtes le dirigeant. Demandez un devis pour activer la licence Club.'); }));
+      break; }
+    case 'clubok': case 'clubno': { const ok = a === 'clubok'; el.disabled = true;
+      sb.rpc('club_traiter', {p_demande:el.dataset.id, p_ok:ok}).then(async ({data, error}) => {
+        if (error){ toast('Échec : ' + error.message); el.disabled = false; return; }
+        await loadClubAdh(); render(); toast(data === 'autreclub' ? 'Cette personne est déjà dans un autre club : demande refusée' : ok ? 'Membre accepté' : 'Demande refusée'); });
+      break; }
+    case 'clubret': { const id = el.dataset.id, nm = el.dataset.n;
+      confirmBox(`Retirer ${nm} du club ? Son compte et ses séances sont conservés.`, () => sb.rpc('club_retirer', {p_user:id}).then(async ({data, error}) => {
+        if (error){ toast('Échec : ' + error.message); return; } if (data === 'dernier'){ toast('Le club doit garder au moins un dirigeant'); return; }
+        await loadClubAdh(); render(); toast(nm + ' a été retiré du club'); }));
+      break; }
+    case 'clubquit': confirmBox('Quitter le club ? Vous perdrez les avantages du club (offre, événements, messages).', () => sb.rpc('club_retirer', {p_user:me.id}).then(async ({data, error}) => {
+        if (error){ toast('Échec : ' + error.message); return; } if (data === 'dernier'){ toast('Vous êtes le seul dirigeant : nommez d\'abord un autre dirigeant'); return; }
+        me.clubId = null; me.clubRole = 'membre'; await loadClubs(); await loadClubAdh(); refreshLicense(); render(); toast('Vous avez quitté le club'); }));
+      break;
     case 'mbig': toggleModalBig(); break;
     case 'clubaud': { const id = el.dataset.id; el.disabled = true; loadAudience(id).then(d => { ui.clubAud = {id, data:d}; render(); }); break; }
     case 'newroute': closeModal(); openRouteEditor(null); break;
