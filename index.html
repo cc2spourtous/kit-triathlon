@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-HeREvoThjTFjv7yhKOPlg4tLLWhAFubvUfpWcEf7uc0='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-mCgh7ECH9jAtb4Y9QqHKKE9r1J73hLZg0Vrjm6+jVpY='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit Triathlon — suivi coach & athlètes</title>
@@ -2243,6 +2243,12 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 window.addEventListener('pagehide', flushNow);
 window.addEventListener('beforeunload', e => { if (dirty || saving){ flushNow(); e.preventDefault(); e.returnValue = ''; } });
 function setStatus(t){ const el = document.getElementById('savestate'); if (el){ el.textContent = t === 'Enregistré' ? '✓ Enregistré' : t; el.style.color = /Erreur/.test(t) ? '#ffb4a8' : ''; el.style.opacity = /Erreur/.test(t) ? '1' : '.6'; } }
+// Clic sur une notification du téléphone alors que l'application est ouverte : recharger et ouvrir la cloche
+if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', async e => {
+  if (!e.data || e.data.type !== 'notif' || !me || !state) return;
+  try { await loadAll(); } catch(_){}
+  render(); openNotifs();
+});
 // Recharge en revenant sur l'onglet (activités Strava arrivées, modifications du coach…)
 document.addEventListener('visibilitychange', async () => {
   if (document.visibilityState === 'visible' && me && state && !saving && !dirty && (me.role === 'developpeur' || me.approved)){
@@ -2910,7 +2916,7 @@ function render(){
 const pendingCount = () => state ? state.users.filter(u => u.role === 'utilisateur' && !u.approved).length : 0;
 // Date et heure de la version (mise à jour à chaque livraison)
 const APP_VERSION = '1.0';
-const APP_BUILD = '24/12/2026 à 17:00';
+const APP_BUILD = '24/12/2026 à 19:00';
 function loginView(){
   const m = ui.authMode || 'login';
   const f = m === 'signup' ? `
@@ -3382,7 +3388,7 @@ function threadHTML(s){
 // Liste des notifications
 function openNotifs(){
   const l = unreadMsgs(), na = newAccounts(), pc = pendingCourses(), cm = clubUnread(), dv = newDevis();
-  openModal(`<h3>🔔 Notifications</h3>
+  openModal(`<h3>🔔 Notifications</h3>${pushOK() && !ui.pushOn && Notification.permission !== 'denied' ? '<button class="btn sm" style="margin:0 0 8px" data-a="pushon">📲 Recevoir les notifications sur cet appareil</button>' : ''}
     ${pc.length ? `<div class="nlist"><button class="nrow" data-a="gocrs"><span class="nicon">🏁</span><span class="ntxt"><b>${pc.length} course(s) à valider</b> <span class="ztxt">dans le calendrier des courses : ${pc.slice(0, 3).map(c => esc(c.nom)).join(', ')}${pc.length > 3 ? '…' : ''}</span></span><span class="ngo">Valider ›</span></button></div>` : ''}
     ${cm.length ? `<div class="nlist"><button class="nrow" data-a="goclub"><span class="nicon">📣</span><span class="ntxt"><b>${cm.length} message${cm.length > 1 ? 's' : ''} du club</b> <span class="ztxt">${cm.slice(0, 2).map(m => esc(m.titre)).join(', ')}${cm.length > 2 ? '…' : ''}</span></span><span class="ngo">Lire ›</span></button></div>` : ''}
     ${dv.length ? `<div class="nlist"><button class="nrow" data-a="godevis"><span class="nicon">📨</span><span class="ntxt"><b>${dv.length} demande${dv.length > 1 ? 's' : ''} de devis</b> <span class="ztxt">${dv.slice(0, 3).map(d => esc(d.nom)).join(', ')}</span></span><span class="ngo">Voir ›</span></button></div>` : ''}
@@ -3458,6 +3464,57 @@ function installInfo(){
       <div class="ztxt">L'icône CC2S apparaît sur l'écran d'accueil ; l'application s'ouvre en plein écran et se met à jour toute seule. Vous vous connectez avec le même compte.</div>
     </div>
     <div style="text-align:right;margin-top:10px"><button class="btn" data-a="mclose">Fermer</button></div>`);
+}
+/* ---------- Notifications sur le téléphone (Web Push) et e-mails du club ---------- */
+const pushOK = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window && location.protocol === 'https:';
+const b64uToU8 = b => { const p = '='.repeat((4 - b.length % 4) % 4), r = atob((b + p).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(r, c => c.charCodeAt(0)); };
+async function pushRegister(sub){
+  const j = sub.toJSON();
+  const { error } = await sb.rpc('push_abonner', {p_endpoint:j.endpoint, p_p256dh:j.keys.p256dh, p_auth:j.keys.auth, p_appareil:navigator.userAgent.slice(0, 200)});
+  if (error) throw error;
+}
+// À la connexion : état de cet appareil, et abonnement renvoyé au serveur (il peut changer)
+async function pushRefresh(){
+  if (!pushOK() || !me) return;
+  try { const reg = await navigator.serviceWorker.ready, sub = await reg.pushManager.getSubscription();
+    ui.pushOn = !!sub && Notification.permission === 'granted';
+    if (ui.pushOn) await pushRegister(sub);
+  } catch(e){}
+}
+async function pushActiver(){
+  if (!pushOK()){ toast(isIOS() && !isStandalone() ? 'Sur iPhone, installez d\'abord l\'application sur l\'écran d\'accueil (bouton 📲 App), puis ouvrez-la et activez les notifications' : 'Ce navigateur ne permet pas les notifications'); return; }
+  ui.pushBusy = true; render();
+  try {
+    const perm = await Notification.requestPermission();
+    if (perm !== 'granted'){ toast('Notifications refusées : autorisez-les dans les réglages du navigateur ou du téléphone'); return; }
+    const { data, error } = await sb.functions.invoke('notify', { body:{type:'cle'} });
+    if (error || !data || !data.publicKey) throw new Error('service de notifications indisponible');
+    const reg = await navigator.serviceWorker.ready;
+    let sub = await reg.pushManager.getSubscription();
+    if (!sub) sub = await reg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:b64uToU8(data.publicKey)});
+    await pushRegister(sub);
+    ui.pushOn = true; toast('Notifications activées sur cet appareil');
+  } catch(e){ toast('Échec : ' + (e && e.message || e)); }
+  finally { ui.pushBusy = false; render(); }
+}
+async function pushDesactiver(){
+  try { const reg = await navigator.serviceWorker.ready, sub = await reg.pushManager.getSubscription();
+    if (sub){ await sb.rpc('push_desabonner', {p_endpoint:sub.endpoint}); await sub.unsubscribe(); }
+    ui.pushOn = false; render(); toast('Notifications désactivées sur cet appareil');
+  } catch(e){ toast('Échec : ' + (e && e.message || e)); }
+}
+function notifHTML(){
+  const P = (me.params && me.params.notif) || {}, ok = pushOK(), deny = ok && Notification.permission === 'denied';
+  return `<div class="pane dense"><h4>🔔 Notifications</h4>
+    <p class="ztxt" style="margin:0 0 6px">Recevez sur ce téléphone (ou cet ordinateur) les messages de votre coach ou de vos athlètes, les messages et événements de votre club${isDevUser() ? ', les nouveaux comptes, les courses à valider et les demandes de devis' : ''}.</p>
+    <div class="row" style="gap:8px;flex-wrap:wrap;align-items:center">
+      ${!ok ? `<span class="warn">${isIOS() && !isStandalone() ? 'Sur iPhone et iPad : installez d\'abord l\'application sur l\'écran d\'accueil (bouton 📲 App), ouvrez-la depuis son icône, puis revenez ici.' : 'Ce navigateur ne permet pas les notifications.'}</span>`
+        : deny ? '<span class="warn">Notifications bloquées pour ce site : autorisez-les dans les réglages du navigateur ou du téléphone, puis revenez ici.</span>'
+        : ui.pushOn ? `<span class="ok">✓ Activées sur cet appareil</span><button class="btn sm" data-a="pushtest">Envoyer un essai</button><button class="btn sm" data-a="pushoff">Désactiver</button>`
+        : `<button class="btn primary sm" data-a="pushon" ${ui.pushBusy ? 'disabled' : ''}>${ui.pushBusy ? '…' : '📲 Activer sur cet appareil'}</button>`}
+    </div>
+    ${me.clubId ? `<label class="chk" style="margin-top:8px;display:flex;gap:6px;align-items:center"><input type="checkbox" data-a="notifmail" ${P.emailClub === false ? '' : 'checked'}> Recevoir aussi les messages du club par e-mail</label>` : ''}
+  </div>`;
 }
 function installHTML(){
   if (isStandalone()) return `<div class="pane dense" style="margin-top:8px"><h4>📱 Application</h4><span class="ok">✓ Vous utilisez l'application installée.</span></div>`;
@@ -3580,7 +3637,7 @@ function athleteView(){
       (ui.bsub === 'accueil' ? libHomeView() : ui.bsub === 'astuces' ? tipsView() : ui.bsub === 'plans' ? (has('plans') ? '' : '<div class="lockbox sm"><b>👀 Plans en consultation</b><span>Avec l\'offre Basic, vous pouvez consulter tous les plans proposés. Pour les ajouter à votre agenda, passez à l\'offre Standard. <a href="#" data-a="upgrade" data-v="standard">Passer en Standard</a></span></div>') + pwView(aid) : ui.bsub === 'exercices' ? (has('exercises') ? '' : lockBox('exercises', true)) + exercisesView() : (has('library') ? '' : lockBox('library', true)) + libSessionsView(aid));
     if (!has('library') && ui.bsub !== 'astuces') body = subNav('bsub', [['seances','Bibliothèque'],['astuces','Astuces']]) + libPromoView();
   } else if (ui.tab === 'param'){
-    body = subNav('psub', [['profil','Profil & zones'],['strava','Montres & applis'],['abo','Abonnement'],['partage','Partage'],...(clubOf(getUser(aid)) ? [['club','Club']] : []),['compte','Mon compte']]) + (ui.psub === 'club' ? clubView(aid) : ui.psub === 'partage' ? (aid === me.id ? shareView() : '<div class="pane dense"><p class="ztxt" style="margin:0">Le partage se règle depuis le compte de la personne.</p></div>') : (ui.psub === 'compte' ? (aid === me.id ? pwFormHTML() + myDataHTML() + installHTML() : '<div class="pane dense"><p class="ztxt" style="margin:0">Le mot de passe se change depuis le compte de la personne.</p></div>') : ui.psub === 'strava' ? (has('stravaAuto') ? stravaView(aid) : lockBox('stravaAuto')) : ui.psub === 'abo' ? aboView(aid) : profileView(aid)));
+    body = subNav('psub', [['profil','Profil & zones'],['strava','Montres & applis'],['abo','Abonnement'],['partage','Partage'],...(clubOf(getUser(aid)) ? [['club','Club']] : []),['compte','Mon compte']]) + (ui.psub === 'club' ? clubView(aid) : ui.psub === 'partage' ? (aid === me.id ? shareView() : '<div class="pane dense"><p class="ztxt" style="margin:0">Le partage se règle depuis le compte de la personne.</p></div>') : (ui.psub === 'compte' ? (aid === me.id ? notifHTML() + pwFormHTML() + myDataHTML() + installHTML() : '<div class="pane dense"><p class="ztxt" style="margin:0">Le mot de passe se change depuis le compte de la personne.</p></div>') : ui.psub === 'strava' ? (has('stravaAuto') ? stravaView(aid) : lockBox('stravaAuto')) : ui.psub === 'abo' ? aboView(aid) : profileView(aid)));
   } else body = weekPage(aid);
   return `${head}
     ${body}
@@ -7951,6 +8008,10 @@ document.addEventListener('click', e => {
     case 'sfopen': ui.sfull = true; ui.dpart = 'prevu'; render(); break;
     case 'sfclose': brewAbort(); ui.sfull = false; render(); { const c = ui.sessionId && document.getElementById('chip-' + ui.sessionId); if (c) c.focus(); } break;
     case 'notifs': openNotifs(); break;
+    case 'pushon': closeModal(); pushActiver(); break;
+    case 'pushoff': pushDesactiver(); break;
+    case 'pushtest': sb.functions.invoke('notify', { body:{type:'test'} }).then(({data, error}) => toast(error ? 'Échec : ' + error.message : (data && data.sent ? 'Notification d\'essai envoyée' : 'Aucun appareil abonné : réactivez les notifications'))); break;
+    case 'notifmail': { me.params = me.params || {}; me.params.notif = Object.assign({}, me.params.notif, {emailClub:el.checked}); save(); toast(el.checked ? 'Messages du club reçus aussi par e-mail' : 'Plus d\'e-mails du club'); break; }
     case 'goclub': closeModal(); clubSeenNow(); if (me.role === 'developpeur') ui.view = 'athlete'; ui.viewAs = null; ui.tab = 'param'; ui.psub = 'club'; render(); break;
     case 'godevis': closeModal(); ui.view = 'accounts'; ui.devisOpen = true; ui.sessionId = null; render(); break;
     case 'devis': openDevis(el.dataset.v); break;
@@ -8630,7 +8691,7 @@ async function startSession(){
   me = userFrom(prof); state = null; render();
   try {
     sb.rpc('vu').then(() => {}, () => {});   // dernière visite (statistiques du développeur)
-    if (me.role === 'developpeur' || me.approved) await loadAll();
+    if (me.role === 'developpeur' || me.approved){ await loadAll(); pushRefresh().then(() => { if (ui.tab === 'param') render(); }); if (/[?&]notif=1/.test(location.search)){ history.replaceState(null, '', location.pathname); setTimeout(openNotifs, 400); } }
     else state = {users:[me], sessions:[], library:{sessions:[], plans:[]}};
   } catch(e){ $app.innerHTML = '<div class="loading">Erreur de chargement : ' + esc(e.message || e) + '</div>'; return; }
   render();
