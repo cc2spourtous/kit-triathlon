@@ -19,7 +19,7 @@
 <meta name="twitter:title" content="CC2S Kit Triathlon">
 <meta name="twitter:description" content="Kit Triathlon de CC2S : suivi d'entraînement natation, vélo, course à pied et renforcement. Séances, bilans, plans d'entraînement, coach et club, sur téléphone et ordinateur.">
 <meta name="twitter:image" content="https://kit-triathlon.vercel.app/icons/og-image.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-qKkAJyQCi3Qz8OW2tm0W7UpJ/eiRrvpy6QmD3wbgT9M='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-IDK3j4qP8JqT4IZWeaW51mAv1aC/Ek1daeSEmegyqFo='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit Triathlon — suivi coach & athlètes</title>
@@ -2987,7 +2987,7 @@ function render(){
 const pendingCount = () => state ? state.users.filter(u => u.role === 'utilisateur' && !u.approved).length : 0;
 // Date et heure de la version (mise à jour à chaque livraison)
 const APP_VERSION = '1.0';
-const APP_BUILD = '25/12/2026 à 02:30';
+const APP_BUILD = '25/12/2026 à 03:30';
 function loginView(){
   const m = ui.authMode || 'login';
   const f = m === 'signup' ? `
@@ -3329,7 +3329,13 @@ function clubManageView(){
 }
 function clubView(aid){
   const u = getUser(aid), c = clubOf(u);
-  if (!c) return aid === me.id && !realMe ? clubJoinHTML() : '<div class="pane dense"><p class="ztxt" style="margin:0">Aucun club.</p></div>';
+  if (!c){
+    if (aid === me.id && !realMe) return clubJoinHTML();
+    if (isDevUser()) return `<div class="pane dense"><h4>🏟️ Club de ${esc(u.name)}</h4>
+      <p class="ztxt" style="margin:0 0 6px">${esc(u.name)} n'est rattaché à aucun club. Il peut faire sa demande lui-même (Paramétrage › Club, avec le numéro du club), ou vous pouvez le rattacher directement :</p>
+      ${(state.clubs || []).length ? `<div class="row" style="gap:6px;flex-wrap:wrap"><select id="dvclub" style="max-width:260px">${state.clubs.map(k => `<option value="${k.id}">${esc(k.nom)} (n° ${esc(k.numero)})</option>`).join('')}</select><button class="btn sm primary" data-a="dvclubset" data-id="${u.id}">Rattacher au club</button></div>` : '<p class="ztxt">Aucun club créé (Comptes › Clubs).</p>'}</div>`;
+    return '<div class="pane dense"><p class="ztxt" style="margin:0">Aucun club.</p></div>';
+  }
   const dirM = aid === me.id && u.clubDir;
   const lead = aid === me.id && isDirigeant(u) || isDevUser(), today = todayStr();
   const ev = (state.clubEvents || []).filter(x => x.club_id === c.id && (x.au || x.du) >= today).sort((a, b) => a.du < b.du ? -1 : 1);
@@ -3815,7 +3821,7 @@ function athleteView(){
   } else if (ui.tab === 'param' && clubAcc){
     body = subNav('psub', [['compte','Mon compte'],['abo','Offres et tarifs']]) + (ui.psub === 'abo' ? aboView(aid) : `<div class="cols2 dense">${notifHTML() + pwFormHTML() + myDataHTML()}</div>`);
   } else if (ui.tab === 'param'){
-    body = subNav('psub', [['profil','Profil & zones'],['strava','Montres & applis'],['abo','Abonnement'],['partage','Partage'],...(clubOf(getUser(aid)) || aid === me.id ? [['club','Club']] : []),['compte','Mon compte']]) + (ui.psub === 'club' ? clubView(aid) : ui.psub === 'partage' ? (aid === me.id ? shareView() : '<div class="pane dense"><p class="ztxt" style="margin:0">Le partage se règle depuis le compte de la personne.</p></div>') : (ui.psub === 'compte' ? (aid === me.id ? notifHTML() + pwFormHTML() + myDataHTML() + installHTML() : '<div class="pane dense"><p class="ztxt" style="margin:0">Le mot de passe se change depuis le compte de la personne.</p></div>') : ui.psub === 'strava' ? (has('stravaAuto') ? stravaView(aid) : lockBox('stravaAuto')) : ui.psub === 'abo' ? aboView(aid) : profileView(aid)));
+    body = subNav('psub', [['profil','Profil & zones'],['strava','Montres & applis'],['abo','Abonnement'],['partage','Partage'],...(clubOf(getUser(aid)) || aid === me.id || isDevUser() ? [['club','Club']] : []),['compte','Mon compte']]) + (ui.psub === 'club' ? clubView(aid) : ui.psub === 'partage' ? (aid === me.id ? shareView() : '<div class="pane dense"><p class="ztxt" style="margin:0">Le partage se règle depuis le compte de la personne.</p></div>') : (ui.psub === 'compte' ? (aid === me.id ? notifHTML() + pwFormHTML() + myDataHTML() + installHTML() : '<div class="pane dense"><p class="ztxt" style="margin:0">Le mot de passe se change depuis le compte de la personne.</p></div>') : ui.psub === 'strava' ? (has('stravaAuto') ? stravaView(aid) : lockBox('stravaAuto')) : ui.psub === 'abo' ? aboView(aid) : profileView(aid)));
   } else body = weekPage(aid);
   return `${head}
     ${body}
@@ -8558,6 +8564,7 @@ document.addEventListener('click', e => {
       confirmBox(`Supprimer la demande de ${d.nom} ?`, () => sb.from('devis_demandes').delete().eq('id', d.id).then(({error}) => { if (error) toast('Échec : ' + error.message); else { state.devis = state.devis.filter(x => x !== d); render(); } })); break; }
     case 'lic1y': { const u = getUser(el.dataset.id); if (!u) break; const b = u.licenseUntil && u.licenseUntil > todayYmd() ? u.licenseUntil : todayYmd(), d = parseYmd(b); d.setFullYear(d.getFullYear() + 1);
       u.licenseUntil = ymd(d); save(); render(); toast(`${u.name} : offre valable jusqu'au ${frDate(u.licenseUntil)}`); break; }
+    case 'dvclubset': { const u = getUser(el.dataset.id), k = (document.getElementById('dvclub') || {}).value; if (u && k && isDevUser()) setUserClub(u, k, 'membre'); break; }
     case 'clubaccadd': {
       const v = id => ((document.getElementById(id) || {}).value || '').trim(), num = v('cl-num'), nom = v('cl-nom'), login = v('cl-login').toLowerCase(), pw = (document.getElementById('cl-pw') || {}).value || '', mois = +v('cl-duree');
       if (num.length < 2 || !nom){ toast('Indiquez le numéro et le nom du club'); break; }
@@ -8592,16 +8599,16 @@ document.addEventListener('click', e => {
     case 'clubev': { const x = (state.clubEvents || []).find(e => e.id === el.dataset.id); if (!x) break; const c = (state.clubs || []).find(k => k.id === x.club_id);
       openModal(`<h3>🏟️ ${esc(x.titre)}</h3><p><b>${frDate(x.du)}${x.au && x.au !== x.du ? ' → ' + frDate(x.au) : ''}</b>${x.lieu ? ' · ' + esc(x.lieu) : ''}</p>${x.note ? `<p>${esc(x.note).replace(/\n/g, '<br>')}</p>` : ''}<p class="ztxt">Événement du club ${esc(c ? c.nom : '')}.</p><div style="text-align:right"><button class="btn" data-a="mclose">Fermer</button></div>`); break; }
     case 'clubevadd': {
-      const v = id => ((document.getElementById(id) || {}).value || '').trim(), c = clubOf(getUser(curAid()));
-      if (!c) break; const row = {club_id:c.id, du:v('ce-du'), au:v('ce-au') || null, titre:v('ce-titre'), lieu:v('ce-lieu') || null, note:v('ce-note') || null};
+      const v = id => ((document.getElementById(id) || {}).value || '').trim(), c = clubOf(realMe ? getUser(curAid()) : me);
+      if (!c){ toast('Aucun club trouvé pour votre compte'); break; } const row = {club_id:c.id, du:v('ce-du'), au:v('ce-au') || null, titre:v('ce-titre'), lieu:v('ce-lieu') || null, note:v('ce-note') || null};
       if (!row.du || !row.titre){ toast('Indiquez la date et le titre'); break; } if (row.au && row.au < row.du){ toast('La date de fin est avant la date de début'); break; }
       sb.from('club_events').insert(row).select().single().then(({data, error}) => { if (error){ toast('Échec : ' + error.message); return; } state.clubEvents = [...(state.clubEvents || []), data]; render(); toast('Événement ajouté sur l\'agenda des membres'); });
       break; }
     case 'clubevdel': { const x = (state.clubEvents || []).find(e => e.id === el.dataset.id); if (!x) break;
       confirmBox(`Supprimer l'événement « ${x.titre} » de l'agenda de tous les membres ?`, () => sb.from('club_events').delete().eq('id', x.id).then(({error}) => { if (error) toast('Échec : ' + error.message); else { state.clubEvents = state.clubEvents.filter(e => e !== x); render(); } })); break; }
     case 'clubmsg': {
-      const v = id => ((document.getElementById(id) || {}).value || '').trim(), c = clubOf(getUser(curAid()));
-      if (!c) break; const row = {club_id:c.id, titre:v('cm-titre'), corps:v('cm-corps')};
+      const v = id => ((document.getElementById(id) || {}).value || '').trim(), c = clubOf(realMe ? getUser(curAid()) : me);
+      if (!c){ toast('Aucun club trouvé pour votre compte'); break; } const row = {club_id:c.id, titre:v('cm-titre'), corps:v('cm-corps')};
       if (!row.titre || !row.corps){ toast('Indiquez l\'objet et le message'); break; }
       sb.from('club_messages').insert(row).select().single().then(({data, error}) => { if (error){ toast('Échec : ' + error.message); return; } state.clubMsgs = [data, ...(state.clubMsgs || [])]; render(); toast('Message envoyé aux membres du club'); });
       break; }
