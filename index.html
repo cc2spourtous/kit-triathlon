@@ -19,7 +19,7 @@
 <meta name="twitter:title" content="CC2S Kit Triathlon">
 <meta name="twitter:description" content="Kit Triathlon de CC2S : suivi d'entraînement natation, vélo, course à pied et renforcement. Séances, bilans, plans d'entraînement, coach et club, sur téléphone et ordinateur.">
 <meta name="twitter:image" content="https://kit-triathlon.vercel.app/icons/og-image.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-j2xtoa1z9MyEN+la/hZgdXo6afK3qr+1SIVYe08UbrA='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-PKVOM8vYGzLSH9+caw2ocKX1E1AsCJ9cWgR16HjlK74='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit Triathlon — suivi coach & athlètes</title>
@@ -1004,6 +1004,13 @@ table.st tr.stc td{padding:0 2px 4px;border-bottom:1px solid #eef2f5}
 .btab.on,.btab.on small,.bll tr.blr td{color:color-mix(in srgb,var(--bkc) 62%,#000)}.blk .bh .n{color:color-mix(in srgb,var(--bkc) 62%,#000)!important}
 body:has(.login){padding-bottom:0!important;background:#0f5c8c}
 .pkcats{margin:0 0 6px;flex-wrap:wrap}.pkcats button small{opacity:.7}
+.mbigbtn{margin-left:auto;font-size:1rem}.mhead .mbigbtn+.mx{margin-left:0}.rthdb{display:flex;gap:6px}
+.modal-bg.bigbg{padding:22px!important;background:rgba(12,24,36,.62)}
+.modal.big{max-width:none!important;width:calc(100vw - 44px);min-height:calc(100vh - 44px);margin:0 auto!important;border:3px solid #fff;outline:1px solid rgba(15,92,140,.35);box-shadow:0 18px 60px rgba(0,0,0,.45)}
+.modal.big .rted{display:flex;flex-direction:column;min-height:calc(100vh - 92px)}.modal.big .rtbig{flex:1;height:auto;min-height:380px}
+.modal.big .pkexlist{max-height:calc(100vh - 330px)}
+.modal.big:has(.pkgrid){max-width:none!important}
+@media (max-width:760px){.mbigbtn{display:none}.modal-bg.bigbg{padding:0!important}.modal.big{width:100%;min-height:100vh;border:0;outline:0}.modal.big .rted{min-height:calc(100vh - 40px)}}
 .iawarn{border:1.5px solid #f1d998;background:#fffbef;color:#6b4e00;border-radius:10px;padding:6px 10px;font-size:.82rem}
 .tag.iatag{background:#eef1fd;color:#3f4fb3;border-color:#c9d1f5}
 
@@ -2189,8 +2196,8 @@ const userFrom = r => ({id:r.id, clubId:r.club_id || null, clubRole:r.club_role 
 const userTo = u => ({id:u.id, name:u.name, approved:u.approved, hr_z1:u.hr.z1, hr_z2:u.hr.z2, params:u.params || {}, license:u.license || 'basique', license_until:u.licenseUntil || null, trial_until:u.trialUntil || null});
 const sessFrom = r => ({route:(r.opts && r.opts.route) || undefined, id:r.id, athleteId:r.athlete_id, date:r.date, sport:r.sport, title:r.title, blocks:r.blocks || [], bilan:(r.bilan && r.bilan.zones) ? r.bilan : emptyBilan(), stravaId:r.strava_activity_id, optional:!!(r.opts && r.opts.optional), chain:!!(r.opts && r.opts.chain), note:(r.opts && r.opts.note) || '', terrain:(r.opts && r.opts.terrain) || null, mat:(r.opts && r.opts.mat) || [], simpleForm:(r.opts && r.opts.simpleForm) || undefined, autoT:(r.opts && r.opts.autoT) || undefined, ord:(r.opts && r.opts.ord != null) ? r.opts.ord : undefined, stravaOpt:!!(r.opts && r.opts.strava), prevu:(r.opts && r.opts.prevu) || undefined});
 const sessTo = s => ({id:s.id, athlete_id:s.athleteId, date:s.date, sport:s.sport, title:s.title, blocks:s.blocks, bilan:s.bilan, opts:{optional:!!s.optional, chain:!!s.chain, ord:s.ord ?? null, note:s.note || '', terrain:s.terrain || null, mat:s.mat && s.mat.length ? s.mat : undefined, simpleForm:s.simpleForm || undefined, autoT:s.autoT || undefined, strava:s.stravaOpt || undefined, prevu:s.prevu || undefined, route:s.route || undefined}});
-const libSFrom = r => ({ownerId:r.owner_id, id:r.id, sport:r.sport, title:r.title, desc:r.descr, blocks:r.blocks, custom:r.custom, cat:r.cat || undefined, lvl:r.lvl || undefined});
-const libSTo = t => ({id:t.id, sport:t.sport, title:t.title, descr:t.desc || '', blocks:t.blocks, custom:!!t.custom, cat:t.cat || null, lvl:t.lvl || null});
+const libSFrom = r => ({ownerId:r.owner_id, id:r.id, sport:r.sport, title:r.title, desc:r.descr, blocks:r.blocks, custom:r.custom, cat:r.cat || undefined, lvl:r.lvl || undefined, route:r.route || undefined});
+const libSTo = t => Object.assign({id:t.id, sport:t.sport, title:t.title, descr:t.desc || '', blocks:t.blocks, custom:!!t.custom, cat:t.cat || null, lvl:t.lvl || null}, t.route ? {route:t.route} : {});
 const libPFrom = r => ({ownerId:r.owner_id, id:r.id, title:r.title, desc:r.descr, weeks:r.weeks});
 const libPTo = p => ({id:p.id, title:p.title, descr:p.desc || '', weeks:p.weeks});
 
@@ -2432,7 +2439,7 @@ function rfRefresh(){
 // Bibliothèque → écrans intermédiaires préremplis (séances à structure simple : footing, fractionné, éducatifs, renfo)
 function tplToNsf(t){
   try {
-    if (!t || t.parts || !(t.blocks || []).length) return null;
+    if (!t || t.parts || t.route || !(t.blocks || []).length) return null;
     const sp = t.sport, B = t.blocks, isWu = b => /échauff/i.test(b.title || ''), isCd = (b, i) => i === B.length - 1 && /r[ée]cup|retour au calme|calme/i.test(b.title || '');
     const isPause = b => /pause/i.test(b.title || ''), isEdu = b => sp === 'swim' && /^[ÉE]duc|technique/i.test(b.title || '');
     const iv = st => parseInt(String(st.int || 'I2').slice(1)) || 2, meters = st => { const d = parseFloat(String(st.dist || '').replace(',', '.')) || 0; return st.unit === 'km' ? d * 1000 : d; };
@@ -2961,7 +2968,7 @@ function render(){
 const pendingCount = () => state ? state.users.filter(u => u.role === 'utilisateur' && !u.approved).length : 0;
 // Date et heure de la version (mise à jour à chaque livraison)
 const APP_VERSION = '1.0';
-const APP_BUILD = '24/12/2026 à 23:30';
+const APP_BUILD = '25/12/2026 à 00:30';
 function loginView(){
   const m = ui.authMode || 'login';
   const f = m === 'signup' ? `
@@ -4246,6 +4253,13 @@ function rtProfileSVG(ele, h = 64){
   return `<svg class="rtprof" viewBox="0 0 ${W} ${h}" preserveAspectRatio="none" role="img" aria-label="Profil d'altitude : de ${Math.round(lo)} à ${Math.round(hi)} m"><polygon points="0,${h} ${P.map(p => p.join(',')).join(' ')} ${W},${h}" fill="#f6d5c3"/><polyline points="${P.map(p => p.join(',')).join(' ')}" fill="none" stroke="#d9480f" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>
     <div class="rtprofl"><span>${Math.round(lo)} m</span><span>${Math.round(hi)} m</span></div>`;
 }
+// Parcours d'une séance type (bibliothèque)
+function tplRouteHTML(t){
+  const r = t && t.route; if (!r || !r.pts || r.pts.length < 2) return '';
+  return `<div class="rtcard"><div class="rthead"><b>🗺️ Parcours</b><span>${String(Math.round(r.dist * 10) / 10).replace('.', ',')} km${r.dplus ? ` · ${r.dplus} m D+` : ''}</span></div>
+    <div class="rtmap rtmini" data-rtt="${esc(t.id)}"></div>${rtProfileSVG(r.ele, 44)}
+    <div class="row rtbtns"><button class="btn sm primary" data-a="rtgpxt" data-id="${esc(t.id)}">⬇️ Exporter en GPX</button></div></div>`;
+}
 // Carte de la séance (aperçu)
 function routeCardHTML(s){
   if (!s || !['bike', 'run'].includes(s.sport)) return '';
@@ -4257,7 +4271,7 @@ function routeCardHTML(s){
 }
 function rtDrawMinis(){
   document.querySelectorAll('.rtmini').forEach(el => {
-    const s = getSession(el.dataset.rt); if (!s || !s.route) return;
+    const s = el.dataset.rtt ? ((state && state.library && state.library.sessions) || []).find(t => t.id === el.dataset.rtt) : getSession(el.dataset.rt); if (!s || !s.route) return;
     const sig = s.route.pts.length + ':' + s.route.dist + ':' + el.clientWidth; if (el.dataset.sig === sig) return; el.dataset.sig = sig;
     const v = rtFitView(s.route.pts, el.clientWidth || 300, el.clientHeight || 180); if (v) rtDraw(el, v, s.route.pts, [s.route.pts[0], s.route.pts[s.route.pts.length - 1]]);
   });
@@ -4299,7 +4313,7 @@ function openRouteEditor(sid){
   let c0 = [46.6, 2.4], z0 = 6; try { const k = JSON.parse(localStorage.getItem('cc2s-rtvue') || 'null'); if (k && k.c) { c0 = k.c; z0 = k.z; } } catch(e){}
   ui.rt = {sid:sid || null, date:pendingDate, wp:r && r.wp ? r.wp.slice() : [], segs:[], follow:r ? r.follow !== false : true, title:s ? s.title : '', ele:r ? r.ele : null, dplus:r ? r.dplus : 0, v:{c:c0, z:z0}, gen:0};
   if (r && r.pts){ ui.rt.wp = r.wp && r.wp.length >= 2 ? r.wp.slice() : [r.pts[0], r.pts[r.pts.length - 1]]; ui.rt.segs = [r.pts.slice()]; ui.rt.imported = true; }
-  openModal(`<div class="rted"><div class="rthd"><h3>🗺️ ${sid ? 'Modifier le parcours' : 'Nouveau parcours vélo'}</h3><button class="ib" data-a="mclose" title="Fermer">✕</button></div>
+  openModal(`<div class="rted"><div class="rthd"><h3>🗺️ ${sid ? 'Modifier le parcours' : 'Nouveau parcours vélo'}</h3><span class="rthdb"><button class="mx" data-a="mclose" title="Fermer">✕</button></span></div>
     <div class="rtbar"><input id="rt-q" placeholder="Rechercher un lieu (ville, col…)" autocomplete="off"><button class="btn sm" data-a="rtsearch">🔎</button>
       <label class="btn sm rtfile">📂 Importer un GPX<input type="file" id="rt-file" accept=".gpx" style="display:none"></label><button class="btn sm" data-a="rtgpxed">⬇️ Exporter en GPX</button></div>
     <div class="rtmap rtbig" id="rtmap"><div class="rtzoom"><button data-a="rtzoom" data-v="1" title="Zoomer">+</button><button data-a="rtzoom" data-v="-1" title="Dézoomer">−</button></div></div>
@@ -7153,9 +7167,10 @@ function generatorHTML(){
 /* ===================== Bibliothèque ===================== */
 function nextMonday(){ const t = todayStr(), m = mondayOf(t); return m === t ? t : addDays(m, 7); }
 function tplDur(t){ return t.parts ? t.parts.reduce((a, p) => a + p.blocks.reduce((x, b) => x + blockDur(b, p), 0), 0) : t.blocks.reduce((a,b)=>a+blockDur(b, t),0); }
+const tplRouteTag = t => t && t.route ? ` <span class="tag" title="Séance avec parcours (aperçu et export GPX)">🗺️ ${Math.round(t.route.dist)} km</span>` : '';
 const tplIcons = (t, n) => tplSports(t).map(sp => `<span style="color:${SPORTS[sp].ink}">${icon(sp, n)}</span>`).join('');
 function tplPreview(t){
-  return t.blocks.map(b => {
+  return tplRouteHTML(t) + t.blocks.map(b => {
     const inner = b.steps.map(st => [st.dur, st.int ? st.int + ' (' + st.zone + ')' : st.zone, st.puiss, st.fc, st.autre].filter(Boolean).join(' ')).join(' ; ');
     return `<b>${esc(b.title||'Bloc')}</b> — ${(+b.reps>1) ? b.reps + ' × (' + esc(inner) + ')' : esc(inner)}`;
   }).join('<br>');
@@ -7169,7 +7184,8 @@ function addFromTemplate(aid, t, date){
     const made = t.parts.map((p, i) => ({id:newId(), athleteId:aid, date, sport:p.sport, title:p.title, blocks:cloneBlocks(p.blocks), note:p.desc || (i === 0 ? t.desc || '' : ''), bilan:emptyBilan(), chain:i < t.parts.length - 1, ord:o0 + i}));
     state.sessions.push(...made); return made[0];
   }
-  const s = {id:newId(), athleteId:aid, date, sport:t.sport, title:t.title.replace(/^[^—]+—\s*/, ''), blocks:cloneBlocks(t.blocks), note:t.desc || '', terrain:t.terrain ? Object.assign({}, t.terrain) : null, bilan:emptyBilan()};
+  const s = {id:newId(), athleteId:aid, date, sport:t.sport, title:t.title.replace(/^[^—]+—\s*/, ''), blocks:cloneBlocks(t.blocks), note:t.desc || '', terrain:t.terrain ? Object.assign({}, t.terrain) : (t.route ? {lieu:'ext'} : null), bilan:emptyBilan()};
+  if (t.route) s.route = JSON.parse(JSON.stringify(t.route));
   state.sessions.push(s); return s;
 }
 // Bibliothèque de la nouvelle séance : les séances types rangées par type de séance (les mêmes que la saisie manuelle)
@@ -7579,7 +7595,7 @@ function libSessionsView(aid){
   const rows = tpls.map(t => {
     const open = ui.libOpen === t.id;
     return `<div class="lrow ${t.builtin && modOf(tplKey(t)) === 'supprime' ? 'moddel' : ''}"><div class="c" style="background:${SPORTS[t.sport].color}"></div>
-      <div><div class="tt">${tplIcons(t, 13)} ${esc(t.title)}${tplTags(t)}${t.builtin && isDevUser() ? ' ' + modBadge(tplKey(t)) + modButtons(tplKey(t)) : ''}</div><div class="ds">${esc(t.desc||'')}</div></div>
+      <div><div class="tt">${tplIcons(t, 13)} ${esc(t.title)}${tplRouteTag(t)}${tplTags(t)}${t.builtin && isDevUser() ? ' ' + modBadge(tplKey(t)) + modButtons(tplKey(t)) : ''}</div><div class="ds">${esc(t.desc||'')}</div></div>
       <span class="du2" style="font-weight:700;text-align:right">${fmtC(tplDur(t))}</span><div class="lgraph">${sessionGraph(t, 20)}</div>
       <div class="act dense"><button class="ib" data-a="libopen" data-id="${t.id}" title="Détail">${open?'▲':'▼'}</button><input type="date" id="libd-${t.id}" value="${todayStr()}"><button class="btn sm" data-a="addtpl" data-id="${t.id}">Ajouter</button>${!t.builtin && (!t.ownerId || t.ownerId === me.id) ?`<button class="ib red" title="Retirer de la bibliothèque" data-a="libdel" data-id="${t.id}">✕</button>`:''}</div>
       ${open ? `<div class="prev">${tplPreview(t)}</div>` : ''}
@@ -8173,7 +8189,21 @@ function accountsView(){
 }
 
 /* ===================== Modales ===================== */
-function openModal(html, wide){ $modal.innerHTML = `<div class="modal-bg" data-a="mclose"><div class="modal ${wide ? 'wide' : ''}">${html}</div></div>`; }
+let _mbig = null;
+const mbigOn = () => { if (_mbig === null){ try { _mbig = localStorage.getItem('cc2s-mbig') === '1'; } catch(e){ _mbig = false; } } return _mbig; };
+function openModal(html, wide){
+  const big = wide && (mbigOn() || /class="rted"/.test(html));
+  $modal.innerHTML = `<div class="modal-bg ${big ? 'bigbg' : ''}" data-a="mclose"><div class="modal ${wide ? 'wide' : ''} ${big ? 'big' : ''}">${html}</div></div>`;
+  if (wide){ const x = $modal.querySelector('.mhead .mx, .rthd [data-a="mclose"]');
+    if (x) x.insertAdjacentHTML('beforebegin', `<button class="mx mbigbtn" data-a="mbig" title="${big ? 'Réduire la fenêtre' : 'Agrandir la fenêtre'}" aria-label="${big ? 'Réduire la fenêtre' : 'Agrandir la fenêtre'}">${big ? '🗗' : '⛶'}</button>`); }
+}
+function toggleModalBig(){
+  const m = $modal.querySelector('.modal'), bg = $modal.querySelector('.modal-bg'), b = $modal.querySelector('[data-a="mbig"]'); if (!m) return;
+  const big = !m.classList.contains('big'); m.classList.toggle('big', big); if (bg) bg.classList.toggle('bigbg', big);
+  if (b){ b.textContent = big ? '🗗' : '⛶'; b.title = b.ariaLabel = big ? 'Réduire la fenêtre' : 'Agrandir la fenêtre'; }
+  if (!document.querySelector('.rted')){ _mbig = big; try { localStorage.setItem('cc2s-mbig', big ? '1' : '0'); } catch(e){} }
+  requestAnimationFrame(() => { if (ui.rt && document.getElementById('rtmap')) rtUpdate(false); });
+}
 function closeModal(){ $modal.innerHTML = ''; }
 let pendingConfirm = null;
 function confirmBox(text, fn){
@@ -8342,10 +8372,12 @@ document.addEventListener('click', e => {
     case 'draftok': ui.draft = null; ui.sfull = false; save(); render(); toast('Séance enregistrée'); break;
     case 'sfclose': if (ui.draft && ui.draft === ui.sessionId){ draftCancel(); break; } brewAbort(); ui.sfull = false; render(); { const c = ui.sessionId && document.getElementById('chip-' + ui.sessionId); if (c) c.focus(); } break;
     case 'notifs': openNotifs(); break;
+    case 'mbig': toggleModalBig(); break;
     case 'clubaud': { const id = el.dataset.id; el.disabled = true; loadAudience(id).then(d => { ui.clubAud = {id, data:d}; render(); }); break; }
     case 'newroute': closeModal(); openRouteEditor(null); break;
     case 'rtedit': openRouteEditor(el.dataset.id); break;
     case 'rtgpx': { const x = getSession(el.dataset.id); if (x) rtDownload(x); break; }
+    case 'rtgpxt': { const t = state.library.sessions.find(x => x.id === el.dataset.id); if (t && t.route) rtDownload({title:t.title, route:t.route}); break; }
     case 'rtdel': { const x = getSession(el.dataset.id); if (!x || !canEdit(x)) break; confirmBox('Retirer le parcours de cette séance ?', () => { delete x.route; x.route = undefined; save(); render(); }); break; }
     case 'rtzoom': if (ui.rt) rtZoom(+el.dataset.v); break;
     case 'rtsearch': rtSearch(); break;
@@ -8440,6 +8472,7 @@ document.addEventListener('click', e => {
         save(); closeModal(); render(); toast('Enchaînement chargé : ' + t.parts.length + ' séances enchaînées');
       } else if (ui.pickMode === 'replace' && s){
         s.sport = t.sport; s.title = t.title.replace(/^[^—]+—\s*/, ''); s.blocks = cloneBlocks(t.blocks); s.note = t.desc || ''; s.terrain = t.terrain ? Object.assign({}, t.terrain) : null;
+        if (t.route) s.route = JSON.parse(JSON.stringify(t.route)); else if (s.route) delete s.route;
         if (!isDone(s)) s.bilan = emptyBilan();
         save(); closeModal(); render(); toast('Séance type chargée');
       } else {
@@ -8448,6 +8481,7 @@ document.addEventListener('click', e => {
           if (cv.rf) ui.rf = cv.rf; else ui.nsf = cv.nsf;
           openNewChooser(cv.step); break; }
         const aid = curAid(), ns = addFromTemplate(aid, t, pendingDate);
+        if (t.route){ save(); closeModal(); ui.sessionId = ns.id; ui.sfull = false; ui.tab = 'agenda'; ui.week = mondayOf(pendingDate); render(); toast('Séance ajoutée avec son parcours'); break; }
         save(); closeModal(); ui.sessionId = ns.id; ui.draft = ns.id; ui.sfull = true; ui.tab = 'agenda'; ui.week = mondayOf(pendingDate); render();
       }
       break; }
@@ -8580,13 +8614,13 @@ document.addEventListener('click', e => {
         <div class="two"><div class="field"><label>Type</label><select id="st-cat">${TPL_CATS.map(([k,l]) => `<option value="${k}" ${k===cat0?'selected':''}>${l}</option>`).join('')}</select></div>
         <div class="field"><label>Niveau</label><select id="st-lvl"><option value="all">Tous niveaux</option>${TPL_LVLS.map(([k,l]) => `<option value="${k}">${l}</option>`).join('')}</select></div></div>
         <div class="field"><label>Description (facultatif)</label><input id="st-desc" placeholder="objectif, consignes…" value="${esc(s.note || '')}"></div>
-        <div class="ztxt">Sport : ${SPORTS[s.sport].label} · durée ${fmtC(sum(plannedZones(s)))}</div></div>
+        <div class="ztxt">Sport : ${SPORTS[s.sport].label} · durée ${fmtC(sum(plannedZones(s)))}${s.route ? ` · 🗺️ parcours de ${String(Math.round(s.route.dist * 10) / 10).replace('.', ',')} km conservé (aperçu et export GPX)` : ''}</div></div>
         <div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn" data-a="mclose">Annuler</button><button class="btn primary" data-a="savetpl2">Enregistrer</button></div>`);
       break; }
     case 'savetpl2': {
       const v = id => (document.getElementById(id) || {}).value || '';
       if (!v('st-title').trim()){ document.getElementById('st-title').focus(); break; }
-      state.library.sessions.push({ownerId:me.id, id:'t-'+uid(), sport:s.sport, cat:v('st-cat'), lvl:v('st-lvl'), title:v('st-title').trim(), desc:v('st-desc').trim(), blocks:cloneBlocks(s.blocks), custom:true});
+      state.library.sessions.push(Object.assign({ownerId:me.id, id:'t-'+uid(), sport:s.sport, cat:v('st-cat'), lvl:v('st-lvl'), title:v('st-title').trim(), desc:v('st-desc').trim(), blocks:cloneBlocks(s.blocks), custom:true}, s.route ? {route:JSON.parse(JSON.stringify(s.route))} : {}));
       save(); closeModal(); toast('Séance type enregistrée dans la bibliothèque'); break; }
     case 'saveplan': {
       const aid = curAid();
