@@ -19,7 +19,7 @@
 <meta name="twitter:title" content="CC2S Kit Triathlon">
 <meta name="twitter:description" content="Kit Triathlon de CC2S : suivi d'entraînement natation, vélo, course à pied et renforcement. Séances, bilans, plans d'entraînement, coach et club, sur téléphone et ordinateur.">
 <meta name="twitter:image" content="https://kit-triathlon.vercel.app/icons/og-image.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-7qrlknOnUvq/HhtqTGxKGMdkREoccWpGtDAjhjiVVMU='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-+GSYfBZQAjVp2uE0K1sQk1Ka6eohrmZ/xipHW2C/uhw='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit Triathlon — suivi coach & athlètes</title>
@@ -1332,6 +1332,17 @@ input.inval-soft{border-color:#e9a23b!important}
 .vidtag{display:inline-block;background:#fde7e9;color:#a3122b;border:1px solid #f5b5be;border-radius:999px;padding:0 7px;font-size:.72rem;font-weight:800;margin-left:6px;white-space:nowrap;vertical-align:middle}
 .bo .bo-vid{margin:6px 0 0;align-self:flex-start}
 .vidtag.vidpre{margin:0 6px 0 0;padding:0 6px}
+.nsfgrid.nsfstack{grid-template-columns:minmax(0,1fr)}
+.nsfmini{font-size:.8rem;opacity:.9;flex-wrap:wrap;row-gap:4px}
+.nsfmini .matchips button{font-size:.72rem;padding:2px 8px}
+.thchips{display:flex;flex-wrap:wrap;gap:6px}
+.thchips button{border:1.5px solid #1f2937;background:#fff;color:#1f2937;border-radius:999px;padding:4px 12px;font-weight:700;font-size:.82rem;cursor:pointer}
+.thchips button.on{background:#111827;color:#fff;border-color:#111827}
+.thbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:4px 0 8px}
+.thopts .bo-th{position:relative;border:2px solid #cfd9e3;background:#fff}
+.thopts .bo-th.on{background:#111827;border-color:#111827;color:#fff}
+.thopts .bo-th.on small{color:#e5e7eb}
+.thopts .bo-th .thck{position:absolute;top:6px;right:8px;font-weight:900}
 .educhead{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .educhead .educhg{margin-left:auto}
 .eduvidseg{margin:0 0 8px}
@@ -3092,7 +3103,7 @@ function render(){
 const pendingCount = () => state ? state.users.filter(u => u.role === 'utilisateur' && !u.approved).length : 0;
 // Date et heure de la version (mise à jour à chaque livraison)
 const APP_VERSION = '1.0';
-const APP_BUILD = '25/12/2026 à 22:40';
+const APP_BUILD = '26/12/2026 à 00:30';
 function loginView(){
   const m = ui.authMode || 'login';
   const f = m === 'signup' ? `
@@ -7553,8 +7564,44 @@ function tplGroup0(t, sport){
   if (sport === 'strength') return c === 'mobilite' ? 'mobilite' : c === 'renfo' ? 'renfo' : 'autre';
   return 'autre';
 }
+// v109 : 7 thèmes d'éducatifs de natation (plusieurs par éducatif possible)
+const SW_THEMES = [['battements','Battements'], ['allonge','Allonge'], ['roulis','Roulis'], ['catch','Catch'], ['poussee','Poussée'], ['retour','Retour aérien'], ['respiration','Respiration']];
+const SW_TH_RX = {battements:/battement|jambes|ondul|dauphin|palmes|ciseau/, allonge:/allong|glisse|rattrap|alignement|gain/, roulis:/roulis|rotation|bascul|superman|sur le cote|epaule hors|6 temps/,
+  catch:/catch|feuille|requin|godill|appui|ballon|coude haut|avant-bras|poing|sculling|accroch/, poussee:/pouss|gicl|cuisse|tape dos|fin de mouvement|accelere/, retour:/retour aerien|retour du bras|retour de bras|doigts trainants|fermeture|zip|main sur la tete/, respiration:/respir|expir|inspir|apnee|bulle/};
+function swThemes(e){
+  if (e._th) return e._th;
+  const c = e.cat, T = noAcc(e.title + ' ' + (e.desc || '') + ' ' + (e.muscles || '')), th = new Set();
+  if (c === 'Allonge') th.add('allonge'); if (c === 'Retour aérien') th.add('retour'); if (c === 'Respiration') th.add('respiration');
+  if (c === 'Catch et poussée'){ if (SW_TH_RX.poussee.test(T)) th.add('poussee'); if (SW_TH_RX.catch.test(T) || !th.size) th.add('catch'); }
+  if (!/sans battement|pas de battement|jambes immobil/.test(T) && !/pull/.test(noAcc(e.title)) && (/battement|palmes|dauphin|ciseau/.test(noAcc(e.title)) || (c === 'Alignement' && SW_TH_RX.battements.test(T)))) th.add('battements');
+  if (SW_TH_RX.roulis.test(T)) th.add('roulis');
+  if (!th.size) th.add('allonge');
+  return (e._th = [...th]);
+}
+const swThOk = (e, sel) => !sel || !sel.length || swThemes(e).some(t => sel.includes(t));
+const swThChips = (sel, act) => `<div class="thchips">${SW_THEMES.map(([k, l]) => `<button class="${(sel || []).includes(k) ? 'on' : ''}" data-a="${act}" data-v="${k}" aria-pressed="${(sel || []).includes(k)}">${esc(l)}</button>`).join('')}</div>`;
+// éducatifs nommés dans une séance type (le nom le plus long d'abord, pour ne pas confondre « Rattrapé » et « Rattrapé avec planche »)
+const TPL_EX = new WeakMap();
+function tplEx(t){
+  if (!t || t.sport !== 'swim') return [];
+  if (TPL_EX.has(t)) return TPL_EX.get(t);
+  let txt = noAcc((t.blocks || []).map(b => (b.title || '') + ' ' + (b.steps || []).map(x => x.autre || '').join(' ')).join(' | '));
+  const out = [];
+  EXERCISES.filter(e => e.sport === 'swim').map(e => [e, [e.title, e.vid && e.vid.aka].filter(Boolean).map(noAcc)]).sort((a, b) => Math.max(...b[1].map(x => x.length)) - Math.max(...a[1].map(x => x.length)))
+    .forEach(([e, names]) => { const n = names.find(x => x.length > 4 && txt.includes(x)); if (n){ out.push(e); txt = txt.split(n).join(' '); } });
+  TPL_EX.set(t, out); return out;
+}
+// thèmes d'une séance type : ceux de ses éducatifs + les mots du titre, de la description et des consignes
+function tplThemes(t){
+  const th = new Set(); tplEx(t).forEach(e => swThemes(e).forEach(x => th.add(x)));
+  const T = noAcc((t.title || '') + ' ' + (t.desc || '') + ' ' + (t.blocks || []).map(b => (b.title || '') + ' ' + (b.steps || []).map(x => x.autre || '').join(' ')).join(' '));
+  Object.entries(SW_TH_RX).forEach(([k, rx]) => { if (rx.test(T)) th.add(k); });
+  return [...th];
+}
+const SW_EDU_TYPES = ['Classique', 'Educs', 'PrepaEL'];
 // éducatifs de la séance qui ont une vidéo CC2S
-function tplVideos(t){
+function tplVideos(t){ return tplEx(t).filter(e => e.vid); }
+function tplVideosOld(t){
   if (!t || t.sport !== 'swim') return [];
   let txt = noAcc((t.blocks || []).map(b => (b.title || '') + ' ' + (b.steps || []).map(x => x.autre || '').join(' ')).join(' | '));
   const out = [];
@@ -7573,9 +7620,10 @@ function tplPickerRows(){
     const all = libNear(filterTpls({...ui.pf, q:'', int:'all', lvl:'all', dur:'all', cat:'all'})), nb = k => list.filter(t => tplGroup(t, sp) === k).length;
     const tabs = G.filter(([k]) => k !== 'autre' || all.some(t => tplGroup(t, sp) === 'autre'));
     if (!tabs.some(([k]) => k === ui.pgrp)) ui.pgrp = tabs[0] && tabs[0][0];
-    const L = list.filter(t => tplGroup(t, sp) === ui.pgrp);
+    const thOn = sp === 'swim' && SW_EDU_TYPES.includes(ui.pgrp);
+    const L = list.filter(t => tplGroup(t, sp) === ui.pgrp && (!thOn || !(ui.libThemes || []).length || tplThemes(t).some(x => ui.libThemes.includes(x))));
     return `<div class="pktabs" role="tablist">${tabs.map(([k, l]) => `<button role="tab" aria-selected="${k === ui.pgrp}" class="${k === ui.pgrp ? 'on' : ''}" data-a="pkgrp" data-v="${esc(k)}">${esc(l.replace(/ · .*/, '').replace(/^Séance (.)/, (m, c) => c.toUpperCase()))} <small>${nb(k)}</small></button>`).join('')}</div>
-      ${libDurNote()}<div class="pkframe" role="tabpanel"><div class="pkrows">${L.map(tplRowHTML).join('') || `<div class="pkempty">Aucune séance de ce type ${ui.libTot && !ui.libAll && DUR_DEF[sp] ? 'pour cette durée' : 'ne correspond aux filtres'}.</div>`}</div></div>`;
+      ${libDurNote()}${thOn ? `<div class="thbar"><span class="ztxt">Thèmes :</span>${swThChips(ui.libThemes, 'libth')}</div>` : ''}<div class="pkframe" role="tabpanel"><div class="pkrows">${L.map(tplRowHTML).join('') || `<div class="pkempty">Aucune séance de ce type ${ui.libTot && !ui.libAll && DUR_DEF[sp] ? 'pour cette durée' : 'ne correspond aux filtres'}.</div>`}</div></div>`;
   }
   return list.map(t => `<button class="tpli" data-a="picktpl" data-id="${t.id}">
       <span class="picons">${tplIcons(t, 16)}</span>
@@ -7646,20 +7694,28 @@ function openNewChooser(step){
     </div>${foot}`, true);
   if (ui.newStep === 'sftype'){ const sp = SPORTS[ui.newSport];
     return openModal(`${head(false).replace('<div class="mhead">', '<div class="mhead"><button class="btn sm" data-a="nsfdur">← Retour</button>')}<div class="pkhead" style="color:${sp.color}">${icon(ui.newSport, 30)} ${sp.label} · type de séance</div>${ui.nsfTot ? `<div class="libdur">⏱ Temps total : <b>${fmtC(ui.nsfTot)}</b> <button class="lk" data-a="nsfdur">modifier</button></div>` : ''}
-    <div class="bigopts">${sfKeys(ui.newSport).map(k => `<button class="bo bo-simple" data-a="newsft" data-v="${esc(k)}"><b>${esc(sfLab(ui.newSport, k))}</b><small>${esc(SF_HINT[ui.newSport + '.' + k] || '')}</small></button>`).join('')}</div>${foot}`, true); }
+    <div class="bigopts">${(ui.newSport === 'swim' ? ['EF', 'Educs', 'Blocs'].filter(k => sfKeys('swim').includes(k)) : sfKeys(ui.newSport)).map(k => `<button class="bo bo-simple" data-a="newsft" data-v="${esc(k)}"><b>${esc(ui.newSport === 'swim' ? ({EF:'Récup', Educs:'Éducatifs', Blocs:'Bloc d\'allure'})[k] : sfLab(ui.newSport, k))}</b><small>${esc(ui.newSport === 'swim' ? ({EF:'nage facile en continu', Educs:'technique uniquement : 1 à 3 éducatifs', Blocs:'éducatifs, puis blocs à allure'})[k] : SF_HINT[ui.newSport + '.' + k] || '')}</small></button>`).join('')}</div>${foot}`, true); }
   const titleRow = () => `<div class="nsfcard nsftitle"><b>Titre de la séance</b><input id="nsf-title" value="${esc((ui.nsf && ui.nsf.title) || (ui.rf && ui.newStep.startsWith('rf') && ui.rf.title) || '')}" maxlength="80" autocomplete="off"><small class="ztxt">Proposé d'après le type et le corps de séance : vous pouvez le modifier.</small></div>`;
   const tplKeep = ui.nsfTpl ? '<button class="btn" data-a="nsftpl" title="Ajouter la séance de la bibliothèque sans la modifier">📚 Garder telle quelle</button>' : '';
   const animOk = e => has('exercises') || FREE_EX.has(e.id);
-  const pickList = (list, sel, act) => { const cats = [...new Set(list.map(e => e.cat))]; if (!cats.includes(ui.pkcat)) ui.pkcat = 'all';
+  const pickList = (list, sel, act, noCats) => { const cats = [...new Set(list.map(e => e.cat))]; if (noCats || !cats.includes(ui.pkcat)) ui.pkcat = 'all';
     return `<input id="pksearch" class="pksearch" placeholder="🔎 Rechercher" autocomplete="off">
-    <div class="filt pkcats">${[['all', 'Toutes'], ...cats.map(c => [c, c])].map(([k, l]) => `<button class="${ui.pkcat === k ? 'on' : ''}" data-a="pkcat" data-v="${esc(k)}">${esc(l)} <small>${k === 'all' ? list.length : list.filter(e => e.cat === k).length}</small></button>`).join('')}</div>
+    <div class="filt pkcats" ${noCats ? 'style="display:none"' : ''}>${[['all', 'Toutes'], ...cats.map(c => [c, c])].map(([k, l]) => `<button class="${ui.pkcat === k ? 'on' : ''}" data-a="pkcat" data-v="${esc(k)}">${esc(l)} <small>${k === 'all' ? list.length : list.filter(e => e.cat === k).length}</small></button>`).join('')}</div>
     <div class="pkexlist">${cats.map(c => `<div class="pkexcat">${list.filter(e => e.cat === c).map(e => `<div class="pkex" data-cat="${esc(e.cat)}" ${ui.pkcat !== 'all' && e.cat !== ui.pkcat ? 'style="display:none"' : ''} data-q="${esc((e.title + ' ' + e.cat + ' ' + (e.desc || '')).toLowerCase())}">
       <button class="pkexb ${sel.includes(e.title) ? 'on' : ''}" data-a="${act}" data-v="${esc(e.title)}" title="Choisir ou retirer"><span class="pkck">${sel.includes(e.title) ? '✓' : '+'}</span><span><b>${esc(e.title)}</b>${e.vid ? ' <span class="vidtag">🎬 vidéo</span>' : ''} <small>${LVL_LABEL[e.lvl] || ''}</small><span class="pkexd">${esc(e.desc || '')}</span></span></button>
       ${animOk(e) && exHasMedia(e) ? `<button class="lk pkanim" data-a="exanim" data-id="${e.id}">${e.vid ? '🎬 voir la vidéo' : '▶ voir l\'animation'}</button><div class="pkexanim" id="ea-${e.id}"></div>` : ''}</div>`).join('')}</div>`).join('')}</div>`; };
-  if (ui.newStep === 'sfedupick'){ const N = ui.nsf, sel = N.edusSel || [];
-    const list = EXERCISES.filter(e => e.sport === 'swim');
-    return openModal(`${head(true, 'sftype')}<div class="pkhead" style="color:${SPORTS.swim.color}">${icon('swim', 30)} ${esc(sfLab('swim', ui.newSfType))} · choix des éducatifs</div>
-    <p class="ztxt" style="margin:0 0 6px">Choisissez 2 ou 3 éducatifs (3 au maximum).</p>${pickList(list, sel, 'edutog')}
+  // thèmes des éducatifs (plusieurs choix)
+  if (ui.newStep === 'sfeduthemes'){ const N = ui.nsf, sel = N.themes = N.themes || [], all = EXERCISES.filter(e => e.sport === 'swim' && exVisible(e));
+    return openModal(`${head(true, 'sftype')}<div class="pkhead" style="color:${SPORTS.swim.color}">${icon('swim', 30)} Éducatifs · thèmes</div>
+    <p class="ztxt" style="text-align:center;margin:0 0 8px">Choisissez un ou plusieurs thèmes à travailler.</p>
+    <div class="bigopts thopts">${SW_THEMES.map(([k, l]) => { const L = all.filter(e => swThemes(e).includes(k)), v = L.filter(e => e.vid).length;
+      return `<button class="bo bo-th ${sel.includes(k) ? 'on' : ''}" data-a="eduth" data-v="${k}" aria-pressed="${sel.includes(k)}"><span class="thck">${sel.includes(k) ? '✓' : ''}</span><b>${esc(l)}</b><small>${L.length} éducatifs${v ? ` · 🎬 ${v}` : ''}</small></button>`; }).join('')}</div>
+    <div class="mfoot" style="justify-content:space-between"><button class="btn" data-a="eduthgo" data-v="all">Passer (tous les éducatifs)</button><button class="btn primary" data-a="eduthgo">Suivant : choisir les éducatifs →</button></div>`, true); }
+  if (ui.newStep === 'sfedupick'){ const N = ui.nsf, sel = N.edusSel || [], th = N.themes || [];
+    const list = EXERCISES.filter(e => e.sport === 'swim' && exVisible(e) && swThOk(e, th)).sort((a, b) => (b.vid ? 1 : 0) - (a.vid ? 1 : 0));
+    return openModal(`${head(true, 'sfeduthemes')}<div class="pkhead" style="color:${SPORTS.swim.color}">${icon('swim', 30)} Éducatifs · choix</div>
+    <div class="thbar">${swThChips(th, 'eduth2')}</div>
+    <p class="ztxt" style="margin:0 0 6px">${list.length} éducatif${list.length > 1 ? 's' : ''}${th.length ? ' pour ces thèmes' : ''} · choisissez-en 1 à 3.</p>${pickList(list, sel, 'edutog', true)}
     <div class="mfoot" style="justify-content:space-between"><span class="ztxt" id="pkcount">${sel.length} / 3 choisi${sel.length > 1 ? 's' : ''}</span><button class="btn primary" data-a="edunext" ${sel.length ? '' : 'disabled'}>Suivant : réglages →</button></div>`, true); }
   // écran intermédiaire : remplacer un éducatif (tous les éducatifs, ceux avec vidéo en premier, filtre « avec vidéo »)
   if (ui.newStep === 'sfeduchg'){ const N = ui.nsf, i = ui.eduChgI || 0, cur = (N.edus[i] || {}).t || '', autres = N.edus.filter((e, j) => j !== i).map(e => e.t);
@@ -7677,12 +7733,11 @@ function openNewChooser(step){
     const dI = k => `<input data-nsf="${k}" value="${esc(k.split('.').reduce((o, x) => o && o[x], N) || '')}" inputmode="numeric" autocomplete="off" style="width:70px!important"> <small>m</small>`;
     const exT = t => EXERCISES.find(x => x.sport === 'swim' && x.vid && (noAcc(x.title) === noAcc(t) || noAcc(x.vid.aka || '') === noAcc(t)));
     const card = (e, i) => `<div class="nsfcard"><div class="educhead"><b>Éducatif ${i + 1} · ${esc(e.t)}</b>${exT(e.t) ? ' <span class="vidtag">🎬 vidéo</span>' : ''}<button class="btn sm educhg" data-a="educhg" data-i="${i}">🔄 Changer d'éducatif</button></div>${exT(e.t) ? `<button class="lk pkanim" data-a="exanim" data-id="${exT(e.t).id}">🎬 voir la vidéo</button><div class="pkexanim" id="ea-${exT(e.t).id}"></div>` : ''}
-      <div class="nsfrow"><span class="nsfl">Effort</span>${segE(i, 'mode', e.mode)}${e.mode === 'dist' ? dI(`edus.${i}.dist`) : tI(`edus.${i}.dur`)}</div>
-      <div class="nsfrow"><span class="nsfl">Récup</span>${segE(i, 'recMode', e.recMode)}${e.recMode === 'dist' ? dI(`edus.${i}.recDist`) : tI(`edus.${i}.rec`)}</div>
-      <div class="nsfrow"><span class="nsfl">Séries</span><input data-nsf="edus.${i}.sets" value="${esc(e.sets)}" inputmode="numeric" style="width:60px!important"></div>
-      <div class="nsfrow"><span class="nsfl">Matériel</span><div class="matchips">${MAT.map(x => `<button class="${(e.mat || []).includes(x) ? 'on' : ''}" data-a="nsfmat" data-i="${i}" data-v="${x}">${x}</button>`).join('')}</div></div></div>`;
-    return openModal(`${head(true, 'sfedupick')}<div class="pkhead" style="color:${SPORTS.swim.color}">${icon('swim', 30)} ${esc(sfLab('swim', ui.newSfType))} · réglage des éducatifs</div>
-    <div class="nsfgrid">${(N.edus || []).map(card).join('')}</div>
+      <div class="nsfrow"><span class="nsfl">Éducatif</span>${segE(i, 'mode', e.mode)}${e.mode === 'dist' ? dI(`edus.${i}.dist`) : tI(`edus.${i}.dur`)}</div>
+      <div class="nsfrow"><span class="nsfl">Repos</span>${segE(i, 'recMode', e.recMode)}${e.recMode === 'dist' ? dI(`edus.${i}.recDist`) : tI(`edus.${i}.rec`)}</div>
+      <div class="nsfrow nsfmini"><span class="nsfl">Séries</span><input data-nsf="edus.${i}.sets" value="${esc(e.sets)}" inputmode="numeric" style="width:52px!important"><span class="nsfl" style="margin-left:8px">Matériel</span><div class="matchips">${MAT.map(x => `<button class="${(e.mat || []).includes(x) ? 'on' : ''}" data-a="nsfmat" data-i="${i}" data-v="${x}">${x}</button>`).join('')}</div></div></div>`;
+    return openModal(`${head(true, 'sfedupick')}<div class="pkhead" style="color:${SPORTS.swim.color}">${icon('swim', 30)} ${esc(({EF:'Récup', Educs:'Éducatifs', Blocs:'Bloc d\'allure'})[ui.newSfType] || sfLab('swim', ui.newSfType))} · réglage des éducatifs</div>
+    <div class="nsfgrid nsfstack">${(N.edus || []).map(card).join('')}</div>
     <p class="ztxt" style="font-size:.72rem;margin:4px 0">Temps : 0:00:20 = 20 s · 0:03 = 3 min. L'échauffement (500 m + accélérations) et la récupération (200 m) sont ajoutés, modifiables ensuite.</p>
     <div id="nsf-prev" class="nsfprev" hidden></div>
     <div class="mfoot" style="justify-content:space-between">${tplKeep}<button class="btn" data-a="nsfdet">☰ Saisie détaillée</button>${only ? '<button class="btn primary" data-a="newstep" data-v="nsfrecap">Suivant : titre et résumé →</button>' : '<button class="btn primary" data-a="newstep" data-v="sfstruct">Suivant : blocs d\'allure →</button>'}</div>`, true), nsfRefresh(); }
@@ -7691,18 +7746,18 @@ function openNewChooser(step){
     const tIn = (k, ph) => `<input data-nsf="${k}" value="${esc(N[k])}" placeholder="${ph}" autocomplete="off" inputmode="text"><small class="nsfr" id="nsfr-${k}"></small>`;
     const dIn = k => `<input data-nsf="${k}" value="${esc(N[k])}" inputmode="numeric" autocomplete="off" style="width:80px!important"> <small>m</small>`;
     return openModal(`${head(true, sw ? 'sfedu' : 'sftype')}<div class="pkhead" style="color:${sp.color}">${icon(ui.newSport, 30)} ${sw ? 'Natation · blocs d\'allure' : esc(sfLab(ui.newSport, ui.newSfType))}</div>
-    <div class="nsfgrid">
-      <div class="nsfcard"><b>1 · Allure de l'effort et intensité</b>
+    <div class="nsfgrid ${sw ? 'nsfstack' : ''}">
+      <div class="nsfcard"><b>1 · ${sw ? 'Allure' : 'Allure de l\'effort et intensité'}</b>
         <div class="nsfrow"><span class="nsfl">Effort</span>${sw ? '' : seg('em', N.em)}${N.em === 'dist' || sw ? dIn('dist') : tIn('dur', 'h:mm:ss')}</div>
         <div class="nsfrow"><span class="nsfl">Intensité</span><div class="seg sfmode"><button class="${N.crit !== 'pct' ? 'on' : ''}" data-a="nsfmode" data-w="crit" data-v="int">I1…I7</button><button class="${N.crit === 'pct' ? 'on' : ''}" data-a="nsfmode" data-w="crit" data-v="pct">${PCT_LAB[ui.newSport] || '%'}</button></div>
           ${N.crit === 'pct' ? `<input data-nsf="pct" value="${esc(N.pct)}" inputmode="decimal" style="width:64px!important"> <small>%</small>` : `<select data-nsf="int" style="width:auto!important">${INTS.map(it => `<option value="${it.k}" ${N.int === it.k ? 'selected' : ''}>${it.k} · ${INT_SHORT[it.k]}</option>`).join('')}</select>`}</div></div>
-      <div class="nsfcard"><b>2 · Récupération</b>
+      <div class="nsfcard"><b>2 · ${sw ? 'Récup' : 'Récupération'}</b>
         <div class="nsfrow">${seg('rm', N.rm)}${N.rm === 'dist' ? dIn('recDist') : tIn('rec', 'h:mm:ss')}</div></div>
-      <div class="nsfcard"><b>3 · Répétitions et séries</b>
+      <div class="nsfcard"><b>3 · ${sw ? 'Nombre de répétitions et de séries' : 'Répétitions et séries'}</b>
         <div class="nsfrow"><span class="nsfl">Répétitions</span><input data-nsf="reps" value="${esc(N.reps)}" inputmode="numeric" style="width:64px!important"></div>
         <div class="nsfrow"><span class="nsfl">Séries</span><input data-nsf="sets" value="${esc(N.sets)}" inputmode="numeric" style="width:64px!important"></div>
         <div class="nsfrow" id="nsf-setrec"><span class="nsfl">Récup entre séries</span>${tIn('setRec', 'h:mm:ss')}</div></div>
-      <div class="nsfcard"><b>4 · Commentaire</b>
+      <div class="nsfcard"><b>4 · ${sw ? 'Commentaires' : 'Commentaire'}</b>
         <textarea data-nsf="note" rows="3" placeholder="ex. en côte, sur piste, départ toutes les 2'…">${esc(N.note || '')}</textarea></div>
     </div>
     <p class="ztxt" style="font-size:.72rem;margin:4px 0">Temps : 0:00:30 = 30 s · 0:01:30 = 1 min 30 · 0:04 = 4 min.</p>
@@ -7780,6 +7835,18 @@ function libNear(list){
   return list.filter(t => Math.abs(tplDur(t) - ui.libTot) <= LIB_TOL).sort((a, b) => Math.abs(tplDur(a) - ui.libTot) - Math.abs(tplDur(b) - ui.libTot));
 }
 const libDurNote = () => DUR_DEF[ui.newSport] && ui.libTot ? `<div class="libdur">⏱ ${ui.libAll ? 'Toutes les durées' : `Séances de ${fmtC(Math.max(600, ui.libTot - LIB_TOL))} à ${fmtC(ui.libTot + LIB_TOL)}`} <button class="lk" data-a="libdurall">${ui.libAll ? `↩ revenir à ${fmtC(ui.libTot)} ± 15 min` : 'voir toutes les durées'}</button></div>` : '';
+// natation, bibliothèque : thèmes d'éducatifs (plusieurs choix) avant la liste des séances
+function openLibThemes(){
+  const sp = 'swim', S = SPORTS.swim, sel = ui.libThemes || [], g = (TPL_GROUPS.swim.find(x => x[0] === ui.pgrp) || [, ''])[1].split(' · ')[0];
+  const base = libNear(filterTpls({sport:sp, cat:'all', int:'all', lvl:'all', dur:'all', q:''})).filter(t => tplGroup(t, sp) === ui.pgrp);
+  openModal(`<div class="mhead"><button class="btn sm" data-a="libthback">← Retour</button><h3>📚 Bibliothèque</h3><button class="mx" data-a="mclose" title="Fermer">✕</button></div>
+    <div class="pkhead" style="color:${S.ink}">${icon(sp, 30)} ${esc(g)} · thèmes des éducatifs</div>
+    <div class="mdate">📅 ${longDate(pendingDate)}</div>${libDurNote()}
+    <p class="ztxt" style="text-align:center;margin:0 0 8px">Choisissez un ou plusieurs thèmes. Les séances proposées travaillent au moins un de ces thèmes.</p>
+    <div class="bigopts thopts">${SW_THEMES.map(([k, l]) => { const n = base.filter(t => tplThemes(t).includes(k)).length;
+      return `<button class="bo bo-th ${sel.includes(k) ? 'on' : ''}" data-a="libth" data-v="${k}" aria-pressed="${sel.includes(k)}" ${n ? '' : 'disabled'}><span class="thck">${sel.includes(k) ? '✓' : ''}</span><b>${esc(l)}</b><small>${n} séance${n > 1 ? 's' : ''}</small></button>`; }).join('')}</div>
+    <div class="mfoot" style="justify-content:space-between"><button class="btn" data-a="libthgo">Passer (toutes les séances)</button><button class="btn primary" data-a="libthgo">Voir les séances →</button></div>`, true);
+}
 // écran intermédiaire de la bibliothèque : choisir d'abord le type de séance
 function openTplTypes(){
   ui.pickMode = 'new'; ui.newSport = ui.newSport || 'run';
@@ -8907,7 +8974,11 @@ document.addEventListener('click', e => {
     case 'nsfdurgo': { const T = durSec(el); if (!T || T < 600){ toast('Temps total : par exemple 1 (1 h), 0:45 (45 min) ou 1:15 (1 h 15).'); break; }
       ui.nsfTot = T; openNewChooser('sftype'); break; }
     case 'rfcompose': ui.nsfTpl = null; ui.rf = {sel:[], ex:[], rec:'0:00:30', title:'', titleEd:false}; openNewChooser('rfpick'); break;
-    case 'pktype': ui.pgrp = el.dataset.v; openTplPicker('new'); break;
+    case 'pktype': ui.pgrp = el.dataset.v; if ((ui.newSport || 'run') === 'swim' && SW_EDU_TYPES.includes(ui.pgrp)){ ui.libThemes = []; openLibThemes(); break; } openTplPicker('new'); break;
+    case 'libth': { const L = ui.libThemes = ui.libThemes || [], v = el.dataset.v, i = L.indexOf(v); if (i >= 0) L.splice(i, 1); else L.push(v);
+      if (document.getElementById('tpllist')) refreshPicker(); else openLibThemes(); break; }
+    case 'libthgo': openTplPicker('new'); break;
+    case 'libthback': openTplTypes(); break;
     case 'pkgrp': ui.pgrp = el.dataset.v; refreshPicker(); break;
     case 'newback': openNewChooser(ui.newStep || 'sport'); break;
     case 'nsfdur': openDurScreen('nsfdurgo'); break;
@@ -8981,7 +9052,7 @@ document.addEventListener('click', e => {
         reps: String(F.reps || 5), sets: String(F.sets || 1), setRec: h(F.setRec || '3:00')};
       if (sp === 'swim'){ ui.nsf.crit = 'pct'; ui.nsf.edusSel = []; ui.nsf.edus = []; }
       ui.nsf.title = ''; ui.nsf.titleEd = false;
-      openNewChooser(sp === 'swim' ? 'sfedupick' : 'sfstruct'); break; }
+      openNewChooser(sp === 'swim' ? 'sfeduthemes' : 'sfstruct'); break; }
     case 'exanim': { const e = EX_BY[el.dataset.id], box = document.getElementById('ea-' + el.dataset.id); if (!e || !box) break;
       if (box.innerHTML){ box.innerHTML = ''; el.textContent = e.vid ? '▶ voir la vidéo' : '▶ voir l\'animation'; } else { box.innerHTML = exMediaHTML(e); el.textContent = '▲ masquer'; } break; }
     case 'edutog': case 'rftog': { const L = a === 'edutog' ? ui.nsf.edusSel : ui.rf.sel, v = el.dataset.v, i = L.indexOf(v);
@@ -8992,6 +9063,9 @@ document.addEventListener('click', e => {
     case 'edunext': { const N = ui.nsf, old = N.edus || [];
       N.edus = N.edusSel.map(t => old.find(e => e.t === t) || {t, mode:'dist', dist:'150', dur:'0:03:00', recMode:'dur', rec:'0:00:20', recDist:'50', sets:'2', mat:[]});
       openNewChooser('sfedu'); break; }
+    case 'eduth': case 'eduth2': { const L = ui.nsf.themes = ui.nsf.themes || [], v = el.dataset.v, i = L.indexOf(v); if (i >= 0) L.splice(i, 1); else L.push(v);
+      openNewChooser(a === 'eduth' ? 'sfeduthemes' : 'sfedupick'); break; }
+    case 'eduthgo': if (el.dataset.v === 'all') ui.nsf.themes = []; openNewChooser('sfedupick'); break;
     case 'educhg': ui.eduChgI = +el.dataset.i; ui.pkcat = 'all'; openNewChooser('sfeduchg'); break;
     case 'eduvid': ui.eduVid = el.dataset.v === '1'; ui.pkcat = 'all'; openNewChooser('sfeduchg'); break;
     case 'educhoose': { const N = ui.nsf, i = ui.eduChgI || 0, v = el.dataset.v, e = N && N.edus[i]; if (!e) break;
