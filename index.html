@@ -19,7 +19,7 @@
 <meta name="twitter:title" content="CC2S Kit Triathlon">
 <meta name="twitter:description" content="Kit Triathlon de CC2S : suivi d'entraînement natation, vélo, course à pied et renforcement. Séances, bilans, plans d'entraînement, coach et club, sur téléphone et ordinateur.">
 <meta name="twitter:image" content="https://kit-triathlon.vercel.app/icons/og-image.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-8R5fgOQsBGNi5cFGA2R2/p0Kq+g1Mc1pmb/V2jSVy7Q='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-F5GycPY8OUz/dnZ3UVAhdLCYw2+s7juCiropdQFus9o='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit Triathlon — suivi coach & athlètes</title>
@@ -1329,6 +1329,9 @@ input.inval-soft{border-color:#e9a23b!important}
 @media(max-width:560px){.bigpick .bp b{font-size:.86rem;text-align:center}.bigpick{grid-template-columns:repeat(3,1fr);gap:6px}.bigpick.four{grid-template-columns:repeat(4,1fr)}.bigpick .bp{min-height:84px;font-size:.82rem;padding:4px}.bigpick .bp small{font-size:.66rem}.bigopts.two{grid-template-columns:1fr}}
 /* bibliothèque : cadres par type de séance sur 2 colonnes */
 .pkgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.vidtag{display:inline-block;background:#fde7e9;color:#a3122b;border:1px solid #f5b5be;border-radius:999px;padding:0 7px;font-size:.72rem;font-weight:800;margin-left:6px;white-space:nowrap;vertical-align:middle}
+.bo .bo-vid{margin:6px 0 0;align-self:flex-start}
+.vidtag.vidpre{margin:0 6px 0 0;padding:0 6px}
 .pktabs{display:flex;gap:4px;flex-wrap:wrap;margin:6px 0 0;padding:0 4px;border-bottom:2px solid #dbe5ee}
 .pktabs button{border:1px solid #dbe5ee;border-bottom:none;border-radius:9px 9px 0 0;background:#f4f7fa;color:var(--muted);font-weight:700;font-size:.85rem;padding:7px 12px;cursor:pointer;margin-bottom:-2px}
 .pktabs button small{font-weight:600;opacity:.8}
@@ -1816,6 +1819,64 @@ function builtinLibrary(){
           [['Départ dans l\'eau', '5 coups de jambes puissants, fréquence haute sur 15 m'], ['Virage de bouée', 'dos crawlé d\'un mouvement puis repartir (ligne d\'eau ou plot)'], ['Nage dans les pieds', 'par deux, rester dans les bulles du premier']], 'v25', '20 × 25 vitesse'),
         TH('owd-a', 'conf', 'départs et bouées', 'Thème eau libre : départ rapide, placement, puis allure de course.',
           [['Départ + placement', '50 m vite puis caler son rythme'], ['Virages serrés', 'tourner au plus près, sans s\'arrêter'], ['Changement de rythme', '25 m vite pour sortir d\'un groupe']], 'a200', '4 × 200 allure')
+      ];
+    })(),
+    // v106 : séances éducatifs (avec vidéos), classiques, piscine prépa eau libre et eau libre
+    ...(() => {
+      const wuS = (m = 300) => [k('Échauffement', 1, [d(m, 'm', 'I2', 'varié : crawl, dos, brasse')])];
+      const ed = (list, reps = 2, m = 100) => list.map((e, i) => k(`Éduc ${i + 1} · ${e[0]}`, reps, [d(m, 'm', 'I2', e[0] + (e[1] ? ' — ' + e[1] : '')), d(25, 'm', 'I1', 'récup souple')]));
+      const cdS = (m = 200) => [k('Retour au calme', 1, [d(m, 'm', 'I1', 'souple, dos et brasse')])];
+      const ED = (id, lvl, titre, desc, list) => T('s-ed-' + id, 'swim', 'technique', lvl, titre, desc, [...wuS(), ...ed(list, 3, 50), ...cdS()]);
+      const CL = (id, lvl, titre, desc, list, main) => T('s-cl-' + id, 'swim', 'technique', lvl, titre, desc, [...wuS(400), ...ed(list, 2, 100), ...main, ...cdS()]);
+      const PEL = (id, lvl, titre, desc, blocks) => T('s-pel-' + id, 'swim', 'specifique', lvl, titre, desc, blocks);
+      const EL = (id, lvl, titre, desc, blocks) => T('s-el-' + id, 'swim', 'specifique', lvl, titre, desc, blocks);
+      return [
+        ED('allonge', 'deb', 'Éducatifs allonge et glisse', 'Allonger la nage : bras loin devant, temps de glisse, corps aligné.',
+          [['Crawl glisse allongée', 'bras le plus loin possible, marquer la glisse'], ['Rattrapé', 'les mains se tapent devant'], ['Rattrapé avec planche', 'une main sur la planche, changer de main'], ['Superman avec palmes', '2 s en bas, 2 s sur le côté, 2 s en bas']]),
+        ED('catch', 'int', 'Éducatifs catch : sentir l\'eau', 'Sensations de la main et de l\'avant-bras avant de tirer.',
+          [['Feuille', 'la main tourne à 180° devant'], ['Feuille ondulée', 'deux ondulations de la main'], ['Pouce requin', 'pouce vers le haut, main sur la tranche'], ['Crawl ballon', 'passer la main par-dessus le ballon puis pousser']]),
+        ED('retour', 'deb', 'Éducatifs retour aérien', 'Coude haut et bras relâché pendant le retour.',
+          [['Doigts traînants', 'les doigts frôlent l\'eau'], ['Fermeture éclair', 'le pouce remonte le long du corps'], ['Crawl main sur la tête', 'toucher la tête avant d\'entrer loin devant'], ['Cuisse, épaule, tête', 'trois touches pendant le retour']]),
+        ED('poussee', 'int', 'Éducatifs poussée et fin de mouvement', 'Pousser jusqu\'à la cuisse et accélérer la main en fin de mouvement.',
+          [['Giclée', 'projeter l\'eau vers l\'arrière en fin de poussée'], ['Tape dos de main', 'taper la surface avec le dos de la main'], ['Crawl un bras', 'pousser jusqu\'à la cuisse']]),
+        ED('resp', 'int', 'Éducatifs respiration', 'Expirer dans l\'eau et respirer des deux côtés sans lever la tête.',
+          [['Respiration 2-2-5', 'tête face au fond entre deux respirations'], ['Respiration 3-5-7', 'expirer lentement et en continu'], ['Superman 3 temps', 'respiration alternée, glisse en superman']]),
+        ED('gainage', 'conf', 'Éducatifs gainage et alignement', 'Nager sans les jambes pour sentir le gainage et la position du corps.',
+          [['Crawl planche entre les genoux', 'pas de battements, bassin haut'], ['Crawl pull-buoy aux chevilles', 'gainer le ventre'], ['Crawl tête hors de l\'eau', 'regard devant, fréquence élevée']]),
+        CL('catch-a', 'int', 'Classique catch + 6 × 200 allure', 'Éducatifs de catch, puis allure seuil en gardant les sensations.',
+          [['Feuille', 'main qui tourne devant'], ['Pouce requin', 'main sur la tranche'], ['Crawl un bras', 'accrocher l\'eau coude haut']], [k('Allure', 6, [pd(200, 'm', 98, 'allure seuil, régulier'), rec('0:20')])]),
+        CL('retour-a', 'deb', 'Classique retour aérien + 8 × 100 allure', 'Éducatifs de retour de bras, puis allure tempo relâchée.',
+          [['Doigts traînants', 'coude haut'], ['Fermeture éclair', 'pouce le long du corps'], ['Crawl main sur la tête', 'entrée loin devant']], [k('Allure', 8, [pd(100, 'm', 96, 'allure tempo, relâché'), rec('0:20')])]),
+        CL('resp-v', 'int', 'Classique respiration + 12 × 50 vitesse', 'Éducatifs de respiration, puis vitesse en respirant tous les 3 temps.',
+          [['Respiration 2-2-5', 'expirer dans l\'eau'], ['Superman 3 temps', 'respiration des deux côtés'], ['Rattrapé', 'tourner la tête sans la lever']], [k('Vitesse', 12, [pd(50, 'm', 106, 'vite, respirer tous les 3 temps'), rec('0:30')])]),
+        CL('allonge-a', 'conf', 'Classique allonge + 3 × 400 allure', 'Éducatifs d\'allonge, puis allure longue en comptant ses mouvements.',
+          [['Crawl glisse allongée', 'glisse marquée'], ['Rattrapé avec planche', 'changer de main'], ['Superman avec palmes', 'tête dans l\'axe']], [k('Allure', 3, [pd(400, 'm', 97, 'allure seuil, compter ses mouvements'), rec('0:30')])]),
+        CL('poussee-v', 'deb', 'Classique poussée + 16 × 25 vitesse', 'Éducatifs de poussée, puis vitesse courte avec une main qui accélère.',
+          [['Giclée', 'jet d\'eau vers l\'arrière'], ['Tape dos de main', 'pousser jusqu\'à la cuisse'], ['Crawl un bras', 'bras opposé devant']], [k('Vitesse', 16, [pd(25, 'm', 108, 'accélérer la main jusqu\'à la cuisse'), rec('0:30')])]),
+        PEL('reperes', 'int', 'Prépa eau libre : repérages + 4 × 300', 'En piscine : s\'orienter sans casser la nage, puis allure avec un repérage toutes les 6 coulées.',
+          [...wuS(400), ...ed([['Respiration eau libre', 'sortir les yeux pendant la poussée'], ['Crawl tête hors de l\'eau', 'regard devant, fréquence élevée'], ['Superman 3 temps', 'respiration des deux côtés']], 2, 100),
+           k('Allure', 4, [pd(300, 'm', 96, 'repérage toutes les 6 coulées'), rec('0:30')]), ...cdS()]),
+        PEL('sansmur', 'conf', 'Prépa eau libre : 1500 m sans pousser au mur', 'Comme en eau libre : demi-tour sans appui au mur, nage continue et repérages.',
+          [...wuS(), k('Continu', 1, [d(1500, 'm', 'I3', 'demi-tour sans pousser au mur, repérage tous les 25 m')]), k('Départs sans mur', 6, [d(50, 'm', 'I5', 'départ dans l\'eau, sans appui'), rec('0:30')]), ...cdS()]),
+        PEL('peloton', 'int', 'Prépa eau libre : nage en groupe et aspiration', 'À plusieurs dans la ligne : nager dans les pieds, dépasser, départ groupé.',
+          [...wuS(400), k('Dans les pieds', 6, [d(100, 'm', 'I3', 'par 2 ou 3, rester dans les bulles, relais tous les 100 m'), rec('0:20')]),
+           k('Dépassements', 8, [d(50, 'm', 'I5', '25 m vite pour dépasser, 25 m souple'), rec('0:20')]), k('Départ groupé', 4, [d(50, 'm', 'I6', 'côte à côte, sans mur'), rec('0:40')]), ...cdS()]),
+        PEL('combi', 'deb', 'Prépa eau libre : découverte combinaison', 'Si la piscine l\'autorise : nager en combinaison pour sentir la flottaison et la gêne aux épaules.',
+          [k('Échauffement', 1, [d(200, 'm', 'I2', 'sans combinaison')]), k('Combinaison', 6, [d(100, 'm', 'I2', 'en combinaison, bras relâchés'), rec('0:20')]),
+           k('Repérages', 4, [d(50, 'm', 'I3', 'lever les yeux toutes les 6 coulées'), rec('0:20')]), ...cdS()]),
+        EL('decouverte', 'deb', 'Eau libre découverte 25\'', 'Première sortie : s\'habituer à l\'eau, au manque de repères et à la combinaison. Jamais seul.',
+          [k('Mise à l\'eau', 1, [s('5:00', 'I1', 'entrer doucement, souffler dans l\'eau, brasse tête hors de l\'eau')]), k('Nage', 3, [s('5:00', 'I2', 'crawl, repérage toutes les 8 coulées'), s('1:00', 'I1', 'brasse, regarder autour')]), k('Retour au calme', 1, [s('2:00', 'I1', 'souple vers la sortie')])]),
+        EL('ef', 'int', 'Eau libre endurance 40\'', 'Nage continue avec repérages réguliers, toujours accompagné.',
+          [k('Mise à l\'eau', 1, [s('5:00', 'I2', 'souple, repérer les bouées')]), k('Endurance', 1, [s('30:00', 'I2', 'continu, repérage toutes les 6 à 8 coulées')]), k('Retour au calme', 1, [s('5:00', 'I1', 'souple')])]),
+        EL('bouees', 'int', 'Eau libre fartlek entre les bouées', 'Changements de rythme d\'une bouée à l\'autre et virages serrés.',
+          [k('Mise à l\'eau', 1, [s('8:00', 'I2')]), k('Fartlek', 6, [s('2:00', 'I4', 'vite jusqu\'à la bouée, virage serré'), s('2:00', 'I2', 'récupérer en nageant')]), k('Retour au calme', 1, [s('5:00', 'I1')])]),
+        EL('allure', 'conf', 'Eau libre allure course 2 × 12\'', 'Allure de course triathlon avec repérages, comme le jour J.',
+          [k('Mise à l\'eau', 1, [s('10:00', 'I2', 'avec 4 accélérations de 20 coulées')]), k('Allure course', 2, [s('12:00', 'I3', 'repérage toutes les 6 coulées'), s('3:00', 'I1', 'souple')]), k('Retour au calme', 1, [s('5:00', 'I1')])]),
+        EL('departs', 'conf', 'Eau libre départs et sorties', 'Départs de plage, premiers coups de bras rapides puis caler son rythme ; sorties de l\'eau en courant.',
+          [k('Mise à l\'eau', 1, [s('10:00', 'I2')]), k('Départs', 5, [s('1:00', 'I6', 'départ de la plage ou dans l\'eau, 30 coulées très vite'), s('2:00', 'I3', 'caler son rythme'), s('1:30', 'I1', 'retour au point de départ')]),
+           k('Sorties', 3, [s('1:00', 'I4', 'nager jusqu\'à toucher le fond, se relever, courir')]), k('Retour au calme', 1, [s('5:00', 'I1')])]),
+        EL('long', 'conf', 'Eau libre sortie longue 1 h', 'Volume pour les longues distances, toujours accompagné.',
+          [k('Mise à l\'eau', 1, [s('10:00', 'I2')]), k('Endurance', 2, [s('20:00', 'I2', 'continu, repérage régulier'), s('2:00', 'I1', 'pause, boire si besoin')]), k('Allure', 1, [s('5:00', 'I3', 'finir plus vite')]), k('Retour au calme', 1, [s('1:00', 'I1')])])
       ];
     })(),
     T('s-mixte','swim','technique','int','Palmes et plaquettes','Travail technique avec matériel.',[k('Échauffement',1,[d(300,'m','I2')]),k('Palmes',6,[d(100,'m','I2','palmes, battements'),rec('0:20')]),k('Plaquettes',6,[d(100,'m','I3','plaquettes'),rec('0:20')]),k('Retour au calme',1,[d(200,'m','I1')])]),
@@ -2488,7 +2549,7 @@ function tplToNsf(t){
       const rs = B.map(b => b.steps[1]).find(x => x && parseMS(x.dur));
       return {type:'Renfo', step:'rflist', rf:{sel:ex.map(e => e.t), ex, rec:rs ? hms3(parseMS(rs.dur)) : '0:00:30', title:t.title.replace(/^[^—]+—\s*/, ''), titleEd:true}};
     }
-    const grp = tplGroup(t, sp); let type = grp === 'Theme' ? 'Blocs' : grp;
+    const grp = tplGroup0(t, sp); let type = grp === 'Theme' ? 'Blocs' : grp;
     const T = SF_TYPES[sp] || {}; if (!T[type]) return null;
     const title = t.title.replace(/^[^—]+—\s*/, '');
     if (T[type].ef) return {type, step:'sftime', tdef:Math.round(B.reduce((a, b) => a + blockDur(b, {sport:sp, blocks:B}), 0) / 60) * 60, nsf:{forT:type, title, titleEd:true}};
@@ -3007,7 +3068,7 @@ function render(){
 const pendingCount = () => state ? state.users.filter(u => u.role === 'utilisateur' && !u.approved).length : 0;
 // Date et heure de la version (mise à jour à chaque livraison)
 const APP_VERSION = '1.0';
-const APP_BUILD = '25/12/2026 à 16:40';
+const APP_BUILD = '25/12/2026 à 17:10';
 function loginView(){
   const m = ui.authMode || 'login';
   const f = m === 'signup' ? `
@@ -7419,11 +7480,21 @@ function addFromTemplate(aid, t, date){
 const TPL_GROUPS = {
   run: [['EF','Footing'], ['SL','Sortie longue'], ['VMA','VMA'], ['AS10','Allure 10 km'], ['AS21','Allure semi'], ['AS42','Allure marathon'], ['autre','Autres séances']],
   bike: [['Recup','Récup'], ['PMA','PMA'], ['FTP','FTP'], ['Vélocité','Vélocité'], ['Force','Force'], ['EF','Sortie longue'], ['autre','Autres séances']],
-  swim: [['Theme','Séances à thème · éducs + allure ou vitesse'], ['EF','Récup'], ['Blocs','Éducs et blocs d\'allure'], ['Educs','Éducs seulement'], ['autre','Autres séances']],
+  swim: [['Classique','Séance classique · éducatifs + allures'], ['Educs','Séance éducatifs · technique, avec vidéos'], ['Allure','Séance allure · endurance, seuil, vitesse, récup'], ['PrepaEL','Séance piscine prépa eau libre · repérages, départs, peloton'], ['EauLibre','Séance eau libre · lac, mer, rivière'], ['autre','Autres séances']],
   strength: [['renfo','Renforcement'], ['mobilite','Mobilité / gainage'], ['autre','Autres séances']]
 };
 const tplMaxI = t => Math.max(0, ...(t.blocks || []).flatMap(b => (b.steps || []).map(x => parseInt(String(x.int || '').slice(1)) || 0)));
 function tplGroup(t, sport){
+  if (sport !== 'swim') return tplGroup0(t, sport);
+  const id = String(t.id || ''), g0 = tplGroup0(t, sport), T = noAcc(t.title || '');
+  if (/^s-el-/.test(id)) return 'EauLibre';
+  if (/^s-pel-|^s-th-ow|^s-ow$/.test(id) || /eau libre/.test(T)) return 'PrepaEL';
+  if (/^s-ed-/.test(id) || g0 === 'Educs') return 'Educs';
+  if (/^s-cl-/.test(id) || g0 === 'Theme') return 'Classique';
+  if (g0 === 'Blocs' && /educ|technique|drill/.test(T + ' ' + JSON.stringify((t.blocks || []).map(b => b.title)).toLowerCase())) return 'Classique';
+  return 'Allure';
+}
+function tplGroup0(t, sport){
   const c = tplCat(t), T = noAcc(t.title || '').toLowerCase();   // le titre seul : la description parle souvent de « récup » entre les répétitions
   if (sport === 'run'){
     if (/marathon|as ?42/.test(T)) return 'AS42'; if (/semi|as ?21/.test(T)) return 'AS21'; if (/10 ?km|as ?10/.test(T)) return 'AS10';
@@ -7443,9 +7514,19 @@ function tplGroup(t, sport){
   if (sport === 'strength') return c === 'mobilite' ? 'mobilite' : c === 'renfo' ? 'renfo' : 'autre';
   return 'autre';
 }
+// éducatifs de la séance qui ont une vidéo CC2S
+function tplVideos(t){
+  if (!t || t.sport !== 'swim') return [];
+  let txt = noAcc((t.blocks || []).map(b => (b.title || '') + ' ' + (b.steps || []).map(x => x.autre || '').join(' ')).join(' | '));
+  const out = [];
+  EXERCISES.filter(e => e.vid).map(e => [e, [e.title, e.vid.aka].filter(Boolean).map(noAcc)]).sort((a, b) => Math.max(...b[1].map(x => x.length)) - Math.max(...a[1].map(x => x.length)))
+    .forEach(([e, names]) => { const n = names.find(x => txt.includes(x)); if (n){ out.push(e); txt = txt.split(n).join(' '); } });
+  return out;
+}
+const vidTag = n => n ? `<span class="vidtag vidpre" title="${n} éducatif${n > 1 ? 's' : ''} avec vidéo CC2S">🎬 ${n}</span>` : '';
 const tplRowHTML = t => `<button class="tpli" data-a="picktpl" data-id="${t.id}">
       <span class="picons">${tplIcons(t, 16)}</span>
-      <span><div class="tt">${esc(t.title)}${tplTags(t)}</div><div class="ds">${esc(t.desc || '')}</div></span>
+      <span><div class="tt">${vidTag(tplVideos(t).length)}${esc(t.title)}${tplTags(t)}</div><div class="ds">${esc(t.desc || '')}</div></span>
       <b style="text-align:right">${fmtC(tplDur(t))}</b><div class="lgraph">${sessionGraph(t, 20)}</div></button>`;
 function tplPickerRows(){
   const list = filterTpls(ui.pf), sp = ui.pf && ui.pf.sport, G = ui.pickMode === 'new' && TPL_GROUPS[sp];
@@ -7454,7 +7535,7 @@ function tplPickerRows(){
     const tabs = G.filter(([k]) => k !== 'autre' || all.some(t => tplGroup(t, sp) === 'autre'));
     if (!tabs.some(([k]) => k === ui.pgrp)) ui.pgrp = tabs[0] && tabs[0][0];
     const L = list.filter(t => tplGroup(t, sp) === ui.pgrp);
-    return `<div class="pktabs" role="tablist">${tabs.map(([k, l]) => `<button role="tab" aria-selected="${k === ui.pgrp}" class="${k === ui.pgrp ? 'on' : ''}" data-a="pkgrp" data-v="${esc(k)}">${esc(l.replace(/ · .*/, ''))} <small>${nb(k)}</small></button>`).join('')}</div>
+    return `<div class="pktabs" role="tablist">${tabs.map(([k, l]) => `<button role="tab" aria-selected="${k === ui.pgrp}" class="${k === ui.pgrp ? 'on' : ''}" data-a="pkgrp" data-v="${esc(k)}">${esc(l.replace(/ · .*/, '').replace(/^Séance (.)/, (m, c) => c.toUpperCase()))} <small>${nb(k)}</small></button>`).join('')}</div>
       <div class="pkframe" role="tabpanel"><div class="pkrows">${L.map(tplRowHTML).join('') || '<div class="pkempty">Aucune séance type de ce type ne correspond aux filtres.</div>'}</div></div>`;
   }
   return list.map(t => `<button class="tpli" data-a="picktpl" data-id="${t.id}">
@@ -7534,8 +7615,8 @@ function openNewChooser(step){
     return `<input id="pksearch" class="pksearch" placeholder="🔎 Rechercher" autocomplete="off">
     <div class="filt pkcats">${[['all', 'Toutes'], ...cats.map(c => [c, c])].map(([k, l]) => `<button class="${ui.pkcat === k ? 'on' : ''}" data-a="pkcat" data-v="${esc(k)}">${esc(l)} <small>${k === 'all' ? list.length : list.filter(e => e.cat === k).length}</small></button>`).join('')}</div>
     <div class="pkexlist">${cats.map(c => `<div class="pkexcat">${list.filter(e => e.cat === c).map(e => `<div class="pkex" data-cat="${esc(e.cat)}" ${ui.pkcat !== 'all' && e.cat !== ui.pkcat ? 'style="display:none"' : ''} data-q="${esc((e.title + ' ' + e.cat + ' ' + (e.desc || '')).toLowerCase())}">
-      <button class="pkexb ${sel.includes(e.title) ? 'on' : ''}" data-a="${act}" data-v="${esc(e.title)}" title="Choisir ou retirer"><span class="pkck">${sel.includes(e.title) ? '✓' : '+'}</span><span><b>${esc(e.title)}</b> <small>${LVL_LABEL[e.lvl] || ''}</small><span class="pkexd">${esc(e.desc || '')}</span></span></button>
-      ${animOk(e) && exHasMedia(e) ? `<button class="lk pkanim" data-a="exanim" data-id="${e.id}">${e.vid ? '▶ voir la vidéo' : '▶ voir l\'animation'}</button><div class="pkexanim" id="ea-${e.id}"></div>` : ''}</div>`).join('')}</div>`).join('')}</div>`; };
+      <button class="pkexb ${sel.includes(e.title) ? 'on' : ''}" data-a="${act}" data-v="${esc(e.title)}" title="Choisir ou retirer"><span class="pkck">${sel.includes(e.title) ? '✓' : '+'}</span><span><b>${esc(e.title)}</b>${e.vid ? ' <span class="vidtag">🎬 vidéo</span>' : ''} <small>${LVL_LABEL[e.lvl] || ''}</small><span class="pkexd">${esc(e.desc || '')}</span></span></button>
+      ${animOk(e) && exHasMedia(e) ? `<button class="lk pkanim" data-a="exanim" data-id="${e.id}">${e.vid ? '🎬 voir la vidéo' : '▶ voir l\'animation'}</button><div class="pkexanim" id="ea-${e.id}"></div>` : ''}</div>`).join('')}</div>`).join('')}</div>`; };
   if (ui.newStep === 'sfedupick'){ const N = ui.nsf, sel = N.edusSel || [];
     const list = EXERCISES.filter(e => e.sport === 'swim');
     return openModal(`${head(true, 'sftype')}<div class="pkhead" style="color:${SPORTS.swim.color}">${icon('swim', 30)} ${esc(sfLab('swim', ui.newSfType))} · choix des éducatifs</div>
@@ -7546,7 +7627,8 @@ function openNewChooser(step){
     const segE = (i, w, cur) => `<div class="seg sfmode"><button class="${cur !== 'dist' ? 'on' : ''}" data-a="nsfedumode" data-i="${i}" data-w="${w}" data-v="dur">⏱ Temps</button><button class="${cur === 'dist' ? 'on' : ''}" data-a="nsfedumode" data-i="${i}" data-w="${w}" data-v="dist">📏 Distance</button></div>`;
     const tI = k => `<input data-nsf="${k}" value="${esc(k.split('.').reduce((o, x) => o && o[x], N) || '')}" placeholder="h:mm:ss" autocomplete="off" inputmode="text"><small class="nsfr" data-nsfr="${k}"></small>`;
     const dI = k => `<input data-nsf="${k}" value="${esc(k.split('.').reduce((o, x) => o && o[x], N) || '')}" inputmode="numeric" autocomplete="off" style="width:70px!important"> <small>m</small>`;
-    const card = (e, i) => `<div class="nsfcard"><b>Éducatif ${i + 1} · ${esc(e.t)}</b>
+    const exT = t => EXERCISES.find(x => x.sport === 'swim' && x.vid && (noAcc(x.title) === noAcc(t) || noAcc(x.vid.aka || '') === noAcc(t)));
+    const card = (e, i) => `<div class="nsfcard"><b>Éducatif ${i + 1} · ${esc(e.t)}</b>${exT(e.t) ? ` <button class="lk pkanim" data-a="exanim" data-id="${exT(e.t).id}">🎬 voir la vidéo</button><div class="pkexanim" id="ea-${exT(e.t).id}"></div>` : ''}
       <div class="nsfrow"><span class="nsfl">Effort</span>${segE(i, 'mode', e.mode)}${e.mode === 'dist' ? dI(`edus.${i}.dist`) : tI(`edus.${i}.dur`)}</div>
       <div class="nsfrow"><span class="nsfl">Récup</span>${segE(i, 'recMode', e.recMode)}${e.recMode === 'dist' ? dI(`edus.${i}.recDist`) : tI(`edus.${i}.rec`)}</div>
       <div class="nsfrow"><span class="nsfl">Séries</span><input data-nsf="edus.${i}.sets" value="${esc(e.sets)}" inputmode="numeric" style="width:60px!important"></div>
@@ -7638,7 +7720,8 @@ function openTplTypes(){
     <div class="mdate">📅 ${longDate(pendingDate)}</div>
     ${has('library') ? '' : lockBox('library', true)}
     <div class="bigopts">${G.filter(([k]) => k !== 'autre' || n(k)).map(([k, l]) => { const [t, d] = l.split(' · ');
-      return `<button class="bo bo-lib" data-a="pktype" data-v="${esc(k)}" ${n(k) ? '' : 'disabled'}><b>${esc(t)}</b><small>${d ? esc(d) + ' · ' : ''}${n(k)} séance${n(k) > 1 ? 's' : ''}</small></button>`; }).join('')}</div>
+      const nv = sp === 'swim' ? all.filter(x => tplGroup(x, sp) === k && tplVideos(x).length).length : 0;
+      return `<button class="bo bo-lib" data-a="pktype" data-v="${esc(k)}" ${n(k) ? '' : 'disabled'}><b>${esc(t)}</b><small>${d ? esc(d) + ' · ' : ''}${n(k)} séance${n(k) > 1 ? 's' : ''}</small>${nv ? `<span class="vidtag bo-vid">🎬 ${nv} avec vidéos</span>` : ''}</button>`; }).join('')}</div>
     <div class="mfoot"><button class="btn" data-a="mclose">Annuler</button></div>`, true);
 }
 function openTplPicker(mode){
