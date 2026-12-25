@@ -19,7 +19,7 @@
 <meta name="twitter:title" content="CC2S Kit Triathlon">
 <meta name="twitter:description" content="Kit Triathlon de CC2S : suivi d'entraînement natation, vélo, course à pied et renforcement. Séances, bilans, plans d'entraînement, coach et club, sur téléphone et ordinateur.">
 <meta name="twitter:image" content="https://kit-triathlon.vercel.app/icons/og-image.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-+GSYfBZQAjVp2uE0K1sQk1Ka6eohrmZ/xipHW2C/uhw='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-WYpgrwwY3ef0aU37vLXvm4/fxTOJ22vt1DvKC8nf+Ss='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit Triathlon — suivi coach & athlètes</title>
@@ -1346,6 +1346,9 @@ input.inval-soft{border-color:#e9a23b!important}
 .educhead{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .educhead .educhg{margin-left:auto}
 .eduvidseg{margin:0 0 8px}
+.mixh{margin:10px 0 2px;font-size:.95rem;color:#0f3b5c}
+.mixgap{margin:6px 0}
+.pkframe-solo{border-top:1px solid #dbe5ee;border-radius:10px}
 .libdur{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;justify-content:center;font-size:.85rem;font-weight:700;color:var(--ink,#1f2937);background:#eef5fb;border:1px solid #d6e6f3;border-radius:999px;padding:4px 12px;margin:4px auto 8px;width:fit-content;max-width:100%}
 .libdur .lk{font-weight:600}
 .nsfwarn{margin:4px 0 0;padding:6px 10px;border-radius:8px;background:#fff4e5;border:1px solid #f5c27a;color:#7a4300;font-size:.8rem;font-weight:600}
@@ -1759,6 +1762,16 @@ function builtinLibrary(){
     T('r-pyr-10k','run','seuil','int','Pyramide allure 10 km 1-2-3-2-1 km','Allure 10 km tenue sur des fractions croissantes puis décroissantes.',[wu('20:00','+ gammes'),k('1 km',1,[pd(1,'km',90),rec('1:00','trot')]),k('2 km',1,[pd(2,'km',90),rec('1:30','trot')]),k('3 km',1,[pd(3,'km',90),rec('2:00','trot')]),k('2 km',1,[pd(2,'km',90),rec('1:30','trot')]),k('1 km',1,[pd(1,'km',90),rec('1:00','trot')]),cd('10:00')]),
     T('r-pyr-semi','run','seuil','int','Pyramide allure semi 5-10-15-10-5\'','Allure semi-marathon, récupération 2\' en trot.',[wu('20:00'),k('5\'',1,[s('5:00','I4','allure semi'),rec('2:00','trot')]),k('10\'',1,[s('10:00','I4','allure semi'),rec('2:00','trot')]),k('15\'',1,[s('15:00','I4','allure semi'),rec('2:00','trot')]),k('10\'',1,[s('10:00','I4','allure semi'),rec('2:00','trot')]),k('5\'',1,[s('5:00','I4','allure semi'),rec('2:00','trot')]),cd('10:00')]),
     T('r-pyr-mara','run','tempo','int','Pyramide allure marathon 2-4-6-4-2 km','Allure marathon, récupération 2\' en footing.',[wu('15:00'),k('2 km',1,[pd(2,'km',75),rec('2:00','footing')]),k('4 km',1,[pd(4,'km',75),rec('2:00','footing')]),k('6 km',1,[pd(6,'km',75),rec('2:00','footing')]),k('4 km',1,[pd(4,'km',75),rec('2:00','footing')]),k('2 km',1,[pd(2,'km',75),rec('2:00','footing')]),cd('10:00')]),
+    T('r-mix-as10-vma','run','specifique','int','Mixte AS10 + VMA courte','5 × 1000 m allure 10 km, puis 8 × 30/30 à VMA.',[wu('20:00','+ gammes'),k('Bloc 1 · allure 10 km',5,[pd(1000,'m',90),rec('1:30','trot')]),k('Pause entre les blocs',1,[rec('3:00','trot')]),k('Bloc 2 · VMA',8,[pc('0:30',100),rec('0:30','trot')]),cd('10:00')]),
+    T('r-mix-as21-as10','run','specifique','conf','Mixte AS21 + AS10','2 × 3 km allure semi, puis 4 × 1000 m allure 10 km.',[wu('20:00','+ gammes'),k('Bloc 1 · allure semi',2,[pd(3,'km',85),rec('2:00','trot')]),k('Pause entre les blocs',1,[rec('3:00','trot')]),k('Bloc 2 · allure 10 km',4,[pd(1000,'m',90),rec('1:30','trot')]),cd('10:00')]),
+    T('r-mix-as42-as10','run','specifique','int','Mixte marathon + 10 km','2 × 15\' allure marathon, puis 3 × 5\' allure 10 km.',[wu('15:00'),k('Bloc 1 · allure marathon',2,[pc('15:00',75),rec('2:00','trot')]),k('Pause entre les blocs',1,[rec('3:00','trot')]),k('Bloc 2 · allure 10 km',3,[pc('5:00',90),rec('2:00','trot')]),cd('10:00')]),
+    T('r-mix-vma-seuil','run','specifique','conf','Mixte VMA + seuil','6 × 2\' à VMA, puis 2 × 10\' au seuil.',[wu('20:00','+ gammes'),k('Bloc 1 · VMA',6,[pc('2:00',100),rec('2:00','trot')]),k('Pause entre les blocs',1,[rec('4:00','trot')]),k('Bloc 2 · seuil',2,[pc('10:00',87),rec('3:00','trot')]),cd('10:00')]),
+    T('r-mix-as5-vit','run','specifique','int','Mixte allure 5 km + vitesse','5 × 800 m allure 5 km, puis 6 × 100 m vite.',[wu('20:00','+ gammes'),k('Bloc 1 · allure 5 km',5,[pd(800,'m',95),rec('1:30','trot')]),k('Pause entre les blocs',1,[rec('3:00','trot')]),k('Bloc 2 · vitesse',6,[pd(100,'m',110),rec('1:00','marche')]),cd('10:00')]),
+    T('r-mix-deb','run','specifique','deb','Mixte découverte : tempo + accélérations','15\' allure marathon, puis 6 × 30" plus vite.',[wu('15:00'),k('Bloc 1 · tempo',1,[pc('15:00',75)]),k('Pause entre les blocs',1,[rec('3:00','trot')]),k('Bloc 2 · accélérations',6,[pc('0:30',95),rec('1:00','trot')]),cd('10:00')]),
+    T('b-velo-10x1','bike','technique','deb','Vélocité 10 × 1\' à 110 tr/min','Cadence élevée, bassin stable, sans rebond.',[wu('15:00','progressif, cadence 90'),k('Vélocité',10,[pc('1:00',75,'cadence 110 tr/min'),rec('1:00','souple')]),cd('10:00')]),
+    T('b-velo-3x5','bike','technique','int','Vélocité 3 × 5\' à 100-105 tr/min','Tenir une cadence haute sur des blocs plus longs.',[wu('15:00','progressif, cadence 90'),k('Vélocité',3,[pc('5:00',80,'cadence 100-105 tr/min'),rec('3:00','souple')]),cd('10:00')]),
+    T('b-velo-spin','bike','technique','int','Vélocité 2 × 8 × 30" spin-ups','Montées en cadence jusqu\'au maximum sans rebondir sur la selle.',[wu('15:00','progressif, cadence 90'),k('Série 1',8,[pc('0:30',70,'cadence max sans rebond'),rec('0:30','souple')]),k('Pause entre séries',1,[rec('3:00','souple')]),k('Série 2',8,[pc('0:30',70,'cadence max sans rebond'),rec('0:30','souple')]),cd('10:00')]),
+    T('b-velo-6x2','bike','technique','conf','Vélocité 6 × 2\' à 110 tr/min','Cadence haute avec un peu plus de puissance.',[wu('20:00','progressif, cadence 90'),k('Vélocité',6,[pc('2:00',85,'cadence 110 tr/min'),rec('2:00','souple')]),cd('10:00')]),
     T('r-pyr-allures','run','seuil','conf','Pyramide des allures marathon → 10 km → marathon','3 km allure marathon, 2 km allure semi, 1 km allure 10 km, puis retour.',[wu('20:00','+ gammes'),k('Allure marathon',1,[pd(3,'km',75),rec('1:00','trot')]),k('Allure semi',1,[pd(2,'km',85),rec('1:00','trot')]),k('Allure 10 km',1,[pd(1,'km',90),rec('1:30','trot')]),k('Allure semi',1,[pd(2,'km',85),rec('1:00','trot')]),k('Allure marathon',1,[pd(3,'km',75)]),cd('10:00')]),
     T('r-seuil-deb','run','seuil','deb','Seuil 4 × 5\'','Découverte du seuil, récupération généreuse.',[wu('15:00'),k('Seuil',4,[s('5:00','I4'),rec('2:00','trot')]),cd('10:00')]),
     T('t-run-seuil','run','seuil','int','Seuil 3 × 10\'','Allure semi-marathon / seuil.',[wu('15:00'),k('Seuil',3,[s('10:00','I4'),rec('2:00','trot')]),cd('10:00')]),
@@ -1923,6 +1936,33 @@ function builtinLibrary(){
     T('g-circuit','strength','renfo','int','Circuit training haltères','Circuit complet, 40" d\'effort par atelier.',[k('Échauffement',1,[s('8:00','I2','corde à sauter, mobilité')]),k('Circuit',4,[s('0:40','I4','squat haltères'),s('0:40','I4','développé couché'),s('0:40','I4','rowing'),s('0:40','I4','fentes alternées'),s('0:40','I4','swing kettlebell'),rec('1:30')]),k('Retour au calme',1,[s('5:00','I1','étirements')])]),
     T('g-pdc','strength','renfo','deb','Circuit poids du corps','Sans matériel, à la maison.',[k('Circuit',3,[s('0:30','I3','squats'),s('0:30','I3','pompes (genoux possible)'),s('0:30','I3','fentes'),s('0:30','I3','gainage'),s('0:30','I3','montées de genoux'),rec('1:00')])]),
     T('g-plio','strength','renfo','conf','Pliométrie coureur','Sauts et bondissements, sol souple.',[k('Échauffement',1,[s('10:00','I2','footing + gammes')]),k('Pliométrie',4,[s('0:20','I6','sauts groupés'),s('0:20','I6','bondissements'),s('0:20','I6','skipping'),rec('1:30')])]),
+    // v110 : musculation salle, renforcement et crossfit (tout le corps, haut, bas, endurance) en 30 à 60'
+    ...(() => {
+      const W = () => k('Échauffement', 1, [s('10:00', 'I2', 'mobilité articulaire, cardio léger')]), C = () => k('Retour au calme', 1, [s('5:00', 'I1', 'étirements')]);
+      const ex = (name, sets, reps, r, i) => k(name, sets, [s(hms3(Math.max(10, reps * 3)).replace(/^0:/, ''), i || 'I4', `${name} · ${reps} rép.`), rec(r)]);
+      const exD = (name, sets, dur, r, i) => k(name, sets, [s(dur, i || 'I4', name), rec(r)]);
+      const circ = (names, tours, on, off, i) => k('Circuit', tours, names.flatMap(n => [s(on, i || 'I4', n), s(off, 'I1', 'récupération')]));
+      const G = (id, lvl, title, desc, blocks) => T(id, 'strength', 'renfo', lvl, title, desc, [W(), ...blocks, C()]);
+      return [
+        G('g-salle-tout-45', 'int', 'Musculation salle tout le corps 45\'', 'Haltères et banc : 6 mouvements de base, 3 séries de 10.', ['Développé au sol aux haltères', 'Rowing haltère un bras', 'Squat', 'Soulevé de terre jambes tendues', 'Développé militaire', 'Hip thrust sur banc'].map(n => ex(n, 3, 10, '1:00'))),
+        G('g-salle-tout-60', 'conf', 'Musculation salle tout le corps 1 h', 'Haltères et banc : 6 mouvements, 4 séries de 10, récupération 1\'15.', ['Développé au sol aux haltères', 'Rowing haltère un bras', 'Squat', 'Soulevé de terre jambes tendues', 'Développé militaire', 'Hip thrust sur banc'].map(n => ex(n, 4, 10, '1:15'))),
+        G('g-salle-haut-30', 'deb', 'Musculation salle haut du corps 30\'', 'Haltères : pousser et tirer, 3 séries de 10.', ['Développé au sol aux haltères', 'Rowing haltère un bras', 'Développé militaire', 'Élévations latérales'].map(n => ex(n, 3, 10, '1:00'))),
+        G('g-salle-haut-45', 'int', 'Musculation salle haut du corps 45\'', 'Haltères et barre : épaules, dos, pectoraux.', ['Développé au sol aux haltères', 'Rowing haltère un bras', 'Développé militaire', 'Élévations latérales', 'Pull-over au sol', 'Tractions'].map(n => ex(n, 3, 10, '1:00'))),
+        G('g-salle-bas-45', 'int', 'Musculation salle bas du corps 45\'', 'Haltères et banc : jambes et fessiers, 3 séries de 10.', ['Squat', 'Fente bulgare', 'Soulevé de terre jambes tendues', 'Hip thrust sur banc', 'Montée sur banc', 'Mollets sur une marche'].map(n => ex(n, 3, 10, '1:00'))),
+        G('g-salle-bas-60', 'conf', 'Musculation salle bas du corps 1 h', 'Haltères et banc : jambes et fessiers, 4 séries de 10.', ['Squat', 'Fente bulgare', 'Soulevé de terre jambes tendues', 'Hip thrust sur banc', 'Montée sur banc', 'Mollets sur une marche'].map(n => ex(n, 4, 10, '1:15'))),
+        G('g-rf-tout-35', 'deb', 'Renforcement tout le corps 35\'', 'Poids du corps : 6 exercices, 3 séries de 15.', [ex('Squat', 3, 15, '0:30'), ex('Pompes', 3, 10, '0:30'), exD('Gainage ventral', 3, '0:40', '0:30'), ex('Fente avant', 3, 12, '0:30'), ex('Superman', 3, 12, '0:30'), ex('Pont fessier', 3, 15, '0:30')]),
+        G('g-rf-tout-45', 'int', 'Renforcement tout le corps 45\'', 'Poids du corps et élastique : 7 exercices, 3 séries.', [ex('Squat', 3, 15, '0:45'), ex('Pompes', 3, 12, '0:45'), ex('Tirage horizontal à l\'élastique', 3, 15, '0:45'), ex('Fente arrière', 3, 12, '0:45'), exD('Gainage latéral', 3, '0:30', '0:45'), ex('Pont fessier unipodal', 3, 10, '0:45'), ex('Dead bug', 3, 12, '0:45')]),
+        G('g-rf-haut-35', 'int', 'Renforcement haut du corps 35\'', 'Poids du corps et élastique : épaules, dos, bras.', ['Pompes', 'Tirage horizontal à l\'élastique', 'Pompes piquées', 'Dips sur chaise', 'Élévations en Y allongé'].map(n => ex(n, 3, 12, '0:45'))),
+        G('g-rf-bas-40', 'deb', 'Renforcement bas du corps 40\'', 'Poids du corps : jambes, fessiers, mollets.', [ex('Squat', 3, 15, '0:45'), ex('Fente arrière', 3, 12, '0:45'), ex('Pont fessier unipodal', 3, 10, '0:45'), exD('Chaise murale', 3, '0:45', '0:45'), ex('Montées sur pointes', 3, 20, '0:45'), ex('Fente latérale', 3, 10, '0:45')]),
+        G('g-rf-bas-50', 'int', 'Renforcement bas du corps 50\'', 'Poids du corps : jambes et fessiers, 4 séries.', [ex('Squat', 4, 15, '0:45'), ex('Fente arrière', 4, 12, '0:45'), ex('Pont fessier unipodal', 4, 10, '0:45'), exD('Chaise murale', 4, '0:45', '0:45'), ex('Montées sur pointes', 4, 20, '0:45'), ex('Fente latérale', 4, 10, '0:45')]),
+        G('g-cf-force', 'conf', 'CrossFit force : thrusters, tractions, swings', 'Mouvements complets lourds, 5 séries, récupération 1\'30.', [ex('Thruster', 5, 10, '1:30', 'I5'), ex('Tractions', 5, 6, '1:30', 'I5'), ex('Swing haltère', 5, 15, '1:30', 'I5')]),
+        G('g-cf-wod', 'int', 'CrossFit WOD tout le corps', 'Burpees, squats sautés, pompes, mountain climbers, fentes : 4 séries.', [ex('Burpee', 4, 10, '1:00', 'I5'), ex('Squat sauté', 4, 15, '1:00', 'I5'), ex('Pompes', 4, 15, '1:00', 'I5'), ex('Mountain climber', 4, 20, '1:00', 'I5'), ex('Fente avant', 4, 20, '1:00', 'I5')]),
+        G('g-cf-amrap-20', 'int', 'CrossFit AMRAP 20\' en circuit', 'Le plus de tours possible : 40" d\'effort, 20" de récupération.', [circ(['Burpee', 'Swing haltère', 'Squat sauté', 'Mountain climber', 'Pompes'], 4, '0:40', '0:20', 'I5')]),
+        G('g-cf-endu-30', 'int', 'CrossFit endurance 30\' en circuit', '6 exercices, 45"/15", 5 tours.', [circ(['Jumping jack', 'Squat', 'Pompes', 'Mountain climber', 'Fente avant', 'Marche de l\'ours'], 5, '0:45', '0:15', 'I4')]),
+        G('g-cf-endu-45', 'conf', 'CrossFit endurance 45\' en circuit', '8 exercices, 40"/20", 5 tours.', [circ(['Burpee', 'Swing haltère', 'Squat sauté', 'Mountain climber', 'Thruster', 'Sautillements pieds joints', 'Pompes', 'Chenille'], 5, '0:40', '0:20', 'I5')]),
+        G('g-cf-emom-30', 'conf', 'CrossFit EMOM 30\'', '3 exercices en boucle, 40" d\'effort chaque minute, 10 tours.', [circ(['Burpee', 'Swing haltère', 'Squat sauté'], 10, '0:40', '0:20', 'I5')]),
+      ];
+    })(),
     T('g-haut-deb','strength','renfo','deb','Haut du corps débutant 20\'','Épaules, dos et bras au poids du corps, pour débuter.',[k('Échauffement',1,[s('5:00','I2','rotations d\'épaules, cercles de bras')]),k('Circuit',3,[s('0:40','I3','pompes sur les genoux'),s('0:40','I3','tirage élastique'),s('0:40','I3','élévations latérales légères'),s('0:40','I3','dips sur chaise'),rec('1:00')]),k('Retour au calme',1,[s('3:00','I1','étirements épaules et pectoraux')])]),
     T('g-haut-push','strength','renfo','conf','Pompes et tirages 25\'','Haut du corps complet : pousser et tirer en alternance.',[k('Échauffement',1,[s('5:00','I2','mobilité des épaules')]),k('Circuit',4,[s('0:45','I4','pompes'),s('0:45','I4','rowing haltère'),s('0:45','I4','développé épaules'),s('0:45','I4','tirage élastique bras tendus'),rec('1:15')]),k('Retour au calme',1,[s('3:00','I1','étirements')])]),
     T('g-nage','strength','renfo','int','Renfo haut du corps nageur','Épaules et dos, avec élastique.',[k('Circuit',3,[s('0:45','I3','rotation externe élastique'),s('0:45','I3','tirage élastique'),s('0:45','I3','pompes'),s('0:45','I3','gainage dynamique'),rec('1:00')])]),
@@ -2168,6 +2208,7 @@ function builtinLibrary(){
         G(`k-run-${key}-t${mn}-${n}`, 'run', 'specifique', lv(tot, minLo, minHi), `${label} ${n} × ${mn}'`, `${n} × ${mn}' à l'allure ${label} (${pct} % VMA). ${tot}' d'allure au total.`,
           [wuF(), k(label, n, [pc(fm(mn * 60), pct), recF(mn * 60)]), runCd()]); } });
     };
+    spec('as5', 'AS5', 95, [400, 600, 800, 1000, 1200], [2, 3, 4], 3, 5, 12, 18, w => recFor(w <= 150 ? 60 : w <= 240 ? 90 : 120), runWu);
     spec('as10', 'AS10', 90, [800, 1000, 1200, 1500, 2000], [3, 4, 5, 6, 8, 10], 4.8, 7, 20, 30, w => recFor(w <= 270 ? 90 : w <= 420 ? 120 : 150), runWu);
     spec('as21', 'AS21', 85, [2000, 3000, 4000, 5000], [8, 10, 12, 15, 20], 7, 10.5, 30, 45, w => recFor(w <= 720 ? 120 : 180), () => wu('20:00', '+ gammes'));
     spec('as42', 'AS42', 75, [3000, 4000, 5000, 6000], [15, 20, 25, 30], 9, 15, 45, 75, () => rec('3:00', 'footing souple'), () => wu('15:00'));
@@ -2502,7 +2543,8 @@ function simpleBlock(){ return Object.assign(block('Séance simple', 1, SIMPLE_P
 // Séance simple : choix du type de séance, puis quelques valeurs (répétitions, durée ou distance, récupération)
 // sets / setRec : séries et récupération entre séries (VMA) ; dist : distance proposée (sinon durée seule)
 const SF_TYPES = {
-  run: {EF:{int:'I2', ef:'45:00'}, SL:{int:'I2', ef:'1:30:00'}, VMA:{int:'I5', pct:100, sets:2, setRec:'3:00', reps:10, dur:'0:30', rec:'0:30'},
+  run: {Recup:{int:'I1', ef:'30:00'}, EF:{int:'I2', ef:'45:00'}, SL:{int:'I2', ef:'1:30:00'}, AS5:{int:'I5', pct:95, reps:5, dur:'3:00', dist:'800', rec:'1:30'},
+        Mixte:{int:'I4', pct:90, reps:4, dur:'4:00', dist:'1000', rec:'1:30', mix:true, b2:{crit:'pct', pctSet:'100', int:'I5', mode:'dur', dur:'0:00:30', dist:'200', recMode:'dur', rec:'0:00:30', recDist:'100', reps:'8', sets:'1', setRec:'0:03:00', gap:'0:03:00', note:''}}, VMA:{int:'I5', pct:100, sets:2, setRec:'3:00', reps:10, dur:'0:30', rec:'0:30'},
         AS10:{int:'I4', pct:90, reps:5, dur:'4:00', dist:'1000', rec:'2:00'}, AS21:{int:'I4', pct:85, reps:3, dur:'10:00', dist:'2500', rec:'2:30'}, AS42:{int:'I2', pct:75, reps:4, dur:'10:00', dist:'3000', rec:'2:30'}},
   bike: {Recup:{int:'I1', ef:'45:00'}, PMA:{int:'I6', sets:2, setRec:'3:00', reps:10, dur:'1:00', rec:'1:00'}, FTP:{int:'I4', reps:5, dur:'4:00', rec:'2:00'}, 'Vélocité':{int:'I3', sets:2, setRec:'3:00', reps:10, dur:'1:00', rec:'1:00', cad:'100'}, Force:{int:'I4', sets:2, setRec:'3:00', reps:5, dur:'2:00', rec:'1:00', cad:'60'}, EF:{int:'I2', ef:'2:00:00'}},
   swim: {EF:{int:'I1', ef:'30:00'}, Blocs:{int:'I4', reps:5, dur:'3:30', dist:'200', mode:'dist', rec:'0:20'}, Educs:{int:'I2', mode:'dist', edusOnly:true},
@@ -2510,11 +2552,14 @@ const SF_TYPES = {
          Seuil:{int:'I4', reps:5, dur:'3:30', dist:'200', mode:'dist', rec:'0:20'}, Tempo:{int:'I3', reps:4, dur:'3:30', dist:'200', mode:'dist', rec:'0:30'}}
 };
 // libellés affichés (les clés restent celles des séances déjà enregistrées)
-const SF_LABEL = {run:{EF:'Footing', SL:'Sortie longue', AS10:'Allure 10 km', AS21:'Allure semi', AS42:'Allure marathon'},
-  bike:{Recup:'Récup', EF:'Sortie longue'}, swim:{EF:'Récup', Blocs:'Éducs et blocs d\'allure', Educs:'Éducs seulement'}};
-const SF_HIDDEN = {swim:['Vitesse', 'Seuil', 'Tempo']};   // anciens types : gardés pour les séances existantes, plus proposés
+const SF_LABEL = {run:{Recup:'Récup', EF:'Footing', SL:'Sortie longue', AS5:'Allure 5 km', AS10:'Allure 10 km', AS21:'Allure semi', AS42:'Allure marathon', Mixte:'Mixte'},
+  bike:{Recup:'Récup', EF:'Sortie longue', PMA:'Puissance', FTP:'Allure course'}, swim:{EF:'Récup', Blocs:'Éducs et blocs d\'allure', Educs:'Éducs seulement'}};
+const SF_HIDDEN = {swim:['Vitesse', 'Seuil', 'Tempo'], run:['EF']};
+// ordre d'affichage des types (v110)
+const SF_ORDER = {run:['Recup', 'VMA', 'AS5', 'AS10', 'AS21', 'AS42', 'SL', 'Mixte'], bike:['Recup', 'Vélocité', 'Force', 'PMA', 'FTP', 'EF'], swim:['EF', 'Educs', 'Blocs']};   // anciens types : gardés pour les séances existantes, plus proposés
 const sfLab = (sport, k) => ((SF_LABEL[sport] || {})[k]) || k;
-const sfKeys = (sport, cur) => Object.keys(SF_TYPES[sport] || {}).filter(k => k === cur || !(SF_HIDDEN[sport] || []).includes(k));
+const sfKeys = (sport, cur) => { const K = Object.keys(SF_TYPES[sport] || {}).filter(k => k === cur || !(SF_HIDDEN[sport] || []).includes(k)), O = SF_ORDER[sport] || [];
+  return K.sort((a, b) => (O.indexOf(a) < 0 ? 99 : O.indexOf(a)) - (O.indexOf(b) < 0 ? 99 : O.indexOf(b))); };
 const sfIsEF = s => !!(((SF_TYPES[s.sport] || {})[s.simpleForm.type] || {}).ef);   // footing, sortie longue, récup : un seul bloc continu
 const SF_WORK = SF_TYPES;   // sports qui ont une séance simple par type
 const sfDefault = (sport, type) => { const T = SF_TYPES[sport] || SF_TYPES.run, k = type && T[type] ? type : Object.keys(T)[0], d = T[k];
@@ -2524,8 +2569,8 @@ const sfDefault = (sport, type) => { const T = SF_TYPES[sport] || SF_TYPES.run, 
 const sfRenfo = () => ({type:'Renfo', wu1:'5:00', wu1Note:'Alternance talons-fesses, squats, montées de genoux…', wu2:'5:00', wu2Note:'Exercices cardio', rec:'0:30', cd:'5:00', cdNote:'Mobilité',
   ex:['Squat', 'Pompes', 'Gainage ventral', 'Fente avant', 'Pont fessier'].map(t => ({t, sets:4, dur:'0:30'}))});
 function sfBlocks(s){ const B = sfBlocks0(s); applySfReal(s, B); return B; }
-const SF_HINT = {'run.EF':'allure facile, en continu', 'run.SL':'longue durée en endurance', 'run.VMA':'fractionné court et rapide', 'run.AS10':'blocs à allure 10 km', 'run.AS21':'blocs à allure semi', 'run.AS42':'blocs à allure marathon',
-  'bike.Recup':'très facile, pour récupérer', 'bike.PMA':'fractionné à puissance max', 'bike.FTP':'blocs au seuil', 'bike.Vélocité':'cadence élevée', 'bike.Force':'cadence basse, gros braquet', 'bike.EF':'longue durée en endurance',
+const SF_HINT = {'run.Recup':'footing très facile, pour récupérer', 'run.AS5':'blocs à allure 5 km', 'run.Mixte':'2 blocs d\'allures différentes', 'run.EF':'allure facile, en continu', 'run.SL':'longue durée en endurance', 'run.VMA':'fractionné court et rapide', 'run.AS10':'blocs à allure 10 km', 'run.AS21':'blocs à allure semi', 'run.AS42':'blocs à allure marathon',
+  'bike.Recup':'très facile, pour récupérer', 'bike.PMA':'fractionné court à puissance max (PMA)', 'bike.FTP':'blocs à allure de course, seuil', 'bike.Vélocité':'cadence élevée', 'bike.Force':'cadence basse, gros braquet', 'bike.EF':'longue durée en endurance',
   'swim.EF':'nage facile en continu', 'swim.Blocs':'éducatifs puis blocs à allure', 'swim.Educs':'technique uniquement'};
 // Ajuste une séance simple à une durée totale : footing / sortie longue → durée continue ; fractionné → nombre de répétitions, puis échauffement et retour au calme
 // Titre choisi dans les écrans intermédiaires (sinon titre automatique)
@@ -2546,14 +2591,35 @@ function sftRefresh(){
 // renfo : séance construite à partir des deux écrans (choix des exercices, séries et répétitions)
 function rfBuild(){
   const R = ui.rf, F = sfRenfo();
-  F.ex = R.ex.map(e => ({t:e.t, sets:String(Math.max(1, parseInt(e.sets) || 1)), mode:e.mode === 'dur' ? 'dur' : 'reps', reps:String(Math.max(1, parseInt(e.reps) || 12)), dur:(tSec(e.dur) ? hms3(tSec(e.dur)) : '0:00:30')}));
+  F.ex = R.ex.map(e => ({t:e.t, sets:String(Math.max(1, parseInt(e.sets) || 1)), mode:e.mode === 'dur' ? 'dur' : 'reps', reps:String(Math.max(1, parseInt(e.reps) || 12)), dur:(tSec(e.dur) ? hms3(tSec(e.dur)) : '0:00:30'), charge:String(e.charge || '').trim()}));
   F.rec = tSec(R.rec) ? hms3(tSec(R.rec)) : '';
+  if (R.circuit){ const C = R.circuit, t = v => tSec(v) ? hms3(tSec(v)) : '';
+    F.circuit = {dur:t(C.dur) || '0:00:40', int:C.int || 'I4', rec:t(C.rec), reps:String(Math.max(1, parseInt(C.reps) || 1)), sets:String(Math.max(1, parseInt(C.sets) || 1)), setRec:t(C.setRec) || '0:02:00', note:String(C.note || '').trim()}; }
   const s = {sport:'strength', athleteId:curAid(), simpleForm:F, blocks:[]}; s.blocks = sfBlocks(s); return s;
 }
 function rfRefresh(){
   const box = document.getElementById('nsf-prev'); if (!box || !ui.rf || !ui.rf.ex.length) return;
   const s = rfBuild(); nsfTitleSync(s, ui.rf);
-  box.innerHTML = `<div class="sgraph">${sessionGraph(s, 60, true)}</div><div class="nsfsum"><span>${s.simpleForm.ex.length} exercices</span><span>Durée totale ≈ <b>${fmtC(sum(plannedZones(s)))}</b></span></div>`;
+  const T = sum(plannedZones(s));
+  box.innerHTML = `<div class="sgraph">${sessionGraph(s, 60, true)}</div><div class="nsfsum"><span>${s.simpleForm.ex.length} exercices${s.simpleForm.circuit ? ' en circuit' : ''}</span><span>Durée totale ≈ <b>${fmtC(T)}</b>${ui.nsfTot && !ui.nsfTpl ? ` <small>(visé ${fmtC(ui.nsfTot)})</small>` : ''}</span></div>
+    ${ui.nsfTot && !ui.nsfTpl && Math.abs(T - ui.nsfTot) > 600 ? `<p class="nsfwarn">⚠ ${T > ui.nsfTot ? 'Plus long' : 'Plus court'} que le temps visé (${fmtC(ui.nsfTot)}) : ajustez les séries${ui.rf.circuit ? ' ou les tours' : ''}.</p>` : ''}`;
+}
+// renfo, saisie : propose N exercices du type et de la zone, séries (ou tours du circuit) calculées pour tenir dans le temps total
+function rfAuto(K, Z, N, T){
+  const okEx = e => has('exercises') || FREE_EX.has(e.id);
+  let pool = EXERCISES.filter(e => e.sport === 'strength' && okEx(e) && rfExKinds(e).includes(K) && rfExZone(e, Z));
+  if (K === 'salle') pool.sort((a, b) => (/Haltères|Barre/.test((b.mat || []).join(' ')) ? 1 : 0) - (/Haltères|Barre/.test((a.mat || []).join(' ')) ? 1 : 0));
+  if (Z === 'tout'){ const groups = [e => RF_BAS.includes(e.cat), e => RF_HAUT.includes(e.cat), e => e.cat === 'Abdos / gainage', e => e.cat === 'Full body'];
+    const lists = groups.map(f => pool.filter(f)), out = []; let i = 0;
+    while (out.length < Math.min(N, pool.length) && i < 60){ const L = lists[i % lists.length]; const e = L.shift(); if (e && !out.includes(e)) out.push(e); i++; if (lists.every(l => !l.length)) break; }
+    pool = out.concat(pool.filter(e => !out.includes(e)));
+  }
+  const pick = pool.slice(0, N), endu = K === 'crossfit' && Z === 'endurance', avail = Math.max(600, (T || 2700) - 900);
+  if (endu){ const per = pick.length * 60, rounds = Math.max(2, Math.min(10, Math.round(avail / Math.max(60, per))));
+    return {kind:K, zone:Z, sel:pick.map(e => e.title), ex:pick.map(e => ({t:e.title, sets:'1', mode:'dur', reps:'12', dur:'0:00:40', charge:''})), rec:'0:00:20',
+      circuit:{dur:'0:00:40', int:'I4', rec:'0:00:20', reps:String(rounds), sets:'1', setRec:'0:02:00', note:''}}; }
+  const reps = K === 'salle' ? 10 : 12, perSet = reps * 3 + 45, sets = Math.max(2, Math.min(6, Math.round(avail / Math.max(1, pick.length * perSet))));
+  return {kind:K, zone:Z, sel:pick.map(e => e.title), ex:pick.map(e => ({t:e.title, sets:String(sets), mode:'reps', reps:String(reps), dur:'0:00:30', charge:''})), rec:'0:00:45', circuit:null};
 }
 // Bibliothèque → écrans intermédiaires préremplis (séances à structure simple : footing, fractionné, éducatifs, renfo)
 function tplToNsf(t){
@@ -2563,10 +2629,18 @@ function tplToNsf(t){
     const isPause = b => /pause/i.test(b.title || ''), isEdu = b => sp === 'swim' && /^[ÉE]duc|technique/i.test(b.title || '');
     const iv = st => parseInt(String(st.int || 'I2').slice(1)) || 2, meters = st => { const d = parseFloat(String(st.dist || '').replace(',', '.')) || 0; return st.unit === 'km' ? d * 1000 : d; };
     if (sp === 'strength'){
-      const ex = B.filter((b, i) => !isWu(b) && !isCd(b, i) && !isPause(b)).map(b => { const w = b.steps[0] || {}; return {t:(String(w.autre || b.title || '').split(' · ')[0]) || b.title, sets:String(b.reps || 1), mode:'dur', reps:'12', dur:hms3(parseMS(w.dur) || 30)}; }).filter(e => e.t);
+      // chaque pas d'effort d'un bloc devient un exercice (un circuit de 6 exercices = 6 cadres)
+      const isRec = x => (x.int || 'I2') === 'I1' || /r[ée]cup|repos|pause|transition/i.test(x.autre || '');
+      const ex = [], seen = new Set();
+      B.filter((b, i) => !isWu(b) && !isCd(b, i) && !isPause(b)).forEach(b => (b.steps || []).filter(x => !isRec(x)).forEach(w => {
+        const nm = String(w.autre || b.title || '').split(' · ')[0].split(' — ')[0].trim() || b.title; if (!nm || seen.has(nm)) return; seen.add(nm);
+        const rp = /(\d+)\s*rép/.exec(w.autre || '');
+        ex.push(rp ? {t:nm, sets:String(b.reps || 1), mode:'reps', reps:rp[1], dur:'0:00:30'} : {t:nm, sets:String(b.reps || 1), mode:'dur', reps:'12', dur:hms3(parseMS(w.dur) || 30)}); }));
       if (!ex.length) return null;
-      const rs = B.map(b => b.steps[1]).find(x => x && parseMS(x.dur));
-      return {type:'Renfo', step:'rflist', rf:{sel:ex.map(e => e.t), ex, rec:rs ? hms3(parseMS(rs.dur)) : '0:00:30', title:t.title.replace(/^[^—]+—\s*/, ''), titleEd:true}};
+      const rs = B.flatMap(b => b.steps || []).find(x => isRec(x) && parseMS(x.dur) && parseMS(x.dur) <= 180);
+      const endu = rfKind(t) === 'crossfit' && rfZone(t) === 'endurance';
+      return {type:'Renfo', step:'rflist', rf:{sel:ex.map(e => e.t), ex, rec:rs ? hms3(parseMS(rs.dur)) : '0:00:30', title:t.title.replace(/^[^—]+—\s*/, ''), titleEd:true, kind:rfKind(t), zone:rfZone(t),
+        circuit:endu ? {dur:ex[0].dur || '0:00:40', int:'I4', rec:rs ? hms3(parseMS(rs.dur)) : '0:00:20', reps:String(Math.max(...ex.map(e => parseInt(e.sets) || 1))), sets:'1', setRec:'0:02:00', note:''} : null}};
     }
     const grp = tplGroup0(t, sp); let type = grp === 'Theme' ? 'Blocs' : grp;
     const T = SF_TYPES[sp] || {}; if (!T[type]) return null;
@@ -2579,6 +2653,14 @@ function tplToNsf(t){
     if (!main.length){ if (sp !== 'swim' || !edus.length) return null;
       return {type:'Educs', step:'sfedu', nsf:{edus, edusSel:edus.map(e => e.t), crit:'pct', pct:'90', int:'I2', title, titleEd:true}}; }
     const sig = b => JSON.stringify(b.steps.map(x => [x.dur, x.dist, x.int, x.cval]));
+    // séance mixte (CAP) : exactement 2 blocs d'allure différents → écran « Mixte » prérempli
+    if (sp === 'run' && main.length === 2 && sig(main[0]) !== sig(main[1]) && main.every(b => b.steps.length <= 2)){
+      const half = b => { const w = b.steps.reduce((a, x) => iv(x) > iv(a) ? x : a, b.steps[0]), r = b.steps.find(x => x !== w);
+        return {crit:w.crit === 'pct' && w.cval ? 'pct' : 'int', pct:String(w.cval || PCT_DEF[w.int] || 90), int:w.int || 'I4', note:'', em:w.mode === 'dist' ? 'dist' : 'dur', dur:hms3(parseMS(w.dur) || 60), dist:String(meters(w) || 400),
+          rm:r && r.mode === 'dist' ? 'dist' : 'dur', rec:hms3(r && r.mode !== 'dist' ? parseMS(r.dur) : 0), recDist:String(r && r.mode === 'dist' ? meters(r) : 200), reps:String(b.reps || 1), sets:'1', setRec:'0:03:00'}; };
+      const gapB = B.find(isPause);
+      return {type:'Mixte', step:'sfstruct', nsf:Object.assign(half(main[0]), {title, titleEd:true, b2:Object.assign(half(main[1]), {gap:hms3(gapB ? parseMS((gapB.steps[0] || {}).dur) || 180 : 180)})})};
+    }
     if (!main.every(b => sig(b) === sig(main[0]) && b.reps === main[0].reps)) return null;   // pyramides, séances composées : ajoutées telles quelles
     const mb = main[0], work = mb.steps.reduce((a, x) => iv(x) > iv(a) ? x : a, mb.steps[0]), rec = mb.steps.find(x => x !== work);
     if (mb.steps.length > 2) return null;
@@ -2605,6 +2687,9 @@ function nsfBuild(){
   else if (N.crit === 'int'){ F.crit = 'int'; F.int = N.int || F.int; F.intSet = true; }
   F.note = String(N.note || '').trim();
   if (N.wu && tSec(N.wu)) F.wu = hms3(tSec(N.wu)); if (N.cd && tSec(N.cd)) F.cd = hms3(tSec(N.cd));
+  if (((SF_TYPES[sport] || {})[ui.newSfType] || {}).mix && N.b2){ const G = N.b2;
+    F.b2 = {crit:G.crit === 'int' ? 'int' : 'pct', pctSet:String(parseFloat(String(G.pct || '').replace(',', '.')) || 100), int:G.int || 'I5', mode:G.em === 'dist' ? 'dist' : 'dur', dur:t(G.dur) || '0:00:30', dist:String(parseInt(G.dist) || 200),
+      recMode:G.rm === 'dist' ? 'dist' : 'dur', rec:t(G.rec) || '', recDist:String(parseInt(G.recDist) || 100), reps:String(n(G.reps)), sets:String(n(G.sets)), setRec:t(G.setRec) || '0:03:00', gap:t(G.gap) || '0:03:00', note:String(G.note || '').trim()}; }
   if (sport === 'swim' && Array.isArray(N.edus)){ F.edus = N.edus.map(e => ({t:e.t, mode:e.mode === 'dur' ? 'dur' : 'dist', dist:String(parseInt(e.dist) || 150), dur:t(e.dur) || '0:03:00',
       recMode:e.recMode === 'dist' ? 'dist' : 'dur', rec:t(e.rec) || '', recDist:String(parseInt(e.recDist) || 0), sets:String(Math.max(0, parseInt(e.sets) || 0)), mat:(e.mat || []).slice()})); F.eduSets = 0; F.edu2Sets = 0; }
   if (sport === 'swim') ['eduSets', 'eduDist', 'eduNote', 'eduRec', 'edu2Sets', 'edu2Dist', 'edu2Note', 'edu2Rec'].forEach(k => { if (N[k] !== undefined && String(N[k]).trim() !== '') F[k] = /Note$/.test(k) ? N[k] : String(parseInt(N[k]) || 0); });
@@ -2683,8 +2768,18 @@ function sfBlocks0(s){
     : parseMS(F.rec) ? st(F.rec, 'I1', {autre:'Récupération'}) : null;
   if (F.type === 'Renfo'){
     const B = [block('Échauffement', 1, [st(F.wu1 || '5:00', 'I2', {autre:F.wu1Note || ''})]), block('Échauffement cardio', 1, [st(F.wu2 || '5:00', 'I3', {autre:F.wu2Note || ''})])];
+    if (F.circuit){   // circuit (crossfit endurance) : chaque tour enchaîne tous les exercices
+      const C = F.circuit, nS = Math.max(1, parseInt(C.sets) || 1), nR = Math.max(1, parseInt(C.reps) || 1);
+      const one = () => F.ex.filter(e => e.t).flatMap(e => [st(C.dur || '0:40', C.int || 'I4', {autre:e.t + (C.note ? ' · ' + C.note : '')}), parseMS(C.rec) ? st(C.rec, 'I1', {autre:'récupération'}) : null].filter(Boolean));
+      for (let i = 1; i <= nS; i++){
+        B.push(block(`Circuit${nS > 1 ? ` série ${i}/${nS}` : ''}`, nR, one()));
+        if (i < nS && parseMS(C.setRec)) B.push(block('Pause entre séries', 1, [st(C.setRec, 'I1', {autre:'récupération entre séries'})]));
+      }
+      B.push(block('Récupération', 1, [st(F.cd || '5:00', 'I1', {autre:F.cdNote || 'Mobilité'})]));
+      return B;
+    }
     F.ex.forEach(e => { const n = parseInt(e.sets) || 0, rp = e.mode === 'reps' ? Math.max(1, parseInt(e.reps) || 0) : 0;
-      const d = rp ? hms3(Math.max(10, rp * 3)) : e.dur, lab = rp ? `${e.t} · ${rp} rép.` : e.t;   // en répétitions : environ 3 s par répétition pour la durée
+      const d = rp ? hms3(Math.max(10, rp * 3)) : e.dur, lab = (rp ? `${e.t} · ${rp} rép.` : e.t) + (String(e.charge || '').trim() ? ` · ${String(e.charge).trim()} kg` : '');   // en répétitions : environ 3 s par répétition pour la durée
       if (!e.t || !n || !parseMS(d)) return;
       B.push(block(e.t, n, parseMS(F.rec) ? [st(d, 'I4', {autre:lab}), st(F.rec, 'I1', {autre:'récupération'})] : [st(d, 'I4', {autre:lab})])); });
     B.push(block('Récupération', 1, [st(F.cd || '5:00', 'I1', {autre:F.cdNote || 'Mobilité'})]));
@@ -2722,8 +2817,19 @@ function sfBlocks0(s){
   const work = () => fix(F.mode === 'dist' && F.dist ? st('', WI, Object.assign({mode:'dist', dist:String(F.dist), unit:'m', autre:wl}, wx)) : st(F.dur, WI, {...wx, autre:wl}));
   const n = Math.max(1, parseInt(F.sets) || 1), r = Math.max(1, parseInt(F.reps) || 1);
   for (let i = 1; i <= n; i++){
-    B.push(block(`${L}${n > 1 ? ` série ${i}/${n}` : ''}`, r, [work(), recSt()].filter(Boolean)));
+    B.push(block(`${F.b2 ? 'Bloc 1 · ' : ''}${L}${n > 1 ? ` série ${i}/${n}` : ''}`, r, [work(), recSt()].filter(Boolean)));
     if (i < n && parseMS(F.setRec)) B.push(block('Pause entre séries', 1, [st(F.setRec, 'I1', {autre:'récupération entre séries'})]));
+  }
+  if (F.b2 && ((SF_TYPES[s.sport] || {})[F.type] || {}).mix){   // séance mixte : 2e bloc d'allure différent
+    const G = F.b2, P2 = G.crit === 'pct' ? parseFloat(G.pctSet) || 0 : 0, WI2 = G.int || 'I5', wl2 = 'Effort bloc 2' + (G.note ? ' · ' + G.note : '');
+    const w2 = () => { const y = G.mode === 'dist' && G.dist ? st('', WI2, Object.assign({mode:'dist', dist:String(G.dist), unit:'m', autre:wl2}, P2 ? {crit:'pct', cval:String(P2)} : {})) : st(G.dur || '0:30', WI2, Object.assign({autre:wl2}, P2 ? {crit:'pct', cval:String(P2)} : {})); if (P2) applyCrit(y, s.sport, ctxUser(s)); return y; };
+    const r2 = () => G.recMode === 'dist' && parseFloat(G.recDist) > 0 ? st('', 'I1', {mode:'dist', dist:String(G.recDist), unit:'m', autre:'Récupération'}) : parseMS(G.rec) ? st(G.rec, 'I1', {autre:'Récupération'}) : null;
+    if (parseMS(G.gap)) B.push(block('Pause entre les blocs', 1, [st(G.gap, 'I1', {autre:'trot, récupération entre les 2 blocs'})]));
+    const n2 = Math.max(1, parseInt(G.sets) || 1), q2 = Math.max(1, parseInt(G.reps) || 1);
+    for (let i = 1; i <= n2; i++){
+      B.push(block(`Bloc 2${n2 > 1 ? ` série ${i}/${n2}` : ''}`, q2, [w2(), r2()].filter(Boolean)));
+      if (i < n2 && parseMS(G.setRec)) B.push(block('Pause entre séries', 1, [st(G.setRec, 'I1', {autre:'récupération entre séries'})]));
+    }
   }
   B.push(block('Récupération', 1, [st(F.cd || '10:00', 'I1')]));
   return B;
@@ -3103,7 +3209,7 @@ function render(){
 const pendingCount = () => state ? state.users.filter(u => u.role === 'utilisateur' && !u.approved).length : 0;
 // Date et heure de la version (mise à jour à chaque livraison)
 const APP_VERSION = '1.0';
-const APP_BUILD = '26/12/2026 à 00:30';
+const APP_BUILD = '26/12/2026 à 02:30';
 function loginView(){
   const m = ui.authMode || 'login';
   const f = m === 'signup' ? `
@@ -7513,16 +7619,39 @@ function addFromTemplate(aid, t, date){
 }
 // Bibliothèque de la nouvelle séance : les séances types rangées par type de séance (les mêmes que la saisie manuelle)
 const TPL_GROUPS = {
-  run: [['EF','Footing'], ['SL','Sortie longue'], ['VMA','VMA'], ['AS10','Allure 10 km'], ['AS21','Allure semi'], ['AS42','Allure marathon'], ['autre','Autres séances']],
-  bike: [['Recup','Récup'], ['PMA','PMA'], ['FTP','FTP'], ['Vélocité','Vélocité'], ['Force','Force'], ['EF','Sortie longue'], ['autre','Autres séances']],
+  run: [['Recup','Récup · footing facile'], ['VMA','VMA · fractionné court'], ['AS5','Allure 5 km'], ['AS10','Allure 10 km'], ['AS21','Allure semi'], ['AS42','Allure marathon'], ['SL','Sortie longue'], ['Mixte','Mixte · 2 allures différentes'], ['autre','Autres séances · tests, enchaînements']],
+  bike: [['Recup','Récup · très facile'], ['Vélocité','Vélocité · cadence élevée'], ['Force','Force · gros braquet'], ['Puissance','Puissance · PMA'], ['Allure','Allure course · seuil, tempo'], ['SL','Sortie longue · endurance'], ['autre','Autres séances']],
   swim: [['Classique','Séance classique · éducatifs + allures'], ['Educs','Séance éducatifs · technique, avec vidéos'], ['Allure','Séance allure · endurance, seuil, vitesse, récup'], ['PrepaEL','Séance piscine prépa eau libre · repérages, départs, peloton'], ['EauLibre','Séance eau libre · lac, mer, rivière'], ['autre','Autres séances']],
   strength: [['Gainage','Gainage · abdos, core, stabilité'], ['Haut','Haut du corps · épaules, dos, bras, pectoraux'], ['Bas','Bas du corps · jambes, fessiers, pliométrie'], ['Entier','Corps entier · circuit, PPG, HIIT'], ['Mobilite','Mobilité et étirements · souplesse, récupération'], ['autre','Autres séances']]
 };
 const tplMaxI = t => Math.max(0, ...(t.blocks || []).flatMap(b => (b.steps || []).map(x => parseInt(String(x.int || '').slice(1)) || 0)));
+// renfo (v110) : type (musculation salle, renforcement, crossfit) et zone (tout le corps, haut, bas, endurance) des exercices et des séances
+const RF_KINDS = [['salle', 'Musculation salle', 'haltères, barre, banc'], ['renfo', 'Renforcement', 'poids du corps, élastique, tapis'], ['crossfit', 'CrossFit', 'mouvements complets, enchaînements']];
+const RF_ZONES = [['tout', 'Tout le corps'], ['haut', 'Haut du corps'], ['bas', 'Bas du corps'], ['endurance', 'Endurance']];
+const RF_HAUT = ['Pectoraux', 'Dorsaux', 'Épaules'], RF_BAS = ['Quadriceps', 'Fessiers', 'Mollets', 'Ischios', 'Adducteurs', 'Abducteurs'];
+const RF_CARDIO = /jumping|burpee|mountain|climber|saute|sautillement|pogo|ours|chenille|swing|thruster|corde|skipping/;
+function rfExKinds(e){
+  const T = noAcc(e.title), M = (e.mat || []).join(' '), k = [];
+  if (/Haltères|Barre|Banc/.test(M) || /squat|fente|souleve|hip thrust|developpe|rowing|tractions|dips|extension/.test(T)) k.push('salle');
+  if (!/Barre/.test(M)) k.push('renfo');
+  if (e.cat === 'Full body' || RF_CARDIO.test(T) || /pompes|tractions|squat|fente|planche|swing|thruster|good morning/.test(T)) k.push('crossfit');
+  return k;
+}
+const rfExZone = (e, z) => z === 'tout' ? true : z === 'haut' ? RF_HAUT.includes(e.cat) : z === 'bas' ? RF_BAS.includes(e.cat) : z === 'endurance' ? (e.cat === 'Full body' || RF_CARDIO.test(noAcc(e.title))) : true;
+function rfKind(t){ const T = noAcc((t.title || '') + ' ' + (t.desc || ''));
+  if (/crossfit|hiit|tabata|emom|amrap|wod|burpee|metcon|cardio|circuit training/.test(T)) return 'crossfit';
+  if (/halter|barre|kettlebell|salle|machine|souleve|developpe|charge|force :/.test(T)) return 'salle';
+  return 'renfo'; }
+function rfZone(t){ const T = noAcc((t.title || '') + ' ' + (t.desc || ''));
+  if (rfKind(t) === 'crossfit' && /hiit|tabata|emom|cardio|endurance|amrap|circuit/.test(T)) return 'endurance';
+  const g = rfGroup(t); return g === 'Haut' ? 'haut' : g === 'Bas' ? 'bas' : 'tout'; }
 // renfo : zone travaillée, d'après le titre puis les exercices de la séance
 const RF_ZONE = {'Abdos / gainage':'Gainage', 'Pectoraux':'Haut', 'Dorsaux':'Haut', 'Épaules':'Haut', 'Quadriceps':'Bas', 'Fessiers':'Bas', 'Mollets':'Bas', 'Ischios':'Bas', 'Adducteurs':'Bas', 'Abducteurs':'Bas', 'Full body':'Entier'};
 function rfGroup(t){
   const T = noAcc((t.title || '') + ' ' + (t.desc || ''));
+  if (/tout le corps/.test(T)) return 'Entier';
+  if (/haut du corps/.test(T)) return 'Haut';
+  if (/bas du corps/.test(T)) return 'Bas';
   if (/gainage|core|abdo/.test(T)) return 'Gainage';
   if (/mobilit|etirement|yoga|rouleau|automassage|relachement|proprioception|souplesse/.test(T)) return 'Mobilite';
   if (/haut du corps|nageur|epaule|pector|posture|dos\b|elastique|lancer|bras/.test(T)) return 'Haut';
@@ -7535,6 +7664,10 @@ function rfGroup(t){
 }
 function tplGroup(t, sport){
   if (sport === 'strength') return rfGroup(t);
+  if (sport === 'run'){ const T = noAcc(t.title || ''), g = tplGroup0(t, sport);
+    if (/^r-mix-/.test(String(t.id || '')) || /mixte|des allures|→/.test(T)) return 'Mixte';
+    return g === 'EF' ? 'Recup' : g; }
+  if (sport === 'bike'){ const g = tplGroup0(t, sport); return ({PMA:'Puissance', FTP:'Allure', EF:'SL'})[g] || g; }
   if (sport !== 'swim') return tplGroup0(t, sport);
   const id = String(t.id || ''), g0 = tplGroup0(t, sport), T = noAcc(t.title || '');
   if (/^s-el-/.test(id)) return 'EauLibre';
@@ -7547,7 +7680,7 @@ function tplGroup(t, sport){
 function tplGroup0(t, sport){
   const c = tplCat(t), T = noAcc(t.title || '').toLowerCase();   // le titre seul : la description parle souvent de « récup » entre les répétitions
   if (sport === 'run'){
-    if (/marathon|as ?42/.test(T)) return 'AS42'; if (/semi|as ?21/.test(T)) return 'AS21'; if (/10 ?km|as ?10/.test(T)) return 'AS10';
+    if (/marathon|as ?42/.test(T)) return 'AS42'; if (/semi|as ?21/.test(T)) return 'AS21'; if (/10 ?km|as ?10/.test(T)) return 'AS10'; if (/as ?5\b|allure 5 ?km/.test(T)) return 'AS5';
     if (c === 'long' || /sortie longue/.test(T)) return 'SL'; if (c === 'vma' || c === 'cotes') return 'VMA';
     if (c === 'seuil') return 'AS21'; if (c === 'tempo') return 'AS42'; if (c === 'endurance' || c === 'recup') return 'EF'; return 'autre';
   }
@@ -7616,6 +7749,20 @@ const tplRowHTML = t => `<button class="tpli" data-a="picktpl" data-id="${t.id}"
       <b style="text-align:right">${fmtC(tplDur(t))}</b><div class="lgraph">${sessionGraph(t, 20)}</div></button>`;
 function tplPickerRows(){
   const list = libNear(filterTpls(ui.pf)), sp = ui.pf && ui.pf.sport, G = ui.pickMode === 'new' && TPL_GROUPS[sp];
+  if (G && (sp === 'run' || sp === 'bike' || sp === 'strength')){
+    const all = libNear(filterTpls({...ui.pf, q:'', int:'all', lvl:'all', dur:'all', cat:'all'}));
+    const chips = (opts, sel, g, cnt) => `<div class="thchips">${opts.map(([k, l]) => { const on = sel.includes(k), n = cnt(k); return n || on ? `<button class="${on ? 'on' : ''}" data-a="pkchip" data-g="${g}" data-v="${esc(k)}" aria-pressed="${on}">${esc(l.replace(/ · .*/, ''))} <small>${n}</small></button>` : ''; }).join('')}</div>`;
+    let L, bar;
+    if (sp === 'strength'){ const K = ui.rfKinds || [], Z = ui.rfZones || [];
+      const okK = t => !K.length || K.includes(rfKind(t)), okZ = t => !Z.length || Z.includes(rfZone(t));
+      L = list.filter(t => okK(t) && okZ(t));
+      bar = `<div class="thbar"><span class="ztxt">Type :</span>${chips(RF_KINDS, K, 'rfKinds', k => all.filter(t => rfKind(t) === k && okZ(t)).length)}</div>
+        <div class="thbar"><span class="ztxt">Zone :</span>${chips(RF_ZONES, Z, 'rfZones', z => all.filter(t => rfZone(t) === z && okK(t)).length)}</div>`;
+    } else { const S = ui.pgrps || [];
+      L = list.filter(t => !S.length || S.includes(tplGroup(t, sp)));
+      bar = `<div class="thbar">${chips(G, S, 'pgrps', k => all.filter(t => tplGroup(t, sp) === k).length)}</div>`; }
+    return `${bar}${libDurNote()}<div class="pkframe pkframe-solo"><div class="pkrows">${L.map(tplRowHTML).join('') || `<div class="pkempty">Aucune séance ne correspond${ui.libTot && !ui.libAll ? ' à cette durée' : ''} : retirez un filtre ou « voir toutes les durées ».</div>`}</div></div>`;
+  }
   if (G){
     const all = libNear(filterTpls({...ui.pf, q:'', int:'all', lvl:'all', dur:'all', cat:'all'})), nb = k => list.filter(t => tplGroup(t, sp) === k).length;
     const tabs = G.filter(([k]) => k !== 'autre' || all.some(t => tplGroup(t, sp) === 'autre'));
@@ -7746,45 +7893,85 @@ function openNewChooser(step){
     const tIn = (k, ph) => `<input data-nsf="${k}" value="${esc(N[k])}" placeholder="${ph}" autocomplete="off" inputmode="text"><small class="nsfr" id="nsfr-${k}"></small>`;
     const dIn = k => `<input data-nsf="${k}" value="${esc(N[k])}" inputmode="numeric" autocomplete="off" style="width:80px!important"> <small>m</small>`;
     return openModal(`${head(true, sw ? 'sfedu' : 'sftype')}<div class="pkhead" style="color:${sp.color}">${icon(ui.newSport, 30)} ${sw ? 'Natation · blocs d\'allure' : esc(sfLab(ui.newSport, ui.newSfType))}</div>
-    <div class="nsfgrid ${sw ? 'nsfstack' : ''}">
-      <div class="nsfcard"><b>1 · ${sw ? 'Allure' : 'Allure de l\'effort et intensité'}</b>
-        <div class="nsfrow"><span class="nsfl">Effort</span>${sw ? '' : seg('em', N.em)}${N.em === 'dist' || sw ? dIn('dist') : tIn('dur', 'h:mm:ss')}</div>
-        <div class="nsfrow"><span class="nsfl">Intensité</span><div class="seg sfmode"><button class="${N.crit !== 'pct' ? 'on' : ''}" data-a="nsfmode" data-w="crit" data-v="int">I1…I7</button><button class="${N.crit === 'pct' ? 'on' : ''}" data-a="nsfmode" data-w="crit" data-v="pct">${PCT_LAB[ui.newSport] || '%'}</button></div>
-          ${N.crit === 'pct' ? `<input data-nsf="pct" value="${esc(N.pct)}" inputmode="decimal" style="width:64px!important"> <small>%</small>` : `<select data-nsf="int" style="width:auto!important">${INTS.map(it => `<option value="${it.k}" ${N.int === it.k ? 'selected' : ''}>${it.k} · ${INT_SHORT[it.k]}</option>`).join('')}</select>`}</div></div>
-      <div class="nsfcard"><b>2 · ${sw ? 'Récup' : 'Récupération'}</b>
-        <div class="nsfrow">${seg('rm', N.rm)}${N.rm === 'dist' ? dIn('recDist') : tIn('rec', 'h:mm:ss')}</div></div>
-      <div class="nsfcard"><b>3 · ${sw ? 'Nombre de répétitions et de séries' : 'Répétitions et séries'}</b>
-        <div class="nsfrow"><span class="nsfl">Répétitions</span><input data-nsf="reps" value="${esc(N.reps)}" inputmode="numeric" style="width:64px!important"></div>
-        <div class="nsfrow"><span class="nsfl">Séries</span><input data-nsf="sets" value="${esc(N.sets)}" inputmode="numeric" style="width:64px!important"></div>
-        <div class="nsfrow" id="nsf-setrec"><span class="nsfl">Récup entre séries</span>${tIn('setRec', 'h:mm:ss')}</div></div>
-      <div class="nsfcard"><b>4 · ${sw ? 'Commentaires' : 'Commentaire'}</b>
-        <textarea data-nsf="note" rows="3" placeholder="ex. en côte, sur piste, départ toutes les 2'…">${esc(N.note || '')}</textarea></div>
-    </div>
+    ${(() => { const mix = ((SF_TYPES[ui.newSport] || {})[ui.newSfType] || {}).mix;
+      // un bloc d'allure = 4 cadres empilés ; pre = '' (bloc 1) ou 'b2.' (bloc 2 d'une séance mixte)
+      const frames = (P, pre, num) => { const k = x => pre + x, segP = (w, cur) => `<div class="seg sfmode"><button class="${cur !== 'dist' ? 'on' : ''}" data-a="nsfmode" data-w="${k(w)}" data-v="dur">⏱ Temps</button><button class="${cur === 'dist' ? 'on' : ''}" data-a="nsfmode" data-w="${k(w)}" data-v="dist">📏 Distance</button></div>`;
+        const tP = (x, ph) => `<input data-nsf="${k(x)}" value="${esc(P[x] || '')}" placeholder="${ph}" autocomplete="off" inputmode="text"><small class="nsfr" ${pre ? `data-nsfr="${k(x)}"` : `id="nsfr-${x}"`}></small>`;
+        const dP = x => `<input data-nsf="${k(x)}" value="${esc(P[x] || '')}" inputmode="numeric" autocomplete="off" style="width:80px!important"> <small>m</small>`;
+        return `<div class="nsfcard"><b>${num}1 · Allure</b>
+        <div class="nsfrow"><span class="nsfl">Effort</span>${sw ? '' : segP('em', P.em)}${P.em === 'dist' || sw ? dP('dist') : tP('dur', 'h:mm:ss')}</div>
+        <div class="nsfrow"><span class="nsfl">Intensité</span><div class="seg sfmode"><button class="${P.crit !== 'pct' ? 'on' : ''}" data-a="nsfmode" data-w="${k('crit')}" data-v="int">I1…I7</button><button class="${P.crit === 'pct' ? 'on' : ''}" data-a="nsfmode" data-w="${k('crit')}" data-v="pct">${PCT_LAB[ui.newSport] || '%'}</button></div>
+          ${P.crit === 'pct' ? `<input data-nsf="${k('pct')}" value="${esc(P.pct)}" inputmode="decimal" style="width:64px!important"> <small>%</small>` : `<select data-nsf="${k('int')}" style="width:auto!important">${INTS.map(it => `<option value="${it.k}" ${P.int === it.k ? 'selected' : ''}>${it.k} · ${INT_SHORT[it.k]}</option>`).join('')}</select>`}</div></div>
+      <div class="nsfcard"><b>${num}2 · Récup</b>
+        <div class="nsfrow">${segP('rm', P.rm)}${P.rm === 'dist' ? dP('recDist') : tP('rec', 'h:mm:ss')}</div></div>
+      <div class="nsfcard"><b>${num}3 · Nombre de répétitions et de séries</b>
+        <div class="nsfrow"><span class="nsfl">Répétitions</span><input data-nsf="${k('reps')}" value="${esc(P.reps)}" inputmode="numeric" style="width:64px!important"></div>
+        <div class="nsfrow"><span class="nsfl">Séries</span><input data-nsf="${k('sets')}" value="${esc(P.sets)}" inputmode="numeric" style="width:64px!important"></div>
+        <div class="nsfrow" ${pre ? '' : 'id="nsf-setrec"'}><span class="nsfl">Récup entre séries</span>${tP('setRec', 'h:mm:ss')}</div></div>
+      <div class="nsfcard"><b>${num}4 · Commentaires</b>
+        <textarea data-nsf="${k('note')}" rows="2" placeholder="ex. en côte, sur piste, départ toutes les 2'…">${esc(P.note || '')}</textarea></div>`; };
+      if (!mix) return `<div class="nsfgrid nsfstack">${frames(N, '', '')}</div>`;
+      const G = N.b2 = N.b2 || {};
+      return `<h4 class="mixh">Bloc 1</h4><div class="nsfgrid nsfstack">${frames(N, '', '')}</div>
+        <div class="nsfcard mixgap"><div class="nsfrow"><span class="nsfl">Récup entre les 2 blocs</span><input data-nsf="b2.gap" value="${esc(G.gap || '0:03:00')}" placeholder="h:mm:ss" autocomplete="off"><small class="nsfr" data-nsfr="b2.gap"></small></div></div>
+        <h4 class="mixh">Bloc 2</h4><div class="nsfgrid nsfstack">${frames(G, 'b2.', '')}</div>`; })()}
     <p class="ztxt" style="font-size:.72rem;margin:4px 0">Temps : 0:00:30 = 30 s · 0:01:30 = 1 min 30 · 0:04 = 4 min.</p>
     <div id="nsf-prev" class="nsfprev" hidden></div>
     <div class="mfoot" style="justify-content:space-between">${tplKeep}<button class="btn" data-a="nsfdet">☰ Saisie détaillée</button><button class="btn primary" data-a="newstep" data-v="nsfrecap">Suivant : titre et résumé →</button></div>`, true), nsfRefresh(); }
   if (ui.newStep === 'nsfrecap' || ui.newStep === 'rfrecap'){ const rf = ui.newStep === 'rfrecap', sp = SPORTS[ui.newSport];
-    const from = rf ? 'rflist' : (ui.newSport === 'swim' && ((SF_TYPES.swim || {})[ui.newSfType] || {}).edusOnly ? 'sfedu' : 'sfstruct');
+    const from = rf ? (ui.rf && ui.rf.circuit ? 'rfendu' : 'rflist') : (ui.newSport === 'swim' && ((SF_TYPES.swim || {})[ui.newSfType] || {}).edusOnly ? 'sfedu' : 'sfstruct');
     return openModal(`${head(true, from)}<div class="pkhead" style="color:${sp.color}">${icon(ui.newSport, 30)} ${rf ? 'Renforcement' : esc(sfLab(ui.newSport, ui.newSfType))} · titre et résumé</div>
     ${titleRow()}<div id="nsf-prev" class="nsfprev"></div>
     <p class="ztxt" style="font-size:.75rem;margin:4px 0">Vérifiez le résumé, modifiez le titre si besoin, puis créez la séance. « ← Retour » permet de corriger les valeurs.</p>
     <div class="mfoot" style="justify-content:space-between">${tplKeep}<button class="btn" data-a="${rf ? 'rfdet' : 'nsfdet'}">☰ Saisie détaillée</button><button class="btn primary" data-a="${rf ? 'rfgo' : 'nsfgo'}">Créer la séance ✓</button></div>`, true), rf ? rfRefresh() : nsfRefresh(); }
+  if (ui.newStep === 'rfkind'){ const S = SPORTS.strength;
+    return openModal(`${head(false).replace('<div class="mhead">', '<div class="mhead"><button class="btn sm" data-a="nsfdur">← Retour</button>')}<div class="pkhead" style="color:${S.color}">${icon('strength', 30)} Renfo · type de séance</div>${ui.nsfTot ? `<div class="libdur">⏱ Temps total : <b>${fmtC(ui.nsfTot)}</b> <button class="lk" data-a="nsfdur">modifier</button></div>` : ''}
+    <div class="bigopts">${RF_KINDS.map(([k, l, d]) => `<button class="bo bo-simple" data-a="rfkindgo" data-v="${k}"><b>${esc(l)}</b><small>${esc(d)}</small></button>`).join('')}</div>${foot}`, true); }
+  if (ui.newStep === 'rfzone'){ const S = SPORTS.strength, K = ui.rfKind || 'renfo', kl = (RF_KINDS.find(x => x[0] === K) || [, ''])[1], Z = ui.rfZone || 'tout';
+    return openModal(`${head(true, 'rfkind')}<div class="pkhead" style="color:${S.color}">${icon('strength', 30)} ${esc(kl)} · zone et nombre d'exercices</div>
+    <div class="bigopts thopts">${RF_ZONES.filter(([z]) => z !== 'endurance' || K === 'crossfit').map(([z, l]) => `<button class="bo bo-th ${Z === z ? 'on' : ''}" data-a="rfzonesel" data-v="${z}" aria-pressed="${Z === z}"><span class="thck">${Z === z ? '✓' : ''}</span><b>${esc(l)}</b><small>${EXERCISES.filter(e => e.sport === 'strength' && rfExKinds(e).includes(K) && rfExZone(e, z)).length} exercices</small></button>`).join('')}</div>
+    <div class="nsfcard"><div class="nsfrow"><span class="nsfl">Nombre d'exercices</span><button class="btn sm" data-a="rfnb" data-v="-1">−</button><b id="rfnb" style="min-width:28px;text-align:center;font-size:1.2rem">${ui.rfNb || 6}</b><button class="btn sm" data-a="rfnb" data-v="1">＋</button></div></div>
+    <div class="mfoot" style="justify-content:space-between"><button class="btn" data-a="mclose">Annuler</button><button class="btn primary" data-a="rfzonego">Suivant : les exercices →</button></div>`, true); }
+  if (ui.newStep === 'rfchg'){ const R = ui.rf, i = ui.rfChgI || 0, cur = (R.ex[i] || {}).t || '', K = R.kind || 'renfo', Z = R.zone || 'tout';
+    const all = EXERCISES.filter(e => e.sport === 'strength' && (has('exercises') || FREE_EX.has(e.id))), fit = all.filter(e => rfExKinds(e).includes(K) && rfExZone(e, Z));
+    const list = ui.rfChgAll ? all : fit;
+    return openModal(`${head(true, 'rflist')}<div class="pkhead" style="color:${SPORTS.strength.color}">${icon('strength', 30)} Changer l'exercice ${i + 1}</div>
+    <p class="ztxt" style="margin:0 0 6px">Actuel : <b>${esc(cur)}</b>. Touchez un exercice pour le remplacer (séries et répétitions gardées).</p>
+    <div class="seg eduvidseg"><button class="${ui.rfChgAll ? '' : 'on'}" data-a="rfchgall" data-v="0">Ce type et cette zone <small>${fit.length}</small></button><button class="${ui.rfChgAll ? 'on' : ''}" data-a="rfchgall" data-v="1">Tous les exercices <small>${all.length}</small></button></div>
+    ${pickList(list, R.ex.map(e => e.t), 'rfchoose')}
+    <div class="mfoot"><button class="btn" data-a="newstep" data-v="rflist">Annuler</button></div>`, true); }
+  if (ui.newStep === 'rfendu'){ const R = ui.rf, C = R.circuit = R.circuit || {dur:'0:00:40', int:'I4', rec:'0:00:20', reps:'4', sets:'1', setRec:'0:02:00', note:''};
+    const tC = (x, ph) => `<input data-rf="circuit.${x}" value="${esc(C[x] || '')}" placeholder="${ph}" autocomplete="off" style="width:96px!important">`;
+    return openModal(`${head(true, 'rflist')}<div class="pkhead" style="color:${SPORTS.strength.color}">${icon('strength', 30)} CrossFit endurance · circuit</div>
+    <p class="ztxt" style="margin:0 0 6px">Le circuit enchaîne les ${R.ex.length} exercices : ${esc(R.ex.map(e => e.t).join(', '))}.</p>
+    <div class="nsfgrid nsfstack">
+      <div class="nsfcard"><b>1 · Allure</b><div class="nsfrow"><span class="nsfl">Effort par exercice</span>${tC('dur', 'h:mm:ss')}</div>
+        <div class="nsfrow"><span class="nsfl">Intensité</span><select data-rf="circuit.int" style="width:auto!important">${INTS.map(it => `<option value="${it.k}" ${C.int === it.k ? 'selected' : ''}>${it.k} · ${INT_SHORT[it.k]}</option>`).join('')}</select></div></div>
+      <div class="nsfcard"><b>2 · Récup</b><div class="nsfrow"><span class="nsfl">Entre 2 exercices</span>${tC('rec', 'h:mm:ss')}</div></div>
+      <div class="nsfcard"><b>3 · Nombre de répétitions et de séries</b><div class="nsfrow"><span class="nsfl">Tours du circuit</span><input data-rf="circuit.reps" value="${esc(C.reps)}" inputmode="numeric" style="width:64px!important"></div>
+        <div class="nsfrow"><span class="nsfl">Séries</span><input data-rf="circuit.sets" value="${esc(C.sets)}" inputmode="numeric" style="width:64px!important"></div>
+        <div class="nsfrow"><span class="nsfl">Récup entre séries</span>${tC('setRec', 'h:mm:ss')}</div></div>
+      <div class="nsfcard"><b>4 · Commentaires</b><textarea data-rf="circuit.note" rows="2" placeholder="ex. en musique, AMRAP, avec gilet…">${esc(C.note || '')}</textarea></div>
+    </div>
+    <div id="nsf-prev" class="nsfprev" hidden></div>
+    <div class="mfoot" style="justify-content:space-between">${tplKeep}<button class="btn" data-a="rfdet">☰ Saisie détaillée</button><button class="btn primary" data-a="newstep" data-v="rfrecap">Suivant : titre et résumé →</button></div>`, true), rfRefresh(); }
   if (ui.newStep === 'rfpick'){ const R = ui.rf, list = EXERCISES.filter(e => e.sport === 'strength' && (has('exercises') || FREE_EX.has(e.id)));
     return openModal(`${head(true, 'how')}<div class="pkhead" style="color:${SPORTS.strength.color}">${icon('strength', 30)} Renforcement · choix des exercices</div>
     ${has('exercises') ? '' : '<p class="ztxt" style="margin:0 0 6px">Offre Basic : 3 exercices proposés. Tous les exercices sont dans l\'offre Premium.</p>'}${pickList(list, R.sel, 'rftog')}
     <div class="mfoot" style="justify-content:space-between"><span class="ztxt" id="pkcount">${R.sel.length} exercice${R.sel.length > 1 ? 's' : ''}</span><button class="btn primary" data-a="rfnext" ${R.sel.length ? '' : 'disabled'}>Suivant : séries et répétitions →</button></div>`, true); }
-  if (ui.newStep === 'rflist'){ const R = ui.rf;
-    const row = (e, i) => `<div class="rfrow"><span class="rfn">${i + 1}. <b>${esc(e.t)}</b></span>
-      <label><input data-rf="ex.${i}.sets" value="${esc(e.sets)}" inputmode="numeric" style="width:50px!important"> séries ×</label>
-      <div class="seg sfmode"><button class="${e.mode !== 'dur' ? 'on' : ''}" data-a="rfmode" data-i="${i}" data-v="reps">Répétitions</button><button class="${e.mode === 'dur' ? 'on' : ''}" data-a="rfmode" data-i="${i}" data-v="dur">⏱ Durée</button></div>
-      ${e.mode === 'dur' ? `<label><input data-rf="ex.${i}.dur" value="${esc(e.dur)}" placeholder="h:mm:ss" style="width:84px!important"></label>` : `<label><input data-rf="ex.${i}.reps" value="${esc(e.reps)}" inputmode="numeric" style="width:54px!important"> rép.</label>`}
-      <button class="ib" data-a="rfdel" data-i="${i}" title="Retirer">✕</button></div>`;
-    return openModal(`${head(true, 'rfpick')}<div class="pkhead" style="color:${SPORTS.strength.color}">${icon('strength', 30)} Renforcement · séries et répétitions</div>
-    <div class="nsfcard rflist">${R.ex.map(row).join('')}
-      <div class="nsfrow" style="margin-top:6px"><span class="nsfl">Récup entre séries</span><input data-rf="rec" value="${esc(R.rec)}" placeholder="h:mm:ss" style="width:84px!important"></div></div>
+  if (ui.newStep === 'rflist'){ const R = ui.rf, endu = !!R.circuit, salle = R.kind === 'salle', kl = (RF_KINDS.find(x => x[0] === R.kind) || [, 'Renforcement'])[1];
+    const card = (e, i) => `<div class="nsfcard"><div class="educhead"><b>Exercice ${i + 1} · ${esc(e.t)}</b><button class="btn sm educhg" data-a="rfchg" data-i="${i}">🔄 Changer</button><button class="ib" data-a="rfdel" data-i="${i}" title="Retirer">✕</button></div>
+      ${endu ? '' : `<div class="nsfrow"><span class="nsfl">Séries</span><input data-rf="ex.${i}.sets" value="${esc(e.sets)}" inputmode="numeric" style="width:56px!important"></div>
+      <div class="nsfrow"><span class="nsfl">Effort</span><div class="seg sfmode"><button class="${e.mode !== 'dur' ? 'on' : ''}" data-a="rfmode" data-i="${i}" data-v="reps">Répétitions</button><button class="${e.mode === 'dur' ? 'on' : ''}" data-a="rfmode" data-i="${i}" data-v="dur">⏱ Durée</button></div>
+      ${e.mode === 'dur' ? `<input data-rf="ex.${i}.dur" value="${esc(e.dur)}" placeholder="h:mm:ss" style="width:84px!important">` : `<input data-rf="ex.${i}.reps" value="${esc(e.reps)}" inputmode="numeric" style="width:56px!important"> <small>rép.</small>`}</div>
+      ${salle ? `<div class="nsfrow nsfmini"><span class="nsfl">Charge</span><input data-rf="ex.${i}.charge" value="${esc(e.charge || '')}" inputmode="decimal" placeholder="—" style="width:64px!important"> <small>kg</small></div>` : ''}`}</div>`;
+    return openModal(`${head(true, R.kind ? 'rfzone' : 'rfpick')}<div class="pkhead" style="color:${SPORTS.strength.color}">${icon('strength', 30)} ${esc(kl)} · ${endu ? 'exercices du circuit' : 'séries et répétitions'}</div>
+    <div class="nsfgrid nsfstack">${R.ex.map(card).join('')}</div>
+    <button class="btn sm" data-a="rfadd" style="margin:2px 0 6px">＋ Ajouter un exercice</button>
+    ${endu ? '' : `<div class="nsfcard"><div class="nsfrow"><span class="nsfl">Récup entre séries</span><input data-rf="rec" value="${esc(R.rec)}" placeholder="h:mm:ss" style="width:84px!important"></div></div>`}
     <p class="ztxt" style="font-size:.72rem;margin:4px 0">Échauffement (2 × 5 min) et mobilité (5 min) ajoutés, modifiables ensuite. Temps : 0:00:30 = 30 s.</p>
     <div id="nsf-prev" class="nsfprev" hidden></div>
-    <div class="mfoot" style="justify-content:space-between">${tplKeep}<button class="btn" data-a="rfdet">☰ Saisie détaillée</button><button class="btn primary" data-a="newstep" data-v="rfrecap">Suivant : titre et résumé →</button></div>`, true), rfRefresh(); }
+    <div class="mfoot" style="justify-content:space-between">${tplKeep}<button class="btn" data-a="rfdet">☰ Saisie détaillée</button>${endu ? '<button class="btn primary" data-a="newstep" data-v="rfendu">Suivant : allures du circuit →</button>' : '<button class="btn primary" data-a="newstep" data-v="rfrecap">Suivant : titre et résumé →</button>'}</div>`, true), rfRefresh(); }
   if (ui.newStep === 'sftime'){ const sp = SPORTS[ui.newSport], k = ui.newSfType;
     const tmp = {sport:ui.newSport, athleteId:aid, simpleForm:sfDefault(ui.newSport, k), blocks:[]}; tmp.blocks = sfBlocks(tmp);
     const def = ui.nsfTdef || Math.round(sum(plannedZones(tmp)) / 300) * 300 || 3600;
@@ -7814,8 +8001,8 @@ function openNewChooser(step){
     </div>${foot}`, true);
 }
 // 1er écran (CAP, vélo, natation) : temps total de la séance — saisie manuelle (go = 'nsfdurgo') ou bibliothèque (go = 'libdurgo')
-const DUR_CHIPS = {run:[1800, 2700, 3600, 4500, 5400, 7200], bike:[2700, 3600, 5400, 7200, 10800, 14400], swim:[1800, 2700, 3600, 4500, 5400]};
-const DUR_DEF = {run:3600, bike:5400, swim:2700};
+const DUR_CHIPS = {strength:[1200, 1800, 2700, 3600, 4500, 5400], run:[1800, 2700, 3600, 4500, 5400, 7200], bike:[2700, 3600, 5400, 7200, 10800, 14400], swim:[1800, 2700, 3600, 4500, 5400]};
+const DUR_DEF = {run:3600, bike:5400, swim:2700, strength:2700};
 function openDurScreen(go){
   const sp = ui.newSport || 'run', S = SPORTS[sp], lib = go === 'libdurgo', T = (lib ? ui.libTot : ui.nsfTot) || DUR_DEF[sp] || 3600;
   openModal(`<div class="mhead"><button class="btn sm" data-a="newstep" data-v="how">← Retour</button><h3>${lib ? '📚 Bibliothèque' : '➕ Nouvelle séance'}</h3><button class="mx" data-a="mclose" title="Fermer">✕</button></div>
@@ -7847,27 +8034,38 @@ function openLibThemes(){
       return `<button class="bo bo-th ${sel.includes(k) ? 'on' : ''}" data-a="libth" data-v="${k}" aria-pressed="${sel.includes(k)}" ${n ? '' : 'disabled'}><span class="thck">${sel.includes(k) ? '✓' : ''}</span><b>${esc(l)}</b><small>${n} séance${n > 1 ? 's' : ''}</small></button>`; }).join('')}</div>
     <div class="mfoot" style="justify-content:space-between"><button class="btn" data-a="libthgo">Passer (toutes les séances)</button><button class="btn primary" data-a="libthgo">Voir les séances →</button></div>`, true);
 }
+// renfo, bibliothèque : zone après le type (endurance seulement pour le crossfit)
+function openRfZones(){
+  const S = SPORTS.strength, K = (ui.rfKinds || [])[0] || 'renfo', kl = (RF_KINDS.find(x => x[0] === K) || [, ''])[1];
+  const all = libNear(filterTpls({sport:'strength', cat:'all', int:'all', lvl:'all', dur:'all', q:''})).filter(t => rfKind(t) === K);
+  openModal(`<div class="mhead"><button class="btn sm" data-a="libtypes">← Retour</button><h3>📚 Bibliothèque</h3><button class="mx" data-a="mclose" title="Fermer">✕</button></div>
+    <div class="pkhead" style="color:${S.ink}">${icon('strength', 30)} ${esc(kl)} · zone travaillée</div>
+    <div class="mdate">📅 ${longDate(pendingDate)}</div>${libDurNote()}
+    <div class="bigopts">${RF_ZONES.filter(([z]) => z !== 'endurance' || K === 'crossfit').map(([z, l]) => { const n = all.filter(t => rfZone(t) === z).length;
+      return `<button class="bo bo-lib" data-a="rfzlib" data-v="${z}" ${n ? '' : 'disabled'}><b>${esc(l)}</b><small>${n} séance${n > 1 ? 's' : ''}</small></button>`; }).join('')}</div>
+    <div class="mfoot"><button class="btn" data-a="rfzlib" data-v="">Toutes les zones</button><button class="btn" data-a="mclose">Annuler</button></div>`, true);
+}
 // écran intermédiaire de la bibliothèque : choisir d'abord le type de séance
 function openTplTypes(){
   ui.pickMode = 'new'; ui.newSport = ui.newSport || 'run';
   const sp = ui.newSport, S = SPORTS[sp], G = TPL_GROUPS[sp] || [];
-  const all = libNear(filterTpls({sport:sp, cat:'all', int:'all', lvl:'all', dur:'all', q:''})), n = k => all.filter(t => tplGroup(t, sp) === k).length;
-  const manual = ui.renfoManual && sp === 'strength';
+  const all = libNear(filterTpls({sport:sp, cat:'all', int:'all', lvl:'all', dur:'all', q:''})), n = k => all.filter(t => sp === 'strength' ? rfKind(t) === k : tplGroup(t, sp) === k).length;
+  const manual = false;
   openModal(`<div class="mhead"><button class="btn sm" data-a="${DUR_DEF[sp] ? 'libdur' : 'newback'}">← Retour</button><h3>${manual ? '➕ Nouvelle séance' : '📚 Bibliothèque'}</h3><button class="mx" data-a="mclose" title="Fermer">✕</button></div>
     <div class="pkhead" style="color:${S.ink}">${icon(sp, 30)} ${S.label} · type de séance</div>
     <div class="mdate">📅 ${longDate(pendingDate)}</div>${libDurNote()}
     ${has('library') || manual ? '' : lockBox('library', true)}
-    <div class="bigopts">${G.filter(([k]) => k !== 'autre' || n(k)).map(([k, l]) => { const [t, d] = l.split(' · ');
+    <div class="bigopts">${(sp === 'strength' ? RF_KINDS.map(([k, l, d]) => [k, l + ' · ' + d]) : G).filter(([k]) => k !== 'autre' || n(k)).map(([k, l]) => { const [t, d] = l.split(' · ');
       const nv = sp === 'swim' ? all.filter(x => tplGroup(x, sp) === k && tplVideos(x).length).length : 0;
       return `<button class="bo bo-lib" data-a="pktype" data-v="${esc(k)}" ${n(k) ? '' : 'disabled'}><b>${esc(t)}</b><small>${d ? esc(d) + ' · ' : ''}${n(k)} séance${n(k) > 1 ? 's' : ''}</small>${nv ? `<span class="vidtag bo-vid">🎬 ${nv} avec vidéos</span>` : ''}</button>`; }).join('')}</div>
     ${all.length ? '' : '<p class="ztxt" style="text-align:center">Aucune séance de cette durée : « voir toutes les durées ».</p>'}
-    <div class="mfoot" style="justify-content:space-between">${sp === 'strength' ? '<button class="btn" data-a="rfcompose">✏️ Composer ma séance (choisir les exercices)</button>' : '<span></span>'}<button class="btn" data-a="mclose">Annuler</button></div>`, true);
+    <div class="mfoot"><button class="btn" data-a="mclose">Annuler</button></div>`, true);
 }
 function openTplPicker(mode){
   ui.pickMode = mode;
   const head = mode === 'replace'
     ? `<div class="mhead"><h3>📚 Charger une séance type</h3><button class="mx" data-a="mclose" title="Fermer">✕</button></div><p class="ztxt" style="margin:0 0 6px">Le contenu de la séance sera remplacé par celui de la séance type.</p>`
-    : `<div class="mhead"><button class="btn sm" data-a="${TPL_GROUPS[ui.newSport || 'run'] ? 'libtypes' : 'newback'}">← Retour</button><h3>${ui.renfoManual && ui.newSport === 'strength' ? '➕ Nouvelle séance' : '📚 Bibliothèque'}</h3><button class="mx" data-a="mclose" title="Fermer">✕</button></div>
+    : `<div class="mhead"><button class="btn sm" data-a="${ui.newSport === 'strength' ? 'rfzback' : TPL_GROUPS[ui.newSport || 'run'] ? 'libtypes' : 'newback'}">← Retour</button><h3>${ui.renfoManual && ui.newSport === 'strength' ? '➕ Nouvelle séance' : '📚 Bibliothèque'}</h3><button class="mx" data-a="mclose" title="Fermer">✕</button></div>
        <div class="pkhead" style="color:${SPORTS[ui.newSport || 'run'].ink}">${icon(ui.newSport || 'run', 30)} ${SPORTS[ui.newSport || 'run'].label}</div>
        <div class="mdate">📅 ${longDate(pendingDate)}</div>`;
   const cur = mode === 'replace' && ui.sessionId ? getSession(ui.sessionId) : null;
@@ -8972,13 +9170,18 @@ document.addEventListener('click', e => {
       ui.libTot = T; ui.libAll = false; openTplTypes(); break; }
     case 'libdurall': ui.libAll = !ui.libAll; if (document.getElementById('tpllist')) openTplPicker('new'); else openTplTypes(); break;
     case 'nsfdurgo': { const T = durSec(el); if (!T || T < 600){ toast('Temps total : par exemple 1 (1 h), 0:45 (45 min) ou 1:15 (1 h 15).'); break; }
-      ui.nsfTot = T; openNewChooser('sftype'); break; }
+      ui.nsfTot = T; openNewChooser(ui.newSport === 'strength' ? 'rfkind' : 'sftype'); break; }
     case 'rfcompose': ui.nsfTpl = null; ui.rf = {sel:[], ex:[], rec:'0:00:30', title:'', titleEd:false}; openNewChooser('rfpick'); break;
-    case 'pktype': ui.pgrp = el.dataset.v; if ((ui.newSport || 'run') === 'swim' && SW_EDU_TYPES.includes(ui.pgrp)){ ui.libThemes = []; openLibThemes(); break; } openTplPicker('new'); break;
+    case 'pkchip': { const g = el.dataset.g, L = ui[g] = ui[g] || [], v = el.dataset.v, i = L.indexOf(v); if (i >= 0) L.splice(i, 1); else L.push(v); refreshPicker(); break; }
+    case 'pktype': if ((ui.newSport || 'run') === 'strength'){ ui.rfKinds = [el.dataset.v]; ui.rfZones = []; openRfZones(true); break; }
+      if (['run', 'bike'].includes(ui.newSport || 'run')){ ui.pgrps = [el.dataset.v]; openTplPicker('new'); break; }
+      ui.pgrp = el.dataset.v; if ((ui.newSport || 'run') === 'swim' && SW_EDU_TYPES.includes(ui.pgrp)){ ui.libThemes = []; openLibThemes(); break; } openTplPicker('new'); break;
     case 'libth': { const L = ui.libThemes = ui.libThemes || [], v = el.dataset.v, i = L.indexOf(v); if (i >= 0) L.splice(i, 1); else L.push(v);
       if (document.getElementById('tpllist')) refreshPicker(); else openLibThemes(); break; }
     case 'libthgo': openTplPicker('new'); break;
     case 'libthback': openTplTypes(); break;
+    case 'rfzback': openRfZones(); break;
+    case 'rfzlib': ui.rfZones = el.dataset.v ? [el.dataset.v] : []; openTplPicker('new'); break;
     case 'pkgrp': ui.pgrp = el.dataset.v; refreshPicker(); break;
     case 'newback': openNewChooser(ui.newStep || 'sport'); break;
     case 'nsfdur': openDurScreen('nsfdurgo'); break;
@@ -9051,6 +9254,8 @@ document.addEventListener('click', e => {
       ui.nsf = {crit: D.pct ? 'pct' : 'int', int: W, pct: String(D.pct || PCT_DEF[W] || 90), note: '', em: sp === 'swim' || F.mode === 'dist' ? 'dist' : 'dur', dur: h(F.dur || '1:00'), dist: String(F.dist || '400'), rm: 'dur', rec: h(F.rec || '1:00'), recDist: sp === 'swim' ? '50' : '200',
         reps: String(F.reps || 5), sets: String(F.sets || 1), setRec: h(F.setRec || '3:00')};
       if (sp === 'swim'){ ui.nsf.crit = 'pct'; ui.nsf.edusSel = []; ui.nsf.edus = []; }
+      if (D.mix){ const G = D.b2 || {}; ui.nsf.b2 = {crit:G.crit || 'pct', pct:String(G.pctSet || 100), int:G.int || 'I5', em:G.mode === 'dist' ? 'dist' : 'dur', dur:G.dur || '0:00:30', dist:String(G.dist || 200),
+        rm:G.recMode === 'dist' ? 'dist' : 'dur', rec:G.rec || '0:00:30', recDist:String(G.recDist || 100), reps:String(G.reps || 8), sets:String(G.sets || 1), setRec:G.setRec || '0:03:00', gap:G.gap || '0:03:00', note:''}; }
       ui.nsf.title = ''; ui.nsf.titleEd = false;
       openNewChooser(sp === 'swim' ? 'sfeduthemes' : 'sfstruct'); break; }
     case 'exanim': { const e = EX_BY[el.dataset.id], box = document.getElementById('ea-' + el.dataset.id); if (!e || !box) break;
@@ -9076,6 +9281,20 @@ document.addEventListener('click', e => {
     case 'nsfedumode': { const e = ui.nsf && ui.nsf.edus[+el.dataset.i]; if (e){ e[el.dataset.w] = el.dataset.v; openNewChooser('sfedu'); } break; }
     case 'nsfmat': { const e = ui.nsf && ui.nsf.edus[+el.dataset.i]; if (!e) break; e.mat = e.mat || []; const v = el.dataset.v, i = e.mat.indexOf(v);
       if (i >= 0) e.mat.splice(i, 1); else e.mat.push(v); el.classList.toggle('on', e.mat.includes(v)); nsfRefresh(); break; }
+    case 'rfkindgo': ui.rfKind = el.dataset.v; if (ui.rfZone === 'endurance' && ui.rfKind !== 'crossfit') ui.rfZone = 'tout'; openNewChooser('rfzone'); break;
+    case 'rfzonesel': ui.rfZone = el.dataset.v; openNewChooser('rfzone'); break;
+    case 'rfnb': { ui.rfNb = Math.max(2, Math.min(12, (ui.rfNb || 6) + (+el.dataset.v))); const b = document.getElementById('rfnb'); if (b) b.textContent = ui.rfNb; break; }
+    case 'rfzonego': { const K = ui.rfKind || 'renfo', Z = ui.rfZone || 'tout', N = ui.rfNb || 6, endu = K === 'crossfit' && Z === 'endurance';
+      ui.nsfTpl = null; ui.rf = Object.assign(rfAuto(K, Z, N, ui.nsfTot), {title:'', titleEd:false}); openNewChooser('rflist');
+      if (!has('exercises')) toast('Offre Basic : exercices de base proposés. Tous les exercices sont dans l\'offre Premium.'); break; }
+    case 'rfchg': ui.rfChgI = +el.dataset.i; ui.rfChgAll = false; ui.pkcat = 'all'; openNewChooser('rfchg'); break;
+    case 'rfchgall': ui.rfChgAll = el.dataset.v === '1'; ui.pkcat = 'all'; openNewChooser('rfchg'); break;
+    case 'rfchoose': { const R = ui.rf, i = ui.rfChgI || 0, v = el.dataset.v, e = R && R.ex[i]; if (!e) break;
+      if (v !== e.t && R.ex.some((x, j) => j !== i && x.t === v)){ toast('Cet exercice est déjà dans la séance.'); break; }
+      const k = R.sel.indexOf(e.t); if (k >= 0) R.sel[k] = v; e.t = v; openNewChooser('rflist'); break; }
+    case 'rfadd': { const R = ui.rf, K = R.kind || 'renfo', Z = R.zone || 'tout', pool = EXERCISES.filter(e => e.sport === 'strength' && rfExKinds(e).includes(K) && rfExZone(e, Z) && !R.ex.some(x => x.t === e.title) && (has('exercises') || FREE_EX.has(e.id)));
+      const e = pool[0] || EXERCISES.find(x => x.sport === 'strength' && !R.ex.some(y => y.t === x.title)); if (!e) break;
+      const m = R.ex[R.ex.length - 1] || {sets:'3', mode:'reps', reps:'12', dur:'0:00:30'}; R.ex.push({t:e.title, sets:m.sets, mode:m.mode, reps:m.reps, dur:m.dur, charge:''}); R.sel.push(e.title); openNewChooser('rflist'); break; }
     case 'rfnext': { const R = ui.rf, old = R.ex || [];
       R.ex = R.sel.map(t => old.find(e => e.t === t) || {t, sets:'3', mode:'reps', reps:'12', dur:'0:00:30'}); openNewChooser('rflist'); break; }
     case 'rfmode': { const e = ui.rf && ui.rf.ex[+el.dataset.i]; if (e){ e.mode = el.dataset.v; openNewChooser('rflist'); } break; }
@@ -9088,7 +9307,7 @@ document.addEventListener('click', e => {
       if (a === 'rfdet'){ ui.draft = ns.id; ui.sfull = true; } else { ui.sfull = false; toast('Séance ajoutée à l\'agenda'); } render(); break; }
     case 'nsftpl': { const t = state.library.sessions.find(x => x.id === ui.nsfTpl); if (!t) break;
       const ns = addFromTemplate(curAid(), t, pendingDate); save(); closeModal(); ui.sessionId = ns.id; ui.sfull = false; toast('Séance ajoutée à l\'agenda'); ui.tab = 'agenda'; ui.week = mondayOf(pendingDate); render(); break; }
-    case 'nsfmode': if (ui.nsf){ ui.nsf[el.dataset.w] = el.dataset.v; openNewChooser(ui.newStep); } break;
+    case 'nsfmode': if (ui.nsf){ setPath(ui.nsf, el.dataset.w, el.dataset.v); openNewChooser(ui.newStep); } break;
     case 'nsfgo': case 'nsfdet': { if (!ui.nsf) break;
       const ns = nsfBuild(); ns.id = newId(); ns.date = pendingDate; ns.title = ''; ns.bilan = emptyBilan(); nsfApplyTitle(ns, ui.nsf);
       const tp = ui.nsfTpl && state.library.sessions.find(x => x.id === ui.nsfTpl); if (tp && tp.desc) ns.note = tp.desc;
@@ -9110,7 +9329,7 @@ document.addEventListener('click', e => {
     case 'newsimple': case 'newdetail': {
       const aid = curAid();
       if (a === 'newsimple' && SF_TYPES[ui.newSport || 'run']){ ui.nsfTpl = null; ui.nsfTot = ui.nsfTot || null; openDurScreen('nsfdurgo'); break; }
-      if (a === 'newsimple' && ui.newSport === 'strength'){ ui.nsfTpl = null; ui.renfoManual = true; ui.libTot = null; ui.libAll = false; openTplTypes(); break; }
+      if (a === 'newsimple' && ui.newSport === 'strength'){ ui.nsfTpl = null; ui.renfoManual = true; openDurScreen('nsfdurgo'); break; }
       const sport = ui.newSport || 'run', sform = a !== 'newsimple' ? null : SF_TYPES[sport] ? sfDefault(sport) : sport === 'strength' ? sfRenfo() : null;
       const ns = {id:newId(), athleteId:aid, date:pendingDate, sport, title:'', blocks:[], bilan:emptyBilan()};
       if (sform){ ns.simpleForm = sform; ns.blocks = sfBlocks(ns); } else ns.blocks = a === 'newsimple' ? [simpleBlock()] : defaultBlocks();
