@@ -19,7 +19,7 @@
 <meta name="twitter:title" content="CC2S Kit Triathlon">
 <meta name="twitter:description" content="Kit Triathlon de CC2S : suivi d'entraînement natation, vélo, course à pied et renforcement. Séances, bilans, plans d'entraînement, coach et club, sur téléphone et ordinateur.">
 <meta name="twitter:image" content="https://kit-triathlon.vercel.app/icons/og-image.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-al4ciKFFeWYJyoS68DFxLrAt/hBZ8Ncrl7vxYlgY9H0='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-QdgpqqB6ehgC9PfottYs933rtWeSwfwnpsnZgdsKHHs='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit Triathlon — suivi coach & athlètes</title>
@@ -1329,6 +1329,14 @@ input.inval-soft{border-color:#e9a23b!important}
 @media(max-width:560px){.bigpick .bp b{font-size:.86rem;text-align:center}.bigpick{grid-template-columns:repeat(3,1fr);gap:6px}.bigpick.four{grid-template-columns:repeat(4,1fr)}.bigpick .bp{min-height:84px;font-size:.82rem;padding:4px}.bigpick .bp small{font-size:.66rem}.bigopts.two{grid-template-columns:1fr}}
 /* bibliothèque : cadres par type de séance sur 2 colonnes */
 .pkgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.pktabs{display:flex;gap:4px;flex-wrap:wrap;margin:6px 0 0;padding:0 4px;border-bottom:2px solid #dbe5ee}
+.pktabs button{border:1px solid #dbe5ee;border-bottom:none;border-radius:9px 9px 0 0;background:#f4f7fa;color:var(--muted);font-weight:700;font-size:.85rem;padding:7px 12px;cursor:pointer;margin-bottom:-2px}
+.pktabs button small{font-weight:600;opacity:.8}
+.pktabs button.on{background:#fff;color:var(--ink,#1f2937);border-color:#dbe5ee;border-bottom:2px solid #fff;box-shadow:inset 0 3px 0 var(--accent)}
+.pkframe{border:1px solid #dbe5ee;border-top:none;border-radius:0 0 10px 10px;background:#fff;padding:6px;min-height:120px}
+@media (max-width:640px){.pktabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}.pktabs button{flex:none;padding:7px 10px}}
+.tpllist:has(.pktabs){max-height:none;overflow:visible;border:none}
+.pkframe .pkrows,.pkframe .pkrows[class]{max-height:min(58vh,560px)!important;overflow-y:auto}
 .pkcat{border:1px solid #dbe5ee;border-radius:10px;overflow:hidden;background:#fff}
 .pkcat h4{margin:0;padding:8px 10px;background:#f1f6fa;font-size:.92rem;border-bottom:1px solid #dbe5ee}
 .pkcat h4 small{color:#64748b;font-weight:600}
@@ -2999,7 +3007,7 @@ function render(){
 const pendingCount = () => state ? state.users.filter(u => u.role === 'utilisateur' && !u.approved).length : 0;
 // Date et heure de la version (mise à jour à chaque livraison)
 const APP_VERSION = '1.0';
-const APP_BUILD = '24/12/2026 à 19:30';
+const APP_BUILD = '25/12/2026 à 16:30';
 function loginView(){
   const m = ui.authMode || 'login';
   const f = m === 'signup' ? `
@@ -6748,6 +6756,51 @@ const EX_SWIM3 = [
     ['Plier les genoux sans bouger le bassin','Vitesse plutôt qu\'amplitude'], ['Avec palmes','Bras le long du corps'], '6 × 15 m · récup 30"', ['Palmes'], {dist:'15', unit:'m', int:'I2'})
 ];
 EXERCISES.push(...EX_SWIM3);
+// v104 : éducatifs des vidéos CC2S qui n'existaient pas encore (visibles tout de suite, pas de modération)
+const EX_SWIM4 = [
+  XS('ex-ballon','Catch et poussée','int','Crawl ballon', svgPullBuoy, 'Catch · appui · trajet sous l\'eau',
+    'Au catch, passer la main par-dessus un gros ballon, puis le pousser vers l\'arrière, en direction des pieds : on sent l\'appui de tout l\'avant-bras.',
+    ['Allonger le bras devant, puis passer la main au-dessus du ballon','Coude haut pendant le passage','Pousser le ballon jusqu\'à la cuisse','Changer de bras après chaque poussée'],
+    ['Appuyer vers le bas au lieu de pousser vers l\'arrière','Bras tendu sous le ballon'], ['Petit ballon pour débuter','Sans ballon en imaginant le même trajet'], '6 × 25 m · récup 30"', [], {dist:'25', unit:'m', int:'I2'}),
+  XS('ex-cuisse-epaule-tete','Retour aérien','deb','Cuisse, épaule, tête', svgTapeEpaule, 'Retour aérien · relâchement · placement',
+    'Sur le retour, la main touche la cuisse, puis l\'épaule, puis la tête, avant d\'entrer dans l\'eau loin devant.',
+    ['Toucher la cuisse en fin de poussée','Monter le coude pour toucher l\'épaule','Toucher la tête puis allonger devant','Garder un rythme lent et régulier'],
+    ['Bras tendu sur le côté','Oublier une des trois touches','Tête qui se relève'], ['Seulement épaule puis tête','Avec palmes pour ralentir'], '8 × 25 m · récup 20"'),
+  XS('ex-feuille','Catch et poussée','int','Feuille', svgGiclee, 'Catch · sensations de la main',
+    'Après l\'allongement, tourner la main à 180° pendant que l\'autre bras démarre le catch, puis revenir à plat avant de tirer : la main sent l\'eau comme une feuille.',
+    ['Allonger le bras devant','Tourner la main paume vers le haut, puis revenir','Pendant ce temps, l\'autre bras démarre le catch','Garder le corps allongé'],
+    ['Plier le coude pendant la rotation','Rotation trop rapide'], ['Feuille ondulée','Pouce requin (rotation à 90°)'], '8 × 25 m · récup 20"'),
+  XS('ex-feuille-ondulee','Catch et poussée','int','Feuille ondulée', svgGiclee, 'Catch · sensations de la main',
+    'Après l\'allongement, faire deux ondulations avec la main pendant que l\'autre bras démarre le catch.',
+    ['Bras tendu devant, main à plat','Deux petites ondulations du poignet','L\'autre bras démarre le catch pendant ce temps','Puis tirer normalement'],
+    ['Onduler avec tout le bras','Laisser couler le bras devant'], ['Feuille','Pouce requin'], '8 × 25 m · récup 20"'),
+  XS('ex-pouce-requin','Catch et poussée','int','Pouce requin', svgGiclee, 'Catch · orientation de la main',
+    'Après l\'allongement, tourner la main à 90°, pouce vers le haut (comme un aileron de requin), pendant que l\'autre bras démarre le catch.',
+    ['Allonger le bras devant','Pouce vers le haut, main sur la tranche','Revenir main à plat avant de tirer','L\'autre bras démarre le catch pendant ce temps'],
+    ['Plier le poignet','Pouce qui sort de l\'eau'], ['Feuille (rotation à 180°)','Feuille ondulée'], '8 × 25 m · récup 20"'),
+  XS('ex-resp-225','Respiration','int','Respiration 2-2-5', svgResp3, 'Respiration · contrôle de l\'expiration',
+    'Respirer après 2, puis 2, puis 5 mouvements de bras. La tête reste face au fond entre deux respirations.',
+    ['Expirer en continu sous l\'eau','Respirer en tournant la tête, sans la lever','Garder le même rythme de bras sur les 5 mouvements','Tête face au fond entre deux respirations'],
+    ['Bloquer l\'air','Ralentir les bras sur la série de 5','Lever la tête pour respirer'], ['Respiration 3-5-7','Avec palmes'], '6 × 50 m · récup 30"', [], {dist:'50', unit:'m', int:'I2'}),
+  XS('ex-resp-357','Respiration','av','Respiration 3-5-7', svgResp3, 'Respiration · hypoxie progressive',
+    'Respirer après 3, puis 5, puis 7 mouvements de bras. La tête reste face au fond entre deux respirations.',
+    ['Expirer lentement et en continu','Respirer des deux côtés grâce aux nombres impairs','Garder la même vitesse sur toute la série','S\'arrêter si on manque d\'air'],
+    ['Accélérer pour arriver plus vite à la respiration','Bloquer l\'air puis tout souffler d\'un coup'], ['Respiration 2-2-5','Seulement 3-5'], '4 × 50 m · récup 40"', [], {dist:'50', unit:'m', int:'I2'}),
+  XS('ex-resp-eau-libre','Respiration','int','Respiration eau libre', svgWaterPolo, 'Orientation · respiration · eau libre',
+    'Pendant la poussée, sortir la tête et regarder devant, puis enchaîner avec la respiration du côté du bras qui a poussé.',
+    ['Sortir seulement les yeux pendant la poussée','Repérer un point devant','Tourner la tête pour respirer dans la foulée','Reposer la tête et continuer à nager'],
+    ['Lever toute la tête et le buste','Arrêter les bras pour regarder','Respirer en regardant devant'], ['Un regard tous les 6 mouvements','Crawl polo'], '6 × 50 m · récup 30"', [], {dist:'50', unit:'m', int:'I2'}),
+  XS('ex-superman-3t','Respiration','int','Superman 3 temps', svgSupermanGlisse, 'Respiration bilatérale · allonge',
+    'Respiration à droite, bras gauche, droit, gauche, puis superman bras droit devant. Puis on recommence avec la respiration à gauche.',
+    ['Trois mouvements de bras entre deux respirations','Glisser en superman, un bras tendu devant','Changer de côté de respiration à chaque cycle','Battements réguliers pendant la glisse'],
+    ['Glisse trop courte','Tête relevée pendant le superman'], ['Avec palmes','Superman avec palmes'], '8 × 25 m · récup 20"'),
+  XS('ex-superman-palmes','Alignement','deb','Superman avec palmes', svgSupermanGlisse, 'Alignement · position de la tête · rotation',
+    'Un bras devant : 2 s regard en bas, 2 s sur le côté, 2 s en bas (6 s), puis changement de bras. On ne regarde jamais vers le haut.',
+    ['Un bras tendu devant, l\'autre le long du corps','Compter 2 s regard en bas, 2 s sur le côté, 2 s en bas','Tourner la tête sans la lever','Changer de bras toutes les 6 s'],
+    ['Regarder vers le haut','Battements trop forts'], ['Sans palmes','Superman 3 temps'], '6 × 25 m · récup 20"', ['Palmes']),
+];
+EXERCISES.push(...EX_SWIM4);
+
 
 // Matériel des exercices existants (les nouveaux le précisent dans leur fiche)
 const EX_MAT = {
@@ -6901,8 +6954,26 @@ EXERCISES.push(
 // v103 : plus d'animations dessinées en natation et en renfo ; les vraies vidéos CC2S les remplacent au fur et à mesure
 const EX_VIDEOS = {
   'ex-giclee': {src:'videos/educatif-jet-d-eau.mp4', poster:'videos/educatif-jet-d-eau.jpg', nom:'Jet d\'eau'},
+  'ex-glisse': {src:'videos/educatif-allongement-max.mp4', poster:'videos/educatif-allongement-max.jpg', nom:'Allongement max', aka:'Allongement max'},
+  'ex-ballon': {src:'videos/educatif-ballon.mp4', poster:'videos/educatif-ballon.jpg', nom:'Ballon'},
+  'ex-waterpolo': {src:'videos/educatif-crawl-polo.mp4', poster:'videos/educatif-crawl-polo.jpg', nom:'Crawl polo', aka:'Crawl polo'},
+  'ex-cuisse-epaule-tete': {src:'videos/educatif-cuisse-epaule-tete.mp4', poster:'videos/educatif-cuisse-epaule-tete.jpg', nom:'Cuisse épaule tête'},
+  'ex-drag': {src:'videos/educatif-effleure.mp4', poster:'videos/educatif-effleure.jpg', nom:'Effleuré', aka:'Effleuré'},
+  'ex-touche-tete': {src:'videos/educatif-toucher-tete.mp4', poster:'videos/educatif-toucher-tete.jpg', nom:'Toucher tête', aka:'Toucher tête'},
+  'ex-feuille': {src:'videos/educatif-feuille.mp4', poster:'videos/educatif-feuille.jpg', nom:'Feuille'},
+  'ex-feuille-ondulee': {src:'videos/educatif-feuille-ondulee.mp4', poster:'videos/educatif-feuille-ondulee.jpg', nom:'Feuille ondulée'},
+  'ex-planche-genoux': {src:'videos/educatif-planche-cuisses.mp4', poster:'videos/educatif-planche-cuisses.jpg', nom:'Planche entre les cuisses', aka:'Planche entre les cuisses'},
+  'ex-pouce-requin': {src:'videos/educatif-pouce-requin.mp4', poster:'videos/educatif-pouce-requin.jpg', nom:'Pouce requin'},
+  'ex-pull-chevilles': {src:'videos/educatif-pull-chevilles.mp4', poster:'videos/educatif-pull-chevilles.jpg', nom:'Pull chevilles', aka:'Pull chevilles'},
+  'ex-rattrape': {src:'videos/educatif-rattrape-tape-mains.mp4', poster:'videos/educatif-rattrape-tape-mains.jpg', nom:'Rattrapé tape mains', aka:'Rattrapé tape mains'},
+  'ex-rattrape-planche': {src:'videos/educatif-rattrape-planche.mp4', poster:'videos/educatif-rattrape-planche.jpg', nom:'Rattrapé planche'},
+  'ex-resp-225': {src:'videos/educatif-respiration-2-2-5.mp4', poster:'videos/educatif-respiration-2-2-5.jpg', nom:'Respiration 2-2-5'},
+  'ex-resp-357': {src:'videos/educatif-respiration-3-5-7.mp4', poster:'videos/educatif-respiration-3-5-7.jpg', nom:'Respiration 3-5-7'},
+  'ex-resp-eau-libre': {src:'videos/educatif-respiration-eau-libre.mp4', poster:'videos/educatif-respiration-eau-libre.jpg', nom:'Respiration eau libre'},
+  'ex-superman-3t': {src:'videos/educatif-superman-3-temps.mp4', poster:'videos/educatif-superman-3-temps.jpg', nom:'Superman 3 temps'},
+  'ex-superman-palmes': {src:'videos/educatif-superman-palmes.mp4', poster:'videos/educatif-superman-palmes.jpg', nom:'Superman avec palmes'},
 };
-EXERCISES.forEach(e => { if (e.sport === 'swim' || e.sport === 'strength'){ e.svg = null; e.svg2 = null; } if (EX_VIDEOS[e.id]) e.vid = EX_VIDEOS[e.id]; });
+EXERCISES.forEach(e => { if (e.sport === 'swim' || e.sport === 'strength'){ e.svg = null; e.svg2 = null; } const v = EX_VIDEOS[e.id]; if (v){ e.vid = v; e.nouveau = null;   /* une vidéo CC2S vaut validation */ if (v.aka && !(e.desc || '').startsWith('Aussi appelé')) e.desc = `Aussi appelé « ${v.aka} ». ` + (e.desc || ''); } });
 const exHasMedia = e => !!(e.vid || e.svg);
 // vidéo (lecture en boucle, sans son) ou animation dessinée
 function exMediaHTML(e){
@@ -7372,9 +7443,12 @@ const tplRowHTML = t => `<button class="tpli" data-a="picktpl" data-id="${t.id}"
 function tplPickerRows(){
   const list = filterTpls(ui.pf), sp = ui.pf && ui.pf.sport, G = ui.pickMode === 'new' && TPL_GROUPS[sp];
   if (G){
-    if (!list.length) return '<div class="empty">Aucune séance type ne correspond.</div>';
-    return `<div class="pkgrid">${G.map(([k, l]) => { const L = list.filter(t => tplGroup(t, sp) === k); if (k === 'autre' && !L.length) return '';
-      return `<section class="pkcat"><h4>${esc(l)} <small>${L.length}</small></h4><div class="pkrows">${L.map(tplRowHTML).join('') || '<div class="pkempty">Aucune séance type</div>'}</div></section>`; }).join('')}</div>`;
+    const all = filterTpls({...ui.pf, q:'', int:'all', lvl:'all', dur:'all', cat:'all'}), nb = k => list.filter(t => tplGroup(t, sp) === k).length;
+    const tabs = G.filter(([k]) => k !== 'autre' || all.some(t => tplGroup(t, sp) === 'autre'));
+    if (!tabs.some(([k]) => k === ui.pgrp)) ui.pgrp = tabs[0] && tabs[0][0];
+    const L = list.filter(t => tplGroup(t, sp) === ui.pgrp);
+    return `<div class="pktabs" role="tablist">${tabs.map(([k, l]) => `<button role="tab" aria-selected="${k === ui.pgrp}" class="${k === ui.pgrp ? 'on' : ''}" data-a="pkgrp" data-v="${esc(k)}">${esc(l.replace(/ · .*/, ''))} <small>${nb(k)}</small></button>`).join('')}</div>
+      <div class="pkframe" role="tabpanel"><div class="pkrows">${L.map(tplRowHTML).join('') || '<div class="pkempty">Aucune séance type de ce type ne correspond aux filtres.</div>'}</div></div>`;
   }
   return list.map(t => `<button class="tpli" data-a="picktpl" data-id="${t.id}">
       <span class="picons">${tplIcons(t, 16)}</span>
@@ -7547,11 +7621,24 @@ function openNewChooser(step){
       <button class="bp bp-plan" data-a="newplan"><span class="bpi">📅</span><b>Plan d'entraînement</b><small>${has('plans') ? 'appliquer un plan sur plusieurs semaines' : 'consulter les plans'}</small></button>
     </div>${foot}`, true);
 }
+// écran intermédiaire de la bibliothèque : choisir d'abord le type de séance
+function openTplTypes(){
+  ui.pickMode = 'new'; ui.newSport = ui.newSport || 'run';
+  const sp = ui.newSport, S = SPORTS[sp], G = TPL_GROUPS[sp] || [];
+  const all = filterTpls({sport:sp, cat:'all', int:'all', lvl:'all', dur:'all', q:''}), n = k => all.filter(t => tplGroup(t, sp) === k).length;
+  openModal(`<div class="mhead"><button class="btn sm" data-a="newback">← Retour</button><h3>📚 Bibliothèque</h3><button class="mx" data-a="mclose" title="Fermer">✕</button></div>
+    <div class="pkhead" style="color:${S.ink}">${icon(sp, 30)} ${S.label} · type de séance</div>
+    <div class="mdate">📅 ${longDate(pendingDate)}</div>
+    ${has('library') ? '' : lockBox('library', true)}
+    <div class="bigopts">${G.filter(([k]) => k !== 'autre' || n(k)).map(([k, l]) => { const [t, d] = l.split(' · ');
+      return `<button class="bo bo-lib" data-a="pktype" data-v="${esc(k)}" ${n(k) ? '' : 'disabled'}><b>${esc(t)}</b><small>${d ? esc(d) + ' · ' : ''}${n(k)} séance${n(k) > 1 ? 's' : ''}</small></button>`; }).join('')}</div>
+    <div class="mfoot"><button class="btn" data-a="mclose">Annuler</button></div>`, true);
+}
 function openTplPicker(mode){
   ui.pickMode = mode;
   const head = mode === 'replace'
     ? `<div class="mhead"><h3>📚 Charger une séance type</h3><button class="mx" data-a="mclose" title="Fermer">✕</button></div><p class="ztxt" style="margin:0 0 6px">Le contenu de la séance sera remplacé par celui de la séance type.</p>`
-    : `<div class="mhead"><button class="btn sm" data-a="newback">← Retour</button><h3>📚 Bibliothèque</h3><button class="mx" data-a="mclose" title="Fermer">✕</button></div>
+    : `<div class="mhead"><button class="btn sm" data-a="${TPL_GROUPS[ui.newSport || 'run'] ? 'newlib' : 'newback'}">← Retour</button><h3>📚 Bibliothèque</h3><button class="mx" data-a="mclose" title="Fermer">✕</button></div>
        <div class="pkhead" style="color:${SPORTS[ui.newSport || 'run'].ink}">${icon(ui.newSport || 'run', 30)} ${SPORTS[ui.newSport || 'run'].label}</div>
        <div class="mdate">📅 ${longDate(pendingDate)}</div>`;
   const cur = mode === 'replace' && ui.sessionId ? getSession(ui.sessionId) : null;
@@ -8648,7 +8735,9 @@ document.addEventListener('click', e => {
     case 'back': ui.view = me.role === 'developpeur' ? 'athlete' : 'home'; ui.sessionId = null; render(); break;
     case 'stab': ui.stab = el.dataset.v; render(); break;
     case 'new': pendingDate = el.dataset.d; openNewChooser(); break;
-    case 'newlib': openTplPicker('new'); break;
+    case 'newlib': TPL_GROUPS[ui.newSport || 'run'] ? openTplTypes() : openTplPicker('new'); break;
+    case 'pktype': ui.pgrp = el.dataset.v; openTplPicker('new'); break;
+    case 'pkgrp': ui.pgrp = el.dataset.v; refreshPicker(); break;
     case 'newback': openNewChooser(ui.newStep || 'sport'); break;
     case 'newstep': openNewChooser(el.dataset.v); break;
     case 'pkcat': ui.pkcat = el.dataset.v; pkFilter(); break;
