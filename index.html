@@ -19,7 +19,7 @@
 <meta name="twitter:title" content="CC2S Kit Triathlon">
 <meta name="twitter:description" content="Kit Triathlon de CC2S : suivi d'entraînement natation, vélo, course à pied et renforcement. Séances, bilans, plans d'entraînement, coach et club, sur téléphone et ordinateur.">
 <meta name="twitter:image" content="https://kit-triathlon.vercel.app/icons/og-image.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-WYpgrwwY3ef0aU37vLXvm4/fxTOJ22vt1DvKC8nf+Ss='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-8kzByHdoW8Q+if8cre2iHIEE7FNp0A5Nu8hki8NJqiU='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit Triathlon — suivi coach & athlètes</title>
@@ -1346,6 +1346,28 @@ input.inval-soft{border-color:#e9a23b!important}
 .educhead{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .educhead .educhg{margin-left:auto}
 .eduvidseg{margin:0 0 8px}
+#printzone{display:none}
+@media print{
+  @page{size:A4;margin:12mm}
+  body.printing > *:not(#printzone){display:none!important}
+  body.printing{background:#fff!important}
+  body.printing #printzone{display:block!important;color:#111;font:11pt/1.35 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  .pdoc .phead{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #0f3b5c;padding-bottom:6px;margin-bottom:8px}
+  .pdoc h1{font-size:18pt;margin:2px 0;color:#0f3b5c}
+  .pdoc .psport{font-size:10pt;color:#475569;font-weight:600}
+  .pdoc .pmeta{font-size:10pt}
+  .pdoc .plogo{font-weight:900;font-size:16pt;color:#c8102e;text-align:right;line-height:1}
+  .pdoc .plogo small{font-size:8pt;color:#0f3b5c;font-weight:700}
+  .pdoc .pgraph svg{width:100%;height:auto}
+  .pdoc .ptab{width:100%;border-collapse:collapse;margin-top:8px;font-size:10pt}
+  .pdoc .ptab th,.pdoc .ptab td{border-bottom:1px solid #d6dde4;padding:3px 6px;text-align:left;vertical-align:top}
+  .pdoc .ptab thead th{background:#eef3f7;font-size:9pt}
+  .pdoc .ptab tr.pb th{background:#f6f8fa;font-weight:800;color:#0f3b5c;padding-top:6px;break-after:avoid}
+  .pdoc .ptab tr{break-inside:avoid}
+  .pdoc .pi{white-space:nowrap}
+  .pdoc .pbox{border:1px solid #d6dde4;border-radius:6px;padding:6px 8px;margin-top:8px;font-size:10pt;break-inside:avoid}
+  .pdoc .pfoot{margin-top:12px;font-size:8pt;color:#64748b;border-top:1px solid #d6dde4;padding-top:4px}
+}
 .mixh{margin:10px 0 2px;font-size:.95rem;color:#0f3b5c}
 .mixgap{margin:6px 0}
 .pkframe-solo{border-top:1px solid #dbe5ee;border-radius:10px}
@@ -3168,6 +3190,36 @@ function monthBounds(m){ const [y,mo] = m.split('-').map(Number); return [ymd(ne
 function shiftMonth(m, n){ const [y,mo] = m.split('-').map(Number); const d = new Date(y, mo-1+n, 1); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'); }
 const currentMonth = () => todayStr().slice(0,7);
 const getSession = id => state.sessions.find(s => s.id === id);
+// ---------- v111 : séance en PDF (page d'impression A4 ; « Enregistrer en PDF » dans la fenêtre d'impression)
+function sessPrintHTML(s){
+  const S = SPORTS[s.sport] || {label:s.sport}, T = sum(plannedZones(s)), D = s.sport === 'strength' ? 0 : estDistM(s), u = getUser(s.athleteId) || {};
+  const fd = x => { if (x.mode === 'dist' && x.dist) return `${String(x.dist).replace('.', ',')} ${x.unit || 'm'}`; const v = parseMS(x.dur); return !v ? '' : v < 600 ? secLong(v) : fmtC(v); };
+  const it = x => x.crit === 'pct' && x.cval ? `${x.int || ''} · ${x.cval} %` : (x.int || '');
+  const vids = typeof tplVideos === 'function' && s.sport === 'swim' ? tplVideos(s).map(e => e.title) : [];
+  const rows = (s.blocks || []).map(b => `<tr class="pb"><th colspan="4">${(parseInt(b.reps) || 1) > 1 ? `${b.reps} × ` : ''}${esc(b.title || '')}</th></tr>` +
+    (b.steps || []).map(x => `<tr><td>${esc(fd(x))}</td><td class="pi">${esc(it(x))}</td><td>${esc(x.autre || '')}</td><td class="pi">${x.fc ? 'FC ' + esc(x.fc) : ''}${x.rpe ? ' · RPE ' + esc(x.rpe) : ''}</td></tr>`).join('')).join('');
+  const B = s.bilan || {}, R = (s.opts || {}).route;
+  return `<div class="pdoc">
+    <div class="phead"><div><div class="psport">${esc(S.label || '')} · ${esc(longDate(s.date))}</div><h1>${esc(s.title || S.label || 'Séance')}</h1>
+      <div class="pmeta">${u.name ? esc(u.name) + ' · ' : ''}Durée ≈ <b>${fmtC(T)}</b>${D > 500 ? ` · Distance ≈ <b>${(D / 1000).toFixed(1).replace('.', ',')} km</b>` : ''}${R && R.dist ? ` · Parcours ${(R.dist / 1000).toFixed(1).replace('.', ',')} km, D+ ${Math.round(R.dplus || 0)} m` : ''}</div></div>
+      <div class="plogo">CC2S<br><small>Kit Triathlon</small></div></div>
+    <div class="pgraph">${sessionGraph(s, 70, false)}</div>
+    <table class="ptab"><thead><tr><th>Durée / distance</th><th>Intensité</th><th>Consigne</th><th></th></tr></thead><tbody>${rows || '<tr><td colspan="4">Pas de bloc détaillé.</td></tr>'}</tbody></table>
+    ${(s.opts || {}).note ? `<div class="pbox"><b>Note</b><br>${esc(s.opts.note)}</div>` : ''}
+    ${vids.length ? `<div class="pbox">🎬 Vidéos des éducatifs dans l'application : ${esc(vids.join(', '))}</div>` : ''}
+    ${B.validated ? `<div class="pbox"><b>Bilan</b> — ${B.rpe ? 'RPE ' + esc(B.rpe) + '/10' : ''}${B.comment ? ' · ' + esc(B.comment) : ''}</div>` : ''}
+    <div class="pfoot">Intensités : I1 récupération · I2 endurance · I3 tempo · I4 seuil · I5 VMA / PMA · I6 vitesse · I7 sprint.<br>CC2S Kit Triathlon — ${esc(location.host || 'kit-triathlon.vercel.app')} — imprimé le ${new Date().toLocaleDateString('fr-FR')}</div>
+  </div>`;
+}
+function sessPdf(s){
+  let z = document.getElementById('printzone'); if (!z){ z = document.createElement('div'); z.id = 'printzone'; document.body.appendChild(z); }
+  z.innerHTML = sessPrintHTML(s);
+  const t0 = document.title, clean = () => { document.body.classList.remove('printing'); document.title = t0; window.removeEventListener('afterprint', clean); };
+  document.title = ('Seance ' + s.date + ' ' + (s.title || (SPORTS[s.sport] || {}).label || '')).replace(/[\\/:*?"<>|]+/g, '-').slice(0, 80);
+  document.body.classList.add('printing'); window.addEventListener('afterprint', clean);
+  toast('Dans la fenêtre d\'impression, choisissez « Enregistrer en PDF ».');
+  setTimeout(() => { try { window.print(); } catch (e) { clean(); } setTimeout(() => { if (document.body.classList.contains('printing') && !matchMedia('print').matches) clean(); }, 60000); }, 150);
+}
 const getUser = id => state.users.find(u => u.id === id);
 const canEdit = s => me && (me.role === 'developpeur' || s.athleteId === me.id || followedIds().includes(s.athleteId));
 
@@ -3209,7 +3261,7 @@ function render(){
 const pendingCount = () => state ? state.users.filter(u => u.role === 'utilisateur' && !u.approved).length : 0;
 // Date et heure de la version (mise à jour à chaque livraison)
 const APP_VERSION = '1.0';
-const APP_BUILD = '26/12/2026 à 02:30';
+const APP_BUILD = '26/12/2026 à 00:45';
 function loginView(){
   const m = ui.authMode || 'login';
   const f = m === 'signup' ? `
@@ -4247,7 +4299,7 @@ function weekPage(aid){
       <div class="hint">Glissez une séance sur un autre jour pour la déplacer (Ctrl ou Alt enfoncé pour la copier).</div>
     </div></section>
     ${ui.sfull ? '' : todayHTML(aid)}
-    ${s && !ui.sfull ? `<section class="zone zsess"><div class="zhead"><span class="ztitle">Séance</span>${canEdit(s) ? '<button class="btn sm sfbtn" data-a="sfopen" title="Modifier la séance">✏️ Modifier</button>' : ''}<button class="mx" data-a="unsel" title="Fermer">✕</button></div><div class="zbody">
+    ${s && !ui.sfull ? `<section class="zone zsess"><div class="zhead"><span class="ztitle">Séance</span><button class="btn sm" data-a="sesspdf" title="Enregistrer ou imprimer la séance en PDF">📄 PDF</button>${canEdit(s) ? '<button class="btn sm sfbtn" data-a="sfopen" title="Modifier la séance">✏️ Modifier</button>' : ''}<button class="mx" data-a="unsel" title="Fermer">✕</button></div><div class="zbody">
       ${routeCardHTML(s)}${detailHTML(s, 'read')}
     </div></section>` : ''}
     ${s && ui.sfull ? sessFullHTML(s) : ''}`;
@@ -4298,7 +4350,7 @@ function monthPage(aid){
       <div class="hint">Cliquez sur une séance pour l'afficher, sur le total d'une semaine pour l'ouvrir en vue semaine. Glissez une séance pour la déplacer.</div>
     </div></section>
     ${ui.sfull ? '' : todayHTML(aid)}
-    ${s && !ui.sfull ? `<section class="zone zsess"><div class="zhead"><span class="ztitle">Séance</span>${canEdit(s) ? '<button class="btn sm sfbtn" data-a="sfopen" title="Modifier la séance">✏️ Modifier</button>' : ''}<button class="mx" data-a="unsel" title="Fermer">✕</button></div><div class="zbody">${detailHTML(s, 'read')}</div></section>` : ''}
+    ${s && !ui.sfull ? `<section class="zone zsess"><div class="zhead"><span class="ztitle">Séance</span><button class="btn sm" data-a="sesspdf" title="Enregistrer ou imprimer la séance en PDF">📄 PDF</button>${canEdit(s) ? '<button class="btn sm sfbtn" data-a="sfopen" title="Modifier la séance">✏️ Modifier</button>' : ''}<button class="mx" data-a="unsel" title="Fermer">✕</button></div><div class="zbody">${detailHTML(s, 'read')}</div></section>` : ''}
     ${s && ui.sfull ? sessFullHTML(s) : ''}`;
 }
 function weekBilanView(aid){
@@ -4377,7 +4429,7 @@ function readPlanHTML(s){
       <div class="rtt"><b>${esc(s.title || sp.label)} ${s.optional ? '<span class="obbdg fac">☆ facultative</span>' : '<span class="obbdg obl">★ obligatoire</span>'}</b><span class="ztxt">${longDate(s.date)}${s.chain && nx ? ' · ⛓ enchaînée avec ' + esc(nx.title || SPORTS[nx.sport].label) : ''}${pv && pv.chain ? ' · ⛓ après ' + esc(pv.title || SPORTS[pv.sport].label) : ''}</span></div>
       <span class="rtot">${fmtC(sum(plannedZones(s)))}</span>
       <button class="ib greyed" title="Export vers la montre (FIT, TCX, GPX) : bientôt disponible" aria-disabled="true" data-a="exportsoon">⬇️</button>
-      ${canEdit(s) ? '<button class="btn sm" data-a="editmode" title="Passer en mode édition">✏️ Modifier</button>' : ''}</div>
+      <button class="btn sm" data-a="sesspdf" title="Enregistrer ou imprimer la séance en PDF">📄 PDF</button>${canEdit(s) ? '<button class="btn sm" data-a="editmode" title="Passer en mode édition">✏️ Modifier</button>' : ''}</div>
     <div class="sgframe"><div class="sgraph">${sessionGraph(s, 34, true)}</div></div>
     ${s.sport === 'bike' && s.terrain && s.terrain.lieu ? `<div class="terro">${esc(terrainTxt(s.terrain))}</div>` : ''}
     ${s.mat && s.mat.length ? `<div class="terro matro">🎒 Matériel : ${s.mat.map(esc).join(', ')}</div>` : ''}
@@ -4789,7 +4841,7 @@ function detailHTML(s, mode){   // mode : 'read' (page principale) ou 'edit' (fe
         <span class="shsport" style="color:${sp.color};border-color:${sp.color};background:${sp.bg}">${icon(s.sport, 20)}<select data-f="sport" title="Sport" style="color:${sp.color}" ${ro}>${SPORT_KEYS.map(k=>`<option value="${k}" ${k===s.sport?'selected':''}>${SPORTS[k].label}</option>`).join('')}</select></span>
         <input class="ti" placeholder="Titre de la séance" data-f="title" value="${esc(s.title)}" ${ro}>${oblSegHTML(s, ro)}
         <input type="date" data-f="date" value="${s.date}" ${ro}>
-        ${ro ? '' : `<span class="shic"><button class="ib" title="Déplacer au jour précédent" data-a="mvday" data-v="-1">◀</button><button class="ib" title="Déplacer au jour suivant" data-a="mvday" data-v="1">▶</button><button class="ib" title="Charger une séance type" data-a="loadtpl">📂</button><button class="ib" title="Dupliquer au lendemain" data-a="dupsess">⧉</button><button class="ib" title="Mode lecture" data-a="editmode">👁</button><button class="ib" title="Exporter la séance (FIT, TCX, GPX)" data-a="exportfit">⬇️</button><button class="ib" title="Enregistrer comme séance type" data-a="savetpl">★</button>${teamIds().filter(id => id !== s.athleteId).length ? '<button class="ib" title="Ajouter cette séance à d\'autres athlètes" data-a="sendto">👥</button>' : ''}<button class="ib red" title="Supprimer la séance" data-a="delsess">🗑</button></span>`}
+        ${ro ? '' : `<span class="shic"><button class="ib" title="Déplacer au jour précédent" data-a="mvday" data-v="-1">◀</button><button class="ib" title="Déplacer au jour suivant" data-a="mvday" data-v="1">▶</button><button class="ib" title="Charger une séance type" data-a="loadtpl">📂</button><button class="ib" title="Dupliquer au lendemain" data-a="dupsess">⧉</button><button class="ib" title="Mode lecture" data-a="editmode">👁</button><button class="ib" title="Exporter la séance (FIT, TCX, GPX)" data-a="exportfit">⬇️</button><button class="ib" title="Enregistrer ou imprimer la séance en PDF" data-a="sesspdf">📄</button><button class="ib" title="Enregistrer comme séance type" data-a="savetpl">★</button>${teamIds().filter(id => id !== s.athleteId).length ? '<button class="ib" title="Ajouter cette séance à d\'autres athlètes" data-a="sendto">👥</button>' : ''}<button class="ib red" title="Supprimer la séance" data-a="delsess">🗑</button></span>`}
       </div>
       ${isSimple(s) && !ro && ui.brew !== s.id ? `<button class="todetailbig${has('detail') ? '' : ' bo-lock'}" data-a="todetail">☰ Passer en mode saisie détaillée<small>${has('detail') ? 'blocs, répétitions, intensités, exercices de la bibliothèque' : 'avec l\'abonnement Premium'}</small></button>` : ''}
       ${sessOptsHTML(s, ro)}
@@ -9033,6 +9085,7 @@ document.addEventListener('click', e => {
     case 'open': ui.sessionId = el.dataset.id; ui.sfull = 'read'; ui.dpartSid = el.dataset.id; ui.dpart = 'prevu'; markSeen(el.dataset.id); render(); break;   // la séance s'ouvre dans une fenêtre, en lecture
     case 'sfsave': if (s){ save(); ui.sfull = false; ui.sessionId = null; ui.tab = 'agenda'; render(); window.scrollTo({top:0, behavior:'smooth'}); toast('Séance enregistrée'); } break;   // retour à l'agenda, fenêtre fermée
     case 'sfopen': ui.sfull = true; ui.dpart = 'prevu'; render(); break;
+    case 'sesspdf': { const x = getSession(ui.sessionId); if (x) sessPdf(x); break; }
     case 'draftok': ui.draft = null; ui.sfull = false; save(); render(); toast('Séance enregistrée'); break;
     case 'sfclose': if (ui.draft && ui.draft === ui.sessionId){ draftCancel(); break; } brewAbort(); ui.sfull = false; render(); { const c = ui.sessionId && document.getElementById('chip-' + ui.sessionId); if (c) c.focus(); } break;
     case 'notifs': openNotifs(); break;
