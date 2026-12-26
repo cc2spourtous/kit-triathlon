@@ -19,7 +19,7 @@
 <meta name="twitter:title" content="CC2S Kit Triathlon">
 <meta name="twitter:description" content="Kit Triathlon de CC2S : suivi d'entraînement natation, vélo, course à pied et renforcement. Séances, bilans, plans d'entraînement, coach et club, sur téléphone et ordinateur.">
 <meta name="twitter:image" content="https://kit-triathlon.vercel.app/icons/og-image.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-8kzByHdoW8Q+if8cre2iHIEE7FNp0A5Nu8hki8NJqiU='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-Psa9kPYiW7pgNVad9efT6xaqujmlkqKl9dDTUnYhyDA='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit Triathlon — suivi coach & athlètes</title>
@@ -1346,6 +1346,122 @@ input.inval-soft{border-color:#e9a23b!important}
 .educhead{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .educhead .educhg{margin-left:auto}
 .eduvidseg{margin:0 0 8px}
+
+/* ===== v112 : coaching mental ===== */
+.mt{--mt:#0f5c8c}
+.mt-coachbar{background:#eef6fb;border:1px solid #cfe2ef;border-radius:10px;padding:8px 12px;margin-bottom:10px;font-size:.92rem}
+.mt-nav{margin-bottom:12px;display:grid!important;grid-template-columns:repeat(4,1fr);gap:4px;overflow:visible!important}
+.mt-nav button{white-space:normal;line-height:1.15;padding:6px 4px!important;font-size:.88rem;min-height:44px}
+.mt-bigs.b3{grid-template-columns:repeat(3,1fr)}
+@media (max-width:520px){.mt-bigs.b3 .mt-big{min-height:104px;font-size:.88rem;padding:8px 4px}.mt-bigs.b3 .mt-big span{font-size:1.7rem}.mt-bigs.b3 .mt-big small{font-size:.72rem}.mt-nav button{font-size:.78rem}}
+.mt-tabs{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 10px}
+.mt-tabs button{flex:1 1 auto;min-height:40px}
+.mt-h{font-weight:800;margin:14px 0 6px;color:var(--ink)} .mt-h small{font-weight:500;color:var(--muted)}
+.mt-jj{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px;cursor:pointer}
+.mt-jj input{width:22px;height:22px} .mt-jj small{color:var(--muted)}
+.mt-count{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#0f3b5c,#17669c);color:#fff;border-radius:16px;padding:14px 16px;margin-bottom:10px}
+.mt-count.mt-none{background:#e9eef3;color:var(--ink)}
+.mt-j{font-size:2rem;font-weight:900;min-width:76px;text-align:center}
+.mt-count b{display:block;font-size:1.1rem} .mt-count small{opacity:.85}
+.mt-mj{border-left:6px solid var(--mc);background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:12px;box-shadow:0 1px 0 var(--line)}
+.mt-mjl{font-size:.85rem;color:var(--muted);font-weight:700}
+.mt-mjt{font-size:1.35rem;font-weight:800;margin:6px 0 8px;line-height:1.25}
+.mt-mjb{display:flex;gap:6px;flex-wrap:wrap}
+.mt-bigs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:12px}
+.mt-big{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:110px;border-radius:16px;border:2px solid #cfe2ef;background:#f5faff;font-weight:800;font-size:1.05rem;color:var(--ink);cursor:pointer;padding:10px}
+.mt-big span{font-size:2rem} .mt-big small{font-weight:500;color:var(--muted);font-size:.82rem;text-align:center}
+.mt-big:active{transform:scale(.98)} .mt-big[disabled]{opacity:.5}
+.mt-calm{background:#eaf7f0;border-color:#bfe3cf}
+.mt-reg{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.92rem;color:var(--muted);margin:4px 2px 12px}
+.mt-sim{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border-radius:14px;border:2px dashed #9ec3dd;background:#fff;padding:12px 14px;cursor:pointer}
+.mt-sim span{font-size:1.8rem} .mt-sim b{display:block} .mt-sim small{color:var(--muted)}
+.mt-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:4px 0 8px}
+.mt-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.mt-card{text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;min-height:64px}
+.mt-card b{display:block} .mt-card small{color:var(--muted)}
+.mt-chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.mtchip{border:1.5px solid #cfdeea;background:#fff;border-radius:999px;padding:6px 12px;font-size:.88rem;cursor:pointer;min-height:36px}
+.mtchip.on{background:#111;color:#fff;border-color:#111}
+.mt-gen{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:8px 12px 10px;margin-bottom:10px}
+.mt-gen .mt-h{margin-top:4px}
+.mt-genres{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#f5faff;border-radius:10px;padding:10px 12px;font-size:1.15rem;font-weight:800;margin-top:6px}
+.mt-mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin-top:8px}
+.mt-mantra{position:relative;background:#fff;border:1.5px solid var(--line);border-left:6px solid var(--mc);border-radius:12px;padding:10px 40px 10px 12px}
+.mt-mantra.locked{opacity:.55}
+.mt-mtx{font-weight:800;cursor:pointer;line-height:1.3}
+.mt-mtag{font-size:.8rem;color:var(--muted);margin-top:4px}
+.mt-fav{position:absolute;top:6px;right:6px;border:0;background:none;font-size:1.4rem;color:#c9a227;cursor:pointer;line-height:1;padding:4px}
+.mt-alist{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;margin-top:8px;padding-bottom:64px}
+.mt-alea{text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;position:relative}
+.mt-alea b{display:block;padding-right:52px} .mt-alea small{color:var(--muted)} .mt-alea.locked{opacity:.55}
+.mt-niv{position:absolute;top:8px;right:10px;font-size:.8rem;letter-spacing:-2px}
+.mt-si .mt-niv{position:static;margin-left:6px}
+.mt-fab{position:fixed;right:16px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:30;border:0;border-radius:999px;background:#111;color:#fff;font-weight:800;padding:14px 18px;box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:pointer}
+@media (min-width:900px){.mt-fab{bottom:24px}}
+.mt-simlen{font-size:.9rem;color:var(--muted);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.mt-protos{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.mt-proto{text-align:left;background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px;cursor:pointer;min-height:92px}
+.mt-proto b{display:block;font-size:1.02rem} .mt-proto span{display:block;font-weight:700;color:var(--mt);margin:2px 0} .mt-proto small{display:inline-block;background:#eef3f7;border-radius:999px;padding:2px 8px;color:var(--ink)}
+.mt-proto.on{border-color:#111;box-shadow:inset 0 0 0 1px #111}
+.mt-perso{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin:10px 0}
+.mt-perso label{display:flex;flex-direction:column;font-size:.85rem} .mt-perso input{width:70px}
+.mt-opts{display:grid;gap:8px;margin:12px 0}
+.mt-opts>div{display:flex;flex-wrap:wrap;align-items:center;gap:6px} .mt-opts b{min-width:70px}
+.mt-go{width:100%;min-height:52px;font-size:1.1rem}
+.mt-note{font-size:.85rem}
+.mt-calmc{display:flex;align-items:flex-end;gap:4px;height:120px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 8px 22px}
+.mt-calmc .mt-bar{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;position:relative;max-width:36px}
+.mt-calmc .mt-bar i{display:block;background:#2f8f6a;border-radius:4px 4px 0 0;min-height:4px}
+.mt-calmc .mt-bar span{position:absolute;bottom:-18px;left:0;right:0;text-align:center;font-size:.75rem;color:var(--muted)}
+.mt-f{display:flex;flex-direction:column;gap:4px;margin:8px 0;font-weight:600;font-size:.9rem}
+.mt-f textarea,.mt-f input,.mt-f select{font:inherit;font-weight:400}
+.mt-f2{display:flex;gap:10px;flex-wrap:wrap} .mt-f2 .mt-f{flex:1 1 140px}
+.mt-cols{display:flex;gap:8px} .mt-cols input{position:absolute;opacity:0} .mt-cols i{display:block;width:32px;height:32px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px var(--line);cursor:pointer}
+.mt-cols input:checked+i{box-shadow:0 0 0 3px #111}
+.mt-bigq{font-size:1.4rem;font-weight:800;border-left:6px solid var(--mc);padding-left:10px}
+.mt-si{font-size:1.1rem;margin-bottom:8px} .mt-av,.mt-alors{border-radius:10px;padding:8px 10px;margin:6px 0} .mt-av{background:#fdf0ef} .mt-alors{background:#edf8f1}
+.mt-av b,.mt-alors b{display:block;font-size:.85rem}
+.mt-steps td{vertical-align:top}
+.mt-ed{display:grid;gap:6px;margin-bottom:8px}
+.mt-edr{display:grid;grid-template-columns:22px 1fr 1.6fr .8fr 32px;gap:6px;align-items:center}
+.mt-edr span{font-weight:800;color:var(--muted)}
+@media (max-width:640px){.mt-edr{grid-template-columns:22px 1fr 32px}.mt-edr input[data-k="action"],.mt-edr input[data-k="mot"]{grid-column:2/3}}
+/* plein écran */
+body.mtopen{overflow:hidden}
+#mtfull{position:fixed;inset:0;z-index:9000;background:#0e1a26;color:#e8f0f7;display:flex;flex-direction:column;padding:calc(10px + env(safe-area-inset-top)) 16px calc(14px + env(safe-area-inset-bottom));user-select:none}
+#mtfull.hap{background:#05090d}
+.mtf-top{display:flex;align-items:center;justify-content:space-between;font-weight:700;opacity:.85;gap:10px}
+.mtf-x{background:none;border:0;color:inherit;font-size:1.6rem;padding:6px 10px;cursor:pointer}
+.mtf-stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:16px;overflow:auto}
+.mtf-ring{width:min(70vw,300px);height:min(70vw,300px);border-radius:50%;border:2px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center}
+.mtf-ring.dim{opacity:.15}
+#mtf-orb{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 40% 35%,#7fd3c4,#2a8fa6 60%,#1c5f86);transform:scale(.42);box-shadow:0 0 60px rgba(90,200,210,.35)}
+.mtf-ph{font-size:1.8rem;font-weight:800} .mtf-sec{font-size:1.1rem;opacity:.7;min-height:1.3em}
+.mtf-hap{font-size:1.3rem;font-weight:700;opacity:.8} .mtf-hap small{font-size:.85rem;font-weight:400}
+.mtf-bot{display:flex;flex-direction:column;gap:10px;align-items:stretch}
+.mtf-prog{height:3px;background:rgba(255,255,255,.12);border-radius:3px;overflow:hidden} .mtf-prog i{display:block;height:100%;width:0;background:#7fd3c4}
+.mtf-btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+#mtfull .btn{min-height:48px;min-width:110px;font-size:1rem}
+.mtf-q{font-size:1.5rem;font-weight:800}
+.mtf-five{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.mtf-five button{width:64px;height:76px;border-radius:14px;border:0;background:#1d3346;color:#fff;font-size:1.6rem;font-weight:900;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.mtf-five small{font-size:.62rem;font-weight:500;opacity:.8}
+.mtf-tap{cursor:pointer}
+.mtf-sig{font-size:1.05rem;opacity:.75}
+.mtf-act{font-size:clamp(1.6rem,6vw,2.6rem);font-weight:800;line-height:1.2;max-width:900px}
+.mtf-mot{font-size:clamp(1.8rem,8vw,3.4rem);font-weight:900;color:#ffd166;line-height:1.1}
+.mtf-mot.big{font-size:clamp(2rem,9vw,4rem)}
+.mtf-dots{display:flex;gap:6px;justify-content:center} .mtf-dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.25)} .mtf-dots i.on{background:#ffd166}
+.mtf-all{flex:1;overflow:auto;display:grid;gap:14px;padding:10px 0}
+.mtf-all div{border-left:4px solid #ffd166;padding-left:12px} .mtf-all p{font-size:1.4rem;font-weight:800;margin:4px 0} .mtf-all b{color:#ffd166;font-size:1.3rem}
+.mtf-imp{font-size:clamp(1.4rem,5.5vw,2.2rem);font-weight:800;line-height:1.25;max-width:800px} .mtf-imp.sm{font-size:1.1rem;opacity:.75}
+.mtf-cnt{position:relative;width:140px;height:140px} .mtf-cnt svg{width:100%;height:100%;transform:rotate(-90deg)}
+.mtf-cnt circle{fill:none;stroke-width:8} .mtf-cnt .bg{stroke:rgba(255,255,255,.12)} .mtf-cnt .fg{stroke:#ffd166;stroke-dasharray:100;stroke-dashoffset:0;stroke-linecap:round}
+.mtf-cnt b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:2.4rem}
+.mtf-hint{opacity:.7;max-width:420px}
+.mtf-res{gap:12px} .mtf-av{background:rgba(214,69,65,.18);border-radius:12px;padding:10px 14px;max-width:700px} .mtf-al{background:rgba(47,143,106,.25);border-radius:12px;padding:12px 16px;font-size:1.25rem;font-weight:700;max-width:700px}
+@media (prefers-reduced-motion:reduce){#mtf-orb{transition:none!important}}
+
 #printzone{display:none}
 @media print{
   @page{size:A4;margin:12mm}
@@ -2415,6 +2531,7 @@ async function loadAll(){
   try { const tp = await sb.from('tips').select('*').order('id'); state.tips = tp.error ? null : tp.data; } catch(e){ state.tips = null; }
   try { const inf = await sb.from('infos').select('*').eq('id', 'main').maybeSingle(); state.info = inf.error ? null : inf.data; } catch(e){ state.info = null; }
   try { const mg = await sb.from('messages').select('*'); state.messages = mg.error ? [] : (mg.data || []).map(msgFrom); } catch(e){ state.messages = []; }
+  await mtLoad();
   if ((realMe || me) && (realMe || me).role === 'developpeur'){ await loadUsage(); await loadBackups(); state.audience = await loadAudience(null); }
   await loadCourses();
   await loadClubs();
@@ -3190,6 +3307,521 @@ function monthBounds(m){ const [y,mo] = m.split('-').map(Number); return [ymd(ne
 function shiftMonth(m, n){ const [y,mo] = m.split('-').map(Number); const d = new Date(y, mo-1+n, 1); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'); }
 const currentMonth = () => todayStr().slice(0,7);
 const getSession = id => state.sessions.find(s => s.id === id);
+// ===================== v112 : COACHING MENTAL (onglet 🧠 Mental) =====================
+// Données : table mental_items (routine, mantra, alea, calme, reglage). Basic : respiration complète,
+// quelques mantras et aléas types, mantra du jour, favoris. Premium et plus : tout (création, routines, simulateur).
+// Coach : lecture du travail mental de ses athlètes + propositions de mantras et d'aléas.
+const MT_DISC = [['tout','Tout'],['swim','Natation'],['bike','Vélo'],['run','Course à pied'],['trans','Transitions']];
+const MT_DISC_L = Object.fromEntries(MT_DISC);
+const MT_BESOIN = [['calme','Calme'],['relance','Relance'],['endurance','Endurance'],['douleur','Gestion de la douleur']];
+const MT_BESOIN_L = Object.fromEntries(MT_BESOIN);
+const MT_RCAT = [['pre','Pré-course'],['swim','Natation'],['t1','T1'],['bike','Vélo'],['t2','T2'],['run','Course à pied']];
+const MT_RCAT_L = Object.fromEntries(MT_RCAT);
+const MT_COLORS = ['#0f5c8c','#1f8a5b','#c26a00','#b3261e','#7b3fa0','#2f6f73'];
+const MT_ETATS = {states:[
+  ['doute','😟 Je doute',['calme','endurance']], ['vite','🏎️ Je pars trop vite',['calme']], ['sature','🥵 Je sature',['endurance','douleur']],
+  ['mal','🦵 J\'ai mal',['douleur']], ['plat','🐢 Je n\'avance plus',['relance']], ['stress','😬 Stress au départ',['calme']]]};
+const MT_MANTRAS = [
+  ['m1','Respire, relâche, avance.','calme','tout',1], ['m2','Je suis prêt, j\'ai fait le travail.','calme','tout',1],
+  ['m3','Une bouée après l\'autre.','endurance','swim',1], ['m4','Long et fluide, je glisse.','calme','swim',1],
+  ['m5','Les jambes tournent, le cœur suit.','endurance','bike',1], ['m6','Petit braquet, grand mental.','relance','bike',1],
+  ['m7','Pied léger, regard loin.','relance','run',1], ['m8','La douleur passe, la fierté reste.','douleur','tout',1],
+  ['m9','Calme dans l\'eau, fort après.','calme','swim'], ['m10','Je nage mon rythme, pas celui des autres.','calme','swim'],
+  ['m11','Bulles longues, bras longs.','endurance','swim'], ['m12','Sortie d\'eau : lucide avant d\'être rapide.','calme','trans'],
+  ['m13','Casque, lunettes, dossard : un geste à la fois.','calme','trans'], ['m14','Transition propre, temps gagné.','relance','trans'],
+  ['m15','Dans la bosse, je reste dans ma bulle.','douleur','bike'], ['m16','Je mange, je bois, je tiens.','endurance','bike'],
+  ['m17','Aérodynamique et patient.','endurance','bike'], ['m18','Chaque coup de pédale me rapproche.','relance','bike'],
+  ['m19','Les premiers kilomètres se courent avec la tête.','calme','run'], ['m20','Ravito par ravito.','endurance','run'],
+  ['m21','Bras qui poussent, jambes qui suivent.','relance','run'], ['m22','J\'ai mal, donc je suis dans la course.','douleur','run'],
+  ['m23','Encore celui-là, puis on verra.','douleur','tout'], ['m24','Je choisis de continuer.','endurance','tout'],
+  ['m25','Je contrôle ce que je contrôle.','calme','tout'], ['m26','Relâche les épaules, souffle par la bouche.','calme','tout'],
+  ['m27','Le final, c\'est maintenant : je donne tout.','relance','run'], ['m28','Fort, régulier, fier.','endurance','tout']
+].map(([id, t, besoin, disc, free]) => ({id:'b-' + id, t, besoin, disc, free:!!free, builtin:true}));
+const MT_ALEAS = [
+  ['a1','swim',2,'Buée complète dans les lunettes à 400 m.','Paniquer, s\'arrêter en plein paquet, enlever les lunettes.','Je me décale, trois mouvements de brasse, je rince une lunette, je repars sur ma respiration.','m4',1],
+  ['a2','swim',3,'Un coup de pied dans les lunettes au départ, elles se remplissent d\'eau.','Tout lâcher, accélérer pour fuir.','Je fais deux brasses, je vide et repositionne, je souffle longtemps sous l\'eau, je reprends ma nage.','m9',1],
+  ['a3','swim',2,'Je bois la tasse et je n\'arrive plus à souffler.','Lever la tête et nager crispé.','Dos ou brasse 10 secondes, j\'expire longtemps, je reprends en respirant tous les 2 temps.','m1'],
+  ['a4','swim',1,'Je perds la bouée de vue.','Suivre le groupe sans réfléchir.','Je relève les yeux tous les 6 mouvements, je repère un point haut derrière la bouée.','m3'],
+  ['a5','swim',3,'Crampe au mollet à 1 km.','Pousser fort sur les jambes pour finir vite.','Je pointe le pied vers moi, je ne nage qu\'avec les bras 1 minute, j\'économise les jambes.','m8'],
+  ['a6','trans',2,'Je ne retrouve plus mon vélo dans le parc.','Courir dans tous les sens.','Je m\'arrête 2 secondes, je repère mon repère (allée, couleur), je repars au pas rapide.','m13',1],
+  ['a7','trans',1,'La combinaison reste coincée aux chevilles.','Tirer d\'un coup en m\'énervant.','Je m\'assois si besoin, je retourne le bas, une jambe après l\'autre.','m12'],
+  ['a8','trans',2,'J\'ai oublié de mettre mon casque, l\'arbitre m\'arrête.','Discuter avec l\'arbitre.','Je dis « d\'accord », je reviens, je l\'attache, je repars : 20 secondes de perdues, pas plus.','m14'],
+  ['a9','bike',3,'Crevaison au km 30.','Râler, regarder passer les autres, abandonner dans ma tête.','Je me mets en sécurité, je suis ma procédure : roue, démonte-pneu, chambre, CO2. Je bois pendant ce temps.','m25',1],
+  ['a10','bike',2,'Chute de bidon au km 25.','M\'arrêter en plein virage, ou partir sans boire.','Je le laisse si c\'est dangereux, je bois l\'autre et je prends au prochain ravito.','m16'],
+  ['a11','bike',2,'Vent de face pendant 15 km.','Forcer pour garder ma vitesse.','Je regarde la puissance ou les sensations, pas la vitesse. Je me fais petit.','m17'],
+  ['a12','bike',3,'Un concurrent me double et je veux le suivre.','Partir dans le rouge pour une bataille de ego.','Je reste à mon allure, ma course se joue à pied.','m25'],
+  ['a13','bike',1,'La chaîne saute dans une montée.','Forcer sur les pédales.','Je pose le pied, je remets la chaîne sur le petit plateau, je repars en tournant les jambes.','m18'],
+  ['a14','bike',2,'J\'ai oublié de manger depuis 45 minutes.','Ne rien faire et espérer.','Je mange maintenant, puis toutes les 20 minutes avec une alarme.','m16'],
+  ['a15','run',3,'Jambes en béton au premier kilomètre.','Paniquer et ralentir fortement.','Je réduis la foulée, j\'augmente la fréquence, ça revient en 10 minutes.','m19',1],
+  ['a16','run',3,'Point de côté au km 5.','Continuer à forcer.','Je souffle fort en posant le pied gauche, je presse le côté, je ralentis 1 minute.','m22'],
+  ['a17','run',2,'Coup de chaud au milieu du semi.','Accélérer pour en finir.','Eau sur la nuque à chaque ravito, je ralentis de 10 s au km, je reste lucide.','m20'],
+  ['a18','run',3,'Envie d\'abandonner à 3 km de l\'arrivée.','Écouter la petite voix et marcher.','Je découpe : jusqu\'au prochain virage, puis le suivant. Je pense à la ligne.','m27'],
+  ['a19','run',2,'Des ampoules commencent à brûler.','Changer ma foulée.','J\'accepte la sensation, je garde ma foulée, je soigne après.','m8'],
+  ['a20','tout',1,'Je n\'ai pas dormi la veille.','Croire que ma course est fichue.','Une mauvaise nuit la veille ne change presque rien : c\'est la semaine qui compte.','m2',1],
+  ['a21','tout',2,'La météo change : pluie et froid au départ.','Me plaindre et me crisper.','Tout le monde a la même météo. Je m\'habille, je bouge, je respire.','m25'],
+  ['a22','tout',2,'Mon plan d\'allure ne tient plus.','Tout abandonner.','J\'ai un plan B : je cours aux sensations, j\'assure l\'arrivée.','m24']
+].map(([id, disc, niveau, imprevu, eviter, cible, mid, free]) => ({id:'b-' + id, disc, niveau, imprevu, eviter, cible, mantraId:'b-' + mid, free:!!free, builtin:true}));
+const MT_ROUTINES = [
+  ['r1','pre','Routine matinale sans stress',15,[['Réveil','Je bois un grand verre d\'eau, je souris','Tranquille'],['Petit-déjeuner 3 h avant','Je mange ce que j\'ai testé à l\'entraînement','Connu'],['Départ pour le site','Check-list : combinaison, lunettes, casque, dossard, chaussures, nutrition','Tout est là'],['Parc à vélo','Je place mes affaires toujours dans le même ordre','Mon rituel']]],
+  ['r2','pre','Échauffement et chambre d\'appel',12,[['30 min avant','10 min de footing doux et gammes','Chaud'],['15 min avant','Je mets la combinaison, je nage 5 min si possible','Dans l\'eau'],['Chambre d\'appel','Respiration carrée 2 min','Carré'],['Coup de pistolet','Je pars à mon allure, je laisse partir les fous','Mon rythme']]],
+  ['r3','swim','Départ natation lucide',5,[['Les 100 premiers mètres','Je nage long, j\'expire sous l\'eau','Bulles'],['Contact avec un nageur','Je me décale d\'un mètre','Ma ligne'],['Toutes les 6 respirations','Je relève les yeux vers la bouée','Cap'],['Après la première bouée','Je trouve des pieds et je m\'y cale','Pieds']]],
+  ['r4','t1','Sortie d\'eau lucide',3,[['Je touche le fond','Je me lève et je cours, lunettes sur le front','Debout'],['En courant','J\'ouvre le haut de la combinaison','Zip'],['À mon vélo','Casque attaché AVANT de toucher le vélo','Casque'],['Ligne de montée','Je monte après la ligne','Ligne']]],
+  ['r5','bike','Mise en route vélo',5,[['Les 5 premières minutes','Je tourne les jambes, je bois une gorgée','Souple'],['Après 10 min','Je mange, je règle mon allure','Gestion'],['Chaque bosse','Je change de vitesse avant la pente','Anticiper'],['Dernier km','Je tourne vite pour préparer la course','Moulinette']]],
+  ['r6','t2','T2 jambes de coureur',2,[['Ligne de descente','Je descends avant la ligne','Pied à terre'],['À ma place','Vélo raccroché, casque enlevé APRÈS','Ordre'],['Chaussures','Lacets élastiques, dossard devant','Go'],['Sortie du parc','Petits pas, fréquence haute','Petits pas']]],
+  ['r7','run','Premiers kilomètres',5,[['Premier km','Je cours 10 s plus lentement que mon allure','Patience'],['Km 2','Je vérifie mes sensations : épaules, mains, souffle','Relâché'],['Chaque ravito','Je bois, je mouille la nuque','Ravito']]],
+  ['r8','run','Dernier kilomètre',2,[['Panneau 1 km','Je relève la tête, bras actifs','Fier'],['500 m','J\'accélère progressivement','Tout donner'],['Ligne d\'arrivée','Je savoure','Finisher']]]
+].map(([id, cat, titre, duree, et]) => ({id:'b-' + id, cat, titre, duree, etapes:et.map(([signal, action, mot]) => ({signal, action, mot})), builtin:true}));
+const MT_PROTOS = [
+  {id:'coherence', nom:'Cohérence cardiaque', rythme:'5 – 5', tag:'Équilibre · quotidien', ph:[['Inspire',5],['Expire',5]]},
+  {id:'carree', nom:'Respiration carrée', rythme:'4 – 4 – 4 – 4', tag:'Focus avant le départ', ph:[['Inspire',4],['Retiens',4],['Expire',4],['Retiens',4]]},
+  {id:'soupir', nom:'Soupir physiologique', rythme:'2 inspis + 1 longue expi', tag:'Baisser le stress vite', ph:[['Inspire',2],['Inspire encore',1],['Expire longtemps',6]]},
+  {id:'478', nom:'Expiration longue', rythme:'4 – 7 – 8', tag:'Sommeil, veille de course', ph:[['Inspire',4],['Retiens',7],['Expire',8]]}];
+
+// ---------- données
+function mtItems(aid, kind){ return ((state && state.mental) || []).filter(x => x.athleteId === aid && (!kind || x.kind === kind)); }
+function mtFrom(r){ return {id:r.id, athleteId:r.athlete_id, authorId:r.author_id, kind:r.kind, data:r.data || {}, at:r.updated_at || r.created_at}; }
+async function mtLoad(){ try { const r = await sb.from('mental_items').select('*').limit(5000); state.mental = r.error ? [] : (r.data || []).map(mtFrom); state.mentalErr = r.error ? r.error.message : ''; } catch(e){ state.mental = []; } }
+function mtCanWrite(){ if (realMe){ toast('Coaching mental : pas d\'enregistrement quand un compte de test est ouvert.'); return false; } return true; }
+async function mtPut(it){
+  if (!mtCanWrite()) return false;
+  if (!state.mental) state.mental = [];
+  const i = state.mental.findIndex(x => x.id === it.id); if (i < 0) state.mental.push(it); else state.mental[i] = it;
+  const r = await sb.from('mental_items').upsert({id:it.id, athlete_id:it.athleteId, author_id:it.authorId, kind:it.kind, data:it.data});
+  if (r && r.error){ toast('Non enregistré : ' + r.error.message); return false; } return true;
+}
+async function mtDel(id){ if (!mtCanWrite()) return; state.mental = (state.mental || []).filter(x => x.id !== id); const r = await sb.from('mental_items').delete().eq('id', id); if (r && r.error) toast('Non supprimé : ' + r.error.message); }
+function mtNew(aid, kind, data){ return {id:newId(), athleteId:aid, authorId:me.id, kind, data, at:new Date().toISOString()}; }
+const mtRegItem = aid => mtItems(aid, 'reglage')[0];
+const mtReg = aid => Object.assign({favoris:[], etats:{}, rythme:{i:4, r1:0, e:6, r2:0}, duree:3, guidage:'complet', jourJ:false, mantraJour:''}, (mtRegItem(aid) || {}).data || {});
+async function mtRegSave(aid, patch){
+  const it = mtRegItem(aid) || mtNew(aid, 'reglage', {}); it.data = Object.assign({}, it.data, patch); return mtPut(it);
+}
+const mtOwn = aid => !!me && aid === me.id;                // l'athlète lui-même
+const mtFull = () => has('mental');                         // Premium, Coach, développeur
+const mtCoachView = aid => !!me && aid !== me.id;          // coach ou développeur qui regarde un athlète
+const mtAuthor = it => { if (!it || !it.authorId || it.authorId === it.athleteId) return ''; const u = getUser(it.authorId); return u ? u.name : 'votre coach'; };
+const mtMayEdit = it => !!me && (it.athleteId === me.id || it.authorId === me.id || me.role === 'developpeur');
+
+// mantras, aléas, routines visibles pour un athlète (types + perso + propositions du coach)
+function mtMantras(aid){
+  const own = mtItems(aid, 'mantra').map(it => Object.assign({id:it.id, item:it, own:true, besoin:'calme', disc:'tout'}, it.data));
+  return own.concat(MT_MANTRAS.map(m => Object.assign({locked:!m.free && !mtFullFor(aid)}, m)));
+}
+function mtAleas(aid){
+  const reg = mtReg(aid);
+  const own = mtItems(aid, 'alea').map(it => Object.assign({id:it.id, item:it, own:true, disc:'tout', niveau:1}, it.data));
+  return own.concat(MT_ALEAS.map(a => Object.assign({locked:!a.free && !mtFullFor(aid), etat:reg.etats[a.id] || ''}, a)));
+}
+// ce que l'athlète regardé a le droit d'utiliser (le coach voit ce que voit son athlète)
+function mtFullFor(aid){ if (mtOwn(aid)) return mtFull(); const u = getUser(aid); return !!u && subStatus(u) !== 'gratuit'; }
+const mtMantraById = (aid, id) => mtMantras(aid).find(m => m.id === id);
+function mtNextRace(aid){
+  const t = todayStr(), r = (state.sessions || []).filter(s => s.athleteId === aid && s.race && s.date >= t).sort((a, b) => a.date < b.date ? -1 : 1)[0];
+  if (!r) return null; const j = Math.round((new Date(r.date + 'T12:00:00') - new Date(t + 'T12:00:00')) / 864e5);
+  return {nom:r.race.nom || r.title, date:r.date, j, format:r.race.format || ''};
+}
+function mtWeek(aid){
+  const d = new Date(todayStr() + 'T12:00:00'), dow = (d.getDay() + 6) % 7; d.setDate(d.getDate() - dow);
+  const mon = d.toISOString().slice(0, 10); d.setDate(d.getDate() + 6); const sun = d.toISOString().slice(0, 10);
+  const ses = (state.sessions || []).filter(s => s.athleteId === aid && s.date >= mon && s.date <= sun && s.bilan && s.bilan.validated).length;
+  const lim = addDays(todayStr(), -6), days = new Set(mtItems(aid, 'calme').map(x => x.data.date).filter(x => x && x >= lim));
+  return {ses, calm:days.size};
+}
+function mtDayMantra(aid){
+  const reg = mtReg(aid), all = mtMantras(aid).filter(m => !m.locked);
+  if (reg.mantraJour){ const p = all.find(m => m.id === reg.mantraJour); if (p) return {m:p, pinned:true}; }
+  const fav = all.filter(m => reg.favoris.includes(m.id)), pool = fav.length ? fav : all; if (!pool.length) return null;
+  let h = 0; for (const c of todayStr()) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  return {m:pool[(h + (ui.mt.mjo || 0)) % pool.length], pinned:false};
+}
+
+// ---------- vues
+function mentalView(aid){
+  ui.mt = ui.mt || {}; const sub = ui.mt.sub || 'accueil', u = getUser(aid);
+  const head = mtCoachView(aid) ? `<div class="mt-coachbar">👀 Travail mental de <b>${esc(u ? u.name : '')}</b> — lecture seule. Vous pouvez lui <b>proposer</b> des mantras et des aléas.</div>` : '';
+  const err = state.mentalErr ? `<div class="lockbox sm"><b>⚠️ Coaching mental indisponible</b><span>${esc(state.mentalErr)}</span></div>` : '';
+  const nav = `<div class="subnav mt-nav">${[['accueil','🏠 Accueil'],['routines','📋 Routines'],['mental','💬 Mantras & aléas'],['resp','🌬️ Respiration']].map(([k, l]) =>
+    `<button class="${sub === k ? 'on' : ''}" data-a="mtsub" data-v="${k}">${l}</button>`).join('')}</div>`;
+  const body = sub === 'routines' ? mtRoutinesView(aid) : sub === 'mental' ? mtMentalView(aid) : sub === 'resp' ? mtRespView(aid) : mtHomeView(aid);
+  return `<div class="mt">${head}${err}${nav}${body}</div>`;
+}
+function mtHomeView(aid){
+  const reg = mtReg(aid), race = mtNextRace(aid), w = mtWeek(aid), dm = mtDayMantra(aid), own = mtOwn(aid), full = mtFullFor(aid);
+  const cd = race ? `<div class="mt-count"><div class="mt-j">${race.j === 0 ? 'Jour J' : 'J-' + race.j}</div><div><b>${esc(race.nom)}</b><small>${esc(longDate(race.date))}${race.format ? ' · format ' + esc(race.format) : ''}</small></div></div>`
+    : `<div class="mt-count mt-none"><div class="mt-j">—</div><div><b>Pas de course à venir</b><small>Ajoutez-la dans la Semaine : ➕ puis « Course ».</small></div></div>`;
+  const mj = dm ? `<div class="mt-mj" style="--mc:${dm.m.couleur || MT_COLORS[0]}"><div class="mt-mjl">💬 Mantra du jour${dm.pinned ? ' · 📌 épinglé' : ''}</div><div class="mt-mjt">« ${esc(dm.m.t)} »</div>
+      <div class="mt-mjb"><button class="btn sm" data-a="mtmjnext" title="Un autre mantra">↻ Un autre</button>${own ? `<button class="btn sm" data-a="mtmjpin" data-id="${esc(dm.m.id)}">${dm.pinned ? '📌 Désépingler' : '📌 Épingler'}</button>` : ''}</div></div>` : '';
+  const jour = reg.jourJ && own;
+  const tog = own ? `<label class="mt-jj"><input type="checkbox" data-a="mtjourj"${jour ? ' checked' : ''}> <b>Mode « Jour de course »</b> <small>écran épuré : routines du jour et calme rapide</small></label>` : '';
+  if (jour){
+    const rt = ['pre','t1','t2'].map(c => { const r = mtRoutineFor(aid, c); return r ? `<button class="mt-big" data-a="mtfocus" data-id="${esc(r.id)}"${full ? '' : ' disabled'}><span>📋</span>${esc(MT_RCAT_L[c])}<small>${esc(r.titre)}</small></button>` : ''; }).join('');
+    return `${tog}${cd}<div class="mt-bigs"><button class="mt-big mt-calm" data-a="mtbreath" data-v="soupir" data-min="1"><span>🌬️</span>Calme rapide<small>soupir physiologique · 1 min</small></button>${rt}</div>${full ? '' : lockBox('mental', true)}${mj}`;
+  }
+  return `${tog}${cd}${mj}
+    <div class="mt-bigs b3">
+      <button class="mt-big" data-a="mtbreath" data-v="${esc(ui.mt.proto || 'coherence')}"><span>🌬️</span>Lancer une respiration<small>${esc((MT_PROTOS.find(p => p.id === (ui.mt.proto || 'coherence')) || {}).nom || 'Rythme perso')} · ${reg.duree || 3} min</small></button>
+      <button class="mt-big" data-a="mtrandalea"><span>🎲</span>Tirer un aléa<small>visualiser et se préparer</small></button>
+      <button class="mt-big" data-a="mtmyroutine"><span>📋</span>Ouvrir ma routine<small>${full ? 'mode lecture, gros caractères' : '🔒 Premium'}</small></button>
+    </div>
+    <div class="mt-reg"><span>🔥 <b>${w.calm}</b> jour${w.calm > 1 ? 's' : ''} sur 7 avec une respiration</span><span>✅ <b>${w.ses}</b> séance${w.ses > 1 ? 's' : ''} validée${w.ses > 1 ? 's' : ''} cette semaine</span></div>
+    <button class="mt-sim" data-a="mtsim"${full ? '' : ' data-lock="1"'}><span>🏁</span><div><b>Simulateur de course</b><small>respiration, routine T1, aléas, mantra de relance — 5 à 15 min${full ? '' : ' · 🔒 Premium'}</small></div></button>`;
+}
+function mtRoutineFor(aid, cat){
+  const own = mtItems(aid, 'routine').filter(it => it.data.cat === cat);
+  if (own.length) return Object.assign({id:own[0].id}, own[0].data);
+  return MT_ROUTINES.find(r => r.cat === cat) || null;
+}
+const mtRoutineById = (aid, id) => { const it = mtItems(aid, 'routine').find(x => x.id === id); return it ? Object.assign({id:it.id, item:it}, it.data) : MT_ROUTINES.find(r => r.id === id); };
+function mtRoutinesView(aid){
+  const cat = ui.mt.rcat || 'pre', full = mtFullFor(aid), own = mtOwn(aid);
+  const mine = mtItems(aid, 'routine').filter(it => it.data.cat === cat).map(it => Object.assign({id:it.id, item:it}, it.data));
+  const tpl = MT_ROUTINES.filter(r => r.cat === cat);
+  const card = r => { const n = (r.etapes || []).length, by = r.item ? mtAuthor(r.item) : '';
+    return `<button class="mt-card" data-a="mtroutine" data-id="${esc(r.id)}"><b>${esc(r.titre || 'Routine')}</b><small>⏱ ~${esc(String(r.duree || Math.max(1, n)))} min · ${n} étape${n > 1 ? 's' : ''}${r.builtin ? ' · <i>modèle</i>' : ''}${by ? ' · 💡 ' + esc(by) : ''}</small></button>`; };
+  return `${full ? '' : lockBox('mental', true)}
+    <div class="seg mt-tabs">${MT_RCAT.map(([k, l]) => `<button class="${cat === k ? 'on' : ''}" data-a="mtrcat" data-v="${k}">${l}</button>`).join('')}</div>
+    ${own && full ? `<div class="mt-actions"><button class="btn primary sm" data-a="mtredit" data-id="">➕ Nouvelle routine</button></div>` : ''}
+    ${mine.length ? `<div class="mt-h">Mes routines</div><div class="mt-cards">${mine.map(card).join('')}</div>` : (own && full ? '<p class="muted">Pas encore de routine pour ce moment. Partez d\'un modèle ci-dessous (⧉ Dupliquer) ou créez la vôtre.</p>' : '')}
+    <div class="mt-h">Modèles prêts à l'emploi</div><div class="mt-cards">${tpl.map(card).join('')}</div>`;
+}
+function mtMentalView(aid){
+  const v = ui.mt.mv || 'mantras';
+  return `<div class="seg mt-tabs"><button class="${v === 'mantras' ? 'on' : ''}" data-a="mtmv" data-v="mantras">💬 Mantras</button><button class="${v === 'aleas' ? 'on' : ''}" data-a="mtmv" data-v="aleas">⚡ Visualisation avec aléas</button></div>` +
+    (v === 'aleas' ? mtAleasView(aid) : mtMantrasView(aid));
+}
+const mtChips = (key, list, cur) => `<div class="mt-chips">${list.map(([k, l]) => `<button class="mtchip ${cur === k ? 'on' : ''}" data-a="mtflt" data-k="${key}" data-v="${k}">${l}</button>`).join('')}</div>`;
+function mtMantrasView(aid){
+  const reg = mtReg(aid), own = mtOwn(aid), full = mtFullFor(aid), d = ui.mt.md || '', b = ui.mt.mb || '';
+  const list = mtMantras(aid).filter(m => (!d || m.disc === d || m.disc === 'tout') && (!b || m.besoin === b))
+    .sort((x, y) => (reg.favoris.includes(y.id) - reg.favoris.includes(x.id)) || (!!x.locked - !!y.locked));
+  const gen = `<div class="mt-gen"><div class="mt-h">🧭 Comment je me sens ?</div><div class="mt-chips">${MT_ETATS.states.map(([k, l]) => `<button class="mtchip ${ui.mt.etat === k ? 'on' : ''}" data-a="mtgen" data-v="${k}">${l}</button>`).join('')}</div>
+    ${ui.mt.genRes ? `<div class="mt-genres">« ${esc(ui.mt.genRes)} »<button class="btn sm" data-a="mtgen" data-v="${esc(ui.mt.etat || '')}">↻</button></div>` : ''}</div>`;
+  const nfav = reg.favoris.length;
+  const card = m => { const fav = reg.favoris.includes(m.id), by = m.item ? mtAuthor(m.item) : '';
+    return `<div class="mt-mantra ${m.locked ? 'locked' : ''}" style="--mc:${m.couleur || MT_COLORS[0]}">
+      <div class="mt-mtx" ${m.locked ? 'data-a="mtlock"' : `data-a="mtmantra" data-id="${esc(m.id)}"`}>${m.locked ? '🔒 ' : ''}${esc(m.t)}</div>
+      <div class="mt-mtag">${esc(MT_BESOIN_L[m.besoin] || '')} · ${esc(MT_DISC_L[m.disc] || '')}${m.situation ? ' · 📍 ' + esc(m.situation) : ''}${by ? ' · 💡 ' + esc(by) : ''}</div>
+      ${own && !m.locked ? `<button class="mt-fav ${fav ? 'on' : ''}" data-a="mtfav" data-id="${esc(m.id)}" title="${fav ? 'Retirer des favoris' : 'Ajouter à mon top 5 de course'}">${fav ? '★' : '☆'}</button>` : (fav ? '<span class="mt-fav on">★</span>' : '')}</div>`; };
+  return `${gen}
+    <div class="mt-actions">${own ? `<span class="muted">★ Top 5 de course : ${nfav}/5</span>` : ''}${(own && full) || mtCoachView(aid) ? `<button class="btn primary sm" data-a="mtmedit" data-id="">➕ ${own ? 'Créer mon mantra' : 'Proposer un mantra'}</button>` : ''}</div>
+    ${mtChips('md', [['','Toutes disciplines'], ...MT_DISC.slice(1)], d)}${mtChips('mb', [['','Tous besoins'], ...MT_BESOIN], b)}
+    ${full ? '' : `<div class="lockbox sm"><b>🔒 ${MT_MANTRAS.filter(m => m.free).length} mantras types en Basic</b><span>Tous les mantras, la création de vos propres phrases et les routines sont inclus dans Premium. <a href="#" data-a="upgrade" data-v="standard">Passer en Premium</a></span></div>`}
+    <div class="mt-mgrid">${list.map(card).join('') || '<p class="muted">Aucun mantra pour ce filtre.</p>'}</div>`;
+}
+const MT_ETAT_L = {maitrise:'✅ Maîtrisé', retravailler:'↺ À retravailler'};
+function mtAleasView(aid){
+  const own = mtOwn(aid), full = mtFullFor(aid), d = ui.mt.ad || '', n = +(ui.mt.an || 0);
+  const list = mtAleas(aid).filter(a => (!d || a.disc === d) && (!n || +a.niveau === n)).sort((x, y) => (!!x.locked - !!y.locked) || (x.niveau - y.niveau));
+  const st = mtAleas(aid).filter(a => !a.locked), nm = st.filter(a => a.etat === 'maitrise').length, nr = st.filter(a => a.etat === 'retravailler').length;
+  const card = a => { const by = a.item ? mtAuthor(a.item) : '';
+    return `<button class="mt-alea ${a.locked ? 'locked' : ''}" data-a="${a.locked ? 'mtlock' : 'mtalea'}" data-id="${esc(a.id)}">
+      <span class="mt-niv" title="Niveau de stress ${a.niveau}/3">${'⚡'.repeat(+a.niveau || 1)}</span><b>${a.locked ? '🔒 ' : ''}${esc(a.imprevu)}</b>
+      <small>${esc(MT_DISC_L[a.disc] || '')}${a.etat ? ' · ' + MT_ETAT_L[a.etat] : ''}${by ? ' · 💡 ' + esc(by) : ''}</small></button>`; };
+  return `<div class="mt-actions"><span class="muted">Journal de confiance : <b>${nm}</b> maîtrisé${nm > 1 ? 's' : ''} · <b>${nr}</b> à retravailler</span>
+      ${(own && full) || mtCoachView(aid) ? `<button class="btn primary sm" data-a="mtaedit" data-id="">➕ ${own ? 'Nouvelle fiche Si… Alors…' : 'Proposer un aléa'}</button>` : ''}</div>
+    <div class="mt-simlen">Temps de visualisation : ${[30, 45, 60].map(s => `<button class="mtchip ${(ui.mt.simSec || 45) === s ? 'on' : ''}" data-a="mtsimsec" data-v="${s}">${s} s</button>`).join('')}</div>
+    ${mtChips('ad', [['','Toutes disciplines'], ...MT_DISC.slice(1)], d)}${mtChips('an', [['0','Tous niveaux'],['1','⚡ niveau 1'],['2','⚡⚡ niveau 2'],['3','⚡⚡⚡ niveau 3']], String(n))}
+    ${full ? '' : `<div class="lockbox sm"><b>🔒 ${MT_ALEAS.filter(a => a.free).length} aléas types en Basic</b><span>Tous les aléas et vos propres fiches Si… Alors… sont inclus dans Premium. <a href="#" data-a="upgrade" data-v="standard">Passer en Premium</a></span></div>`}
+    <div class="mt-alist">${list.map(card).join('') || '<p class="muted">Aucun aléa pour ce filtre.</p>'}</div>
+    <button class="mt-fab" data-a="mtrandalea">🎲 Tirer un aléa au hasard</button>`;
+}
+function mtRespView(aid){
+  const reg = mtReg(aid), own = mtOwn(aid), cur = ui.mt.proto || 'coherence', dur = ui.mt.dur || reg.duree || 3, gd = ui.mt.gd || reg.guidage || 'complet', ry = reg.rythme;
+  const cards = MT_PROTOS.map(p => `<button class="mt-proto ${cur === p.id ? 'on' : ''}" data-a="mtproto" data-v="${p.id}"><b>${esc(p.nom)}</b><span>${esc(p.rythme)}</span><small>${esc(p.tag)}</small></button>`).join('') +
+    `<button class="mt-proto ${cur === 'perso' ? 'on' : ''}" data-a="mtproto" data-v="perso"><b>Rythme personnalisé</b><span>${ry.i} – ${ry.r1} – ${ry.e} – ${ry.r2}</span><small>inspire · retiens · expire · retiens</small></button>`;
+  const perso = cur === 'perso' ? `<div class="mt-perso">${[['i','Inspire'],['r1','Retiens'],['e','Expire'],['r2','Retiens']].map(([k, l]) =>
+    `<label>${l}<input type="number" min="0" max="15" id="mtry-${k}" value="${+ry[k] || 0}"> s</label>`).join('')}${own ? '<button class="btn sm" data-a="mtrysave">Enregistrer</button>' : ''}</div>` : '';
+  const calm = mtItems(aid, 'calme').filter(x => x.data && x.data.v).sort((a, b) => (a.at < b.at ? -1 : 1)).slice(-14);
+  const avg = calm.length ? (calm.reduce((s, x) => s + +x.data.v, 0) / calm.length).toFixed(1).replace('.', ',') : '';
+  const chart = calm.length ? `<div class="mt-h">📈 Niveau de calme après les respirations <small>(moyenne ${avg}/5 sur ${calm.length})</small></div>
+    <div class="mt-calmc" role="img" aria-label="Niveau de calme des ${calm.length} dernières respirations">${calm.map(x => `<div class="mt-bar" title="${esc(frDate(x.data.date || x.at.slice(0, 10)))} : ${x.data.v}/5 (${esc((MT_PROTOS.find(p => p.id === x.data.proto) || {nom:'rythme perso'}).nom)})"><i style="height:${x.data.v * 20}%"></i><span>${x.data.v}</span></div>`).join('')}</div>` : '';
+  return `<div class="mt-protos">${cards}</div>${perso}
+    <div class="mt-opts"><div><b>Durée</b>${[1, 3, 5, 10].map(m => `<button class="mtchip ${dur === m ? 'on' : ''}" data-a="mtdur" data-v="${m}">${m} min</button>`).join('')}</div>
+      <div><b>Guidage</b><button class="mtchip ${gd === 'complet' ? 'on' : ''}" data-a="mtgd" data-v="complet">👁️ 🔊 📳 Visuel + son + vibration</button><button class="mtchip ${gd === 'haptique' ? 'on' : ''}" data-a="mtgd" data-v="haptique">📳 Vibration seule (yeux fermés)</button></div></div>
+    <button class="btn primary mt-go" data-a="mtbreath" data-v="${esc(cur)}">▶ Commencer</button>
+    ${'vibrate' in navigator ? '' : '<p class="muted mt-note">ℹ️ Ce téléphone ou ce navigateur ne permet pas les vibrations depuis un site (c\'est le cas de l\'iPhone) : le guidage se fait alors avec le son.</p>'}
+    ${chart}`;
+}
+
+// ---------- fenêtres (détails, création)
+function mtMantraModal(aid, id){
+  const m = id ? mtMantraById(aid, id) : null, ed = !m || (m.item && mtMayEdit(m.item));
+  if (m && !ed){ openModal(`<h3>💬 Mantra</h3><p class="mt-bigq" style="--mc:${m.couleur || MT_COLORS[0]}">« ${esc(m.t)} »</p><p class="muted">${esc(MT_BESOIN_L[m.besoin] || '')} · ${esc(MT_DISC_L[m.disc] || '')}${m.situation ? ' · 📍 ' + esc(m.situation) : ''}</p><div class="row" style="justify-content:flex-end"><button class="btn" data-a="mclose">Fermer</button></div>`); return; }
+  const v = m || {t:'', besoin:'relance', disc:'tout', couleur:MT_COLORS[0], situation:''};
+  openModal(`<h3>${m ? 'Modifier le mantra' : mtOwn(aid) ? 'Mon mantra' : 'Proposer un mantra'}</h3>
+    <label class="mt-f">Ma phrase<textarea id="mtm-t" maxlength="140" rows="2" placeholder="ex. Petit braquet, grand mental.">${esc(v.t || '')}</textarea></label>
+    <div class="mt-f2"><label class="mt-f">Besoin<select id="mtm-b">${MT_BESOIN.map(([k, l]) => `<option value="${k}"${v.besoin === k ? ' selected' : ''}>${l}</option>`).join('')}</select></label>
+    <label class="mt-f">Discipline<select id="mtm-d">${MT_DISC.map(([k, l]) => `<option value="${k}"${v.disc === k ? ' selected' : ''}>${l}</option>`).join('')}</select></label></div>
+    <label class="mt-f">Situation associée (facultatif)<input id="mtm-s" maxlength="60" placeholder="ex. Dans la bosse" value="${esc(v.situation || '')}"></label>
+    <div class="mt-f">Couleur d'ancrage<div class="mt-cols">${MT_COLORS.map(c => `<label><input type="radio" name="mtm-c" value="${c}"${(v.couleur || MT_COLORS[0]) === c ? ' checked' : ''}><i style="background:${c}"></i></label>`).join('')}</div></div>
+    <div class="row" style="justify-content:flex-end">${m ? `<button class="btn danger-ghost" data-a="mtdel" data-id="${esc(m.id)}">🗑 Supprimer</button>` : ''}<button class="btn" data-a="mclose">Annuler</button><button class="btn primary" data-a="mtmsave" data-id="${esc(m ? m.id : '')}">Enregistrer</button></div>`);
+}
+function mtAleaModal(aid, id){
+  const a = mtAleas(aid).find(x => x.id === id); if (!a) return;
+  const mt = a.mantraId ? mtMantraById(aid, a.mantraId) : null, mtxt = a.mantra || (mt ? mt.t : ''), own = mtOwn(aid), ed = a.item && mtMayEdit(a.item);
+  openModal(`<h3>⚡ Si… Alors…</h3>
+    <div class="mt-si"><b>Si</b> ${esc(a.imprevu)} <span class="mt-niv">${'⚡'.repeat(+a.niveau || 1)}</span></div>
+    <div class="mt-av"><b>❌ Réflexe à éviter</b>${esc(a.eviter || '—')}</div>
+    <div class="mt-alors"><b>✅ Alors, ma réponse</b>${esc(a.cible || '—')}</div>
+    ${mtxt ? `<div class="mt-genres">💬 « ${esc(mtxt)} »</div>` : ''}
+    <p class="muted">${esc(MT_DISC_L[a.disc] || '')}${a.etat ? ' · ' + MT_ETAT_L[a.etat] : ''}${a.item && mtAuthor(a.item) ? ' · 💡 proposé par ' + esc(mtAuthor(a.item)) : ''}</p>
+    <div class="row" style="justify-content:flex-end;flex-wrap:wrap">
+      ${ed ? `<button class="btn danger-ghost" data-a="mtdel" data-id="${esc(a.id)}">🗑</button><button class="btn" data-a="mtaedit" data-id="${esc(a.id)}">✏️ Modifier</button>` : ''}
+      ${own ? `<button class="btn" data-a="mtetat" data-id="${esc(a.id)}" data-v="retravailler">↺ À retravailler</button><button class="btn" data-a="mtetat" data-id="${esc(a.id)}" data-v="maitrise">✅ Maîtrisé</button>` : ''}
+      <button class="btn primary" data-a="mtsimalea" data-id="${esc(a.id)}">▶ Simuler (${ui.mt.simSec || 45} s)</button></div>`);
+}
+function mtAleaEdit(aid, id){
+  const a = id ? mtAleas(aid).find(x => x.id === id) : null, v = a || {disc:'swim', niveau:2, imprevu:'', eviter:'', cible:'', mantra:''};
+  openModal(`<h3>${a ? 'Modifier la fiche' : mtOwn(aid) ? 'Nouvelle fiche Si… Alors…' : 'Proposer un aléa'}</h3>
+    <div class="mt-f2"><label class="mt-f">Discipline<select id="mta-d">${MT_DISC.map(([k, l]) => `<option value="${k}"${v.disc === k ? ' selected' : ''}>${l}</option>`).join('')}</select></label>
+    <label class="mt-f">Niveau de stress<select id="mta-n">${[1, 2, 3].map(n => `<option value="${n}"${+v.niveau === n ? ' selected' : ''}>${'⚡'.repeat(n)} ${n}</option>`).join('')}</select></label></div>
+    <label class="mt-f">L'imprévu<textarea id="mta-i" rows="2" maxlength="200" placeholder="ex. Buée complète dans les lunettes à 400 m">${esc(v.imprevu || '')}</textarea></label>
+    <label class="mt-f">Ma réaction réflexe à éviter<textarea id="mta-e" rows="2" maxlength="300">${esc(v.eviter || '')}</textarea></label>
+    <label class="mt-f">Ma réponse cible<textarea id="mta-c" rows="3" maxlength="400">${esc(v.cible || '')}</textarea></label>
+    <label class="mt-f">Mantra associé (facultatif)<input id="mta-m" maxlength="140" value="${esc(v.mantra || '')}"></label>
+    <div class="row" style="justify-content:flex-end"><button class="btn" data-a="mclose">Annuler</button><button class="btn primary" data-a="mtasave" data-id="${esc(a ? a.id : '')}">Enregistrer</button></div>`);
+}
+function mtRoutineModal(aid, id){
+  const r = mtRoutineById(aid, id); if (!r) return;
+  const own = mtOwn(aid), full = mtFullFor(aid), ed = r.item && mtMayEdit(r.item);
+  openModal(`<h3>📋 ${esc(r.titre)}</h3><p class="muted">${esc(MT_RCAT_L[r.cat] || '')} · ⏱ ~${esc(String(r.duree || ''))} min${r.builtin ? ' · modèle' : ''}</p>
+    <table class="rep mt-steps"><thead><tr><th>Signal déclencheur</th><th>Action</th><th>Mot-clé</th></tr></thead><tbody>${(r.etapes || []).map(e => `<tr><td>${esc(e.signal)}</td><td>${esc(e.action)}</td><td><b>${esc(e.mot)}</b></td></tr>`).join('')}</tbody></table>
+    <div class="row" style="justify-content:flex-end;flex-wrap:wrap">
+      ${ed ? `<button class="btn danger-ghost" data-a="mtdel" data-id="${esc(r.id)}">🗑</button><button class="btn" data-a="mtredit" data-id="${esc(r.id)}">✏️ Modifier</button>` : ''}
+      ${own && full ? `<button class="btn" data-a="mtrdup" data-id="${esc(r.id)}">⧉ Dupliquer</button>` : ''}
+      <button class="btn primary" data-a="mtfocus" data-id="${esc(r.id)}">📖 Mode focus</button></div>`, true);
+}
+function mtRoutineEdit(aid){
+  const d = ui.mt.draft;
+  openModal(`<h3>${d.id ? 'Modifier la routine' : 'Nouvelle routine'}</h3>
+    <div class="mt-f2"><label class="mt-f">Titre<input id="mtr-t" maxlength="80" value="${esc(d.titre || '')}" placeholder="ex. Sortie d'eau lucide"></label>
+    <label class="mt-f">Moment<select id="mtr-c">${MT_RCAT.map(([k, l]) => `<option value="${k}"${d.cat === k ? ' selected' : ''}>${l}</option>`).join('')}</select></label>
+    <label class="mt-f">Durée estimée<input id="mtr-d" type="number" min="1" max="120" value="${+d.duree || 5}"> min</label></div>
+    <div class="mt-h">Étapes : signal déclencheur → action → mot-clé</div>
+    <div class="mt-ed">${d.etapes.map((e, i) => `<div class="mt-edr"><span>${i + 1}</span>
+      <input data-k="signal" data-i="${i}" maxlength="80" placeholder="Quand… (signal)" value="${esc(e.signal || '')}">
+      <input data-k="action" data-i="${i}" maxlength="160" placeholder="Je fais… (action)" value="${esc(e.action || '')}">
+      <input data-k="mot" data-i="${i}" maxlength="30" placeholder="Mot-clé" value="${esc(e.mot || '')}">
+      <button class="ib" data-a="mtrstep" data-v="del" data-i="${i}" title="Retirer l'étape">✕</button></div>`).join('')}</div>
+    <button class="btn sm" data-a="mtrstep" data-v="add">➕ Ajouter une étape</button>
+    <div class="row" style="justify-content:flex-end"><button class="btn" data-a="mclose">Annuler</button><button class="btn primary" data-a="mtrsave">Enregistrer</button></div>`, true);
+}
+function mtReadDraft(){
+  const d = ui.mt.draft, g = id => (document.getElementById(id) || {}).value;
+  d.titre = (g('mtr-t') || '').trim(); d.cat = g('mtr-c') || d.cat; d.duree = Math.max(1, Math.min(120, parseInt(g('mtr-d')) || 5));
+  document.querySelectorAll('.mt-ed input[data-k]').forEach(el => { const e = d.etapes[+el.dataset.i]; if (e) e[el.dataset.k] = el.value.trim(); });
+}
+
+// ---------- plein écran : respiration, focus, simulation d'aléa, simulateur de course
+let MTX = null;   // séance plein écran en cours
+function mtShell(html, cls){
+  let z = document.getElementById('mtfull'); if (!z){ z = document.createElement('div'); z.id = 'mtfull'; document.body.appendChild(z); }
+  z.className = cls || ''; z.innerHTML = html; document.body.classList.add('mtopen');
+}
+function mtClose(refresh){
+  if (MTX){ clearInterval(MTX.timer); cancelAnimationFrame(MTX.raf || 0); if (MTX.wake) try { MTX.wake.release(); } catch(e){} }
+  MTX = null; const z = document.getElementById('mtfull'); if (z) z.remove(); document.body.classList.remove('mtopen');
+  try { navigator.vibrate && navigator.vibrate(0); } catch(e){}
+  if (refresh !== false) render();
+}
+function mtPhases(aid, proto){
+  if (proto === 'perso'){ const r = mtReg(aid).rythme; return [['Inspire', +r.i || 4], ['Retiens', +r.r1 || 0], ['Expire', +r.e || 6], ['Retiens', +r.r2 || 0]].filter(p => p[1] > 0); }
+  return (MT_PROTOS.find(p => p.id === proto) || MT_PROTOS[0]).ph;
+}
+let _mtAc = null;
+function mtTone(kind){
+  if (!MTX || MTX.gd === 'haptique' && 'vibrate' in navigator) return;
+  try { _mtAc = _mtAc || new (window.AudioContext || window.webkitAudioContext)(); const ac = _mtAc, o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime;
+    const f = kind === 'in' ? [262, 392] : kind === 'out' ? [392, 220] : [330, 330];
+    o.type = 'sine'; o.frequency.setValueAtTime(f[0], t); o.frequency.linearRampToValueAtTime(f[1], t + .7);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.12, t + .08); g.gain.linearRampToValueAtTime(0, t + (kind === 'hold' ? .25 : .8));
+    o.connect(g).connect(ac.destination); o.start(t); o.stop(t + .9); } catch(e){}
+}
+function mtBuzz(kind){ try { if (navigator.vibrate) navigator.vibrate(kind === 'in' ? [40, 60, 70, 60, 110] : kind === 'out' ? [60, 140, 60] : [25]); } catch(e){} }
+const mtKind = name => /^insp/i.test(name) ? 'in' : /^exp/i.test(name) ? 'out' : 'hold';
+// Respiration : opts {aid, proto, min, gd, onEnd(), title}
+function mtBreathStart(o){
+  const ph = mtPhases(o.aid, o.proto); if (!ph.length) return;
+  const total = Math.max(30, Math.round(o.min * 60)), hap = o.gd === 'haptique';
+  MTX = Object.assign({type:'breath', ph, total, t0:performance.now(), paused:0, pauseAt:0, idx:-1, cyc:ph.reduce((s, p) => s + p[1], 0)}, o);
+  const nom = o.proto === 'perso' ? 'Rythme personnalisé' : (MT_PROTOS.find(p => p.id === o.proto) || {}).nom;
+  mtShell(`<div class="mtf-top"><span>${esc(o.title || nom)}</span><button class="mtf-x" data-a="mtstop" aria-label="Arrêter">✕</button></div>
+    <div class="mtf-stage">${hap ? '<div class="mtf-hap">📳 Yeux fermés<br><small>suivez les vibrations : montante = inspire, double pulsation = expire, petit tap = retiens</small></div>' : ''}
+      <div class="mtf-ring${hap ? ' dim' : ''}"><div id="mtf-orb"></div></div>
+      <div class="mtf-ph" id="mtf-ph">Prêt</div><div class="mtf-sec" id="mtf-sec"></div></div>
+    <div class="mtf-bot"><div class="mtf-prog"><i id="mtf-pr"></i></div><div class="mtf-btns"><button class="btn" data-a="mtpause" id="mtf-pz">⏸ Pause</button><button class="btn" data-a="mtstop">⏹ Stop</button></div></div>`, hap ? 'hap' : '');
+  if (!hap || !('vibrate' in navigator)) mtTone('hold');
+  try { navigator.wakeLock && navigator.wakeLock.request('screen').then(w => { if (MTX) MTX.wake = w; }).catch(() => {}); } catch(e){}
+  MTX.timer = setInterval(mtBreathTick, 100); mtBreathTick();
+}
+function mtBreathTick(){
+  const X = MTX; if (!X || X.type !== 'breath' && X.type !== 'simbreath' || X.pauseAt) return;
+  const el = (performance.now() - X.t0 - X.paused) / 1000;
+  const pr = document.getElementById('mtf-pr'); if (pr) pr.style.width = Math.min(100, el / X.total * 100) + '%';
+  if (el >= X.total){ clearInterval(X.timer); X.timer = 0; return X.onEnd ? X.onEnd() : mtCheckin(); }
+  let t = el % X.cyc, i = 0; while (t >= X.ph[i][1]){ t -= X.ph[i][1]; i++; }
+  const k = Math.floor(el / X.cyc) * X.ph.length + i, [name, d] = X.ph[i], kind = mtKind(name), left = Math.ceil(d - t);
+  const orb = document.getElementById('mtf-orb');
+  if (k !== X.idx){ X.idx = k;
+    if (orb){ orb.style.transition = `transform ${kind === 'hold' ? .2 : d}s ${kind === 'in' ? 'cubic-bezier(.3,.1,.3,1)' : 'ease-in-out'}`; orb.style.transform = kind === 'in' ? 'scale(1)' : kind === 'out' ? 'scale(.42)' : orb.style.transform || 'scale(.42)'; }
+    mtBuzz(kind); mtTone(kind);
+  }
+  const p = document.getElementById('mtf-ph'), s = document.getElementById('mtf-sec');
+  if (p) p.textContent = name; if (s) s.textContent = left + ' s';
+}
+function mtCheckin(){
+  const X = MTX, own = X && mtOwn(X.aid);
+  mtShell(`<div class="mtf-top"><span>Bravo 👏</span><button class="mtf-x" data-a="mtstop">✕</button></div>
+    <div class="mtf-stage"><div class="mtf-q">Ton niveau de calme maintenant ?</div>
+    <div class="mtf-five">${[1, 2, 3, 4, 5].map(v => `<button data-a="mtcalm" data-v="${v}">${v}<small>${['très tendu', 'tendu', 'moyen', 'calme', 'très calme'][v - 1]}</small></button>`).join('')}</div>
+    ${own ? '' : '<p class="muted">Aperçu : rien n\'est enregistré pour l\'athlète.</p>'}</div>
+    <div class="mtf-bot"><button class="btn" data-a="mtstop">Passer</button></div>`);
+}
+// Mode focus d'une routine (un écran par étape, gros caractères)
+function mtFocus(aid, id, opts){
+  const r = mtRoutineById(aid, id); if (!r) return;
+  MTX = Object.assign({type:'focus', aid, r, i:0}, opts || {}); mtFocusDraw();
+}
+function mtFocusDraw(){
+  const X = MTX, r = X.r, e = r.etapes[X.i] || {}, n = r.etapes.length, sim = X.type === 'simroutine';
+  if (X.all){ mtShell(`<div class="mtf-top"><span>📋 ${esc(r.titre)}</span><button class="mtf-x" data-a="mtstop">✕</button></div>
+      <div class="mtf-all">${r.etapes.map((x, i) => `<div><small>${i + 1}. ${esc(x.signal)}</small><p>${esc(x.action)}</p><b>${esc(x.mot)}</b></div>`).join('')}</div>
+      <div class="mtf-bot"><div class="mtf-btns"><button class="btn" data-a="mtfall">Une étape à la fois</button></div></div>`, 'focus'); return; }
+  mtShell(`<div class="mtf-top"><span>${sim ? '🏁 ' : '📋 '}${esc(r.titre)} · ${X.i + 1}/${n}</span><button class="mtf-x" data-a="mtstop">✕</button></div>
+    <div class="mtf-stage mtf-tap" data-a="mtfnext"><div class="mtf-sig">Quand : ${esc(e.signal)}</div><div class="mtf-act">${esc(e.action)}</div><div class="mtf-mot">${esc(e.mot)}</div></div>
+    <div class="mtf-bot"><div class="mtf-dots">${r.etapes.map((x, i) => `<i class="${i === X.i ? 'on' : ''}"></i>`).join('')}</div>
+    <div class="mtf-btns"><button class="btn" data-a="mtfprev"${X.i ? '' : ' disabled'}>◀</button>${sim ? '' : '<button class="btn" data-a="mtfall">Tout voir</button>'}<button class="btn primary" data-a="mtfnext">${X.i < n - 1 ? 'Suivant ▶' : sim ? 'Continuer ▶' : 'Terminer ✓'}</button></div></div>`, 'focus');
+}
+// Simulation d'un aléa : imprévu → visualisation chronométrée → réponse idéale + mantra
+function mtAleaSim(aid, id, opts){
+  const a = mtAleas(aid).find(x => x.id === id); if (!a) return;
+  MTX = Object.assign({type:'alea', aid, a, sec:ui.mt.simSec || 45, t0:performance.now(), paused:0}, opts || {});
+  mtShell(`<div class="mtf-top"><span>${MTX.step ? '🏁 ' + esc(MTX.step) : '⚡ Visualisation'} · ${esc(MT_DISC_L[a.disc] || '')}</span><button class="mtf-x" data-a="mtstop">✕</button></div>
+    <div class="mtf-stage"><div class="mtf-imp">${esc(a.imprevu)}</div><div class="mtf-cnt"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="bg"/><circle cx="60" cy="60" r="52" class="fg" id="mtf-arc" pathLength="100"/></svg><b id="mtf-left">${MTX.sec}</b></div>
+    <div class="mtf-hint">Fermez les yeux. Voyez-vous gérer la situation, calmement, étape par étape.</div></div>
+    <div class="mtf-bot"><div class="mtf-btns"><button class="btn" data-a="mtreveal">Voir la réponse maintenant</button></div></div>`, 'alea');
+  mtBuzz('hold');
+  MTX.timer = setInterval(() => { const X = MTX; if (!X || X.type !== 'alea') return; const el = (performance.now() - X.t0) / 1000, left = Math.max(0, Math.ceil(X.sec - el));
+    const b = document.getElementById('mtf-left'), arc = document.getElementById('mtf-arc'); if (b) b.textContent = left; if (arc) arc.style.strokeDashoffset = Math.min(100, el / X.sec * 100);
+    if (el >= X.sec) mtReveal(); }, 200);
+}
+function mtReveal(){
+  const X = MTX; if (!X || X.type !== 'alea') return; clearInterval(X.timer); X.timer = 0; X.type = 'aleares'; mtBuzz('out');
+  const a = X.a, m = a.mantraId ? mtMantraById(X.aid, a.mantraId) : null, mtxt = a.mantra || (m ? m.t : ''), own = mtOwn(X.aid);
+  mtShell(`<div class="mtf-top"><span>${X.step ? '🏁 ' + esc(X.step) : '⚡ Réponse idéale'}</span><button class="mtf-x" data-a="mtstop">✕</button></div>
+    <div class="mtf-stage mtf-res"><div class="mtf-imp sm">${esc(a.imprevu)}</div>
+      <div class="mtf-av">❌ À éviter : ${esc(a.eviter || '—')}</div><div class="mtf-al">✅ ${esc(a.cible || '—')}</div>${mtxt ? `<div class="mtf-mot">« ${esc(mtxt)} »</div>` : ''}</div>
+    <div class="mtf-bot"><div class="mtf-btns">${own ? `<button class="btn" data-a="mtsimetat" data-v="retravailler">↺ À retravailler</button><button class="btn primary" data-a="mtsimetat" data-v="maitrise">✅ Maîtrisé</button>` : `<button class="btn primary" data-a="mtsimetat" data-v="">${X.next ? 'Continuer ▶' : 'Fermer'}</button>`}</div></div>`, 'alea');
+}
+async function mtSetEtat(aid, id, etat){
+  if (!etat || !mtOwn(aid)) return;
+  if (String(id).startsWith('b-')){ const e = Object.assign({}, mtReg(aid).etats, {[id]:etat}); await mtRegSave(aid, {etats:e}); }
+  else { const it = mtItems(aid, 'alea').find(x => x.id === id); if (it){ it.data = Object.assign({}, it.data, {etat}); await mtPut(it); } }
+}
+// Simulateur de course : respiration carrée → routine T1 → 1 à 2 aléas → mantra de relance
+function mtSimStart(aid, dist, min){
+  const pool = mtAleas(aid).filter(a => !a.locked), bias = {S:1, M:2, L:2, XL:3}[dist] || 2;
+  const pick = [], cand = pool.slice().sort(() => Math.random() - .5).sort((x, y) => Math.abs(x.niveau - bias) - Math.abs(y.niveau - bias));
+  const nA = min >= 10 ? 2 : 1; for (const a of cand){ if (pick.length >= nA) break; if (!pick.some(p => p.disc === a.disc)) pick.push(a); }
+  const relance = mtMantras(aid).filter(m => !m.locked && m.besoin === 'relance' && ['run', 'tout'].includes(m.disc)), mr = relance[Math.floor(Math.random() * relance.length)] || mtMantras(aid)[0];
+  const steps = [{k:'breath', sec:{5:60, 10:120, 15:180}[min] || 120}, {k:'routine', r:mtRoutineFor(aid, 't1')}, ...pick.map(a => ({k:'alea', a, sec:min >= 15 ? 60 : 45})), {k:'mantra', m:mr}];
+  ui.mt.sim = {aid, dist, min, steps, i:0}; mtSimNext(true);
+}
+function mtSimNext(first){
+  const S = ui.mt.sim; if (!S) return mtClose(); if (!first) S.i++;
+  const st = S.steps[S.i], lab = `Étape ${S.i + 1}/${S.steps.length}`; if (!st) return mtClose();
+  if (MTX) clearInterval(MTX.timer);
+  if (st.k === 'breath'){ mtBreathStart({aid:S.aid, proto:'carree', min:st.sec / 60, gd:'complet', title:`🏁 ${lab} · Respiration carrée`, onEnd:() => mtSimNext()}); MTX.type = 'simbreath'; }
+  else if (st.k === 'routine' && st.r){ MTX = {type:'simroutine', aid:S.aid, r:st.r, i:0, step:lab}; mtFocusDraw(); }
+  else if (st.k === 'alea'){ ui.mt.simSec0 = ui.mt.simSec; ui.mt.simSec = st.sec; mtAleaSim(S.aid, st.a.id, {step:lab + ' · aléa', next:true}); ui.mt.simSec = ui.mt.simSec0; }
+  else if (st.k === 'mantra'){ MTX = {type:'simend', aid:S.aid};
+    mtShell(`<div class="mtf-top"><span>🏁 ${lab} · Final course à pied</span><button class="mtf-x" data-a="mtstop">✕</button></div>
+      <div class="mtf-stage"><div class="mtf-sig">Dernier kilomètre. Relève la tête.</div><div class="mtf-mot big">« ${esc(st.m ? st.m.t : 'Je donne tout.')} »</div></div>
+      <div class="mtf-bot"><div class="mtf-btns"><button class="btn primary" data-a="mtsimend">Terminer ✓</button></div></div>`, 'focus'); }
+  else mtSimNext();
+}
+function mtSimModal(aid){
+  const race = mtNextRace(aid), f = String(race && race.format || '').toUpperCase().split(/[ (]/)[0], def = ['S', 'M', 'L', 'XL'].includes(f) ? f : 'M';
+  ui.mt.simD = ui.mt.simD || def; ui.mt.simM = ui.mt.simM || 10;
+  openModal(`<h3>🏁 Simulateur de course</h3><p class="muted">Une séance guidée qui enchaîne : respiration carrée (mise en condition) → routine T1 → ${ui.mt.simM >= 10 ? '2 aléas' : '1 aléa'} tiré${ui.mt.simM >= 10 ? 's' : ''} au hasard → mantra de relance pour le final.</p>
+    <div class="mt-f"><b>Distance</b><div class="mt-chips">${['S', 'M', 'L', 'XL'].map(d => `<button class="mtchip ${ui.mt.simD === d ? 'on' : ''}" data-a="mtsimopt" data-k="simD" data-v="${d}">${d}</button>`).join('')}</div></div>
+    <div class="mt-f"><b>Durée de la séance</b><div class="mt-chips">${[5, 10, 15].map(m => `<button class="mtchip ${ui.mt.simM === m ? 'on' : ''}" data-a="mtsimopt" data-k="simM" data-v="${m}">${m} min</button>`).join('')}</div></div>
+    <div class="row" style="justify-content:flex-end"><button class="btn" data-a="mclose">Annuler</button><button class="btn primary" data-a="mtsimgo">▶ Lancer</button></div>`);
+}
+
+// ---------- actions
+document.addEventListener('click', async e => {
+  const el = e.target.closest && e.target.closest('[data-a]'); if (!el || !/^mt/.test(el.dataset.a) || el.disabled) return;
+  if (el.tagName !== 'INPUT') e.preventDefault(); const a = el.dataset.a, v = el.dataset.v, id = el.dataset.id, aid = MTX ? MTX.aid : curAid(); ui.mt = ui.mt || {};
+  const need = () => { if (mtFullFor(aid) || mtCoachView(aid)) return true; lockedModal('mental'); return false; };
+  switch (a){
+    case 'mtsub': ui.mt.sub = v; render(); break;
+    case 'mtrcat': ui.mt.rcat = v; render(); break;
+    case 'mtmv': ui.mt.mv = v; render(); break;
+    case 'mtflt': ui.mt[el.dataset.k] = v; render(); break;
+    case 'mtlock': lockedModal('mental'); break;
+    case 'mtmjnext': ui.mt.mjo = (ui.mt.mjo || 0) + 1; render(); break;
+    case 'mtmjpin': { const r = mtReg(aid); await mtRegSave(aid, {mantraJour:r.mantraJour === id ? '' : id}); ui.mt.mjo = 0; render(); break; }
+    case 'mtjourj': await mtRegSave(aid, {jourJ:el.checked}); render(); break;
+    case 'mtfav': { const r = mtReg(aid), f = r.favoris.includes(id) ? r.favoris.filter(x => x !== id) : r.favoris.concat(id);
+      if (f.length > 5){ toast('Votre top 5 de course est complet : retirez d\'abord un favori.'); break; } await mtRegSave(aid, {favoris:f}); render(); break; }
+    case 'mtgen': { const s = MT_ETATS.states.find(x => x[0] === v); if (!s) break; ui.mt.etat = v;
+      const pool = mtMantras(aid).filter(m => !m.locked && s[2].includes(m.besoin)), pick = pool.filter(m => m.t !== ui.mt.genRes);
+      ui.mt.genRes = (pick[Math.floor(Math.random() * pick.length)] || pool[0] || {t:'Respire, relâche, avance.'}).t; render(); break; }
+    case 'mtmantra': mtMantraModal(aid, id); break;
+    case 'mtmedit': if (!id && !need()) break; mtMantraModal(aid, id); break;
+    case 'mtmsave': { const t = (document.getElementById('mtm-t').value || '').trim(); if (!t){ toast('Écrivez votre phrase.'); break; }
+      const c = document.querySelector('input[name="mtm-c"]:checked'), data = {t, besoin:document.getElementById('mtm-b').value, disc:document.getElementById('mtm-d').value, situation:(document.getElementById('mtm-s').value || '').trim(), couleur:c ? c.value : MT_COLORS[0]};
+      const it = id ? mtItems(aid, 'mantra').find(x => x.id === id) : mtNew(aid, 'mantra', {}); if (!it) break; it.data = data;
+      if (await mtPut(it)){ closeModal(); toast(mtOwn(aid) ? 'Mantra enregistré' : 'Mantra proposé à votre athlète'); render(); } break; }
+    case 'mtdel': confirmBox('Supprimer cet élément ?', async () => { await mtDel(id); closeModal(); render(); }); break;
+    case 'mtalea': mtAleaModal(aid, id); break;
+    case 'mtaedit': if (!id && !need()) break; mtAleaEdit(aid, id); break;
+    case 'mtasave': { const g = k => (document.getElementById(k).value || '').trim(), imprevu = g('mta-i'); if (!imprevu){ toast('Décrivez l\'imprévu.'); break; }
+      const it = id ? mtItems(aid, 'alea').find(x => x.id === id) : mtNew(aid, 'alea', {}); if (!it) break;
+      it.data = Object.assign({}, it.data, {disc:g('mta-d'), niveau:+g('mta-n'), imprevu, eviter:g('mta-e'), cible:g('mta-c'), mantra:g('mta-m')});
+      if (await mtPut(it)){ closeModal(); toast(mtOwn(aid) ? 'Fiche enregistrée' : 'Aléa proposé à votre athlète'); render(); } break; }
+    case 'mtetat': await mtSetEtat(aid, id, v); closeModal(); toast(MT_ETAT_L[v]); render(); break;
+    case 'mtsimsec': ui.mt.simSec = +v; render(); break;
+    case 'mtrandalea': { const p = mtAleas(aid).filter(x => !x.locked && (!ui.mt.ad || x.disc === ui.mt.ad)); const x = p[Math.floor(Math.random() * p.length)]; if (x) mtAleaSim(aid, x.id); break; }
+    case 'mtsimalea': closeModal(); mtAleaSim(aid, id); break;
+    case 'mtreveal': mtReveal(); break;
+    case 'mtsimetat': { const X = MTX; if (X && X.a) await mtSetEtat(X.aid, X.a.id, v); if (X && X.next) mtSimNext(); else mtClose(); break; }
+    case 'mtroutine': if (!mtFullFor(aid) && !mtCoachView(aid)){ lockedModal('mental'); break; } mtRoutineModal(aid, id); break;
+    case 'mtmyroutine': { if (!mtFullFor(aid) && !mtCoachView(aid)){ lockedModal('mental'); break; } const r = mtRoutineFor(aid, 'pre'); if (r) mtFocus(aid, r.id); break; }
+    case 'mtfocus': if (!mtFullFor(aid) && !mtCoachView(aid)){ lockedModal('mental'); break; } closeModal(); mtFocus(aid, id); break;
+    case 'mtfnext': { const X = MTX; if (!X || !X.r) break; if (X.i < X.r.etapes.length - 1){ X.i++; mtBuzz('hold'); mtFocusDraw(); } else if (X.type === 'simroutine') mtSimNext(); else mtClose(); break; }
+    case 'mtfprev': if (MTX && MTX.i > 0){ MTX.i--; mtFocusDraw(); } break;
+    case 'mtfall': if (MTX){ MTX.all = !MTX.all; mtFocusDraw(); } break;
+    case 'mtrdup': case 'mtredit': { if (!need()) break; const r = id ? mtRoutineById(aid, id) : null;
+      ui.mt.draft = r ? {id:a === 'mtredit' && r.item ? r.id : '', titre:(a === 'mtrdup' ? r.titre + (r.builtin ? '' : ' (copie)') : r.titre), cat:r.cat, duree:r.duree, etapes:r.etapes.map(x => Object.assign({}, x))}
+        : {id:'', titre:'', cat:ui.mt.rcat || 'pre', duree:5, etapes:[{signal:'', action:'', mot:''}]};
+      mtRoutineEdit(aid); break; }
+    case 'mtrstep': mtReadDraft(); if (v === 'add'){ if (ui.mt.draft.etapes.length < 15) ui.mt.draft.etapes.push({signal:'', action:'', mot:''}); } else ui.mt.draft.etapes.splice(+el.dataset.i, 1); mtRoutineEdit(aid); break;
+    case 'mtrsave': { mtReadDraft(); const d = ui.mt.draft, et = d.etapes.filter(x => x.signal || x.action || x.mot);
+      if (!d.titre || !et.length){ toast('Donnez un titre et au moins une étape.'); break; }
+      const it = d.id ? mtItems(aid, 'routine').find(x => x.id === d.id) : mtNew(aid, 'routine', {}); if (!it) break;
+      it.data = {titre:d.titre, cat:d.cat, duree:d.duree, etapes:et}; if (await mtPut(it)){ ui.mt.rcat = d.cat; closeModal(); toast('Routine enregistrée'); render(); } break; }
+    case 'mtproto': ui.mt.proto = v; render(); break;
+    case 'mtdur': ui.mt.dur = +v; render(); break;
+    case 'mtgd': ui.mt.gd = v; render(); break;
+    case 'mtrysave': { const g = k => Math.max(0, Math.min(15, parseInt(document.getElementById('mtry-' + k).value) || 0)), ry = {i:g('i') || 1, r1:g('r1'), e:g('e') || 1, r2:g('r2')};
+      if (await mtRegSave(aid, {rythme:ry})){ toast('Rythme enregistré'); render(); } break; }
+    case 'mtbreath': { const reg = mtReg(aid), min = +(el.dataset.min || ui.mt.dur || reg.duree || 3), gd = ui.mt.gd || reg.guidage || 'complet';
+      if (v === 'perso'){ const r = document.getElementById('mtry-i'); if (r){ const g = k => Math.max(0, Math.min(15, parseInt(document.getElementById('mtry-' + k).value) || 0)); reg.rythme = {i:g('i') || 1, r1:g('r1'), e:g('e') || 1, r2:g('r2')}; } }
+      if (mtOwn(aid) && !el.dataset.min && (reg.duree !== min || reg.guidage !== gd)) mtRegSave(aid, {duree:min, guidage:gd});
+      mtBreathStart({aid, proto:v || 'coherence', min, gd}); if (v === 'perso' && reg.rythme) MTX.ph = [['Inspire', reg.rythme.i], ['Retiens', reg.rythme.r1], ['Expire', reg.rythme.e], ['Retiens', reg.rythme.r2]].filter(p => p[1] > 0), MTX.cyc = MTX.ph.reduce((s, p) => s + p[1], 0); break; }
+    case 'mtpause': { const X = MTX; if (!X) break; if (X.pauseAt){ X.paused += performance.now() - X.pauseAt; X.pauseAt = 0; X.idx = -1; el.textContent = '⏸ Pause'; } else { X.pauseAt = performance.now(); el.textContent = '▶ Reprendre'; try { navigator.vibrate && navigator.vibrate(0); } catch(e){} } break; }
+    case 'mtstop': ui.mt.sim = null; mtClose(); break;
+    case 'mtcalm': { const X = MTX; if (X && mtOwn(X.aid)) await mtPut(mtNew(X.aid, 'calme', {v:+v, proto:X.proto, min:Math.round(X.total / 60), date:todayStr()})); toast('Merci ! Calme noté : ' + v + '/5'); mtClose(); break; }
+    case 'mtsim': if (el.dataset.lock){ lockedModal('mental'); break; } mtSimModal(aid); break;
+    case 'mtsimopt': ui.mt[el.dataset.k] = el.dataset.k === 'simM' ? +v : v; mtSimModal(aid); break;
+    case 'mtsimgo': closeModal(); mtSimStart(aid, ui.mt.simD, ui.mt.simM); break;
+    case 'mtsimend': ui.mt.sim = null; MTX = {type:'breath', aid, proto:'carree', total:60}; mtCheckin(); break;
+  }
+});
+document.addEventListener('keydown', e => { if (!MTX) return; if (e.key === 'Escape'){ ui.mt.sim = null; mtClose(); } else if ((e.key === 'ArrowRight' || e.key === ' ') && MTX.r){ e.preventDefault(); document.querySelector('#mtfull [data-a="mtfnext"].btn') && document.querySelector('#mtfull [data-a="mtfnext"].btn').click(); } });
+
 // ---------- v111 : séance en PDF (page d'impression A4 ; « Enregistrer en PDF » dans la fenêtre d'impression)
 function sessPrintHTML(s){
   const S = SPORTS[s.sport] || {label:s.sport}, T = sum(plannedZones(s)), D = s.sport === 'strength' ? 0 : estDistM(s), u = getUser(s.athleteId) || {};
@@ -3261,7 +3893,7 @@ function render(){
 const pendingCount = () => state ? state.users.filter(u => u.role === 'utilisateur' && !u.approved).length : 0;
 // Date et heure de la version (mise à jour à chaque livraison)
 const APP_VERSION = '1.0';
-const APP_BUILD = '26/12/2026 à 00:45';
+const APP_BUILD = '26/12/2026 à 01:50';
 function loginView(){
   const m = ui.authMode || 'login';
   const f = m === 'signup' ? `
@@ -3351,11 +3983,12 @@ const FEATURES = {
   duplicate:'Dupliquer et copier des séances',
   createLib:'Créer une séance à partir de la bibliothèque',
   createImport:'Créer une séance en important un fichier GPX / TCX',
+  mental:'Coaching mental complet (routines, tous les mantras et aléas, création, simulateur)',
   coaching:'Être le coach d\'autres utilisateurs'
 };
 const TIER_FEATURES = {
   // Basic = Premium sans la bibliothèque (séances types, plans, exercices), sans la duplication de séances ni l'enregistrement de plans types
-  gratuit: Object.keys(FEATURES).filter(f => !['duplicate','createLib','library','plans','plansTri','customLib','customPlans','exercises','coaching'].includes(f)),
+  gratuit: Object.keys(FEATURES).filter(f => !['duplicate','createLib','library','plans','plansTri','customLib','customPlans','exercises','mental','coaching'].includes(f)),
   standard: Object.keys(FEATURES).filter(f => f !== 'coaching'),
   coach: Object.keys(FEATURES)
 };
@@ -4019,7 +4652,7 @@ function sideNav(){
     if (inAth){ const a = getUser(curAid()); h += `<div class="ssec">${esc(a ? a.name : '')}</div>`; }
   } else h += '<div class="ssec">Mon espace</div>';
   const ca = isClubAccount(me) && !realMe, nd = (state && state.clubDemandes || []).length;
-  if (inAth) h += (ca ? [['gclub','🏟️','Gestion du club'],['param','⚙️','Mon compte']] : [['agenda','📅','Semaine'],['stats','📈','Statistiques'],['biblio','📚','Bibliothèque'],['param','⚙️','Paramétrage'], ...(canManageClub() && !coach ? [['gclub','🏟️','Gestion du club']] : [])])
+  if (inAth) h += (ca ? [['gclub','🏟️','Gestion du club'],['param','⚙️','Mon compte']] : [['agenda','📅','Semaine'],['stats','📈','Statistiques'],['biblio','📚','Bibliothèque'],['mental','🧠','Mental'],['param','⚙️','Paramétrage'], ...(canManageClub() && !coach ? [['gclub','🏟️','Gestion du club']] : [])])
     .map(([k, ic, l]) => item('tab', k, ic, l, ui.tab === k, k === 'gclub' && nd ? `<span class="badge">${nd}</span>` : '')).join('');
   return h + (isClubAccount(me) && !realMe ? '' : sideTipHTML());
 }
@@ -4076,7 +4709,7 @@ function athleteView(){
   const a = getUser(aid);
   if (TAB_ALIAS[ui.tab]){ const old = ui.tab; ui.tab = TAB_ALIAS[old];
     if (old === 'mois') ui.ssub = 'mois'; if (old === 'ex') ui.bsub = 'exercices'; if (old === 'lib') ui.bsub = 'seances'; if (old === 'strava') ui.psub = 'strava'; }
-  const clubAcc = isClubAccount(me) && !realMe, tabs = clubAcc ? ['gclub', 'param'] : ['agenda', 'stats', 'biblio', 'param', ...(canManageClub() ? ['gclub'] : [])];
+  const clubAcc = isClubAccount(me) && !realMe, tabs = clubAcc ? ['gclub', 'param'] : ['agenda', 'stats', 'biblio', 'mental', 'param', ...(canManageClub() ? ['gclub'] : [])];
   if (!tabs.includes(ui.tab)) ui.tab = clubAcc ? 'gclub' : 'agenda';
   if (clubAcc && ui.tab === 'param' && !['compte', 'abo'].includes(ui.psub)) ui.psub = 'compte';
   const head = me.role === 'developpeur'
@@ -4090,6 +4723,8 @@ function athleteView(){
     body = subNav('bsub', [['accueil','Accueil'],['seances','Séances types'],['plans','Plans'],['exercices','Exercices'],['astuces','Astuces']]) +
       (ui.bsub === 'accueil' ? libHomeView() : ui.bsub === 'astuces' ? tipsView() : ui.bsub === 'plans' ? (has('plans') ? '' : '<div class="lockbox sm"><b>👀 Plans en consultation</b><span>Avec l\'offre Basic, vous pouvez consulter tous les plans proposés. Pour les ajouter à votre agenda, passez à l\'offre Premium. <a href="#" data-a="upgrade" data-v="standard">Passer en Premium</a></span></div>') + pwView(aid) : ui.bsub === 'exercices' ? (has('exercises') ? '' : lockBox('exercises', true)) + exercisesView() : (has('library') ? '' : lockBox('library', true)) + libSessionsView(aid));
     if (!has('library') && ui.bsub !== 'astuces') body = subNav('bsub', [['seances','Bibliothèque'],['astuces','Astuces']]) + libPromoView();
+  } else if (ui.tab === 'mental'){
+    body = mentalView(aid);
   } else if (ui.tab === 'gclub'){
     body = clubManageView();
   } else if (ui.tab === 'param' && clubAcc){
@@ -4099,7 +4734,7 @@ function athleteView(){
   } else body = weekPage(aid);
   return `${head}
     ${body}
-    <nav class="botnav">${(clubAcc ? [['gclub','🏟️','Mon club'],['param','⚙️','Réglages']] : [['agenda','📅','Semaine'],['stats','📈','Stats'],['biblio','📚','Biblio'],['param','⚙️','Réglages'], ...(canManageClub() ? [['gclub','🏟️','Club']] : [])]).map(([k, ic, l]) =>
+    <nav class="botnav">${(clubAcc ? [['gclub','🏟️','Mon club'],['param','⚙️','Réglages']] : [['agenda','📅','Semaine'],['stats','📈','Stats'],['biblio','📚','Biblio'],['mental','🧠','Mental'],['param','⚙️','Réglages'], ...(canManageClub() ? [['gclub','🏟️','Club']] : [])]).map(([k, ic, l]) =>
       `<button class="${ui.tab === k ? 'on' : ''}" data-a="tab" data-v="${k}"><span class="bi">${ic}</span><span class="bl">${l}</span></button>`).join('')}</nav>`;
 }
 
@@ -5091,7 +5726,8 @@ function exportMyData(){
   const data = {exporte_le:new Date().toISOString(), application:'CC2S Kit Triathlon',
     profil:{nom:me.name, identifiant:me.login || null, abonnement:me.license, parametres:me.params, consentement:me.consentAt || null},
     seances:mine, partages:(state.shares || []).filter(x => x.ownerId === me.id || x.viewerId === me.id),
-    messages:(state.messages || []).filter(m => m.fromId === me.id || m.toId === me.id || mine.some(s => s.id === m.sessionId))};
+    messages:(state.messages || []).filter(m => m.fromId === me.id || m.toId === me.id || mine.some(s => s.id === m.sessionId)),
+    coaching_mental:(state.mental || []).filter(x => x.athleteId === me.id || x.authorId === me.id).map(x => ({type:x.kind, contenu:x.data, modifie_le:x.at}))};
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], {type:'application/json'}));
   a.download = 'mes-donnees-cc2s-' + todayStr() + '.json'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
 }
