@@ -19,7 +19,7 @@
 <meta name="twitter:title" content="CC2S Kit Triathlon">
 <meta name="twitter:description" content="Kit Triathlon de CC2S : suivi d'entraînement natation, vélo, course à pied et renforcement. Séances, bilans, plans d'entraînement, coach et club, sur téléphone et ordinateur.">
 <meta name="twitter:image" content="https://kit-triathlon.vercel.app/icons/og-image.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-mJSAj1u8VrutEZAB0K8yiAR918+TJA6pIefUkOYsHh4='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-AJAGoLywr44diQ2atffRwHS9lSgdHMtkFvVBiFxz7nc='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit Triathlon — suivi coach & athlètes</title>
@@ -208,6 +208,17 @@ table.grid input{width:100%;border:1px solid var(--line);border-radius:6px;paddi
 .tpli .tt{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tpli .ds{color:var(--muted);font-size:.72rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tpli .lgraph{width:90px}
+/* v114 : liste de la bibliothèque après les écrans intermédiaires */
+.modal.libpick{width:min(1000px,96vw)!important;max-width:none!important;height:min(94vh,980px);display:flex;flex-direction:column;overflow:hidden!important}
+.modal.libpick .tpllist{flex:1;min-height:0;max-height:none!important;overflow:hidden!important;display:flex;flex-direction:column}
+.modal.libpick .pkframe{flex:1;min-height:0;display:flex;flex-direction:column}
+.modal.libpick .pkframe .pkrows,.modal.libpick .pkframe .pkrows[class]{flex:1;min-height:0;max-height:none!important;overflow-y:auto}
+.modal.libpick .tpli{grid-template-columns:28px minmax(0,1fr) auto;gap:12px;padding:14px 12px;font-size:1rem}
+.modal.libpick .tpli .tt{white-space:normal;font-size:1.08rem;font-weight:700;line-height:1.3}
+.modal.libpick .tpli .tt .tag,.modal.libpick .tpli .ds,.modal.libpick .tpli .lgraph{display:none}
+.modal.libpick .tpli b{font-size:1.15rem;white-space:nowrap}
+.modal.libpick .tpli .picons svg{width:22px;height:22px}
+@media (max-width:640px){.modal.libpick{width:100vw!important;height:100dvh;max-height:none;border-radius:0}.modal.libpick .tpli{padding:12px 8px}}
 .ichips{display:flex;gap:4px;flex-wrap:wrap}
 .ichips span{padding:0 5px;border-radius:4px;font-size:.7rem;font-weight:600;color:#1d2a36}
 .sportpick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
@@ -232,6 +243,11 @@ h2{font-size:1.25rem}
 .d2 .h{display:flex;justify-content:space-between;align-items:center;padding:3px 4px 3px 7px;border-bottom:1px solid #eef2f5;font-size:.78rem;font-weight:600}
 .d2 .h button{border:0;background:none;color:var(--muted);font-size:1rem;line-height:1;padding:0 4px;border-radius:4px}
 .d2 .h button:hover{background:#eef2f5;color:var(--accent)}
+/* v114 : « + » d'ajout d'une journée */
+.d2 .h button.dadd,.mch button.dadd{position:relative;width:26px;height:26px;padding:0;border-radius:50%;border:2px solid var(--accent,#1677b8);color:var(--accent,#1677b8);background:#fff;font-size:1.2rem;font-weight:800;line-height:1;display:inline-flex;align-items:center;justify-content:center;transition:transform .15s,background .15s,color .15s;cursor:pointer}
+.d2 .h button.dadd:hover,.d2 .h button.dadd:focus-visible,.mch button.dadd:hover,.mch button.dadd:focus-visible{transform:scale(1.3);background:var(--accent,#1677b8);color:#fff;z-index:5}
+.dadd[data-tip]:hover::after,.dadd[data-tip]:focus-visible::after{content:attr(data-tip);position:absolute;top:calc(100% + 6px);right:-4px;transform:scale(.77);transform-origin:top right;white-space:nowrap;background:#1f2a36;color:#fff;font-size:.8rem;font-weight:600;padding:5px 9px;border-radius:6px;box-shadow:0 4px 12px rgba(0,0,0,.2);pointer-events:none}
+.mch button.dadd{width:22px;height:22px;font-size:1rem}
 .d2 .b{padding:4px;display:flex;flex-direction:column;gap:3px}
 .c2{border:0;border-left:4px solid;border-radius:5px;padding:3px 5px;text-align:left;font-size:.75rem;line-height:1.25;width:100%}
 .c2 .t{font-weight:600;white-space:normal;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.2;overflow-wrap:anywhere}
@@ -1462,6 +1478,57 @@ body.mtopen{overflow:hidden}
 .mtf-res{gap:12px} .mtf-av{background:rgba(214,69,65,.18);border-radius:12px;padding:10px 14px;max-width:700px} .mtf-al{background:rgba(47,143,106,.25);border-radius:12px;padding:12px 16px;font-size:1.25rem;font-weight:700;max-width:700px}
 @media (prefers-reduced-motion:reduce){#mtf-orb{transition:none!important}}
 
+
+/* ===== v114 : club, jour, tutoriel ===== */
+.clhead{display:flex;align-items:baseline;gap:10px;margin:0 0 8px;font-size:1.05rem}
+.clnav{margin-bottom:10px;flex-wrap:wrap}
+.clpane h4{margin-top:0}
+.clwk{margin:0 0 8px}
+.clfl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0}
+.clfl>.ztxt{min-width:58px}
+.clrank{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:4px}
+.clrank li{display:grid;grid-template-columns:38px minmax(90px,1.2fr) 2fr auto;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;background:#f7f9fb;border:1px solid #edf1f5}
+.clrank li.moi{background:#fff6dc;border-color:#f0d27a;font-weight:700}
+.clrank li.pod1{border-left:4px solid #d4a017}.clrank li.pod2{border-left:4px solid #9aa5b1}.clrank li.pod3{border-left:4px solid #b87333}
+.clr{font-size:1.2rem;text-align:center;font-weight:800}
+.cln{overflow:hidden;text-overflow:ellipsis}.cln small{color:var(--muted);font-weight:500}.cln .clok{display:block;color:#2f8f6a}
+.clbar{position:relative;height:10px;background:#e6edf3;border-radius:6px;overflow:visible}
+.clbar i{display:block;height:100%;background:linear-gradient(90deg,#1677b8,#2fa3d6);border-radius:6px}
+.clbar em{position:absolute;top:-4px;bottom:-4px;width:2px;background:#c8102e}
+.clrank b{white-space:nowrap;text-align:right;min-width:62px}
+.clpts{color:#2f8f6a;font-weight:700;font-size:.85rem}
+.clrank li:has(.clpts){grid-template-columns:38px 1fr auto auto}
+@media (max-width:560px){.clrank li{grid-template-columns:30px 1fr auto;gap:6px}.clrank li .clbar{grid-column:2/4;grid-row:2}}
+.cldefi{border:1.5px solid #dfe7ee;border-radius:12px;padding:10px 12px;margin:0 0 10px;background:#fff}
+.cldefi.cl-encours{border-color:#9ec3dd}.cldefi.cl-fini{background:#fbfcfd}
+.cldh{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.cldh b{display:block;font-size:1.02rem}.cldh small{color:var(--muted)}
+.clst{font-size:.8rem;font-weight:700;background:#eef3f7;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.cldact{display:flex;gap:4px}
+.cltab tr.moi td{background:#fff6dc;font-weight:700}
+.clcopy{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#eef6fb;border:1px solid #cfe2ef;border-radius:10px;padding:8px 12px;margin:0 0 10px}
+.clagtxt{margin:0 0 8px}
+.clro [data-a="new"],.clro .dadd{display:none!important}
+.dday{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;max-width:760px;margin:0 auto;min-width:0}
+.dday>*{min-width:0}.dcard{grid-template-columns:44px minmax(0,1fr) auto!important}.dct{min-width:0;overflow:hidden}.dcg svg{max-width:100%;height:auto}.dadd2{width:100%;box-sizing:border-box}
+.dcard{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;text-align:left;background:var(--b,#fff);border:2px solid var(--c);border-radius:14px;padding:12px 14px;cursor:pointer;width:100%}
+.dcard.done{box-shadow:inset 6px 0 0 #2f8f6a}
+.dci{display:flex;justify-content:center;color:var(--c)}
+.dct b{display:block;font-size:1.08rem}.dct small{color:var(--muted)}.dcg{display:block;margin-top:4px;max-width:420px}
+.dcd{text-align:right}.dcd b{display:block;font-size:1.2rem}.dcd small{color:#2f8f6a;font-weight:700}
+.dadd2{display:flex;align-items:center;justify-content:center;gap:10px;border:2px dashed #9ec3dd;background:#f5faff;border-radius:14px;padding:14px;font-weight:700;font-size:1rem;color:var(--accent,#1677b8);cursor:pointer}
+.dadd2 span{display:inline-flex;width:30px;height:30px;border-radius:50%;border:2px solid currentColor;align-items:center;justify-content:center;font-size:1.3rem;transition:transform .15s}
+.dadd2:hover span{transform:scale(1.25)}
+.dtot{text-align:center;color:var(--muted)}
+.ssec.stuto{margin-top:6px;border-top:1px solid #e5ebf0}
+.tutonav{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-bottom:10px}
+.tutonav button{display:flex;align-items:center;gap:8px;border:1.5px solid #dfe7ee;background:#fff;border-radius:10px;padding:10px;font-weight:700;cursor:pointer;text-align:left}
+.tutonav button span{font-size:1.3rem}.tutonav button.on{background:#111;color:#fff;border-color:#111}
+.tutobox{border:1px solid #e1e8ef;border-radius:12px;padding:12px 14px;background:#fff}
+.tutobox h5{margin:0 0 8px;font-size:1.05rem}
+.tutobox ol{margin:0 0 10px;padding-left:22px;display:grid;gap:8px}
+.tutobox li b{display:block}.tutobox li span{color:#3b4754}
+
 #printzone{display:none}
 @media print{
   @page{size:A4;margin:12mm}
@@ -1759,6 +1826,8 @@ function hrLimits(u, sport){
 const PCT_LAB = {run:'% VMA', bike:'% PMA', swim:'% vit. seuil'};
 const PACE_LAB = {run:'Allure', bike:'Puissance', swim:'Allure'};
 const RPE_OF = {I1:'1–2', I2:'3–4', I3:'5', I4:'6–7', I5:'8', I6:'9', I7:'10'};
+const RPE_MID = {I1:2, I2:3, I3:5, I4:6, I5:8, I6:9, I7:10};
+const rfRpe = st => critOf(st) === 'rpe' && numv(st.cval) > 0 ? String(Math.round(numv(st.cval))) : String(RPE_MID[st.int || 'I2'] || 3);
 const RPE_TO = r => r <= 2 ? 'I1' : r <= 4 ? 'I2' : r <= 5 ? 'I3' : r <= 7 ? 'I4' : r <= 8 ? 'I5' : r <= 9 ? 'I6' : 'I7';
 const inRange = (v, pr) => pr && (v >= (pr[0] || 0)) && (pr[1] == null || v < pr[1]);
 const numv = v => parseFloat(String(v == null ? '' : v).replace(',', '.'));
@@ -2488,7 +2557,8 @@ const libPFrom = r => ({ownerId:r.owner_id, id:r.id, title:r.title, desc:r.descr
 const libPTo = p => ({id:p.id, title:p.title, descr:p.desc || '', weeks:p.weeks});
 
 function takeSnapshot(){
-  snap.sessions = new Map(state.sessions.map(s => [s.id, J(sessTo(s))]));
+  snap.sessions = new Map(state.sessions.filter(s => !s.club).map(s => [s.id, J(sessTo(s))]));
+  snap.clubS = new Map(state.sessions.filter(s => s.club).map(s => [s.id, J(clubSessTo(s))]));
   snap.users = new Map(state.users.map(u => [u.id, J(userTo(u))]));
   snap.libS = new Map(state.library.sessions.filter(t => !t.builtin).map(t => [t.id, J(libSTo(t))]));
   snap.libP = new Map(state.library.plans.filter(p => !p.builtin).map(p => [p.id, J(libPTo(p))]));
@@ -2535,6 +2605,7 @@ async function loadAll(){
   if ((realMe || me) && (realMe || me).role === 'developpeur'){ await loadUsage(); await loadBackups(); state.audience = await loadAudience(null); }
   await loadCourses();
   await loadClubs();
+  await loadClubSeances();
   try { const sh = await sb.from('shares').select('*'); state.sharesErr = sh.error ? sh.error.message : ''; state.shares = sh.error ? [] : (sh.data || []).map(r => ({ownerId:r.owner_id, viewerId:r.viewer_id})); } catch(e){ state.shares = []; state.sharesErr = String(e && e.message || e); }
   me = getUser(me.id) || me;
   if (realMe) realMe = getUser(realMe.id) || realMe;
@@ -2568,7 +2639,9 @@ async function flush(){
   if (saving){ saveAgain = true; return; }
   saving = true;
   try {
-    snap.sessions = await diffSync(state.sessions, snap.sessions, sessTo, 'sessions');
+    clubNormalize();
+    snap.sessions = await diffSync(state.sessions.filter(s => !s.club), snap.sessions, sessTo, 'sessions');
+    if (clubLead()) snap.clubS = await diffSync(state.sessions.filter(s => s.club && s.club === me.clubId), snap.clubS || new Map(), clubSessTo, 'club_seances');
     // Profils : uniquement des mises à jour (jamais de création depuis le navigateur)
     for (const u of state.users){
       const v = J(userTo(u));
@@ -3822,11 +3895,275 @@ document.addEventListener('click', async e => {
 });
 document.addEventListener('keydown', e => { if (!MTX) return; if (e.key === 'Escape'){ ui.mt.sim = null; mtClose(); } else if ((e.key === 'ArrowRight' || e.key === ' ') && MTX.r){ e.preventDefault(); document.querySelector('#mtfull [data-a="mtfnext"].btn') && document.querySelector('#mtfull [data-a="mtfnext"].btn').click(); } });
 
+// ===================== v114 : RUBRIQUE CLUB, VUE JOUR, TUTORIEL =====================
+// Classements (totaux par identifiant, calculés par la base : club_classement), défis du club (club_defis),
+// classement annuel (points 10-8-6-5-4-3-2-1), agenda de séances du club (club_seances) avec le même éditeur
+// que l'agenda perso : les séances du club ont un athlète « club:<id> » et sont enregistrées dans club_seances.
+const CL_SPORTS = [['swim','🏊 Natation'],['bike','🚴 Vélo'],['run','🏃 CAP'],['strength','💪 Renfo']];
+const CL_PTS = [10, 8, 6, 5, 4, 3, 2, 1];
+const isClubAid = id => typeof id === 'string' && id.startsWith('club:');
+const clubAidOf = c => 'club:' + c;
+const _clPseudo = {};
+function clubPseudoUser(id){
+  const cid = id.slice(5), c = ((state && state.clubs) || []).find(x => x.id === cid);
+  const u = _clPseudo[id] = _clPseudo[id] || {id, params:{}, hr:{z1:0, z2:0}, license:'coach', role:'utilisateur', approved:true, clubPseudo:true, clubId:cid};
+  u.name = c ? 'Agenda du club ' + c.nom : 'Agenda du club'; return u;
+}
+// dirigeant (ou compte club) d'un club à licence active : peut écrire l'agenda du club et les défis
+const clubLead = () => !!me && !realMe && !!me.clubId && (me.clubDir || isClubAccount(me)) && clubOk(clubOf(me));
+const clubSessTo = s => { const r = sessTo(s); return {id:r.id, club_id:s.club, date:r.date, sport:r.sport, title:r.title, blocks:r.blocks, opts:r.opts}; };
+function clubNormalize(){ for (const s of (state && state.sessions) || []) if (!s.club && isClubAid(s.athleteId)) s.club = s.athleteId.slice(5); }
+async function loadClubSeances(){
+  state.sessions = state.sessions.filter(s => !s.club); state.clubDefis = []; snap.clubS = new Map();
+  const m = realMe ? null : me; if (!m || !m.clubId) return;
+  try { await sb.rpc('club_defis_cloturer'); } catch(e){}
+  try {
+    const [cs, cd] = await Promise.all([sb.from('club_seances').select('*').eq('club_id', m.clubId), sb.from('club_defis').select('*').eq('club_id', m.clubId).order('du', {ascending:false})]);
+    const L = cs.error ? [] : (cs.data || []).map(r => Object.assign(sessFrom(Object.assign({}, r, {athlete_id:clubAidOf(r.club_id), bilan:null})), {club:r.club_id}));
+    state.sessions.push(...L); snap.clubS = new Map(L.map(s => [s.id, J(clubSessTo(s))]));
+    state.clubDefis = cd.error ? [] : (cd.data || []); state.clubErr = cs.error ? cs.error.message : '';
+  } catch(e){ state.clubErr = String(e && e.message || e); }
+}
+// copie d'une séance du club dans l'agenda perso
+function clubCopy(s){
+  const ns = JSON.parse(JSON.stringify(s)); ns.id = newId(); ns.athleteId = me.id; delete ns.club; ns.bilan = emptyBilan(); delete ns.stravaId; delete ns.prevu; ns.ord = undefined;
+  state.sessions.push(ns); save(); return ns;
+}
+const clubCopyBar = s => `<div class="clcopy"><span>🏟️ Séance de l'agenda du club</span>${me && me.clubId === s.club && !realMe ? `<button class="btn primary sm" data-a="clubcopy" data-id="${s.id}">➕ Ajouter à mon agenda</button>` : ''}</div>`;
+
+// ---------- valeurs
+const clVal = (v, crit) => crit === 'distance' ? (v >= 1000 ? (v / 1000).toFixed(v >= 100000 ? 0 : 1).replace('.', ',') + ' km' : Math.round(v) + ' m') : (v >= 60 ? fmtC(v) : '0');
+const weekEnd = ws => addDays(ws, 6);
+
+// ---------- vue
+function clubTabView(){
+  const c = clubOf(me);
+  if (isClubAccount(me) && (!me.clubId || !c)) return clubManageView();
+  if (!me.clubId || !c) return `<div class="pane dense"><h4>🏟️ Club</h4><p class="ztxt" style="margin:0 0 8px">Vous n'êtes rattaché à aucun club. Demandez votre adhésion avec le numéro de votre club.</p>${clubJoinHTML()}</div>`;
+  ui.clsub = ui.clsub || (isClubAccount(me) ? 'gestion' : 'classement');
+  const opts = [['classement','🏆 Classement'],['agenda','📅 Agenda club'],['defis','🎯 Défis'],['annee','📊 Année'], ...(canManageClub() ? [['gestion','⚙️ Gestion']] : [])];
+  if (!opts.some(o => o[0] === ui.clsub)) ui.clsub = 'classement';
+  const nav = `<div class="seg subnav clnav">${opts.map(([k, l]) => `<button class="${ui.clsub === k ? 'on' : ''}" data-a="clsub" data-v="${k}">${l}</button>`).join('')}</div>`;
+  const head = `<div class="clhead"><b>🏟️ ${esc(c.nom)}</b><span class="ztxt">n° ${esc(c.numero)}${state.clubErr ? ' · ⚠️ ' + esc(state.clubErr) : ''}</span></div>`;
+  let body = '';
+  if (ui.clsub === 'agenda') body = clubAgendaView(c);
+  else if (ui.clsub === 'defis') body = clubDefisView(c);
+  else if (ui.clsub === 'annee') body = clubYearView(c);
+  else if (ui.clsub === 'gestion') body = clubManageView();
+  else body = clubRankView(c);
+  return head + nav + body;
+}
+function clChips(key, list, sel, multi){
+  return `<div class="mt-chips">${list.map(([k, l]) => { const on = multi ? sel.includes(k) : sel === k;
+    return `<button class="mtchip ${on ? 'on' : ''}" data-a="clflt" data-k="${key}" data-v="${k}" aria-pressed="${on}">${l}</button>`; }).join('')}</div>`;
+}
+// classement de la semaine (chargé par la base, puis affiché)
+function clubRankView(c){
+  const F = ui.clf = ui.clf || {ws:mondayOf(todayStr()), sports:[], crit:'temps'};
+  const key = JSON.stringify([c.id, F.ws, F.sports, F.crit]), R = ui.clR && ui.clR.key === key ? ui.clR : null;
+  if (!R && !(ui.clR && ui.clR.loading === key)) clubRankLoad(c, key, F.ws, weekEnd(F.ws), F.sports, F.crit, null);
+  return `<div class="pane dense clpane"><h4>🏆 Classement de la semaine</h4>
+    <div class="weeknav clwk"><button class="btn sm" data-a="clwk" data-v="-1">◀</button><div class="label">${weekLabel(F.ws)}</div><button class="btn sm" data-a="clwk" data-v="1">▶</button><button class="btn sm ghost" data-a="clwk" data-v="0">Cette semaine</button></div>
+    <div class="clfl"><span class="ztxt">Sports</span>${clChips('sports', [['', 'Tous'], ...CL_SPORTS.filter(([k]) => F.crit !== 'distance' || k !== 'strength')], F.sports.length ? F.sports : '', true)}</div>
+    <div class="clfl"><span class="ztxt">Critère</span>${clChips('crit', [['temps','⏱ Temps'],['distance','📏 Distance']], F.crit)}</div>
+    ${rankListHTML(R, F.crit)}
+    <p class="ztxt" style="margin:8px 0 0">Seules les séances <b>validées</b> comptent. Les membres apparaissent sous leur identifiant ; le détail des séances n'est jamais partagé.${F.crit === 'distance' ? ' Distance : mesurée (montre, Strava) ou, à défaut, estimée d\'après la séance.' : ''}</p></div>`;
+}
+function rankListHTML(R, crit, cible){
+  if (!R || R.loading) return '<p class="ztxt">Chargement du classement…</p>';
+  if (R.err) return `<p class="warn">Classement indisponible : ${esc(R.err)}</p>`;
+  const on = R.rows.filter(r => +r.valeur > 0), off = R.rows.filter(r => !(+r.valeur > 0)), meOff = off.find(r => r.moi);
+  if (!on.length) return `<p class="ztxt">Personne n'a encore validé de séance sur cette période.${meOff ? ' À vous de lancer le mouvement 💪' : ''}</p>`;
+  const max = Math.max(...on.map(r => +r.valeur), cible || 0);
+  return `<ol class="clrank">${on.map(r => `<li class="${r.moi ? 'moi' : ''} ${r.rang <= 3 ? 'pod' + r.rang : ''}"><span class="clr">${r.rang <= 3 ? ['🥇','🥈','🥉'][r.rang - 1] : r.rang}</span>
+      <span class="cln">${esc(r.login)}${r.moi ? ' <small>(vous)</small>' : ''}${r.atteint ? ` <small class="clok">✓ objectif atteint le ${frDate(r.atteint)}</small>` : ''}</span>
+      <span class="clbar"><i style="width:${Math.max(3, Math.round(+r.valeur / max * 100))}%"></i>${cible ? `<em style="left:${Math.round(cible / max * 100)}%" title="Objectif"></em>` : ''}</span><b>${clVal(+r.valeur, crit)}</b></li>`).join('')}</ol>
+    ${off.length ? `<p class="ztxt" style="margin:6px 0 0">${off.length} membre${off.length > 1 ? 's' : ''} sans séance validée${meOff ? ' (dont vous)' : ''}.</p>` : ''}`;
+}
+async function clubRankLoad(c, key, du, au, sports, crit, cible, slot){
+  slot = slot || 'clR'; ui[slot] = {key, loading:key};
+  try { const r = await sb.rpc('club_classement', {p_club:c.id, p_du:du, p_au:au, p_sports:sports && sports.length ? sports : null, p_crit:crit, p_cible:cible});
+    ui[slot] = r.error ? {key, err:r.error.message} : {key, rows:r.data || []};
+  } catch(e){ ui[slot] = {key, err:String(e && e.message || e)}; }
+  if (ui.tab === 'club') render();
+}
+// agenda de séances du club : même agenda que l'agenda perso
+function clubAgendaView(c){
+  const lead = clubLead();
+  return `<div class="clag ${lead ? '' : 'clro'}"><p class="ztxt clagtxt">${lead ? '✏️ Vous alimentez l\'agenda du club comme votre agenda : ➕ sur un jour, bibliothèque, glisser-déposer… Les membres voient ces séances et peuvent les copier dans leur agenda.' : '📅 Séances proposées par les dirigeants du club. Ouvrez une séance puis « ➕ Ajouter à mon agenda » pour la suivre et la valider.'}</p>
+    ${weekPage(curAid())}</div>`;
+}
+// défis
+const defiState = d => d.cloture_at ? 'fini' : d.du > todayStr() ? 'avenir' : d.au < todayStr() ? 'calcul' : 'encours';
+const defiObj = d => d.mode === 'premier' ? `le 1er à ${clVal(+d.cible, d.critere)}` : `le plus ${d.critere === 'distance' ? 'de distance' : 'de temps'}`;
+const defiSports = d => (d.sports || []).length ? d.sports.map(k => (CL_SPORTS.find(x => x[0] === k) || [k, k])[1]).join(' · ') : 'tous sports';
+function clubDefisView(c){
+  const D = state.clubDefis || [], cur = D.filter(d => ['encours', 'calcul'].includes(defiState(d))), next = D.filter(d => defiState(d) === 'avenir'), done = D.filter(d => d.cloture_at);
+  const card = d => { const st = defiState(d);
+    let live = '';
+    if (st === 'encours' || st === 'calcul'){ const key = JSON.stringify(['defi', d.id, d.du, d.au]), slot = 'clD_' + d.id, R = ui[slot] && ui[slot].key === key ? ui[slot] : null;
+      if (!R) clubRankLoad(c, key, d.du, d.au, d.sports, d.critere, d.mode === 'premier' ? +d.cible : null, slot);
+      live = rankListHTML(R, d.critere, d.mode === 'premier' ? +d.cible : null); }
+    else if (d.cloture_at){ const res = Array.isArray(d.resultats) ? d.resultats : [];
+      live = res.length ? `<ol class="clrank">${res.slice(0, ui.clOpen === d.id ? 999 : 5).map(r => `<li class="${r.membre === me.id ? 'moi' : ''} ${r.rang <= 3 ? 'pod' + r.rang : ''}"><span class="clr">${r.rang <= 3 ? ['🥇','🥈','🥉'][r.rang - 1] : r.rang}</span><span class="cln">${esc(r.login)}${r.membre === me.id ? ' <small>(vous)</small>' : ''}</span><span class="clpts">+${CL_PTS[r.rang - 1] || 0} pts</span><b>${clVal(+r.valeur, d.critere)}</b></li>`).join('')}</ol>${res.length > 5 && ui.clOpen !== d.id ? `<button class="lk" data-a="cldopen" data-id="${d.id}">Voir les ${res.length} participants</button>` : ''}` : '<p class="ztxt">Aucun participant.</p>'; }
+    return `<div class="cldefi cl-${st}"><div class="cldh"><div><b>🎯 ${esc(d.titre)}</b><small>${frDate(d.du)} → ${frDate(d.au)} · ${esc(defiSports(d))} · objectif : ${esc(defiObj(d))}</small></div>
+        <span class="clst">${{encours:'⏳ en cours', calcul:'⌛ résultats cette nuit', avenir:'🗓️ à venir', fini:'🏁 terminé'}[st]}</span>
+        ${clubLead() && !d.cloture_at ? `<span class="cldact"><button class="ib" title="Modifier" data-a="cldedit" data-id="${d.id}">✏️</button><button class="ib red" title="Supprimer" data-a="clddel" data-id="${d.id}">🗑</button></span>` : clubLead() ? `<span class="cldact"><button class="ib red" title="Supprimer (retire aussi ses points du classement annuel)" data-a="clddel" data-id="${d.id}">🗑</button></span>` : ''}</div>
+      ${st === 'avenir' ? '<p class="ztxt" style="margin:4px 0 0">Le classement démarre le premier jour du défi.</p>' : live}</div>`; };
+  return `<div class="pane dense clpane"><h4>🎯 Défis du club</h4>
+    ${clubLead() ? '<div style="margin:0 0 8px"><button class="btn primary sm" data-a="cldedit" data-id="">➕ Nouveau défi</button></div>' : ''}
+    ${cur.length ? `<div class="lab">En cours</div>${cur.map(card).join('')}` : ''}
+    ${next.length ? `<div class="lab">À venir</div>${next.map(card).join('')}` : ''}
+    ${done.length ? `<div class="lab">Terminés</div>${done.map(card).join('')}` : ''}
+    ${!D.length ? `<p class="ztxt">Aucun défi pour le moment.${clubLead() ? ' Créez le premier avec « ➕ Nouveau défi ».' : ' Les dirigeants du club peuvent en proposer.'}</p>` : ''}
+    <p class="ztxt" style="margin:8px 0 0">À la fin d'un défi, les résultats sont figés pendant la nuit et chaque membre reçoit une notification 🔔. Points au classement de l'année : 10 pour le 1er, puis 8, 6, 5, 4, 3, 2, 1.</p></div>`;
+}
+function clubDefiModal(id){
+  const d = id ? (state.clubDefis || []).find(x => x.id === id) : null, t = todayStr();
+  const v = d || {titre:'', du:t, au:addDays(t, 6), sports:[], critere:'temps', mode:'max', cible:null};
+  ui.cld = {sports:(v.sports || []).slice(), critere:v.critere, mode:v.mode};
+  const cib = v.cible ? (v.critere === 'distance' ? String(+v.cible / 1000).replace('.', ',') : hms3(+v.cible).replace(/^0:/, '').replace(/:00$/, '')) : '';
+  openModal(`<h3>${d ? 'Modifier le défi' : '🎯 Nouveau défi du club'}</h3>
+    <label class="mt-f">Nom du défi<input id="cld-t" maxlength="120" value="${esc(v.titre)}" placeholder="ex. Défi de janvier : le plus de CAP"></label>
+    <div class="mt-f2"><label class="mt-f">Du<input type="date" id="cld-du" value="${v.du}"></label><label class="mt-f">Au (inclus)<input type="date" id="cld-au" value="${v.au}"></label></div>
+    <div class="mt-f">Sports pris en compte <small class="ztxt">(aucun coché = tous)</small><div class="mt-chips" id="cld-sp">${CL_SPORTS.map(([k, l]) => `<button class="mtchip ${ui.cld.sports.includes(k) ? 'on' : ''}" data-a="cldopt" data-k="sports" data-v="${k}">${l}</button>`).join('')}</div></div>
+    <div class="mt-f">Critère<div class="mt-chips">${[['temps','⏱ Temps'],['distance','📏 Distance']].map(([k, l]) => `<button class="mtchip ${ui.cld.critere === k ? 'on' : ''}" data-a="cldopt" data-k="critere" data-v="${k}">${l}</button>`).join('')}</div></div>
+    <div class="mt-f">Objectif<div class="mt-chips">${[['max','🏆 Le plus élevé sur la période'],['premier','🏁 Le 1er à atteindre…']].map(([k, l]) => `<button class="mtchip ${ui.cld.mode === k ? 'on' : ''}" data-a="cldopt" data-k="mode" data-v="${k}">${l}</button>`).join('')}</div></div>
+    <label class="mt-f" id="cld-cw" style="${ui.cld.mode === 'premier' ? '' : 'display:none'}">Objectif à atteindre<span class="row" style="gap:6px;align-items:center"><input id="cld-c" style="max-width:140px" value="${esc(cib)}" placeholder="${ui.cld.critere === 'distance' ? 'ex. 100' : 'ex. 10 ou 10:30'}"><span id="cld-cu">${ui.cld.critere === 'distance' ? 'km' : 'heures (h ou h:mm)'}</span></span></label>
+    <div class="row" style="justify-content:flex-end"><button class="btn" data-a="mclose">Annuler</button><button class="btn primary" data-a="cldsave" data-id="${d ? d.id : ''}">Enregistrer</button></div>`);
+}
+
+// classement de l'année : points des défis terminés
+function clubYearView(c){
+  const Y = ui.clY = ui.clY || todayStr().slice(0, 4);
+  const D = (state.clubDefis || []).filter(d => d.cloture_at && String(d.au).slice(0, 4) === Y), T = {};
+  D.forEach(d => (d.resultats || []).forEach(r => { const k = r.membre || r.login, x = T[k] = T[k] || {login:r.login, moi:r.membre === me.id, pts:0, v:0, n:0};
+    x.pts += CL_PTS[r.rang - 1] || 0; x.n++; if (r.rang === 1) x.v++; x.login = r.login; }));
+  const L = Object.values(T).sort((a, b) => b.pts - a.pts || b.v - a.v || a.login.localeCompare(b.login));
+  let rk = 0, prev = null; L.forEach((x, i) => { if (!prev || prev.pts !== x.pts || prev.v !== x.v) rk = i + 1; x.rang = rk; prev = x; });
+  const years = [...new Set((state.clubDefis || []).map(d => String(d.au).slice(0, 4)).concat(todayStr().slice(0, 4)))].sort().reverse();
+  return `<div class="pane dense clpane"><h4>📊 Classement de l'année</h4>
+    <div class="mt-chips">${years.map(y => `<button class="mtchip ${y === Y ? 'on' : ''}" data-a="clyear" data-v="${y}">${y}</button>`).join('')}</div>
+    ${L.length ? `<table class="rep cltab"><thead><tr><th>Rang</th><th>Membre</th><th>Points</th><th>Victoires</th><th>Défis</th></tr></thead><tbody>${L.map(x => `<tr class="${x.moi ? 'moi' : ''}"><td>${x.rang <= 3 ? ['🥇','🥈','🥉'][x.rang - 1] : x.rang}</td><td>${esc(x.login)}${x.moi ? ' <small>(vous)</small>' : ''}</td><td><b>${x.pts}</b></td><td>${x.v}</td><td>${x.n}</td></tr>`).join('')}</tbody></table>`
+      : `<p class="ztxt">Aucun défi terminé en ${Y}.</p>`}
+    <p class="ztxt" style="margin:8px 0 0">${D.length} défi${D.length > 1 ? 's' : ''} terminé${D.length > 1 ? 's' : ''} en ${Y}. Points par défi : 10 pour le 1er, 8 pour le 2e, 6 pour le 3e, puis 5, 4, 3, 2, 1. Ex æquo : mêmes points.</p></div>`;
+}
+// notifications : défis terminés depuis la dernière visite
+const defisUnread = () => { if (!me || !me.clubId) return []; let t = ''; try { t = localStorage.getItem(clubSeenKey()) || ''; } catch(e){}
+  return ((state && state.clubDefis) || []).filter(d => d.cloture_at && d.club_id === me.clubId && d.cloture_at > t); };
+const defiMyRank = d => { const r = (d.resultats || []).find(x => x.membre === me.id); return r ? (r.rang === 1 ? 'vous gagnez 🥇' : `vous êtes ${r.rang}e`) : 'voir les résultats'; };
+
+// ---------- vue Jour de l'agenda
+function dayPage(aid){
+  const d = ui.day = ui.day || (ui.week <= todayStr() && todayStr() <= addDays(ui.week, 6) ? todayStr() : ui.week);
+  const list = state.sessions.filter(x => x.athleteId === aid && x.date === d).sort(byOrd), s = ui.sessionId ? getSession(ui.sessionId) : null;
+  const P = list.reduce((a, x) => a + sum(plannedZones(x)), 0), R = list.filter(isDone).reduce((a, x) => a + sum(realZones(x)), 0);
+  const ro = isClubAid(aid) && !clubLead();
+  const card = x => { const S = SPORTS[x.sport], done = isDone(x);
+    return `<button class="dcard ${done ? 'done' : ''}" style="--c:${S.color};--b:${S.bg}" data-a="open" data-id="${x.id}">
+      <span class="dci">${icon(x.sport, 26)}</span><span class="dct"><b>${esc(x.title || S.label)}</b><small>${S.label}${x.optional ? ' · facultative' : ''}${msgsOf(x.id).length ? ' · 💬' : ''}</small><span class="dcg">${sessionGraph(x, 26)}</span></span>
+      <span class="dcd"><b>${fmtC(sum(plannedZones(x)))}</b>${done ? `<small>✓ ${fmtC(sum(realZones(x)))}</small>` : ''}</span></button>`; };
+  return `${isClubAid(aid) ? '' : infoBarHTML()}<section class="zone zweek"><div class="zhead"><span class="ztitle">Jour</span></div><div class="zbody">
+      <div class="weeknav">${agvSeg()}<button class="btn sm" data-a="dnav" data-v="-1">◀</button><div class="label">${longDate(d)}${d === todayStr() ? ' · aujourd\'hui' : ''}</div><button class="btn sm" data-a="dnav" data-v="1">▶</button><button class="btn sm ghost" data-a="dnav" data-v="0">Aujourd'hui</button></div>
+      <div class="dday">${indChipHTML(aid, d)}
+        ${list.length ? list.map(card).join('') : `<p class="ztxt" style="text-align:center;margin:14px 0">${ro ? 'Aucune séance du club ce jour-là.' : '😌 Pas de séance ce jour-là.'}</p>`}
+        ${ro ? '' : `<button class="dadd2" data-a="new" data-d="${d}"><span>+</span> Ajouter une séance</button>`}
+        ${list.length ? `<div class="dtot">Prévu <b>${fmtC(P) || '–'}</b>${isClubAid(aid) ? '' : ` · Réalisé <b>${fmtC(R) || '–'}</b>`}</div>` : ''}</div>
+    </div></section>
+    ${s && ui.sfull ? sessFullHTML(s) : ''}`;
+}
+
+// ---------- tutoriel
+const TUTO = [
+  ['start','🚀','Premiers pas',[
+    ['Remplissez votre profil','Paramétrage › Profil & zones : VMA, FTP, temps au 400 m, FC. Les allures et puissances de toutes les séances en dépendent.'],
+    ['Installez l\'application','Bouton « 📲 App » en haut : l\'application s\'ajoute à l\'écran d\'accueil du téléphone, comme une vraie appli.'],
+    ['Activez les notifications','🔔 en haut › « Recevoir les notifications sur cet appareil » : messages du coach, du club, fin des défis.']]],
+  ['semaine','📅','Semaine : planifier',[
+    ['Ajouter une séance','Le « + » rond d\'une journée (ou le grand « + » d\'une case vide) : saisie manuelle, bibliothèque ou enchaînement.'],
+    ['Changer d\'affichage','Jour, Semaine, Mois ou 2 mois avec les boutons en haut de l\'agenda.'],
+    ['Déplacer, copier','Glissez une séance sur un autre jour ; Ctrl ou Alt enfoncé pour la copier.'],
+    ['PDF et montre','Dans une séance : « 📄 PDF » pour l\'imprimer, « ⬇️ » pour l\'envoyer sur une montre (fichier FIT).']]],
+  ['bilan','✅','Bilan : après la séance',[
+    ['Séance faite','Cochez la case de la séance ou « ✓ Séance faite » : le prévu devient le réalisé.'],
+    ['Corriger','Bilan › touchez une ligne pour changer sa durée ou son intensité, ou « Modifier la séance » en entier.'],
+    ['Montre et Strava','Paramétrage › Montres & applis : les activités Strava remontent toutes seules et remplissent le bilan.']]],
+  ['stats','📈','Statistiques',[
+    ['Charge et forme','Volume par sport, TSS, fraîcheur (TSB) et répartition polarisée, semaine par semaine.'],
+    ['Records et allures','Vos allures moyennes par type de séance (VMA, seuil…) pour suivre vos progrès.']]],
+  ['biblio','📚','Bibliothèque',[
+    ['Séances types','Choisissez le temps total, le type, puis les filtres : la liste propose les séances adaptées.'],
+    ['Plans','Plans IA ou plans persos sur 4 à 16 semaines, à poser dans l\'agenda en un clic.'],
+    ['Vos modèles','★ dans une séance : « Enregistrer comme séance type » pour la réutiliser.']]],
+  ['mental','🧠','Mental',[
+    ['Respiration','Cohérence cardiaque, respiration carrée, soupir physiologique… avec guidage visuel, son et vibrations.'],
+    ['Mantras et aléas','Vos phrases de course et les fiches « Si… Alors… » à visualiser avant le jour J.'],
+    ['Simulateur','Une séance guidée de 5 à 15 min qui enchaîne respiration, routine T1, aléas et mantra final.']]],
+  ['club','🏟️','Club',[
+    ['Classement','Le classement de la semaine du club, en temps ou en distance, avec un filtre par sport.'],
+    ['Agenda club','Les séances proposées par les dirigeants : « ➕ Ajouter à mon agenda » pour les suivre.'],
+    ['Défis','Les défis du club et leur classement en direct ; 10, 8, 6, 5… points au classement de l\'année.']]],
+  ['coach','🤝','Coach et partage',[
+    ['Partager avec un coach','Paramétrage › Partage : tapez l\'identifiant de votre coach.'],
+    ['Échanger','Onglet « Messages » d\'une séance : votre coach est prévenu à chaque message.']]]];
+function tutoView(){
+  const k = ui.tuto || 'start';
+  return `<div class="pane dense tuto"><h4>🎓 Tutoriel</h4><p class="ztxt" style="margin:0 0 10px">Les gestes essentiels, rubrique par rubrique. Touchez un thème.</p>
+    <div class="tutonav">${TUTO.map(([id, ic, t]) => `<button class="${k === id ? 'on' : ''}" data-a="tuto" data-v="${id}"><span>${ic}</span>${t}</button>`).join('')}</div>
+    ${TUTO.filter(x => x[0] === k).map(([id, ic, t, steps]) => `<div class="tutobox"><h5>${ic} ${t}</h5><ol>${steps.map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('')}</ol>
+      ${{semaine:'agenda', bilan:'agenda', stats:'stats', biblio:'biblio', mental:'mental', club:'club'}[id] && (id !== 'club' || me.clubId) ? `<button class="btn primary sm" data-a="tab" data-v="${{semaine:'agenda', bilan:'agenda', stats:'stats', biblio:'biblio', mental:'mental', club:'club'}[id]}">Aller à la rubrique ›</button>` : ''}</div>`).join('')}</div>`;
+}
+
+// ---------- actions
+document.addEventListener('click', async e => {
+  const el = e.target.closest && e.target.closest('[data-a]'); if (!el) return;
+  const a = el.dataset.a;
+  const known = ['clsub','clflt','clwk','clubcopy','cldedit','cldopt','cldsave','clddel','cldopen','clyear','dnav','tuto','godefis'];
+  if (!known.includes(a)) return;
+  e.preventDefault(); const v = el.dataset.v, F = ui.clf = ui.clf || {ws:mondayOf(todayStr()), sports:[], crit:'temps'};
+  switch (a){
+    case 'clsub': ui.clsub = v; ui.sessionId = null; ui.sfull = false; if (v === 'agenda' && ui.agv === 'day') ui.day = null; render(); break;
+    case 'clflt': if (el.dataset.k === 'sports'){ F.sports = !v ? [] : F.sports.includes(v) ? F.sports.filter(x => x !== v) : F.sports.concat(v); }
+      else { F.crit = v; if (v === 'distance') F.sports = F.sports.filter(x => x !== 'strength'); } render(); break;
+    case 'clwk': F.ws = v === '0' ? mondayOf(todayStr()) : addDays(F.ws, 7 * +v); render(); break;
+    case 'clubcopy': { const s = getSession(el.dataset.id); if (!s) break; const ns = clubCopy(s); ui.sfull = false; ui.sessionId = null;
+      toast(`Séance ajoutée à votre agenda le ${longDate(ns.date)}`); render(); break; }
+    case 'cldedit': if (!clubLead()){ toast('Réservé aux dirigeants du club (licence Club active).'); break; } clubDefiModal(el.dataset.id); break;
+    case 'cldopt': { const k = el.dataset.k; if (k === 'sports') ui.cld.sports = ui.cld.sports.includes(v) ? ui.cld.sports.filter(x => x !== v) : ui.cld.sports.concat(v); else ui.cld[k] = v;
+      const keep = {t:document.getElementById('cld-t').value, du:document.getElementById('cld-du').value, au:document.getElementById('cld-au').value, c:document.getElementById('cld-c').value};
+      const id = document.querySelector('[data-a="cldsave"]').dataset.id; const save0 = ui.cld; clubDefiModal(id); ui.cld = save0;
+      document.getElementById('cld-t').value = keep.t; document.getElementById('cld-du').value = keep.du; document.getElementById('cld-au').value = keep.au; document.getElementById('cld-c').value = keep.c;
+      document.querySelectorAll('#modal [data-a="cldopt"]').forEach(b => { const on = b.dataset.k === 'sports' ? ui.cld.sports.includes(b.dataset.v) : ui.cld[b.dataset.k] === b.dataset.v; b.classList.toggle('on', on); });
+      document.getElementById('cld-cw').style.display = ui.cld.mode === 'premier' ? '' : 'none';
+      document.getElementById('cld-cu').textContent = ui.cld.critere === 'distance' ? 'km' : 'heures (h ou h:mm)'; break; }
+    case 'cldsave': { const g = id => (document.getElementById(id).value || '').trim(), titre = g('cld-t'), du = g('cld-du'), au = g('cld-au');
+      if (!titre){ toast('Donnez un nom au défi.'); break; } if (!du || !au || au < du){ toast('Vérifiez les dates : la fin doit être après le début.'); break; }
+      let cible = null; if (ui.cld.mode === 'premier'){ const raw = g('cld-c').replace(',', '.');
+        cible = ui.cld.critere === 'distance' ? Math.round(parseFloat(raw) * 1000) : (raw.includes(':') || raw.includes('h') ? parseHM(raw) : Math.round(parseFloat(raw) * 3600));
+        if (!(cible > 0)){ toast('Indiquez l\'objectif à atteindre.'); break; } }
+      const row = {club_id:me.clubId, titre, du, au, sports:ui.cld.sports, critere:ui.cld.critere, mode:ui.cld.mode, cible}, id = el.dataset.id;
+      const r = id ? await sb.from('club_defis').update(row).eq('id', id).select().single() : await sb.from('club_defis').insert(row).select().single();
+      if (r.error){ toast('Échec : ' + r.error.message); break; }
+      state.clubDefis = [r.data, ...(state.clubDefis || []).filter(x => x.id !== r.data.id)].sort((x, y) => x.du < y.du ? 1 : -1);
+      Object.keys(ui).filter(k => k.startsWith('clD_')).forEach(k => delete ui[k]);
+      closeModal(); toast(id ? 'Défi modifié' : 'Défi créé : il apparaît chez tous les membres'); ui.clsub = 'defis'; render(); break; }
+    case 'clddel': { const d = (state.clubDefis || []).find(x => x.id === el.dataset.id); if (!d) break;
+      confirmBox(`Supprimer le défi « ${d.titre} »${d.cloture_at ? ' ? Ses points seront retirés du classement de l\'année.' : ' ?'}`, async () => {
+        const r = await sb.from('club_defis').delete().eq('id', d.id); if (r.error){ toast('Échec : ' + r.error.message); return; }
+        state.clubDefis = state.clubDefis.filter(x => x.id !== d.id); closeModal(); render(); }); break; }
+    case 'cldopen': ui.clOpen = el.dataset.id; render(); break;
+    case 'clyear': ui.clY = v; render(); break;
+    case 'dnav': ui.day = v === '0' ? todayStr() : addDays(ui.day || todayStr(), +v); ui.week = mondayOf(ui.day); ui.sessionId = null; render(); break;
+    case 'tuto': ui.tuto = v; render(); break;
+    case 'godefis': closeModal(); clubSeenNow(); if (me.role === 'developpeur') ui.view = 'athlete'; ui.viewAs = null; ui.tab = 'club'; ui.clsub = 'defis'; render(); break;
+  }
+});
+
 // ---------- v111 : séance en PDF (page d'impression A4 ; « Enregistrer en PDF » dans la fenêtre d'impression)
 function sessPrintHTML(s){
   const S = SPORTS[s.sport] || {label:s.sport}, T = sum(plannedZones(s)), D = s.sport === 'strength' ? 0 : estDistM(s), u = getUser(s.athleteId) || {};
   const fd = x => { if (x.mode === 'dist' && x.dist) return `${String(x.dist).replace('.', ',')} ${x.unit || 'm'}`; const v = parseMS(x.dur); return !v ? '' : v < 600 ? secLong(v) : fmtC(v); };
-  const it = x => x.crit === 'pct' && x.cval ? `${x.int || ''} · ${x.cval} %` : (x.int || '');
+  const it = x => s.sport === 'strength' ? 'RPE ' + rfRpe(x) + '/10' : x.crit === 'pct' && x.cval ? `${x.int || ''} · ${x.cval} %` : (x.int || '');
   const vids = typeof tplVideos === 'function' && s.sport === 'swim' ? tplVideos(s).map(e => e.title) : [];
   const rows = (s.blocks || []).map(b => `<tr class="pb"><th colspan="4">${(parseInt(b.reps) || 1) > 1 ? `${b.reps} × ` : ''}${esc(b.title || '')}</th></tr>` +
     (b.steps || []).map(x => `<tr><td>${esc(fd(x))}</td><td class="pi">${esc(it(x))}</td><td>${esc(x.autre || '')}</td><td class="pi">${x.fc ? 'FC ' + esc(x.fc) : ''}${x.rpe ? ' · RPE ' + esc(x.rpe) : ''}</td></tr>`).join('')).join('');
@@ -3836,11 +4173,11 @@ function sessPrintHTML(s){
       <div class="pmeta">${u.name ? esc(u.name) + ' · ' : ''}Durée ≈ <b>${fmtC(T)}</b>${D > 500 ? ` · Distance ≈ <b>${(D / 1000).toFixed(1).replace('.', ',')} km</b>` : ''}${R && R.dist ? ` · Parcours ${(R.dist / 1000).toFixed(1).replace('.', ',')} km, D+ ${Math.round(R.dplus || 0)} m` : ''}</div></div>
       <div class="plogo">CC2S<br><small>Kit Triathlon</small></div></div>
     <div class="pgraph">${sessionGraph(s, 70, false)}</div>
-    <table class="ptab"><thead><tr><th>Durée / distance</th><th>Intensité</th><th>Consigne</th><th></th></tr></thead><tbody>${rows || '<tr><td colspan="4">Pas de bloc détaillé.</td></tr>'}</tbody></table>
+    <table class="ptab"><thead><tr><th>Durée / distance</th><th>${s.sport === 'strength' ? 'Effort' : 'Intensité'}</th><th>Consigne</th><th></th></tr></thead><tbody>${rows || '<tr><td colspan="4">Pas de bloc détaillé.</td></tr>'}</tbody></table>
     ${(s.opts || {}).note ? `<div class="pbox"><b>Note</b><br>${esc(s.opts.note)}</div>` : ''}
     ${vids.length ? `<div class="pbox">🎬 Vidéos des éducatifs dans l'application : ${esc(vids.join(', '))}</div>` : ''}
     ${B.validated ? `<div class="pbox"><b>Bilan</b> — ${B.rpe ? 'RPE ' + esc(B.rpe) + '/10' : ''}${B.comment ? ' · ' + esc(B.comment) : ''}</div>` : ''}
-    <div class="pfoot">Intensités : I1 récupération · I2 endurance · I3 tempo · I4 seuil · I5 VMA / PMA · I6 vitesse · I7 sprint.<br>CC2S Kit Triathlon — ${esc(location.host || 'kit-triathlon.vercel.app')} — imprimé le ${new Date().toLocaleDateString('fr-FR')}</div>
+    <div class="pfoot">${s.sport === 'strength' ? 'Effort ressenti (RPE) : 1 très facile → 10 maximal.' : 'Intensités : I1 récupération · I2 endurance · I3 tempo · I4 seuil · I5 VMA / PMA · I6 vitesse · I7 sprint.'}<br>CC2S Kit Triathlon — ${esc(location.host || 'kit-triathlon.vercel.app')} — imprimé le ${new Date().toLocaleDateString('fr-FR')}</div>
   </div>`;
 }
 function sessPdf(s){
@@ -3852,8 +4189,8 @@ function sessPdf(s){
   toast('Dans la fenêtre d\'impression, choisissez « Enregistrer en PDF ».');
   setTimeout(() => { try { window.print(); } catch (e) { clean(); } setTimeout(() => { if (document.body.classList.contains('printing') && !matchMedia('print').matches) clean(); }, 60000); }, 150);
 }
-const getUser = id => state.users.find(u => u.id === id);
-const canEdit = s => me && (me.role === 'developpeur' || s.athleteId === me.id || followedIds().includes(s.athleteId));
+const getUser = id => state.users.find(u => u.id === id) || (isClubAid(id) ? clubPseudoUser(id) : undefined);
+const canEdit = s => me && (s.club || isClubAid(s.athleteId) ? clubLead() && me.clubId === (s.club || s.athleteId.slice(5)) : (me.role === 'developpeur' || s.athleteId === me.id || followedIds().includes(s.athleteId)));
 
 /* ===================== Rendu ===================== */
 const $app = document.getElementById('app'), $modal = document.getElementById('modal');
@@ -3861,7 +4198,16 @@ const $app = document.getElementById('app'), $modal = document.getElementById('m
 // v113 : en mode « lignes », le réalisé = le prévu + les lignes modifiées → on recalcule les totaux dès que la séance change
 const _blSig = new WeakMap();
 function syncLinesBilans(){
+  clubNormalize();
+  let chg = false;
+  const y0 = (+todayStr().slice(0, 4) - 1) + '-01-01';
   for (const s of state.sessions || []){
+    if (!s.club && me && s.athleteId === me.id && !realMe && s.sport !== 'strength' && s.date >= y0 && s.bilan && !s.bilan.dist && isDone(s)){
+      const d = Math.round(estDistM(s) || 0); if (d > 0 && s.bilan.distEst !== d){ s.bilan.distEst = d; chg = true; } }
+  }
+  if (chg) setTimeout(save, 0);
+  for (const s of state.sessions || []){
+    if (s.club) continue;
     const b = s.bilan; if (!b || b.how !== 'lines' || b.src === 'fichier' || ui.brew === s.id || !isDone(s)) continue;
     const sig = JSON.stringify([s.blocks, b.real || null, b.reps || null]); if (_blSig.get(s) === sig) continue;
     _blSig.set(s, sig); try { b.ints = plannedBilanInts(s); b.zones = zonesFromInts(b.ints); } catch(e){}
@@ -3903,7 +4249,7 @@ function render(){
 const pendingCount = () => state ? state.users.filter(u => u.role === 'utilisateur' && !u.approved).length : 0;
 // Date et heure de la version (mise à jour à chaque livraison)
 const APP_VERSION = '1.0';
-const APP_BUILD = '26/12/2026 à 22:10';
+const APP_BUILD = '27/12/2026 à 00:30';
 function loginView(){
   const m = ui.authMode || 'login';
   const f = m === 'signup' ? `
@@ -3959,7 +4305,7 @@ function stravaAuthorize(st){
 }
 
 // Choix de l'affichage de l'agenda
-const agvSeg = () => `<div class="seg agvseg">${[['week','Semaine'],['month','Mois'],['2m','2 mois']].map(([k, l]) => `<button class="${(ui.agv || 'week') === k ? 'on' : ''}" data-a="agv" data-v="${k}">${l}</button>`).join('')}</div>`;
+const agvSeg = () => `<div class="seg agvseg">${[['day','Jour'],['week','Semaine'],['month','Mois'],['2m','2 mois']].map(([k, l]) => `<button class="${(ui.agv || 'week') === k ? 'on' : ''}" data-a="agv" data-v="${k}">${l}</button>`).join('')}</div>`;
 function weekNav(){
   return `<div class="weeknav">
     ${agvSeg()}
@@ -4288,6 +4634,7 @@ const followedIds = () => me && isCoachTier(me) ? sharesOf().filter(x => x.viewe
 // Athlète affiché : le coach choisit ; un utilisateur voit le sien ou celui d'une personne qui le partage avec lui
 function curAid(){
   if (!me) return null;
+  if (ui.tab === 'club' && ui.clsub === 'agenda' && me.clubId && !realMe) return clubAidOf(me.clubId);
   if (me.role === 'developpeur') return ui.athleteId;
   return ui.viewAs && followedIds().includes(ui.viewAs) ? ui.viewAs : me.id;
 }
@@ -4462,7 +4809,7 @@ const unreadMsgs = () => ((state && state.messages) || []).filter(m => !m.seen &
 const hasUnread = sid => unreadMsgs().some(m => m.sessionId === sid);
 const newDevis = () => isDevUser() ? (state.devis || []).filter(d => d.statut === 'nouveau') : [];
 const clubDemN = () => (canManageClub()) ? (state.clubDemandes || []).length : 0;
-function bellHTML(){ const n = unreadMsgs().length + newAccounts().length + pendingCourses().length + clubUnread().length + newDevis().length + clubDemN(); return `🔔${n ? `<span class="badge">${n}</span>` : ''}`; }
+function bellHTML(){ const n = unreadMsgs().length + newAccounts().length + pendingCourses().length + clubUnread().length + newDevis().length + clubDemN() + defisUnread().length; return `🔔${n ? `<span class="badge">${n}</span>` : ''}`; }
 function chipMsgIcon(s){
   const l = msgsOf(s.id); if (!l.length) return '';
   return `<span class="mic ${hasUnread(s.id) ? 'new' : ''}" title="${l.length} message${l.length > 1 ? 's' : ''}${hasUnread(s.id) ? ' (non lu)' : ''}">💬</span>`;
@@ -4479,15 +4826,16 @@ function threadHTML(s){
 }
 // Liste des notifications
 function openNotifs(){
-  const l = unreadMsgs(), na = newAccounts(), pc = pendingCourses(), cm = clubUnread(), dv = newDevis(), cd = clubDemN();
+  const l = unreadMsgs(), na = newAccounts(), pc = pendingCourses(), cm = clubUnread(), dv = newDevis(), cd = clubDemN(), df = defisUnread();
   openModal(`<h3>🔔 Notifications</h3>${pushOK() && !ui.pushOn && Notification.permission !== 'denied' ? '<button class="btn sm" style="margin:0 0 8px" data-a="pushon">📲 Recevoir les notifications sur cet appareil</button>' : ''}
     ${pc.length ? `<div class="nlist"><button class="nrow" data-a="gocrs"><span class="nicon">🏁</span><span class="ntxt"><b>${pc.length} course(s) à valider</b> <span class="ztxt">dans le calendrier des courses : ${pc.slice(0, 3).map(c => esc(c.nom)).join(', ')}${pc.length > 3 ? '…' : ''}</span></span><span class="ngo">Valider ›</span></button></div>` : ''}
     ${cm.length ? `<div class="nlist"><button class="nrow" data-a="goclub"><span class="nicon">📣</span><span class="ntxt"><b>${cm.length} message${cm.length > 1 ? 's' : ''} du club</b> <span class="ztxt">${cm.slice(0, 2).map(m => esc(m.titre)).join(', ')}${cm.length > 2 ? '…' : ''}</span></span><span class="ngo">Lire ›</span></button></div>` : ''}
+    ${df.length ? `<div class="nlist">${df.map(d => `<button class="nrow" data-a="godefis"><span class="nicon">🏆</span><span class="ntxt"><b>Défi « ${esc(d.titre)} » terminé</b> <span class="ztxt">${esc(defiMyRank(d))}</span></span><span class="ngo">Résultats ›</span></button>`).join('')}</div>` : ''}
     ${cd ? `<div class="nlist"><button class="nrow" data-a="goclub"><span class="nicon">👋</span><span class="ntxt"><b>${cd} demande${cd > 1 ? 's' : ''} d'adhésion au club</b></span><span class="ngo">Voir ›</span></button></div>` : ''}
     ${dv.length ? `<div class="nlist"><button class="nrow" data-a="godevis"><span class="nicon">📨</span><span class="ntxt"><b>${dv.length} demande${dv.length > 1 ? 's' : ''} de devis</b> <span class="ztxt">${dv.slice(0, 3).map(d => esc(d.nom)).join(', ')}</span></span><span class="ngo">Voir ›</span></button></div>` : ''}
     ${newAccRows(na)}
-    ${!l.length && (na.length || pc.length || cm.length || dv.length || cd) ? `<div style="text-align:right;margin-top:8px">${na.length ? '<button class="btn sm" data-a="allseen">Tout marquer comme lu</button> ' : ''}<button class="btn sm" data-a="mclose">Fermer</button></div>` : ''}
-    ${!l.length && (na.length || pc.length || cm.length || dv.length || cd) ? '' : l.length ? `<div class="nlist">${l.map(m => { const s = getSession(m.sessionId), au = getUser(m.authorId);
+    ${!l.length && (na.length || pc.length || cm.length || dv.length || cd || df.length) ? `<div style="text-align:right;margin-top:8px">${na.length ? '<button class="btn sm" data-a="allseen">Tout marquer comme lu</button> ' : ''}<button class="btn sm" data-a="mclose">Fermer</button></div>` : ''}
+    ${!l.length && (na.length || pc.length || cm.length || dv.length || cd || df.length) ? '' : l.length ? `<div class="nlist">${l.map(m => { const s = getSession(m.sessionId), au = getUser(m.authorId);
       return `<button class="nrow" data-a="gomsg" data-id="${m.id}">
         <span class="nicon" style="color:${SPORTS[s.sport].ink}">${icon(s.sport, 16)}</span>
         <span class="ntxt"><b>${esc(au ? au.name : '?')}</b> ${m.kind === 'bilan' ? 'a commenté son bilan' : 'vous a écrit'} · <span class="ztxt">${esc(s.title || SPORTS[s.sport].label)}, ${longDate(s.date)}</span>
@@ -4662,8 +5010,10 @@ function sideNav(){
     if (inAth){ const a = getUser(curAid()); h += `<div class="ssec">${esc(a ? a.name : '')}</div>`; }
   } else h += '<div class="ssec">Mon espace</div>';
   const ca = isClubAccount(me) && !realMe, nd = (state && state.clubDemandes || []).length;
-  if (inAth) h += (ca ? [['gclub','🏟️','Gestion du club'],['param','⚙️','Mon compte']] : [['agenda','📅','Semaine'],['stats','📈','Statistiques'],['biblio','📚','Bibliothèque'],['mental','🧠','Mental'],['param','⚙️','Paramétrage'], ...(canManageClub() && !coach ? [['gclub','🏟️','Gestion du club']] : [])])
-    .map(([k, ic, l]) => item('tab', k, ic, l, ui.tab === k, k === 'gclub' && nd ? `<span class="badge">${nd}</span>` : '')).join('');
+  const nclub = (me.clubId && !realMe && !coach) || ca;
+  if (inAth) h += (ca ? [['club','🏟️','Mon club'],['param','⚙️','Mon compte']] : [['agenda','📅','Semaine'],['stats','📈','Statistiques'],['biblio','📚','Bibliothèque'],['mental','🧠','Mental'], ...(nclub ? [['club','🏟️','Club']] : []),['param','⚙️','Paramétrage']])
+    .map(([k, ic, l]) => item('tab', k, ic, l, ui.tab === k, k === 'club' && (nd || defisUnread().length) ? `<span class="badge">${nd + defisUnread().length}</span>` : '')).join('');
+  if (inAth) h += '<div class="ssec stuto"></div>' + item('tab', 'tuto', '🎓', 'Tutoriel', ui.tab === 'tuto');
   return h + (isClubAccount(me) && !realMe ? '' : sideTipHTML());
 }
 /* ----- Page Astuces : recherche par discipline ----- */
@@ -4719,8 +5069,10 @@ function athleteView(){
   const a = getUser(aid);
   if (TAB_ALIAS[ui.tab]){ const old = ui.tab; ui.tab = TAB_ALIAS[old];
     if (old === 'mois') ui.ssub = 'mois'; if (old === 'ex') ui.bsub = 'exercices'; if (old === 'lib') ui.bsub = 'seances'; if (old === 'strava') ui.psub = 'strava'; }
-  const clubAcc = isClubAccount(me) && !realMe, tabs = clubAcc ? ['gclub', 'param'] : ['agenda', 'stats', 'biblio', 'mental', 'param', ...(canManageClub() ? ['gclub'] : [])];
-  if (!tabs.includes(ui.tab)) ui.tab = clubAcc ? 'gclub' : 'agenda';
+  const clubAcc = isClubAccount(me) && !realMe, hasClub = !!me.clubId && !realMe && me.role !== 'developpeur';
+  if (ui.tab === 'gclub'){ ui.tab = 'club'; ui.clsub = 'gestion'; }
+  const tabs = clubAcc ? ['club', 'param', 'tuto'] : ['agenda', 'stats', 'biblio', 'mental', ...(hasClub ? ['club'] : []), 'param', 'tuto'];
+  if (!tabs.includes(ui.tab)) ui.tab = clubAcc ? 'club' : 'agenda';
   if (clubAcc && ui.tab === 'param' && !['compte', 'abo'].includes(ui.psub)) ui.psub = 'compte';
   const head = me.role === 'developpeur'
     ? `<div class="crumb"><button class="btn sm" data-a="home">← Utilisateurs</button><b>${esc(a.name)}</b></div>`
@@ -4735,16 +5087,18 @@ function athleteView(){
     if (!has('library') && ui.bsub !== 'astuces') body = subNav('bsub', [['seances','Bibliothèque'],['astuces','Astuces']]) + libPromoView();
   } else if (ui.tab === 'mental'){
     body = mentalView(aid);
-  } else if (ui.tab === 'gclub'){
-    body = clubManageView();
+  } else if (ui.tab === 'club'){
+    body = clubTabView();
+  } else if (ui.tab === 'tuto'){
+    body = tutoView();
   } else if (ui.tab === 'param' && clubAcc){
     body = subNav('psub', [['compte','Mon compte'],['abo','Offres et tarifs']]) + (ui.psub === 'abo' ? aboView(aid) : `<div class="cols2 dense">${notifHTML() + pwFormHTML() + myDataHTML()}</div>`);
   } else if (ui.tab === 'param'){
-    body = subNav('psub', [['profil','Profil & zones'],['strava','Montres & applis'],['abo','Abonnement'],['partage','Partage'],...(clubOf(getUser(aid)) || aid === me.id || isDevUser() ? [['club','Club']] : []),['compte','Mon compte']]) + (ui.psub === 'club' ? clubView(aid) : ui.psub === 'partage' ? (aid === me.id ? shareView() : '<div class="pane dense"><p class="ztxt" style="margin:0">Le partage se règle depuis le compte de la personne.</p></div>') : (ui.psub === 'compte' ? (aid === me.id ? notifHTML() + pwFormHTML() + myDataHTML() + installHTML() : '<div class="pane dense"><p class="ztxt" style="margin:0">Le mot de passe se change depuis le compte de la personne.</p></div>') : ui.psub === 'strava' ? (has('stravaAuto') ? stravaView(aid) : lockBox('stravaAuto')) : ui.psub === 'abo' ? aboView(aid) : profileView(aid)));
+    body = subNav('psub', [['profil','Profil & zones'],['strava','Montres & applis'],['abo','Abonnement'],['partage','Partage'],...(clubOf(getUser(aid)) || aid === me.id || isDevUser() ? [['club','Club']] : []),['compte','Mon compte'],['tuto','🎓 Tutoriel']]) + (ui.psub === 'tuto' ? tutoView() : ui.psub === 'club' ? clubView(aid) : ui.psub === 'partage' ? (aid === me.id ? shareView() : '<div class="pane dense"><p class="ztxt" style="margin:0">Le partage se règle depuis le compte de la personne.</p></div>') : (ui.psub === 'compte' ? (aid === me.id ? notifHTML() + pwFormHTML() + myDataHTML() + installHTML() : '<div class="pane dense"><p class="ztxt" style="margin:0">Le mot de passe se change depuis le compte de la personne.</p></div>') : ui.psub === 'strava' ? (has('stravaAuto') ? stravaView(aid) : lockBox('stravaAuto')) : ui.psub === 'abo' ? aboView(aid) : profileView(aid)));
   } else body = weekPage(aid);
   return `${head}
     ${body}
-    <nav class="botnav">${(clubAcc ? [['gclub','🏟️','Mon club'],['param','⚙️','Réglages']] : [['agenda','📅','Semaine'],['stats','📈','Stats'],['biblio','📚','Biblio'],['mental','🧠','Mental'],['param','⚙️','Réglages'], ...(canManageClub() ? [['gclub','🏟️','Club']] : [])]).map(([k, ic, l]) =>
+    <nav class="botnav">${(clubAcc ? [['club','🏟️','Mon club'],['param','⚙️','Réglages']] : [['agenda','📅','Semaine'],['stats','📈','Stats'],['biblio','📚','Biblio'],['mental','🧠','Mental'], ...(hasClub ? [['club','🏟️','Club']] : []),['param','⚙️','Réglages']]).map(([k, ic, l]) =>
       `<button class="${ui.tab === k ? 'on' : ''}" data-a="tab" data-v="${k}"><span class="bi">${ic}</span><span class="bl">${l}</span></button>`).join('')}</nav>`;
 }
 
@@ -4926,13 +5280,15 @@ function weekMini(aid){
 }
 function weekPage(aid){
   if (ui.agv === 'month' || ui.agv === '2m') return monthPage(aid);
+  if (ui.agv === 'day') return dayPage(aid);
+  const clubA = isClubAid(aid);
   const list = sessionsOf(aid, ui.week), today = todayStr();
   if (ui.sessionId && !getSession(ui.sessionId)) ui.sessionId = null;   // aucune séance n'est choisie automatiquement
   let cols = '';
   for (let i = 0; i < 7; i++){
     const d = addDays(ui.week, i), ds = list.filter(s => s.date === d), dd = parseYmd(d);
     cols += `<div class="d2 ${d===today?'today':''} ${indOn(aid, d) ? 'indday' : ''}" data-day="${d}">
-      <div class="h"><span>${DAYS[i]} ${dd.getDate()}</span><button title="Ajouter une séance" data-a="new" data-d="${d}">+</button></div>
+      <div class="h"><span>${DAYS[i]} ${dd.getDate()}</span><button class="dadd" aria-label="Ajouter une séance le ${DAYS[i]} ${dd.getDate()}" data-tip="Ajouter une séance le ${DAYS[i]} ${dd.getDate()}" data-a="new" data-d="${d}">+</button></div>
       <div class="b">${indChipHTML(aid, d)}${ds.length ? chainGroups(ds).map(g => { const chip = s => `<div id="chip-${s.id}" tabindex="0" role="button" ${canEdit(s)?'draggable="true"':''} data-drag="${s.id}" class="c2 ${s.id===ui.sessionId?'sel':''} ${!s.optional && !isDone(s) && s.date < todayStr() ? 'todo' : ''} ${s.optional ? 'opt' : ''} ${isChained(s) ? 'chn' : ''} ${prevInDay(s) && prevInDay(s).chain ? 'chd' : ''}" style="background:${SPORTS[s.sport].bg};border-left-color:${SPORTS[s.sport].color}" data-a="open" data-id="${s.id}">${chipInner(s)}</div>`; return g.length > 1 ? `<div class="chgrp" title="Enchaînement">${g.map(chip).join('<div class="chlink">⛓ enchaîné</div>')}</div>` : chip(g[0]); }).join('') : (indOn(aid, d) ? '' : `<button class="addbig" data-a="new" data-d="${d}" title="Ajouter une séance" aria-label="Ajouter une séance le ${DAYS[i]} ${dd.getDate()}">+</button>`)}</div>
     </div>`;
   }
@@ -4940,10 +5296,10 @@ function weekPage(aid){
   return `${infoBarHTML()}<section class="zone zweek"><div class="zhead"><span class="ztitle">Semaine</span></div><div class="zbody">
       ${weekNav()}
       <div class="agrow"><div class="ag">${cols}</div><aside class="wside" id="wkbilan">${weekSide(aid)}</aside></div>
-      <div id="wkcheck">${weekCheckHTML(aid, ui.week)}</div>
+      ${clubA ? '' : `<div id="wkcheck">${weekCheckHTML(aid, ui.week)}</div>`}
       <div class="hint">Glissez une séance sur un autre jour pour la déplacer (Ctrl ou Alt enfoncé pour la copier).</div>
     </div></section>
-    ${ui.sfull ? '' : todayHTML(aid)}
+    ${ui.sfull || isClubAid(aid) ? '' : todayHTML(aid)}
     ${s && !ui.sfull ? `<section class="zone zsess"><div class="zhead"><span class="ztitle">Séance</span><button class="btn sm" data-a="sesspdf" title="Enregistrer ou imprimer la séance en PDF">📄 PDF</button>${canEdit(s) ? '<button class="btn sm sfbtn" data-a="sfopen" title="Modifier la séance">✏️ Modifier</button>' : ''}<button class="mx" data-a="unsel" title="Fermer">✕</button></div><div class="zbody">
       ${routeCardHTML(s)}${detailHTML(s, 'read')}
     </div></section>` : ''}
@@ -4983,7 +5339,7 @@ function monthPage(aid){
     while (ws <= lastY){
       const wp = weekTable(aid, ws, 'prevu'), wr = weekTable(aid, ws, 'realise'), P = tTotal(wp.t), R = tTotal(wr.t);
       rows += `<div class="mrow">${Array.from({length:7}, (_, i) => { const d = addDays(ws, i), out = d.slice(0, 7) !== m.slice(0, 7), list = state.sessions.filter(x => x.athleteId === aid && x.date === d).sort(byOrd);
-        return `<div class="mcell ${out ? 'out' : ''} ${d === today ? 'today' : ''} ${indOn(aid, d) ? 'indday' : ''}" data-day="${d}"><div class="mch"><span>${parseYmd(d).getDate()}</span>${out ? '' : `<button title="Ajouter une séance" data-a="new" data-d="${d}">+</button>`}</div>${out ? '' : indChipHTML(aid, d)}
+        return `<div class="mcell ${out ? 'out' : ''} ${d === today ? 'today' : ''} ${indOn(aid, d) ? 'indday' : ''}" data-day="${d}"><div class="mch"><span>${parseYmd(d).getDate()}</span>${out ? '' : `<button class="dadd" aria-label="Ajouter une séance le ${longDate(d)}" data-tip="Ajouter une séance le ${longDate(d)}" data-a="new" data-d="${d}">+</button>`}</div>${out ? '' : indChipHTML(aid, d)}
           ${list.map(x => `<div class="mchip ${x.id === ui.sessionId ? 'sel' : ''} ${isDone(x) ? 'done' : ''} ${x.optional ? 'opt' : ''}" style="--c:${SPORTS[x.sport].color};--b:${SPORTS[x.sport].bg}" data-a="open" data-id="${x.id}" ${canEdit(x) ? 'draggable="true"' : ''} data-drag="${x.id}" title="${esc(x.title || SPORTS[x.sport].label)}">${icon(x.sport, 11)}<span>${esc(x.title || SPORTS[x.sport].label)}</span>${isDone(x) ? '✓' : ''}</div>`).join('')}${!out && !list.length && !indOn(aid, d) ? `<button class="addbig sm" data-a="new" data-d="${d}" title="Ajouter une séance" aria-label="Ajouter une séance le ${parseYmd(d).getDate()}">+</button>` : ''}</div>`; }).join('')}
         <button class="mtot" data-a="gowk" data-v="${ws}" title="Voir la semaine"><b>${fmtC(R) || '–'}</b><small>/ ${fmtC(P) || '–'}</small></button></div>`;
       ws = addDays(ws, 7);
@@ -4994,7 +5350,7 @@ function monthPage(aid){
       <div class="agmgrid ${n === 2 ? 'two' : ''}">${months.map(grid).join('')}</div>
       <div class="hint">Cliquez sur une séance pour l'afficher, sur le total d'une semaine pour l'ouvrir en vue semaine. Glissez une séance pour la déplacer.</div>
     </div></section>
-    ${ui.sfull ? '' : todayHTML(aid)}
+    ${ui.sfull || isClubAid(aid) ? '' : todayHTML(aid)}
     ${s && !ui.sfull ? `<section class="zone zsess"><div class="zhead"><span class="ztitle">Séance</span><button class="btn sm" data-a="sesspdf" title="Enregistrer ou imprimer la séance en PDF">📄 PDF</button>${canEdit(s) ? '<button class="btn sm sfbtn" data-a="sfopen" title="Modifier la séance">✏️ Modifier</button>' : ''}<button class="mx" data-a="unsel" title="Fermer">✕</button></div><div class="zbody">${detailHTML(s, 'read')}</div></section>` : ''}
     ${s && ui.sfull ? sessFullHTML(s) : ''}`;
 }
@@ -5036,6 +5392,7 @@ function intTimes(s){
 }
 function summaryHTML(s){
   const t = intTimes(s), tot = Object.values(t).reduce((a, x) => a + x, 0);
+  if (s.sport === 'strength') return `Prévu <b>${fmtC(tot)}</b>`;
   return `Prévu <b>${fmtC(tot)}</b><span class="ichips">${INTS.filter(it => t[it.k] > 0).map(it => `<span style="background:${it.c};${it.k >= 'I6' ? 'color:#fff' : ''}" title="${it.n}">${it.k} ${fmtC(t[it.k])}</span>`).join('')}</span>`;
 }
 function bilanTotals(s){ return `<td>Total</td><td class="biprev">${sum(plannedZones(s)) ? fmtC(sum(plannedZones(s))) : '—'}</td><td colspan="3"><b>${fmtC(sum(realZones(s)))}</b> <span class="tssb">TSS ${isDone(s) ? sessTSS(s, 'realise') : '–'}${sessTSS(s, 'prevu') ? ` <span class="ztxt">(prévu ${sessTSS(s, 'prevu')})</span>` : ''}</span></td>`; }
@@ -5059,7 +5416,7 @@ function stepReadHTML(st, s){
   if (s.sport !== 'strength' && v(i.pace)) parts.push(`<b class="rp">${esc(i.pace)}</b>`);
   if (v(i.fc)) parts.push(`${esc(i.fc)}${/bpm/.test(i.fc) ? '' : ' bpm'}`);
   if (v(i.rpe)) parts.push(`RPE ${esc(i.rpe)}`);
-  return `<span class="rs"><span class="rd">${durReadTxt(st) || '–'}</span><span class="ilab" style="background:${it ? it.c : '#eee'};${i.k >= 'I6' ? 'color:#fff' : ''}" title="${it ? esc(it.n) : ''}">${esc(i.k || '')}</span>${parts.length ? ' <span class="ri">' + parts.join(' · ') + '</span>' : ''}${st.autre ? ` <i class="rc">${esc(st.autre)}</i>` : ''}</span>`;
+  return `<span class="rs"><span class="rd">${durReadTxt(st) || '–'}</span>${s.sport === 'strength' ? '' : `<span class="ilab" style="background:${it ? it.c : '#eee'};${i.k >= 'I6' ? 'color:#fff' : ''}" title="${it ? esc(it.n) : ''}">${esc(i.k || '')}</span>`}${parts.length ? ' <span class="ri">' + parts.join(' · ') + '</span>' : ''}${st.autre ? ` <i class="rc">${esc(st.autre)}</i>` : ''}</span>`;
 }
 function readPlanHTML(s){
   const sp = SPORTS[s.sport], nx = nextInDay(s), pv = prevInDay(s);
@@ -5461,17 +5818,17 @@ function detailHTML(s, mode){   // mode : 'read' (page principale) ou 'edit' (fe
       </div>
       ${blkImgHTML(b, bi, ro)}
       <div class="scroll"><table class="st">
-        <thead><tr><th style="width:160px;white-space:nowrap">Durée / distance</th><th style="width:150px">Critère saisi</th><th>Repères</th><th style="width:22px"></th></tr></thead>
+        <thead><tr><th style="width:160px;white-space:nowrap">Durée / distance</th><th style="width:150px">${s.sport === 'strength' ? 'Effort (RPE)' : 'Critère saisi'}</th><th>Repères</th><th style="width:22px"></th></tr></thead>
         <tbody>${b.steps.map((st, si) => { const L = stepLabelsHTML(st, s, bi, si), c = critOf(st); return `<tr class="stm">
           <td><div class="dur">${s.sport === 'strength' ? '' : `<select class="md" title="Répétition au temps ou à la distance" data-f="step" data-b="${bi}" data-s="${si}" data-k="mode" ${ro}><option value="time" ${st.mode !== 'dist' ? 'selected' : ''}>⏱</option><option value="dist" ${st.mode === 'dist' ? 'selected' : ''}>📏</option></select>`}
             ${st.mode === 'dist' && s.sport !== 'strength'
               ? `<input class="dv" inputmode="decimal" placeholder="distance" data-f="step" data-b="${bi}" data-s="${si}" data-k="dist" value="${esc(st.dist || '')}" ${ro}><select class="un" data-f="step" data-b="${bi}" data-s="${si}" data-k="unit" ${ro}><option value="m" ${st.unit === 'm' ? 'selected' : ''}>m</option><option value="km" ${st.unit === 'km' ? 'selected' : ''}>km</option></select><span class="est" id="est-${bi}-${si}" title="Durée estimée d'après l'intensité et le profil">${estTxt(st, s)}</span>`
               : `<input placeholder="mm:ss" data-f="step" data-b="${bi}" data-s="${si}" data-k="dur" value="${esc(st.dur)}" ${ro}>`}</div></td>
-          <td><div class="crit"><select class="ct" title="Critère utilisé pour cette ligne" data-f="step" data-b="${bi}" data-s="${si}" data-k="crit" ${ro}>
+          <td>${s.sport === 'strength' ? `<div class="crit"><select class="cv" title="Effort ressenti de 1 (très facile) à 10 (maximal)" data-f="step" data-b="${bi}" data-s="${si}" data-k="cval" ${ro}>${[1,2,3,4,5,6,7,8,9,10].map(n => `<option ${rfRpe(st) === String(n) ? 'selected' : ''}>${n}</option>`).join('')}</select><span class="cu">/10</span></div>` : `<div class="crit"><select class="ct" title="Critère utilisé pour cette ligne" data-f="step" data-b="${bi}" data-s="${si}" data-k="crit" ${ro}>
               ${[['int','Intensité'], ...(s.sport === 'strength' ? [] : [['pct', PCT_LAB[s.sport]]]), ['rpe','RPE'], ['fc','FC']].map(([v,l]) => `<option value="${v}" ${c===v?'selected':''}>${l}</option>`).join('')}</select>
             ${c === 'int' ? `<select class="cv" style="width:70px!important" data-f="step" data-b="${bi}" data-s="${si}" data-k="zone" ${ro}>${INTS.map(it=>`<option value="${it.k}" ${st.int===it.k?'selected':''}>${it.k}</option>`).join('')}</select>`
               : c === 'rpe' ? `<select class="cv" data-f="step" data-b="${bi}" data-s="${si}" data-k="cval" ${ro}>${[1,2,3,4,5,6,7,8,9,10].map(n=>`<option ${String(st.cval)===String(n)?'selected':''}>${n}</option>`).join('')}</select>`
-              : `<input class="cv" inputmode="decimal" data-f="step" data-b="${bi}" data-s="${si}" data-k="cval" value="${esc(st.cval || '')}" placeholder="${c === 'fc' ? 'bpm' : '%'}" ${ro}><span class="cu">${c === 'fc' ? 'bpm' : '%'}</span>`}</div></td>
+              : `<input class="cv" inputmode="decimal" data-f="step" data-b="${bi}" data-s="${si}" data-k="cval" value="${esc(st.cval || '')}" placeholder="${c === 'fc' ? 'bpm' : '%'}" ${ro}><span class="cu">${c === 'fc' ? 'bpm' : '%'}</span>`}</div>`}</td>
           <td id="lx-${bi}-${si}">${stepInfoText(st, s)}</td>
           <td>${ro ? '' : `<button class="ib red" title="Supprimer la ligne" data-a="sdel" data-b="${bi}" data-s="${si}">✕</button>`}</td>
         </tr>${ui.brew === s.id ? `<tr class="streal"><td colspan="4">${realInputs(st, s, `data-f="sreal" data-b="${bi}" data-s="${si}"`)}</td></tr>` : ''}<tr class="stc"><td colspan="4"><div class="stcin"><span class="stcl">↳</span><input data-f="step" data-b="${bi}" data-s="${si}" data-k="autre" value="${esc(st.autre)}" placeholder="consigne ou exercice (facultatif)" ${ro}>${exFor(st.autre) ? `<button class="ib" title="Voir l'exercice animé" data-a="exshow" data-id="${exFor(st.autre).id}">🎬</button>` : ''}${ro ? '' : `<button class="ib" title="Choisir un exercice pour cette ligne" data-a="expick0" data-b="${bi}" data-s="${si}">🏋</button>`}</div></td></tr>`; }).join('')}</tbody>
@@ -5550,6 +5907,7 @@ function bilanFeelHTML(s, ro){
 }
 // Saisie d'une séance en onglets : boutons à gauche, seul l'onglet choisi est affiché dans le cadre
 function sessPartsHTML(s, planPart, bilanPart){
+  if (s.club) return `<div class="detail dense one">${clubCopyBar(s)}${planPart}</div>`;
   if (ui.dpartSid !== s.id){ ui.dpartSid = s.id; ui.dpart = 'prevu'; }
   const P = ui.dpart || 'prevu', nMsg = msgsOf(s.id).filter(m => m.kind !== 'bilan').length, sp = SPORTS[s.sport];
   const btn = (k, ic, lab, sub, cls) => `<button class="${P === k ? 'on' : ''} ${cls || ''}" data-a="dpart" data-v="${k}"><span class="spi">${ic}</span><span><b>${lab}</b><small>${sub}</small></span></button>`;
@@ -5562,7 +5920,7 @@ function sessPartsHTML(s, planPart, bilanPart){
 }
 // Bouton « Séance faite » sous la séance prévue : ouvre le bilan (même effet que la case de l'agenda)
 function doneBtnHTML(s){
-  if (!canEdit(s)) return '';
+  if (!canEdit(s) || s.club) return '';
   return isDone(s)
     ? `<div class="donebar on"><span>✓ Séance faite</span><button class="lk" data-a="validate" data-id="${s.id}">annuler</button></div>`
     : `<button class="donebtn" data-a="validate" data-id="${s.id}">✓ Séance faite</button>`;
@@ -7907,7 +8265,7 @@ function exCardHTML(e, withAdd){
     </div>
   </div>`;
 }
-const IA_EXO = '<div class="iawarn" style="margin:4px 0 8px">🤖 <b>Contenus générés par IA</b> : ces exercices et séances ont été générés à l\'aide de l\'IA puis relus. Ils peuvent contenir des erreurs : adaptez-les à votre niveau. L\'application est une aide à la programmation, vous restez responsable de votre pratique.</div>';
+const IA_EXO = '<div class="iawarn" style="margin:4px 0 8px">🤖 <b>Contenus générés par IA</b> que vous devez adapter pour réaliser votre programmation.</div>';
 function exercisesView(){
   ui.xf = ui.xf || {sport:'strength', q:'', cat:'all'};
   const q = noAcc(ui.xf.q || ''), groups = EX_GROUPS[ui.xf.sport] || [], cat = groups.includes(ui.xf.cat) ? ui.xf.cat : 'all';
@@ -8770,8 +9128,11 @@ function openTplPicker(mode){
   ui.newSport = ui.newSport || 'run';
   ui.pf = {sport: cur ? cur.sport : (mode === 'new' ? ui.newSport : 'all'), cat:'all', int:'all', lvl:'all', dur:'all', q:''};
   const manual = mode === 'new' && ui.renfoManual && ui.newSport === 'strength';
-  openModal(`${head}${has('library') || manual ? '' : lockBox('library', true)}${filtersHTML(ui.pf, 'pk', filterTpls(ui.pf).length)}<div class="tpllist" id="tpllist">${tplPickerRows()}</div>
+  // parcours par écrans intermédiaires : les filtres sont déjà choisis → pas de barre de filtres, grande liste lisible
+  const flow = mode === 'new' && !!TPL_GROUPS[ui.newSport];
+  openModal(`${head}${has('library') || manual ? '' : lockBox('library', true)}${flow ? '' : filtersHTML(ui.pf, 'pk', filterTpls(ui.pf).length)}<div class="tpllist" id="tpllist">${tplPickerRows()}</div>
     <div class="mfoot" style="justify-content:space-between">${manual ? '<button class="btn" data-a="rfcompose">✏️ Composer ma séance</button>' : '<span></span>'}<button class="btn" data-a="mclose">Annuler</button></div>`, true);
+  if (flow){ const m = $modal.querySelector('.modal'); if (m) m.classList.add('libpick'); }
 }
 document.addEventListener('input', e => {
   const el = e.target; if (!el.dataset || !el.dataset.lf || el.dataset.k !== 'q') return;
@@ -9603,6 +9964,7 @@ document.addEventListener('input', e => {
     const k = el.dataset.k, st = b.steps[+el.dataset.s];
     if (k === 'zone' || k === 'crit') return;
     st[k] = el.value;
+    if (k === 'cval' && s.sport === 'strength') st.crit = 'rpe';
     if (k === 'cval'){ applyCrit(st, s.sport, ctxUser(s)); const L = stepLabelsHTML(st, s), id = `${el.dataset.b}-${el.dataset.s}`;
       const e2 = document.getElementById(`lx-${id}`); if (e2) e2.innerHTML = stepInfoText(st, s); }
   }
@@ -9714,9 +10076,10 @@ document.addEventListener('click', e => {
     case 'usagerefresh': loadUsage().then(render); break;
     case 'accounts': ui.view = 'accounts'; ui.sessionId = null; render(); break;
     case 'openath': ui.view = 'athlete'; ui.athleteId = el.dataset.id; ui.tab = 'agenda'; render(); break;
-    case 'tab': if (el.dataset.v === 'biblio' && ui.tab !== 'biblio') ui.bsub = 'accueil'; if (el.dataset.v === 'gclub' && ui.tab !== 'gclub') loadClubAdh().then(() => { if (ui.tab === 'gclub') render(); }); ui.tab = el.dataset.v; render(); break;
+    case 'tab': if (el.dataset.v === 'biblio' && ui.tab !== 'biblio') ui.bsub = 'accueil'; if (el.dataset.v === 'club' && ui.tab !== 'club'){ ui.sessionId = null; ui.sfull = false; Object.keys(ui).filter(k => k === 'clR' || k.startsWith('clD_')).forEach(k => delete ui[k]); if (canManageClub()) loadClubAdh().then(() => { if (ui.tab === 'club') render(); }); }
+      if (ui.tab === 'club' && el.dataset.v !== 'club'){ ui.sessionId = null; ui.sfull = false; } ui.tab = el.dataset.v; closeModal(); render(); break;
     case 'mode': ui.mode = el.dataset.v; render(); break;
-    case 'agv': ui.agv = el.dataset.v; if (ui.agv !== 'week') ui.mstart = ui.week.slice(0, 7) + '-01'; render(); break;
+    case 'agv': ui.agv = el.dataset.v; if (ui.agv === 'day') ui.day = ui.week <= todayStr() && todayStr() <= addDays(ui.week, 6) ? todayStr() : ui.week; if (ui.agv !== 'week' && ui.agv !== 'day') ui.mstart = ui.week.slice(0, 7) + '-01'; render(); break;
     case 'mprev': case 'mnext': { const d = parseYmd(ui.mstart || ui.week.slice(0, 7) + '-01'); d.setMonth(d.getMonth() + (a === 'mprev' ? -1 : 1) * (ui.agv === '2m' ? 2 : 1)); ui.mstart = ymd(d).slice(0, 7) + '-01'; render(); break; }
     case 'mtoday': ui.mstart = todayStr().slice(0, 7) + '-01'; render(); break;
     case 'gowk': ui.agv = 'week'; ui.week = el.dataset.v; render(); break;
@@ -9861,7 +10224,7 @@ document.addEventListener('click', e => {
       sendMsg(s, t); render(); toast('Message envoyé : ' + (s.athleteId === me.id ? 'votre coach' : getUser(s.athleteId).name) + ' sera notifié'); break; }
     case 'back': ui.view = me.role === 'developpeur' ? 'athlete' : 'home'; ui.sessionId = null; render(); break;
     case 'stab': ui.stab = el.dataset.v; render(); break;
-    case 'new': pendingDate = el.dataset.d; openNewChooser(); break;
+    case 'new': if (isClubAid(curAid()) && !clubLead()){ toast('Seuls les dirigeants du club ajoutent des séances à l\'agenda du club.'); break; } pendingDate = el.dataset.d; openNewChooser(); break;
     case 'newlib': ui.renfoManual = false; ui.libAll = false; DUR_DEF[ui.newSport || 'run'] ? openDurScreen('libdurgo') : TPL_GROUPS[ui.newSport || 'run'] ? openTplTypes() : openTplPicker('new'); break;
     case 'libdur': openDurScreen('libdurgo'); break;
     case 'libtypes': TPL_GROUPS[ui.newSport || 'run'] ? openTplTypes() : openTplPicker('new'); break;
@@ -10406,7 +10769,7 @@ document.addEventListener('click', e => {
     case 'sdel': s.blocks[bi].steps.splice(+el.dataset.s, 1); save(); render(); break;
     case 'prefill': s.bilan.ints = plannedBilanInts(s); s.bilan.zones = zonesFromInts(s.bilan.ints); s.bilan.prefilled = true; s.bilan.edited = false; save(); render(); break;
     case 'validate': {
-      const t = getSession(el.dataset.id); if (!t || !canEdit(t)) break;
+      const t = getSession(el.dataset.id); if (!t || !canEdit(t) || t.club) break;
       // « Séance faite » depuis l'agenda ou la séance en lecture : fenêtre du bilan par-dessus l'agenda, prérempli avec le prévu
       if (!isDone(t) && !el.closest('.bilanpane')){ openQuickVal(t); break; }
       const v = !isDone(t); setValidated(t, v);
