@@ -19,7 +19,7 @@
 <meta name="twitter:title" content="CC2S Kit Triathlon">
 <meta name="twitter:description" content="Kit Triathlon de CC2S : suivi d'entraînement natation, vélo, course à pied et renforcement. Séances, bilans, plans d'entraînement, coach et club, sur téléphone et ordinateur.">
 <meta name="twitter:image" content="https://kit-triathlon.vercel.app/icons/og-image.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-xXWzviP94wmgHrZhD8SmmXK7T7utBkN2MtcSQWHPbcU='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-JNIc+0TUi5xXPfRlK+qd7Y+GOdvw1LaGGml/lMU/mmk='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit Triathlon — suivi coach & athlètes</title>
@@ -1371,6 +1371,11 @@ input.inval-soft{border-color:#e9a23b!important}
 .mt-nav{grid-template-columns:repeat(5,1fr)!important}
 .mt-bigs.b4{grid-template-columns:repeat(2,1fr)}
 @media (min-width:900px){.mt-bigs.b4{grid-template-columns:repeat(4,1fr)}}
+.mt-frame{background:#fff;border:1px solid #e1e8ef;border-radius:16px;padding:12px 14px;margin:0 0 12px;box-shadow:0 1px 2px rgba(16,40,60,.05)}
+.mt-frame h4{margin:0 0 10px;font-size:1rem;color:#0f3b5c}.mt-frame .mt-count,.mt-frame .mt-bigs{margin:0}
+.mt-simf{display:flex;justify-content:center;background:none;border:0;box-shadow:none;padding:0}
+.mt-simf .mt-simbig{width:auto;min-width:min(380px,100%);max-width:440px;margin:0}
+.mt-title{margin:0 0 10px;font-size:1.2rem}.mt-back{display:flex;align-items:center;gap:10px;margin:0 0 12px}.mt-back b{font-size:1.1rem}
 .mt-simbig{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;margin:0 0 12px;border:0;border-radius:16px;background:linear-gradient(135deg,#0f3b5c,#17669c);color:#fff;padding:16px;cursor:pointer;font-size:1.15rem}
 .mt-simbig span{font-size:1.8rem}.mt-simbig small{opacity:.85;font-size:.82rem;text-align:center}
 .mt-bigs.b3{grid-template-columns:repeat(3,1fr)}
@@ -1525,10 +1530,27 @@ body.mtopen{overflow:hidden}
 .dadd2 span{display:inline-flex;width:30px;height:30px;border-radius:50%;border:2px solid currentColor;align-items:center;justify-content:center;font-size:1.3rem;transition:transform .15s}
 .dadd2:hover span{transform:scale(1.25)}
 .dtot{text-align:center;color:var(--muted)}
+.home{max-width:980px;margin:0 auto}.hhello{margin:2px 0 12px;font-size:1.3rem}
+.hframe{background:#fff;border:1px solid #e1e8ef;border-radius:16px;padding:12px 14px;margin:0 0 12px;box-shadow:0 1px 2px rgba(16,40,60,.05)}
+.hframe h4{margin:0 0 8px;font-size:1rem;color:#0f3b5c}.hframe h4 small{font-weight:500;color:var(--muted);font-size:.82rem}
+.hrow2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.hrow2 .hframe{margin:0 0 12px}
+@media (max-width:640px){.hrow2{grid-template-columns:1fr;gap:0}}
+.hphrase{border-left:6px solid var(--mc)}.hq{font-size:1.2rem;font-weight:800;margin:2px 0 8px;line-height:1.3}
+.hrank{display:flex;gap:14px;align-items:center;margin:0 0 8px}.hemo{font-size:2.6rem;line-height:1}.hrank b{font-size:1.1rem}.hmed{margin-top:4px;font-size:.9rem}.hmedi{font-size:1.2rem;letter-spacing:2px}
+.hbtns{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 16px}
+@media (min-width:900px){.hbtns{grid-template-columns:repeat(6,1fr)}}
+.hbtn{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 6px;border-radius:14px;border:1.5px solid #dfe7ee;background:#fff;font-weight:700;cursor:pointer;font-size:.9rem;text-align:center}
+.hbtn span{font-size:1.7rem}.hbtn:hover{border-color:#1677b8;background:#f5faff}
+.aprop{display:flex;gap:14px;align-items:flex-start}.aplogo{font-weight:900;font-size:1.4rem;color:#c8102e;text-align:center;line-height:1}.aplogo small{font-size:.7rem;color:#0f3b5c}
+@media (max-width:640px){.botnav button{font-size:.62rem!important}.botnav button .bic{font-size:1.15rem}}
 .pwfilters{background:#f6f9fc;border:1px solid #e1e9f1;border-radius:12px;padding:8px 10px;margin:0 0 10px}.pwcard.on{border-color:#111}.pwbest{border-color:#2f8f6a!important}
 .nsfpace{margin-left:8px;color:#0f5c8c;font-weight:800;white-space:nowrap}
+.nsfseq{font-size:1.25rem;font-weight:800;color:#111;margin:-2px 0 8px;min-height:1.2em}
+.eduseq{font-weight:800;color:#0f5c8c;margin:-2px 0 6px}
 .bodysvg{width:88px;height:100px;flex:0 0 88px;margin:0 4px}.bodysvg text{font-size:7px;fill:#6b7684}
 .pkexb.hasbody{display:flex;align-items:center;gap:4px}
+.posesvg{width:72px;height:66px;flex:0 0 72px;background:#f7f9fb;border-radius:8px}
+.rffig{display:flex;gap:6px;align-items:center;margin:2px 0 6px}.rffig .posesvg{width:96px;height:88px;flex-basis:96px}
 .ssec.stuto{margin-top:6px;border-top:1px solid #e5ebf0}
 .tutonav{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-bottom:10px}
 .tutonav button{display:flex;align-items:center;gap:8px;border:1.5px solid #dfe7ee;background:#fff;border-radius:10px;padding:10px;font-weight:700;cursor:pointer;text-align:left}
@@ -1537,6 +1559,7 @@ body.mtopen{overflow:hidden}
 .tutobox h5{margin:0 0 8px;font-size:1.05rem}
 .tutobox ol{margin:0 0 10px;padding-left:22px;display:grid;gap:8px}
 .tutobox li b{display:block}.tutobox li span{color:#3b4754}
+.tutoimg{display:block;width:100%;height:auto;border:1px solid #e1e8ef;border-radius:10px}#faqq{width:100%;margin:0 0 6px}
 .faq details{border-bottom:1px solid #e8edf2;padding:10px 2px}.faq summary{font-weight:700;cursor:pointer;list-style:none}.faq summary::before{content:'＋ ';color:#1677b8}.faq details[open] summary::before{content:'－ '}.faq p{margin:6px 0 0;color:#3b4754}
 
 #printzone{display:none}
@@ -1744,7 +1767,7 @@ function fmt(sec){
 
 /* ===================== Données ===================== */
 let state, me = null;
-const ui = { view:'home', athleteId:null, sessionId:null, week:mondayOf(todayStr()), tab:'agenda', stab:'prevu', mode:'realise', month:todayStr().slice(0,7) };
+const ui = { view:'home', athleteId:null, sessionId:null, week:mondayOf(todayStr()), tab:'home', stab:'prevu', mode:'realise', month:todayStr().slice(0,7) };
 
 /* ===== Échelle d'intensité I1 à I7 (taux en % de la valeur de référence) =====
    CAP : % de la VMA · Vélo : % de la PMA seuil (FTP) · Natation : % de la vitesse au seuil (CSS) · FC : % de la FC seuil */
@@ -2762,7 +2785,7 @@ function autoTitle(s){
     if (F.type === 'Renfo'){ const n = (F.ex || []).filter(e => e.t && parseInt(e.sets)).length; return 'Renfo · ' + n + ' exercice' + (n > 1 ? 's' : ''); }
     if (sfIsEF(s)) return sfLab(s.sport, F.type) + ' · ' + (F.efMode === 'dist' && F.efDist ? String(F.efDist).replace('.', ',') + (s.sport === 'swim' ? ' m' : ' km') : tDur(F.ef || '45:00'));
     const w = F.mode === 'dist' && F.dist ? tDist(F.dist) : tDur(F.dur), n = parseInt(F.sets) || 1, r = parseInt(F.reps) || 1;
-    if (s.sport === 'run'){ const q = runSeqTitle(F); if (q) return q; }
+    if (['run', 'bike', 'swim'].includes(s.sport)){ const q = seqTitle(F); if (q) return q; }
     const sum0 = sfSummary(s), lab0 = s.sport === 'swim' ? ({Blocs:'Natation', Educs:'Éducatifs'})[F.type] || sfLab(s.sport, F.type) : sfLab(s.sport, F.type);
     return lab0 + (sum0 ? ' · ' + sum0 : '');
   }
@@ -2837,6 +2860,16 @@ function runSeqTitle(F){
     return w ? (n > 1 ? n + 'x ' : '') + r + 'x (' + w + (rc ? '/r=' + rc : '') + ')' : ''; };
   return [one(F), F.b2 ? one(F.b2) : ''].filter(Boolean).join(' + ');
 }
+// v117 : écritures courtes des séries — éducatifs « 2x(150/r=50) », blocs « 2 séries 5 x (2'/récup=1') »
+const eduSeq = e => { if (!e) return ''; const w = e.mode === 'dist' ? (parseFloat(e.dist) ? Math.round(parseFloat(e.dist)) : '') : runShort(e.dur), r = e.recMode === 'dist' ? (parseFloat(e.recDist) ? Math.round(parseFloat(e.recDist)) : '') : runShort(e.rec);
+  return w ? `${parseInt(e.sets) || 1}x(${w}${r ? '/r=' + r : ''})` : ''; };
+function seqTitle(F){
+  const one = G => { if (!G) return ''; const r = parseInt(G.reps) || 1, n = parseInt(G.sets) || 1; if (r < 2 && n < 2) return '';
+    const w = G.mode === 'dist' && parseFloat(G.dist) ? Math.round(parseFloat(G.dist)) + 'm' : runShort(G.dur), rc = G.recMode === 'dist' ? (parseFloat(G.recDist) ? Math.round(parseFloat(G.recDist)) + 'm' : '') : runShort(G.rec);
+    return w ? (n > 1 ? n + ' séries ' : '') + r + ' x (' + w + (rc ? '/récup=' + rc : '') + ')' : ''; };
+  const q = [one(F), F.b2 ? one(F.b2) : ''].filter(Boolean).join(' + ');
+  return q && F.type === 'Blocs' && (F.edus || []).length ? 'Éducatifs + ' + q : q;
+}
 function nsfTitleSync(s, N){
   if (!N || N.titleEd) return; const t = autoTitle(s); N.title = t;
   const ti = document.getElementById('nsf-title'); if (ti && document.activeElement !== ti) ti.value = t;
@@ -2895,6 +2928,85 @@ function bodySVG(e){
     return h; };
   const lab = [...M].map(m => ({pecs:'pectoraux', epaules:'épaules', biceps:'biceps', triceps:'triceps', abdos:'abdominaux', obliques:'obliques', trapezes:'trapèzes', dorsaux:'dorsaux', lombaires:'lombaires', fessiers:'fessiers', abducteurs:'abducteurs', adducteurs:'adducteurs', quadriceps:'quadriceps', ischios:'ischio-jambiers', mollets:'mollets'})[m]).join(', ');
   return `<svg class="bodysvg" viewBox="0 0 92 104" role="img" aria-label="Muscles travaillés : ${esc(lab)}"><title>Muscles travaillés : ${esc(lab)}</title>${fig(2, false)}${fig(50, true)}<text x="22" y="102" text-anchor="middle">face</text><text x="70" y="102" text-anchor="middle">dos</text></svg>`;
+}
+
+// v117 : pictogrammes de position (vue de profil, sol à y=52). h tête, s épaules, p hanches, a bras [[coude, main], …], l jambes [[genou, pied], …], x décor (banc, mur, barre, haltères)
+const PZ = {
+  debout:{h:[32,8], s:[32,15], p:[32,31], a:[[[35,23],[36,31]], [[29,23],[28,31]]], l:[[[33,41],[34,51]], [[31,41],[30,51]]]},
+  squat:{h:[29,19], s:[30,26], p:[20,37], a:[[[38,27],[46,26]], [[37,29],[45,28]]], l:[[[35,37],[33,51]], [[33,38],[30,51]]]},
+  fente:{h:[30,10], s:[30,17], p:[30,32], a:[[[31,25],[30,32]], [[29,25],[28,32]]], l:[[[40,37],[42,51]], [[24,48],[14,51]]]},
+  fentelat:{h:[33,14], s:[33,21], p:[33,35], a:[[[40,27],[46,30]], [[26,27],[20,30]]], l:[[[24,42],[18,51]], [[41,43],[50,51]]]},
+  pompe:{h:[53,30], s:[47,34], p:[28,41], a:[[[47,43],[47,51]], [[45,43],[45,51]]], l:[[[18,45],[8,49]], [[18,46],[8,50]]]},
+  pompegen:{h:[50,31], s:[44,35], p:[27,45], a:[[[44,43],[44,51]], [[42,43],[42,51]]], l:[[[22,50],[12,44]], [[22,51],[12,45]]]},
+  pompeinc:{h:[49,20], s:[44,24], p:[27,36], a:[[[46,30],[48,36]], [[44,30],[46,36]]], l:[[[17,43],[8,51]], [[17,44],[8,51]]], x:'<rect x="44" y="36" width="14" height="16" rx="1"/>'},
+  pompedec:{h:[52,40], s:[46,42], p:[28,36], a:[[[46,47],[46,51]], [[44,47],[44,51]]], l:[[[18,33],[9,30]], [[18,34],[9,31]]], x:'<rect x="2" y="31" width="13" height="21" rx="1"/>'},
+  pike:{h:[46,44], s:[43,39], p:[30,24], a:[[[45,45],[47,51]], [[44,45],[45,51]]], l:[[[22,38],[15,51]], [[21,38],[14,51]]]},
+  gainage:{h:[51,37], s:[45,41], p:[27,44], a:[[[45,51],[53,51]], [[44,51],[52,51]]], l:[[[17,47],[8,50]], [[17,48],[8,51]]]},
+  gainlat:{h:[49,32], s:[44,37], p:[27,44], a:[[[44,51],[50,51]], [[44,29],[44,21]]], l:[[[17,47],[8,51]], [[17,46],[8,49]]]},
+  gainlatj:{h:[49,32], s:[44,37], p:[27,44], a:[[[44,51],[50,51]], [[40,40],[34,43]]], l:[[[17,47],[8,51]], [[18,38],[9,33]]]},
+  pont:{h:[8,48], s:[14,48], p:[30,39], a:[[[20,50],[26,51]], [[19,51],[25,52]]], l:[[[40,38],[42,51]], [[39,39],[41,51]]]},
+  pontuni:{h:[8,48], s:[14,48], p:[30,39], a:[[[20,50],[26,51]], [[19,51],[25,52]]], l:[[[40,38],[42,51]], [[38,36],[47,31]]]},
+  pontchaise:{h:[8,48], s:[14,48], p:[30,40], a:[[[20,50],[26,51]], [[19,51],[25,52]]], l:[[[40,33],[47,36]], [[39,34],[46,37]]], x:'<rect x="44" y="37" width="14" height="15" rx="1"/>'},
+  hipthrust:{h:[7,33], s:[12,36], p:[30,35], a:[[[18,40],[22,44]], [[17,41],[21,45]]], l:[[[40,35],[42,51]], [[39,36],[41,51]]], x:'<rect x="1" y="38" width="13" height="14" rx="1"/>'},
+  charniere:{h:[45,20], s:[40,23], p:[24,28], a:[[[40,32],[40,40]], [[38,32],[38,40]]], l:[[[25,40],[26,51]], [[23,40],[23,51]]], x:'<circle cx="39" cy="41" r="2.5"/>'},
+  swing:{h:[45,20], s:[40,23], p:[24,28], a:[[[47,27],[54,28]], [[46,28],[53,29]]], l:[[[26,40],[27,51]], [[24,40],[24,51]]], x:'<circle cx="56" cy="29" r="3"/>'},
+  rowing:{h:[45,20], s:[40,23], p:[24,28], a:[[[33,26],[38,33]], [[44,31],[44,38]]], l:[[[25,40],[26,51]], [[23,40],[23,51]]], x:'<circle cx="38" cy="34" r="2.5"/><rect x="40" y="38" width="16" height="4" rx="1"/>'},
+  tirage:{h:[33,8], s:[33,15], p:[33,31], a:[[[27,20],[34,21]], [[27,21],[34,22]]], l:[[[34,41],[35,51]], [[32,41],[31,51]]], x:'<path d="M35 21 L58 20" stroke-dasharray="2 2"/>'},
+  presse:{h:[32,10], s:[32,17], p:[32,33], a:[[[38,12],[38,3]], [[26,12],[26,3]]], l:[[[33,42],[34,51]], [[31,42],[30,51]]], x:'<circle cx="38" cy="3" r="2.2"/><circle cx="26" cy="3" r="2.2"/>'},
+  elevlat:{h:[32,8], s:[32,15], p:[32,31], a:[[[40,16],[48,16]], [[24,16],[16,16]]], l:[[[33,41],[34,51]], [[31,41],[30,51]]], x:'<circle cx="49" cy="16" r="2.2"/><circle cx="15" cy="16" r="2.2"/>'},
+  elevfront:{h:[30,8], s:[30,15], p:[30,31], a:[[[38,16],[46,16]], [[37,18],[45,18]]], l:[[[31,41],[32,51]], [[29,41],[28,51]]], x:'<circle cx="47" cy="16" r="2.2"/>'},
+  couche:{h:[9,47], s:[15,47], p:[33,47], a:[[[17,40],[17,32]], [[15,40],[15,32]]], l:[[[42,40],[46,51]], [[41,41],[45,51]]], x:'<circle cx="17" cy="31" r="2.2"/>'},
+  pullover:{h:[12,47], s:[18,47], p:[35,47], a:[[[12,42],[5,40]], [[12,43],[5,41]]], l:[[[44,40],[48,51]], [[43,41],[47,51]]], x:'<circle cx="4" cy="40" r="2.5"/>'},
+  dips:{h:[24,22], s:[23,29], p:[22,43], a:[[[17,34],[14,38]], [[16,35],[13,38]]], l:[[[35,43],[43,51]], [[34,44],[42,51]]], x:'<rect x="2" y="38" width="14" height="14" rx="1"/>'},
+  traction:{h:[32,13], s:[32,20], p:[32,35], a:[[[39,13],[39,4]], [[25,13],[25,4]]], l:[[[33,43],[32,50]], [[31,43],[30,50]]], x:'<path d="M14 4 L50 4" stroke-width="2.5"/>'},
+  crunch:{h:[13,37], s:[18,42], p:[30,49], a:[[[13,40],[12,36]], [[14,41],[13,37]]], l:[[[38,40],[45,51]], [[37,41],[44,51]]]},
+  releves:{h:[9,48], s:[15,49], p:[31,49], a:[[[20,51],[26,51]], [[21,51],[27,52]]], l:[[[37,41],[42,32]], [[36,42],[41,33]]]},
+  deadbug:{h:[9,48], s:[15,49], p:[31,49], a:[[[16,41],[16,33]], [[18,42],[22,36]]], l:[[[33,40],[42,40]], [[38,44],[46,49]]]},
+  russian:{h:[22,27], s:[24,33], p:[30,48], a:[[[31,36],[36,37]], [[30,37],[35,38]]], l:[[[39,40],[47,44]], [[38,41],[46,45]]]},
+  climber:{h:[53,30], s:[47,34], p:[28,40], a:[[[47,43],[47,51]], [[45,43],[45,51]]], l:[[[39,43],[35,50]], [[18,45],[8,50]]]},
+  saut:{h:[32,8], s:[32,15], p:[32,30], a:[[[39,9],[43,2]], [[25,9],[21,2]]], l:[[[37,38],[41,46]], [[27,38],[23,46]]]},
+  pointes:{h:[32,6], s:[32,13], p:[32,29], a:[[[35,21],[36,29]], [[29,21],[28,29]]], l:[[[33,39],[33,48]], [[31,39],[31,48]]], x:'<path d="M33 48 L37 51 M31 48 L35 51"/>'},
+  marche:{h:[32,6], s:[32,13], p:[32,29], a:[[[35,21],[36,29]], [[29,21],[28,29]]], l:[[[33,37],[33,44]], [[31,37],[31,44]]], x:'<rect x="24" y="44" width="24" height="8" rx="1"/>'},
+  superman:{h:[51,43], s:[45,46], p:[26,48], a:[[[52,43],[59,40]], [[51,44],[58,41]]], l:[[[16,47],[6,44]], [[16,48],[6,45]]]},
+  yraise:{h:[49,44], s:[43,47], p:[25,49], a:[[[50,42],[57,38]], [[49,44],[56,40]]], l:[[[15,50],[5,51]], [[15,51],[5,52]]]},
+  quadrupedie:{h:[48,29], s:[42,33], p:[24,34], a:[[[42,42],[42,51]], [[44,42],[44,51]]], l:[[[24,51],[14,51]], [[22,51],[12,51]]]},
+  birddog:{h:[48,29], s:[42,33], p:[24,34], a:[[[50,31],[58,30]], [[42,42],[42,51]]], l:[[[14,33],[4,32]], [[24,51],[14,51]]]},
+  kickback:{h:[48,29], s:[42,33], p:[24,34], a:[[[42,42],[42,51]], [[44,42],[44,51]]], l:[[[18,27],[10,22]], [[24,51],[14,51]]]},
+  ours:{h:[48,31], s:[42,34], p:[24,31], a:[[[44,42],[46,51]], [[41,42],[41,51]]], l:[[[26,42],[18,51]], [[23,43],[14,51]]]},
+  chenille:{h:[46,45], s:[42,40], p:[26,30], a:[[[47,45],[52,51]], [[46,46],[51,51]]], l:[[[20,40],[16,51]], [[19,41],[15,51]]]},
+  chaise:{h:[16,18], s:[16,25], p:[16,39], a:[[[22,32],[26,38]], [[21,33],[25,39]]], l:[[[30,39],[30,51]], [[29,40],[29,51]]], x:'<path d="M11 4 L11 52" stroke-width="2.5"/>'},
+  montee:{h:[29,6], s:[29,13], p:[29,29], a:[[[32,21],[33,29]], [[26,21],[25,29]]], l:[[[37,33],[38,40]], [[28,40],[27,51]]], x:'<rect x="33" y="40" width="20" height="12" rx="1"/>'},
+  bulgare:{h:[34,10], s:[34,17], p:[33,32], a:[[[35,25],[34,32]], [[33,25],[32,32]]], l:[[[42,38],[43,51]], [[24,44],[12,38]]], x:'<rect x="2" y="38" width="13" height="14" rx="1"/>'},
+  extgenou:{h:[21,14], s:[21,21], p:[22,37], a:[[[24,29],[28,37]], [[23,30],[27,38]]], l:[[[34,37],[46,35]], [[34,38],[34,51]]], x:'<rect x="12" y="38" width="22" height="3" rx="1"/><path d="M14 41 L14 52 M32 41 L32 52"/>'},
+  nordic:{h:[45,16], s:[42,22], p:[34,36], a:[[[48,28],[51,34]], [[47,29],[50,35]]], l:[[[28,51],[16,51]], [[27,51],[15,51]]]},
+  jambearr:{h:[30,8], s:[30,15], p:[30,31], a:[[[33,23],[34,31]], [[27,23],[26,31]]], l:[[[31,41],[32,51]], [[24,39],[17,46]]]},
+  jambelat:{h:[30,8], s:[30,15], p:[30,31], a:[[[34,23],[36,30]], [[26,23],[24,30]]], l:[[[30,41],[30,51]], [[37,40],[44,47]]]},
+  allonge:{h:[8,44], s:[14,46], p:[32,47], a:[[[12,40],[10,34]], [[20,47],[26,48]]], l:[[[42,49],[53,51]], [[42,42],[53,37]]]},
+  copenhague:{h:[49,32], s:[44,37], p:[27,42], a:[[[44,51],[50,51]], [[44,30],[44,23]]], l:[[[17,40],[6,38]], [[18,46],[10,50]]], x:'<rect x="1" y="38" width="12" height="14" rx="1"/>'}
+};
+const PZ_RX = [[/burpee|jumping|saute|pogo|sautill/, 'saut'], [/thruster|developpe militaire|pompes? piq|pike/, null], [/fente bulgare/, 'bulgare'], [/fente laterale/, 'fentelat'], [/fente/, 'fente'],
+  [/squat/, 'squat'], [/chaise/, 'chaise'], [/montee sur banc|step/, 'montee'], [/mollets sur une marche|marche/, null], [/pointe|mollet/, 'pointes'], [/pont talons|pont.*chaise/, 'pontchaise'],
+  [/pont fessier unipodal/, 'pontuni'], [/hip thrust/, 'hipthrust'], [/pont/, 'pont'], [/swing/, 'swing'], [/souleve|good morning/, 'charniere'], [/rowing haltere/, 'rowing'], [/rowing inverse|tirage/, 'tirage'],
+  [/pompes sur les genoux/, 'pompegen'], [/pompes inclin/, 'pompeinc'], [/pompes declin/, 'pompedec'], [/planche touches|pompe/, 'pompe'], [/planche creuse|dead bug/, 'deadbug'], [/copenhague/, 'copenhague'],
+  [/gainage lateral avec/, 'gainlatj'], [/gainage lateral/, 'gainlat'], [/gainage|planche/, 'gainage'], [/developpe au sol/, 'couche'], [/pull-over/, 'pullover'], [/dips/, 'dips'], [/traction/, 'traction'],
+  [/elevations laterales/, 'elevlat'], [/elevations frontales/, 'elevfront'], [/elevations en y/, 'yraise'], [/crunch|abdo/, 'crunch'], [/releves/, 'releves'], [/russian/, 'russian'], [/climber/, 'climber'],
+  [/superman/, 'superman'], [/bird dog/, 'birddog'], [/kickback/, 'kickback'], [/ours/, 'ours'], [/chenille/, 'chenille'], [/extension de genou/, 'extgenou'], [/nordic/, 'nordic'],
+  [/extension de hanche/, 'jambearr'], [/allonge sur le cote|jambe allonge|allonge/, 'allonge'], [/abduction|adduction|marche laterale/, 'jambelat']];
+function exPoseKey(e){
+  const T = noAcc(String(e.title || '')).toLowerCase();
+  if (/dips/.test(T)) return 'dips'; if (/pont talons|pont.*chaise/.test(T)) return 'pontchaise';
+  if (/thruster|developpe militaire/.test(T)) return 'presse'; if (/pompes? piq/.test(T)) return 'pike'; if (/mollets sur une marche/.test(T)) return 'marche';
+  for (const [re, k] of PZ_RX) if (k && re.test(T)) return k;
+  return 'debout';
+}
+function exPoseSVG(e){
+  const P = PZ[exPoseKey(e)] || PZ.debout, L = (a, b, w) => `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"${w ? ` stroke="${w}"` : ''}/>`;
+  const limb = (o, J, c) => L(o, J[0], c) + L(J[0], J[1], c);
+  const back = '#9aa7b4', front = '#1f2a36';
+  return `<svg class="posesvg" viewBox="0 0 60 56" role="img" aria-label="Position : ${esc(e.title)}"><title>${esc(e.title)}</title>
+    <g fill="#e3e8ee" stroke="#9aa7b4" stroke-width="1.2">${P.x ? P.x.replace(/<path/g, '<path fill="none"') : ''}</g><line x1="0" y1="52.5" x2="60" y2="52.5" stroke="#c7d0da" stroke-width="1.2"/>
+    <g stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="3.4">${limb(P.p, P.l[1], back)}${limb(P.s, P.a[1], back)}<g stroke="${front}">${L(P.s, P.p)}${limb(P.p, P.l[0])}${limb(P.s, P.a[0])}</g></g>
+    <circle cx="${P.h[0]}" cy="${P.h[1]}" r="4.6" fill="${front}"/></svg>`;
 }
 function rfAuto(K, Z, N, T){
   const okEx = e => has('exercises') || FREE_EX.has(e.id);
@@ -3013,6 +3125,8 @@ function nsfRefresh(){
   const sr = document.getElementById('nsf-setrec'); if (sr) sr.style.display = (parseInt(ui.nsf.sets) || 1) > 1 ? '' : 'none';
   document.querySelectorAll('[data-nsfr]').forEach(e => { const v = tSec(e.dataset.nsfr.split('.').reduce((o, x) => o && o[x], ui.nsf)); e.textContent = v === null ? '⚠ format' : '= ' + secLong(v); e.classList.toggle('warn', v === null || v > 3 * 3600); });
   document.querySelectorAll('[data-nsfpace]').forEach(e => { e.textContent = nsfPace(e.dataset.nsfpace ? ui.nsf.b2 : ui.nsf); });
+  document.querySelectorAll('[data-eduseq]').forEach(e => { e.textContent = eduSeq((ui.nsf.edus || [])[+e.dataset.eduseq]); });
+  { const q = document.getElementById('nsfseq'); if (q) q.textContent = seqTitle(Object.assign({type:ui.newSfType}, ui.nsf)); }
   const s = nsfBuild(), T = sum(plannedZones(s)), D = estDistM(s), F = s.simpleForm, over = ui.nsfTot && !ui.nsfTpl && T > ui.nsfTot + 240;
   nsfTitleSync(s, ui.nsf);
   const P = sfPct(s), eff = (F.mode === 'dist' ? F.dist + ' m' : secLong(parseMS(F.dur))) + ' à ' + (P ? P + ' ' + (PCT_LAB[s.sport] || '%') : sfWorkInt(s)), rc = F.recMode === 'dist' ? F.recDist + ' m' : secLong(parseMS(F.rec));
@@ -3593,33 +3707,23 @@ function mentalView(aid){
   ui.mt = ui.mt || {}; if (ui.mt.sub === 'mental') ui.mt.sub = ui.mt.mv === 'aleas' ? 'aleas' : 'phrases'; const sub = ui.mt.sub || 'accueil', u = getUser(aid);
   const head = mtCoachView(aid) ? `<div class="mt-coachbar">👀 Travail mental de <b>${esc(u ? u.name : '')}</b> — lecture seule. Vous pouvez lui <b>proposer</b> des mantras et des aléas.</div>` : '';
   const err = state.mentalErr ? `<div class="lockbox sm"><b>⚠️ Coaching mental indisponible</b><span>${esc(state.mentalErr)}</span></div>` : '';
-  const nav = `<div class="subnav mt-nav">${[['accueil','🏠 Accueil'],['routines','📋 Routines'],['phrases','💬 Phrases clés'],['aleas','⚡ Aléas'],['resp','🌬️ Respiration']].map(([k, l]) =>
-    `<button class="${sub === k ? 'on' : ''}" data-a="mtsub" data-v="${k}">${l}</button>`).join('')}</div>`;
+  const T = {routines:'📋 Routines', phrases:'💬 Phrases clés', aleas:'⚡ Visualisation aléas', resp:'🌬️ Respiration'};
+  const nav = sub === 'accueil' ? '<h3 class="mt-title">🧠 Coaching mental</h3>' : `<div class="mt-back"><button class="btn sm" data-a="mtsub" data-v="accueil">← Coaching mental</button><b>${T[sub] || ''}</b></div>`;
   const body = sub === 'routines' ? mtRoutinesView(aid) : sub === 'phrases' ? mtMantrasView(aid) : sub === 'aleas' ? mtAleasView(aid) : sub === 'resp' ? mtRespView(aid) : mtHomeView(aid);
   return `<div class="mt">${head}${err}${nav}${body}</div>`;
 }
 function mtHomeView(aid){
-  const reg = mtReg(aid), race = mtNextRace(aid), w = mtWeek(aid), dm = mtDayMantra(aid), own = mtOwn(aid), full = mtFullFor(aid);
+  const race = mtNextRace(aid), w = mtWeek(aid), full = mtFullFor(aid);
+  const nR = mtItems(aid, 'routine').length, nM = mtMantras(aid).filter(m => !m.locked).length, nA = mtAleas(aid).filter(a => !a.locked).length;
   const cd = race ? `<div class="mt-count"><div class="mt-j">${race.j === 0 ? 'Jour J' : 'J-' + race.j}</div><div><b>${esc(race.nom)}</b><small>${esc(longDate(race.date))}${race.format ? ' · format ' + esc(race.format) : ''}</small></div></div>`
     : `<div class="mt-count mt-none"><div class="mt-j">—</div><div><b>Pas de course à venir</b><small>Ajoutez-la dans la Semaine : ➕ puis « Course ».</small></div></div>`;
-  const mj = dm ? `<div class="mt-mj" style="--mc:${dm.m.couleur || MT_COLORS[0]}"><div class="mt-mjl">💬 Phrase clé du jour${dm.pinned ? ' · 📌 épinglé' : ''}</div><div class="mt-mjt">« ${esc(dm.m.t)} »</div>
-      <div class="mt-mjb"><button class="btn sm" data-a="mtmjnext" title="Un autre mantra">↻ Un autre</button>${own ? `<button class="btn sm" data-a="mtmjpin" data-id="${esc(dm.m.id)}">${dm.pinned ? '📌 Désépingler' : '📌 Épingler'}</button>` : ''}</div></div>` : '';
-  const jour = reg.jourJ && own;
-  const tog = own ? `<label class="mt-jj"><input type="checkbox" data-a="mtjourj"${jour ? ' checked' : ''}> <b>Mode « Jour de course »</b> <small>écran épuré : routines du jour et calme rapide</small></label>` : '';
-  if (jour){
-    const rt = ['pre','t1','t2'].map(c => { const r = mtRoutineFor(aid, c); return r ? `<button class="mt-big" data-a="mtfocus" data-id="${esc(r.id)}"${full ? '' : ' disabled'}><span>📋</span>${esc(MT_RCAT_L[c])}<small>${esc(r.titre)}</small></button>` : ''; }).join('');
-    return `${tog}${cd}<div class="mt-bigs"><button class="mt-big mt-calm" data-a="mtbreath" data-v="soupir" data-min="1"><span>🌬️</span>Calme rapide<small>soupir physiologique · 1 min</small></button>${rt}</div>${full ? '' : lockBox('mental', true)}${mj}`;
-  }
-  const nR = mtItems(aid, 'routine').length, nM = mtMantras(aid).filter(m => !m.locked).length, nA = mtAleas(aid).filter(a => !a.locked).length;
-  return `${tog}${cd}
-    <div class="mt-bigs b4">
+  return `<section class="mt-frame"><h4>🏁 Prochaine course</h4>${cd}</section>
+    <section class="mt-frame"><h4>🧠 Mon travail mental</h4><div class="mt-bigs b4">
       <button class="mt-big" data-a="mtsub" data-v="routines"><span>📋</span>Routine<small>${full ? (nR ? nR + ' routine' + (nR > 1 ? 's' : '') + ' perso' : '8 modèles à personnaliser') : '🔒 Premium'}</small></button>
       <button class="mt-big" data-a="mtsub" data-v="phrases"><span>💬</span>Phrases clés<small>${nM} phrases · générateur</small></button>
       <button class="mt-big" data-a="mtsub" data-v="aleas"><span>⚡</span>Visualisation aléas<small>${nA} fiches Si… Alors…</small></button>
-      <button class="mt-big mt-calm" data-a="mtsub" data-v="resp"><span>🌬️</span>Respiration<small>5 protocoles · 1 à 10 min</small></button>
-    </div>
-    <button class="mt-simbig" data-a="mtsim"${full ? '' : ' data-lock="1"'}><span>🏁</span><b>Simulation</b><small>respiration, routine T1, aléas, phrase de relance · 5 à 15 min${full ? '' : ' · 🔒 Premium'}</small></button>
-    ${mj}
+      <button class="mt-big mt-calm" data-a="mtsub" data-v="resp"><span>🌬️</span>Respiration<small>5 protocoles · 1 à 10 min</small></button></div></section>
+    <section class="mt-frame mt-simf"><button class="mt-simbig" data-a="mtsim"${full ? '' : ' data-lock="1"'}><span>🏁</span><b>Simulation de course</b><small>respiration, routine T1, aléas, phrase de relance · 5 à 15 min${full ? '' : ' · 🔒 Premium'}</small></button></section>
     <div class="mt-reg"><span>🔥 <b>${w.calm}</b> jour${w.calm > 1 ? 's' : ''} sur 7 avec une respiration</span><span>✅ <b>${w.ses}</b> séance${w.ses > 1 ? 's' : ''} validée${w.ses > 1 ? 's' : ''} cette semaine</span></div>`;
 }
 function mtRoutineFor(aid, cat){
@@ -4024,16 +4128,16 @@ function clubTabView(){
   if (isClubAccount(me) && (!me.clubId || !c)) return clubManageView();
   if (!me.clubId || !c) return `<div class="pane dense"><h4>🏟️ Club</h4><p class="ztxt" style="margin:0 0 8px">Vous n'êtes rattaché à aucun club. Demandez votre adhésion avec le numéro de votre club.</p>${clubJoinHTML()}</div>`;
   ui.clsub = ui.clsub || (isClubAccount(me) ? 'gestion' : 'classement');
-  const opts = [['classement','🏆 Classement'],['agenda','📅 Agenda club'],['defis','🎯 Défis'],['annee','📊 Année'], ...(canManageClub() ? [['gestion','⚙️ Gestion']] : [])];
+  const opts = [['classement','🏆 Classements'],['agenda','📅 Agenda club'],['annee','📊 Année'], ...(clubLead() ? [['defis','🎯 Paramétrage défis']] : []), ...(canManageClub() ? [['gestion','⚙️ Gestion']] : [])];
   if (!opts.some(o => o[0] === ui.clsub)) ui.clsub = 'classement';
   const nav = `<div class="seg subnav clnav">${opts.map(([k, l]) => `<button class="${ui.clsub === k ? 'on' : ''}" data-a="clsub" data-v="${k}">${l}</button>`).join('')}</div>`;
   const head = `<div class="clhead"><b>🏟️ ${esc(c.nom)}</b><span class="ztxt">n° ${esc(c.numero)}${state.clubErr ? ' · ⚠️ ' + esc(state.clubErr) : ''}</span></div>`;
   let body = '';
   if (ui.clsub === 'agenda') body = clubAgendaView(c);
-  else if (ui.clsub === 'defis') body = clubDefisView(c);
+  else if (ui.clsub === 'defis') body = clubDefisView(c, 'param');
   else if (ui.clsub === 'annee') body = clubYearView(c);
   else if (ui.clsub === 'gestion') body = clubManageView();
-  else body = clubRankView(c);
+  else body = clubRankView(c) + clubDefisView(c, 'rank');
   return head + nav + body;
 }
 function clChips(key, list, sel, multi){
@@ -4068,7 +4172,7 @@ async function clubRankLoad(c, key, du, au, sports, crit, cible, slot){
   try { const r = await sb.rpc('club_classement', {p_club:c.id, p_du:du, p_au:au, p_sports:sports && sports.length ? sports : null, p_crit:crit, p_cible:cible});
     ui[slot] = r.error ? {key, err:r.error.message} : {key, rows:r.data || []};
   } catch(e){ ui[slot] = {key, err:String(e && e.message || e)}; }
-  if (ui.tab === 'club') render();
+  if (ui.tab === 'club' || ui.tab === 'home') render();
 }
 // agenda de séances du club : même agenda que l'agenda perso
 function clubAgendaView(c){
@@ -4080,25 +4184,27 @@ function clubAgendaView(c){
 const defiState = d => d.cloture_at ? 'fini' : d.du > todayStr() ? 'avenir' : d.au < todayStr() ? 'calcul' : 'encours';
 const defiObj = d => d.mode === 'premier' ? `le 1er à ${clVal(+d.cible, d.critere)}` : `le plus ${d.critere === 'distance' ? 'de distance' : 'de temps'}`;
 const defiSports = d => (d.sports || []).length ? d.sports.map(k => (CL_SPORTS.find(x => x[0] === k) || [k, k])[1]).join(' · ') : 'tous sports';
-function clubDefisView(c){
+function clubDefisView(c, mode){
+  const param = mode === 'param';
   const D = state.clubDefis || [], cur = D.filter(d => ['encours', 'calcul'].includes(defiState(d))), next = D.filter(d => defiState(d) === 'avenir'), done = D.filter(d => d.cloture_at);
   const card = d => { const st = defiState(d);
     let live = '';
-    if (st === 'encours' || st === 'calcul'){ const key = JSON.stringify(['defi', d.id, d.du, d.au]), slot = 'clD_' + d.id, R = ui[slot] && ui[slot].key === key ? ui[slot] : null;
+    if (param) live = '';
+    else if (st === 'encours' || st === 'calcul'){ const key = JSON.stringify(['defi', d.id, d.du, d.au]), slot = 'clD_' + d.id, R = ui[slot] && ui[slot].key === key ? ui[slot] : null;
       if (!R) clubRankLoad(c, key, d.du, d.au, d.sports, d.critere, d.mode === 'premier' ? +d.cible : null, slot);
       live = rankListHTML(R, d.critere, d.mode === 'premier' ? +d.cible : null); }
     else if (d.cloture_at){ const res = Array.isArray(d.resultats) ? d.resultats : [];
       live = res.length ? `<ol class="clrank">${res.slice(0, ui.clOpen === d.id ? 999 : 5).map(r => `<li class="${r.membre === me.id ? 'moi' : ''} ${r.rang <= 3 ? 'pod' + r.rang : ''}"><span class="clr">${r.rang <= 3 ? ['🥇','🥈','🥉'][r.rang - 1] : r.rang}</span><span class="cln">${esc(r.login)}${r.membre === me.id ? ' <small>(vous)</small>' : ''}</span><span class="clpts">+${CL_PTS[r.rang - 1] || 0} pts</span><b>${clVal(+r.valeur, d.critere)}</b></li>`).join('')}</ol>${res.length > 5 && ui.clOpen !== d.id ? `<button class="lk" data-a="cldopen" data-id="${d.id}">Voir les ${res.length} participants</button>` : ''}` : '<p class="ztxt">Aucun participant.</p>'; }
     return `<div class="cldefi cl-${st}"><div class="cldh"><div><b>🎯 ${esc(d.titre)}</b><small>${frDate(d.du)} → ${frDate(d.au)} · ${esc(defiSports(d))} · objectif : ${esc(defiObj(d))}</small></div>
         <span class="clst">${{encours:'⏳ en cours', calcul:'⌛ résultats cette nuit', avenir:'🗓️ à venir', fini:'🏁 terminé'}[st]}</span>
-        ${clubLead() && !d.cloture_at ? `<span class="cldact"><button class="ib" title="Modifier" data-a="cldedit" data-id="${d.id}">✏️</button><button class="ib red" title="Supprimer" data-a="clddel" data-id="${d.id}">🗑</button></span>` : clubLead() ? `<span class="cldact"><button class="ib red" title="Supprimer (retire aussi ses points du classement annuel)" data-a="clddel" data-id="${d.id}">🗑</button></span>` : ''}</div>
+        ${param && clubLead() && !d.cloture_at ? `<span class="cldact"><button class="ib" title="Modifier" data-a="cldedit" data-id="${d.id}">✏️</button><button class="ib red" title="Supprimer" data-a="clddel" data-id="${d.id}">🗑</button></span>` : param && clubLead() ? `<span class="cldact"><button class="ib red" title="Supprimer (retire aussi ses points du classement annuel)" data-a="clddel" data-id="${d.id}">🗑</button></span>` : ''}</div>
       ${st === 'avenir' ? '<p class="ztxt" style="margin:4px 0 0">Le classement démarre le premier jour du défi.</p>' : live}</div>`; };
-  return `<div class="pane dense clpane"><h4>🎯 Défis du club</h4>
-    ${clubLead() ? '<div style="margin:0 0 8px"><button class="btn primary sm" data-a="cldedit" data-id="">➕ Nouveau défi</button></div>' : ''}
+  return `<div class="pane dense clpane"><h4>${param ? '⚙️ Paramétrage des défis' : '🎯 Classements des défis'}</h4>
+    ${param && clubLead() ? '<div style="margin:0 0 8px"><button class="btn primary sm" data-a="cldedit" data-id="">➕ Nouveau défi</button></div>' : ''}
     ${cur.length ? `<div class="lab">En cours</div>${cur.map(card).join('')}` : ''}
     ${next.length ? `<div class="lab">À venir</div>${next.map(card).join('')}` : ''}
     ${done.length ? `<div class="lab">Terminés</div>${done.map(card).join('')}` : ''}
-    ${!D.length ? `<p class="ztxt">Aucun défi pour le moment.${clubLead() ? ' Créez le premier avec « ➕ Nouveau défi ».' : ' Les dirigeants du club peuvent en proposer.'}</p>` : ''}
+    ${!D.length ? `<p class="ztxt">Aucun défi pour le moment.${clubLead() ? (param ? ' Créez le premier avec « ➕ Nouveau défi ».' : ' Créez-en un dans « 🎯 Paramétrage défis ».') : ' Les dirigeants du club peuvent en proposer.'}</p>` : ''}
     <p class="ztxt" style="margin:8px 0 0">À la fin d'un défi, les résultats sont figés pendant la nuit et chaque membre reçoit une notification 🔔. Points au classement de l'année : 10 pour le 1er, puis 8, 6, 5, 4, 3, 2, 1.</p></div>`;
 }
 function clubDefiModal(id){
@@ -4176,7 +4282,7 @@ const TUTO = [
     ['Records et allures','Vos allures moyennes par type de séance (VMA, seuil…) pour suivre vos progrès.']]],
   ['biblio','📚','Bibliothèque',[
     ['Séances types','Choisissez le temps total, le type, puis les filtres : la liste propose les séances adaptées.'],
-    ['Plans','Plans IA ou plans persos sur 4 à 16 semaines, à poser dans l\'agenda en un clic.'],
+    ['Plans','Plans proposés ou plans persos sur 4 à 16 semaines, à poser dans l\'agenda en un clic.'],
     ['Vos modèles','★ dans une séance : « Enregistrer comme séance type » pour la réutiliser.']]],
   ['mental','🧠','Mental',[
     ['Respiration','Cohérence cardiaque, respiration carrée, soupir physiologique… avec guidage visuel, son et vibrations.'],
@@ -4189,6 +4295,12 @@ const TUTO = [
   ['coach','🤝','Coach et partage',[
     ['Partager avec un coach','Paramétrage › Partage : tapez l\'identifiant de votre coach.'],
     ['Échanger','Onglet « Messages » d\'une séance : votre coach est prévenu à chaque message.']]]];
+document.addEventListener('input', e => {
+  if (e.target.id !== 'faqq') return;
+  const q = noAcc(e.target.value || '').toLowerCase().trim().split(/\s+/).filter(Boolean); let n = 0;
+  document.querySelectorAll('.faq details').forEach(d => { const ok = q.every(w => d.dataset.q.includes(w)); d.hidden = !ok; if (ok) n++; if (q.length && ok) d.open = true; });
+  const z = document.getElementById('faqnone'); if (z) z.hidden = n > 0;
+});
 const FAQ = [
   ['Mes allures et puissances ne s\'affichent pas : pourquoi ?', 'Elles sont calculées depuis votre profil. Renseignez VMA (CAP), FTP (vélo) et temps au 400 m (natation) dans Paramétrage › Profil & zones.'],
   ['Comment ajouter une séance un autre jour que celui choisi ?', 'Glissez la séance sur le bon jour, ou ouvrez-la et changez la date dans « Modifier ». Ctrl ou Alt enfoncé pendant le glisser pour la copier.'],
@@ -4203,13 +4315,18 @@ const FAQ = [
   ['Quelle est la différence entre Basic et Premium ?', 'Basic donne l\'agenda, les séances simples et quelques contenus types. Premium ouvre toute la bibliothèque, les plans, la duplication et le coaching mental complet.'],
   ['Les plans et séances proposés sont-ils adaptés à moi ?', 'Ce sont des contenus générés par IA à adapter : l\'application est une aide à la programmation, vous restez responsable de votre pratique et de votre santé.'],
   ['Comment supprimer mon compte ou récupérer mes données ?', 'Paramétrage › Mon compte : « Télécharger mes données » ou « Supprimer mon compte ».']];
+const tutoNav = k => `<div class="tutonav"><button class="${k === 'schemas' ? 'on' : ''}" data-a="tuto" data-v="schemas"><span>🗺️</span>Schémas</button>${TUTO.map(([id, ic, t]) => `<button class="${k === id ? 'on' : ''}" data-a="tuto" data-v="${id}"><span>${ic}</span>${t}</button>`).join('')}<button class="${k === 'faq' ? 'on' : ''}" data-a="tuto" data-v="faq"><span>❓</span>Questions fréquentes</button></div>`;
 function tutoView(){
-  const k = ui.tuto || 'start';
-  if (k === 'faq') return `<div class="pane dense tuto"><h4>🎓 Tutoriel</h4>
-    <div class="tutonav">${TUTO.map(([id, ic, t]) => `<button data-a="tuto" data-v="${id}"><span>${ic}</span>${t}</button>`).join('')}<button class="on" data-a="tuto" data-v="faq"><span>❓</span>Questions fréquentes</button></div>
-    <div class="tutobox"><h5>❓ Questions fréquentes</h5><div class="faq">${FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div></div></div>`;
+  const k = ui.tuto || 'schemas';
+  if (k === 'schemas') return `<div class="pane dense tuto"><h4>🎓 Tutoriel</h4>${tutoNav(k)}
+    <div class="tutobox"><h5>🗺️ Les principales fonctionnalités</h5><a href="tutoriel/schema-1.jpg" target="_blank" rel="noopener"><img class="tutoimg" src="tutoriel/schema-1.jpg" alt="Schéma des principales fonctionnalités : Semaine, Bibliothèque, Statistiques, Coaching mental, Club, Coach et partage, Strava et montres, Profil et zones" loading="lazy"></a>
+    <h5 style="margin-top:14px">🧭 Accéder aux fonctionnalités</h5><a href="tutoriel/schema-2.jpg" target="_blank" rel="noopener"><img class="tutoimg" src="tutoriel/schema-2.jpg" alt="Schéma de navigation : connexion, accueil, rubriques du menu, étapes pour ajouter une séance" loading="lazy"></a>
+    <p class="ztxt" style="margin:6px 0 0">Touchez un schéma pour l'agrandir.</p></div></div>`;
+  if (k === 'faq') return `<div class="pane dense tuto"><h4>🎓 Tutoriel</h4>${tutoNav(k)}
+    <div class="tutobox"><h5>❓ Questions fréquentes</h5><input id="faqq" class="pksearch" type="search" placeholder="🔎 Rechercher dans les questions (ex. Strava, club, PDF…)" autocomplete="off">
+    <div class="faq">${FAQ.map(([q, a]) => `<details data-q="${esc(noAcc(q + ' ' + a).toLowerCase())}"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div><p class="ztxt" id="faqnone" hidden>Aucune question ne correspond. Essayez un autre mot.</p></div></div>`;
   return `<div class="pane dense tuto"><h4>🎓 Tutoriel</h4><p class="ztxt" style="margin:0 0 10px">Les gestes essentiels, rubrique par rubrique. Touchez un thème.</p>
-    <div class="tutonav">${TUTO.map(([id, ic, t]) => `<button class="${k === id ? 'on' : ''}" data-a="tuto" data-v="${id}"><span>${ic}</span>${t}</button>`).join('')}<button data-a="tuto" data-v="faq"><span>❓</span>Questions fréquentes</button></div>
+    ${tutoNav(k)}
     ${TUTO.filter(x => x[0] === k).map(([id, ic, t, steps]) => `<div class="tutobox"><h5>${ic} ${t}</h5><ol>${steps.map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('')}</ol>
       ${{semaine:'agenda', bilan:'agenda', stats:'stats', biblio:'biblio', mental:'mental', club:'club'}[id] && (id !== 'club' || me.clubId) ? `<button class="btn primary sm" data-a="tab" data-v="${{semaine:'agenda', bilan:'agenda', stats:'stats', biblio:'biblio', mental:'mental', club:'club'}[id]}">Aller à la rubrique ›</button>` : ''}</div>`).join('')}</div>`;
 }
@@ -4246,7 +4363,7 @@ document.addEventListener('click', async e => {
       if (r.error){ toast('Échec : ' + r.error.message); break; }
       state.clubDefis = [r.data, ...(state.clubDefis || []).filter(x => x.id !== r.data.id)].sort((x, y) => x.du < y.du ? 1 : -1);
       Object.keys(ui).filter(k => k.startsWith('clD_')).forEach(k => delete ui[k]);
-      closeModal(); toast(id ? 'Défi modifié' : 'Défi créé : il apparaît chez tous les membres'); ui.clsub = 'defis'; render(); break; }
+      closeModal(); toast(id ? 'Défi modifié' : 'Défi créé : il apparaît chez tous les membres'); render(); break; }
     case 'clddel': { const d = (state.clubDefis || []).find(x => x.id === el.dataset.id); if (!d) break;
       confirmBox(`Supprimer le défi « ${d.titre} »${d.cloture_at ? ' ? Ses points seront retirés du classement de l\'année.' : ' ?'}`, async () => {
         const r = await sb.from('club_defis').delete().eq('id', d.id); if (r.error){ toast('Échec : ' + r.error.message); return; }
@@ -4255,9 +4372,57 @@ document.addEventListener('click', async e => {
     case 'clyear': ui.clY = v; render(); break;
     case 'dnav': ui.day = v === '0' ? todayStr() : addDays(ui.day || todayStr(), +v); ui.week = mondayOf(ui.day); ui.sessionId = null; render(); break;
     case 'tuto': ui.tuto = v; render(); break;
-    case 'godefis': closeModal(); clubSeenNow(); if (me.role === 'developpeur') ui.view = 'athlete'; ui.viewAs = null; ui.tab = 'club'; ui.clsub = 'defis'; render(); break;
+    case 'godefis': closeModal(); clubSeenNow(); if (me.role === 'developpeur') ui.view = 'athlete'; ui.viewAs = null; ui.tab = 'club'; ui.clsub = 'classement'; render(); break;
   }
 });
+
+
+// v117 : page d'accueil — phrase du jour, astuce du jour, entraînement du jour, classement du club, accès aux rubriques
+function homeView(aid){
+  ui.mt = ui.mt || {};
+  const dm = mtDayMantra(me.id), tip = infoOfDay(), t = todayStr(), today = state.sessions.filter(x => x.athleteId === aid && x.date === t).sort(byOrd);
+  const phrase = `<section class="hframe hphrase" style="--mc:${(dm && dm.m.couleur) || '#0f5c8c'}"><h4>💬 Phrase du jour</h4>${dm ? `<p class="hq">« ${esc(dm.m.t)} »</p><button class="btn sm" data-a="hmj">↻ Une autre</button>` : '<p class="ztxt">—</p>'}</section>`;
+  const astuce = `<section class="hframe"><h4>${tip.kind === 'info' ? '📣 À l\'honneur' : '💡 Astuce du jour'}</h4>${tip.ttl ? `<b>${esc(tip.ttl)}</b>` : ''}<p class="ztxt" style="margin:4px 0 8px">${esc(tip.body)}</p>${tip.kind === 'tip' ? '<button class="btn sm" data-a="tipnext">↻ Une autre</button> ' : ''}<button class="btn sm ghost" data-a="tipsgo">Toutes les astuces ›</button></section>`;
+  const card = x => { const S = SPORTS[x.sport], done = isDone(x);
+    return `<button class="dcard ${done ? 'done' : ''}" style="--c:${S.color};--b:${S.bg}" data-a="hopen" data-id="${x.id}"><span class="dci">${icon(x.sport, 26)}</span><span class="dct"><b>${esc(x.title || S.label)}</b><small>${S.label}${done ? ' · ✓ faite' : ''}</small></span><span class="dcd"><b>${fmtC(sum(plannedZones(x)))}</b></span></button>`; };
+  const train = `<section class="hframe"><h4>📅 Entraînement du jour <small>${esc(longDate(t))}</small></h4>${today.length ? `<div class="dday">${today.map(card).join('')}</div>` : `<p class="ztxt">😌 Pas de séance prévue aujourd'hui.</p><button class="btn sm primary" data-a="hnew">➕ Ajouter une séance</button>`}</section>`;
+  let club = '';
+  const c = me.clubId && !realMe ? clubOf(me) : null;
+  if (c){
+    const ws = mondayOf(t), key = JSON.stringify(['home', c.id, ws]), R = ui.clHome && ui.clHome.key === key ? ui.clHome : null;
+    if (!R) clubRankLoad(c, key, ws, addDays(ws, 6), null, 'temps', null, 'clHome');
+    const mine = R && R.rows ? R.rows.find(r => r.moi) : null, nOn = R && R.rows ? R.rows.filter(r => +r.valeur > 0).length : 0;
+    const emo = !mine || !(+mine.valeur > 0) ? '😴' : mine.rang === 1 ? '🥇' : mine.rang === 2 ? '🥈' : mine.rang === 3 ? '🥉' : mine.rang <= Math.ceil(nOn / 2) ? '💪' : '🏃';
+    const Y = t.slice(0, 4), med = {1:0, 2:0, 3:0}; let pts = 0;
+    (state.clubDefis || []).filter(d => d.cloture_at && String(d.au).slice(0, 4) === Y).forEach(d => (d.resultats || []).forEach(r => { if (r.membre === me.id){ pts += CL_PTS[r.rang - 1] || 0; if (r.rang <= 3) med[r.rang]++; } }));
+    const medals = '🥇'.repeat(med[1]) + '🥈'.repeat(med[2]) + '🥉'.repeat(med[3]);
+    club = `<section class="hframe hclub"><h4>🏟️ Classement du club <small>${esc(c.nom)} · cette semaine</small></h4>
+      <div class="hrank"><span class="hemo">${emo}</span><div>${!R || R.loading ? '<span class="ztxt">Chargement…</span>' : R.err ? `<span class="ztxt">${esc(R.err)}</span>` : mine && +mine.valeur > 0 ? `<b>${mine.rang}<sup>${mine.rang === 1 ? 'er' : 'e'}</sup> sur ${nOn}</b> <span class="ztxt">· ${clVal(+mine.valeur, 'temps')} validées</span>` : '<b>Pas encore classé cette semaine</b><br><span class="ztxt">Validez une séance pour entrer dans le classement.</span>'}
+        <div class="hmed">${medals ? `Médailles ${Y} : <span class="hmedi">${medals}</span>` : `<span class="ztxt">Pas encore de médaille en ${Y}</span>`} · <b>${pts}</b> pt${pts > 1 ? 's' : ''} au classement de l'année</div></div></div>
+      <button class="btn sm" data-a="tab" data-v="club">Voir les classements ›</button></section>`;
+  }
+  const B = [['agenda','📅','Semaine'],['stats','📈','Stats'],['biblio','📚','Bibliothèque'],['mental','🧠','Coaching mental'], ...(c ? [['club','🏟️','Club']] : []),['param','⚙️','Paramétrage']];
+  return `<div class="home"><h3 class="hhello">Bonjour ${esc(String(me.name || '').trim().split(/\s+/)[0] || '')} 👋</h3>
+    <div class="hrow2">${phrase}${astuce}</div>${train}${club}
+    <div class="hbtns">${B.map(([k, ic, l]) => `<button class="hbtn" data-a="tab" data-v="${k}"><span>${ic}</span>${l}</button>`).join('')}</div></div>`;
+}
+document.addEventListener('click', e => {
+  const el = e.target.closest && e.target.closest('[data-a]'); if (!el) return;
+  const a = el.dataset.a; if (!['hmj', 'hopen', 'hnew'].includes(a)) return;
+  if (a === 'hmj'){ ui.mt = ui.mt || {}; ui.mt.mjo = (ui.mt.mjo || 0) + 1; render(); }
+  else if (a === 'hopen'){ const s = getSession(el.dataset.id); if (!s) return; ui.tab = 'agenda'; ui.agv = 'week'; ui.week = mondayOf(s.date); ui.sessionId = s.id; ui.sfull = 'read'; ui.dpart = 'prevu'; render(); }
+  else if (a === 'hnew'){ ui.tab = 'agenda'; ui.week = mondayOf(todayStr()); render(); pendingDate = todayStr(); openNewChooser(); }
+});
+// v117 : rubrique « À propos » (version, offres, changement d'abonnement)
+function aproposView(){
+  return `<div class="pane dense"><h4>ℹ️ À propos</h4>
+    <div class="aprop"><div class="aplogo">CC2S<br><small>Kit Triathlon</small></div><div>
+      <div><b>Version ${APP_NUM}</b> <span class="ztxt">(application ${APP_VERSION}, mise en ligne le ${APP_BUILD})</span></div>
+      <div class="ztxt">Développé par CC2S — Coach Consultant Santé &amp; Sport pour tous. L'application est une aide à la programmation : chacun reste responsable de sa pratique.</div>
+      <div class="ztxt">Contenus (séances, plans, exercices) générés par IA, à adapter à votre niveau et à votre santé.</div>
+      <div style="margin-top:6px"><button class="btn sm" data-a="cgu">📄 Conditions d'utilisation</button> <button class="btn sm" data-a="tab" data-v="tuto">🎓 Tutoriel</button></div></div></div></div>
+    ${aboView(me.id)}`;
+}
 
 // ---------- v111 : séance en PDF (page d'impression A4 ; « Enregistrer en PDF » dans la fenêtre d'impression)
 function sessPrintHTML(s){
@@ -4349,7 +4514,8 @@ function render(){
 const pendingCount = () => state ? state.users.filter(u => u.role === 'utilisateur' && !u.approved).length : 0;
 // Date et heure de la version (mise à jour à chaque livraison)
 const APP_VERSION = '1.0';
-const APP_BUILD = '27/12/2026 à 03:00';
+const APP_NUM = 'v117';   // numéro de version affiché dans « À propos »
+const APP_BUILD = '27/12/2026 à 11:30';
 function loginView(){
   const m = ui.authMode || 'login';
   const f = m === 'signup' ? `
@@ -4388,7 +4554,7 @@ function loginView(){
     <ul><li>🏊 🚴 🏃 💪 Séances de natation, vélo, course à pied et renforcement, en mode simple ou détaillé.</li>
       <li>📚 Bibliothèque de séances, d'exercices et de plans de 4 à 16 semaines générés par IA.</li>
       <li>🎯 Un outil pour vous aider à planifier votre entraînement : <b>devenez votre propre coach</b>.</li></ul>
-    <p class="ztxt">Proposé par l'association CC2S — Coach Consultant Santé &amp; Sport pour tous. L'application est une aide à la programmation : chacun reste responsable de sa pratique.</p></section></div>`;
+    <p class="ztxt">Développé par CC2S — Coach Consultant Santé &amp; Sport pour tous. L'application est une aide à la programmation : chacun reste responsable de sa pratique.</p></section></div>`;
 }
 function pendingView(){
   return `<div class="login"><div class="card">
@@ -5111,9 +5277,9 @@ function sideNav(){
   } else h += '<div class="ssec">Mon espace</div>';
   const ca = isClubAccount(me) && !realMe, nd = (state && state.clubDemandes || []).length;
   const nclub = (me.clubId && !realMe && !coach) || ca;
-  if (inAth) h += (ca ? [['club','🏟️','Mon club'],['param','⚙️','Mon compte']] : [['agenda','📅','Semaine'],['stats','📈','Statistiques'],['biblio','📚','Bibliothèque'],['mental','🧠','Mental'], ...(nclub ? [['club','🏟️','Club']] : []),['param','⚙️','Paramétrage']])
+  if (inAth) h += (ca ? [['club','🏟️','Mon club'],['param','⚙️','Mon compte']] : [['home','🏠','Accueil'],['agenda','📅','Semaine'],['stats','📈','Statistiques'],['biblio','📚','Bibliothèque'],['mental','🧠','Coaching mental'], ...(nclub ? [['club','🏟️','Club']] : []),['param','⚙️','Paramétrage']])
     .map(([k, ic, l]) => item('tab', k, ic, l, ui.tab === k, k === 'club' && (nd || defisUnread().length) ? `<span class="badge">${nd + defisUnread().length}</span>` : '')).join('');
-  if (inAth) h += '<div class="ssec stuto"></div>' + item('tab', 'tuto', '🎓', 'Tutoriel', ui.tab === 'tuto');
+  if (inAth) h += '<div class="ssec stuto"></div>' + item('tab', 'tuto', '🎓', 'Tutoriel', ui.tab === 'tuto') + item('tab', 'apropos', 'ℹ️', 'À propos', ui.tab === 'apropos');
   return h + (isClubAccount(me) && !realMe ? '' : sideTipHTML());
 }
 /* ----- Page Astuces : recherche par discipline ----- */
@@ -5171,8 +5337,8 @@ function athleteView(){
     if (old === 'mois') ui.ssub = 'mois'; if (old === 'ex') ui.bsub = 'exercices'; if (old === 'lib') ui.bsub = 'seances'; if (old === 'strava') ui.psub = 'strava'; }
   const clubAcc = isClubAccount(me) && !realMe, hasClub = !!me.clubId && !realMe && me.role !== 'developpeur';
   if (ui.tab === 'gclub'){ ui.tab = 'club'; ui.clsub = 'gestion'; }
-  const tabs = clubAcc ? ['club', 'param', 'tuto'] : ['agenda', 'stats', 'biblio', 'mental', ...(hasClub ? ['club'] : []), 'param', 'tuto'];
-  if (!tabs.includes(ui.tab)) ui.tab = clubAcc ? 'club' : 'agenda';
+  const tabs = clubAcc ? ['club', 'param', 'tuto', 'apropos'] : ['home', 'agenda', 'stats', 'biblio', 'mental', ...(hasClub ? ['club'] : []), 'param', 'tuto', 'apropos'];
+  if (!tabs.includes(ui.tab)) ui.tab = clubAcc ? 'club' : (ui.tab === 'home' ? 'agenda' : 'home');
   if (clubAcc && ui.tab === 'param' && !['compte', 'abo'].includes(ui.psub)) ui.psub = 'compte';
   const head = me.role === 'developpeur'
     ? `<div class="crumb"><button class="btn sm" data-a="home">← Utilisateurs</button><b>${esc(a.name)}</b></div>`
@@ -5191,14 +5357,18 @@ function athleteView(){
     body = clubTabView();
   } else if (ui.tab === 'tuto'){
     body = tutoView();
+  } else if (ui.tab === 'apropos'){
+    body = aproposView();
+  } else if (ui.tab === 'home'){
+    body = homeView(aid);
   } else if (ui.tab === 'param' && clubAcc){
     body = subNav('psub', [['compte','Mon compte'],['abo','Offres et tarifs']]) + (ui.psub === 'abo' ? aboView(aid) : `<div class="cols2 dense">${notifHTML() + pwFormHTML() + myDataHTML()}</div>`);
   } else if (ui.tab === 'param'){
-    body = subNav('psub', [['profil','Profil & zones'],['strava','Montres & applis'],['abo','Abonnement'],['partage','Partage'],...(clubOf(getUser(aid)) || aid === me.id || isDevUser() ? [['club','Club']] : []),['compte','Mon compte'],['tuto','🎓 Tutoriel']]) + (ui.psub === 'tuto' ? tutoView() : ui.psub === 'club' ? clubView(aid) : ui.psub === 'partage' ? (aid === me.id ? shareView() : '<div class="pane dense"><p class="ztxt" style="margin:0">Le partage se règle depuis le compte de la personne.</p></div>') : (ui.psub === 'compte' ? (aid === me.id ? notifHTML() + pwFormHTML() + myDataHTML() + installHTML() : '<div class="pane dense"><p class="ztxt" style="margin:0">Le mot de passe se change depuis le compte de la personne.</p></div>') : ui.psub === 'strava' ? (has('stravaAuto') ? stravaView(aid) : lockBox('stravaAuto')) : ui.psub === 'abo' ? aboView(aid) : profileView(aid)));
+    body = subNav('psub', [['profil','Profil & zones'],['strava','Montres & applis'],['abo','Abonnement'],['partage','Partage'],...(clubOf(getUser(aid)) || aid === me.id || isDevUser() ? [['club','Club']] : []),['compte','Mon compte'],['tuto','🎓 Tutoriel'],['apropos','ℹ️ À propos']]) + (ui.psub === 'tuto' ? tutoView() : ui.psub === 'apropos' ? aproposView() : ui.psub === 'club' ? clubView(aid) : ui.psub === 'partage' ? (aid === me.id ? shareView() : '<div class="pane dense"><p class="ztxt" style="margin:0">Le partage se règle depuis le compte de la personne.</p></div>') : (ui.psub === 'compte' ? (aid === me.id ? notifHTML() + pwFormHTML() + myDataHTML() + installHTML() : '<div class="pane dense"><p class="ztxt" style="margin:0">Le mot de passe se change depuis le compte de la personne.</p></div>') : ui.psub === 'strava' ? (has('stravaAuto') ? stravaView(aid) : lockBox('stravaAuto')) : ui.psub === 'abo' ? aboView(aid) : profileView(aid)));
   } else body = weekPage(aid);
   return `${head}
     ${body}
-    <nav class="botnav">${(clubAcc ? [['club','🏟️','Mon club'],['param','⚙️','Réglages']] : [['agenda','📅','Semaine'],['stats','📈','Stats'],['biblio','📚','Biblio'],['mental','🧠','Mental'], ...(hasClub ? [['club','🏟️','Club']] : []),['param','⚙️','Réglages']]).map(([k, ic, l]) =>
+    <nav class="botnav">${(clubAcc ? [['club','🏟️','Mon club'],['param','⚙️','Réglages']] : [['home','🏠','Accueil'],['agenda','📅','Semaine'],['stats','📈','Stats'],['biblio','📚','Biblio'],['mental','🧠','Mental'], ...(hasClub ? [['club','🏟️','Club']] : []),['param','⚙️','Réglages']]).map(([k, ic, l]) =>
       `<button class="${ui.tab === k ? 'on' : ''}" data-a="tab" data-v="${k}"><span class="bi">${ic}</span><span class="bl">${l}</span></button>`).join('')}</nav>`;
 }
 
@@ -5815,7 +5985,7 @@ function openRouteEditor(sid){
   if (r && r.pts){ ui.rt.wp = r.wp && r.wp.length >= 2 ? r.wp.slice() : [r.pts[0], r.pts[r.pts.length - 1]]; ui.rt.segs = [r.pts.slice()]; ui.rt.imported = true; }
   openModal(`<div class="rted"><div class="rthd"><h3>🗺️ ${sid ? 'Modifier le parcours' : 'Nouveau parcours vélo'}</h3><span class="rthdb"><button class="mx" data-a="mclose" title="Fermer">✕</button></span></div>
     <div class="rtbar"><input id="rt-q" placeholder="Rechercher un lieu (ville, col…)" autocomplete="off"><button class="btn sm" data-a="rtsearch">🔎</button>
-      <label class="btn sm rtfile">📂 Importer un GPX<input type="file" id="rt-file" accept=".gpx" style="display:none"></label><button class="btn sm" data-a="rtgpxed">⬇️ Exporter en GPX</button></div>
+      <label class="btn sm rtfile">📂 Importer une séance<input type="file" id="rt-file" accept=".gpx" style="display:none"></label><button class="btn sm" data-a="rtgpxed">⬇️ Exporter en GPX</button></div>
     <div class="rtmap rtbig" id="rtmap"><div class="rtzoom"><button data-a="rtzoom" data-v="1" title="Zoomer">+</button><button data-a="rtzoom" data-v="-1" title="Dézoomer">−</button></div></div>
     <div class="rttools"><label class="chk"><input type="checkbox" id="rt-follow" ${ui.rt.follow ? 'checked' : ''}> Suivre les routes</label>
       <button class="btn sm" data-a="rtundo">↩︎ Dernier point</button><button class="btn sm" data-a="rtloop">🔁 Retour au départ</button><button class="btn sm" data-a="rtar">⇄ Aller-retour</button><button class="btn sm" data-a="rtclear">🗑️ Effacer</button></div>
@@ -8901,11 +9071,15 @@ function tplGroup0(t, sport){
   return 'autre';
 }
 // v109 : 7 thèmes d'éducatifs de natation (plusieurs par éducatif possible)
-const SW_THEMES = [['battements','Battements'], ['allonge','Allonge'], ['roulis','Roulis'], ['catch','Catch'], ['poussee','Poussée'], ['retour','Retour aérien'], ['respiration','Respiration']];
+const SW_THEMES = [['battements','Battements'], ['allonge','Allonge'], ['roulis','Roulis'], ['catch','Catch'], ['poussee','Poussée'], ['retour','Retour aérien'], ['respiration','Respiration'], ['aisance','Aisance aquatique']];
+// v117 : classement des éducatifs par thème (battements, allonge, roulis, catch, poussée, retour aérien, respiration, aisance aquatique)
+const SW_TH_MAP = {'ex-4ondul-1bras':['battements','catch'],'ex-5mvt-glisse':['allonge'],'ex-acc-poussee':['poussee'],'ex-ballon':['catch','poussee'],'ex-bat-bras':['battements'],'ex-bat-corps':['battements'],'ex-bat-dos-palmes':['battements'],'ex-bat-palmes':['battements'],'ex-bat-planche-vert':['battements'],'ex-bat-tuba':['battements'],'ex-bat-vert':['battements','aisance'],'ex-bobbing':['respiration','aisance'],'ex-bras-tendu':['retour'],'ex-brasse':['battements'],'ex-brasse-1b2j':['allonge'],'ex-brasse-2b1j':['catch'],'ex-brasse-50coulee':['allonge'],'ex-brasse-appui-ext':['catch'],'ex-brasse-balle':['respiration'],'ex-brasse-bat':['battements','catch'],'ex-brasse-bras':['catch'],'ex-brasse-comp':['respiration','aisance'],'ex-brasse-contact':['battements'],'ex-brasse-coulee':['allonge'],'ex-brasse-dauphin':['allonge'],'ex-brasse-double-coulee':['allonge'],'ex-brasse-jambes-dos':['battements'],'ex-brasse-opposition':['aisance'],'ex-brasse-pause':['catch'],'ex-brasse-pull':['battements'],'ex-brasse-resp':['respiration'],'ex-bulles-glisse':['respiration'],'ex-chien':['catch'],'ex-cote':['battements','roulis','respiration'],'ex-cote-rot':['battements','roulis','respiration'],'ex-coudehaut':['retour'],'ex-coulee-dos':['aisance'],'ex-coulees-chrono':['aisance'],'ex-crawl-envers':['aisance'],'ex-crawl-palmes':['battements'],'ex-crawl3t':['battements','allonge'],'ex-cuisse-epaule-tete':['retour'],'ex-dos':['aisance'],'ex-dos-bat':['battements'],'ex-dos-bat-roulis':['battements','roulis'],'ex-dos-coude':['catch','poussee'],'ex-dos-gobelet':['aisance'],'ex-dos-ligne':['catch','poussee'],'ex-dos-pause':['allonge','roulis'],'ex-dos-planche-genoux':['roulis'],'ex-dos-pouce':['retour'],'ex-dos-pull-chev':['roulis'],'ex-dos-rattrape':['allonge'],'ex-dos-rattrape-vert':['retour'],'ex-dos-resp':['respiration'],'ex-dos-soldat':['retour'],'ex-dos-unbras':['allonge','roulis'],'ex-dos2bras':['aisance'],'ex-drag':['retour'],'ex-drag-resp':['retour','respiration'],'ex-elast-chev':['aisance'],'ex-essuieglace':['catch'],'ex-feuille':['allonge'],'ex-feuille-ondulee':['allonge'],'ex-fleche':['aisance'],'ex-flotte-dos':['aisance'],'ex-giclee':['poussee'],'ex-glisse':['allonge'],'ex-godille':['catch'],'ex-godille-coude':['catch'],'ex-godille-hanches':['catch'],'ex-grand-chien':['catch'],'ex-hypo7':['respiration'],'ex-ondul':['battements'],'ex-ondul-bras-dos':['battements'],'ex-ondul-cote':['battements','roulis'],'ex-ondul-dos':['battements'],'ex-ondul-planche':['battements'],'ex-ondule-tete':['battements'],'ex-pap-dg2':['catch'],'ex-pap-resp':['respiration'],'ex-pap-retour':['retour'],'ex-pap-retour-eau':['retour'],'ex-pap-unbras':['roulis','poussee'],'ex-papillon':['catch','poussee'],'ex-pause-coude':['retour'],'ex-planche':['battements'],'ex-planche-genoux':['roulis'],'ex-plaquettes':['catch'],'ex-poings':['catch'],'ex-poings-ouverts':['catch'],'ex-pouce-requin':['allonge'],'ex-pull-chevilles':['roulis','aisance'],'ex-pull-plaq':['catch'],'ex-pullbuoy':['catch'],'ex-ralenti':['aisance'],'ex-rameur':['aisance'],'ex-rattrape':['allonge'],'ex-rattrape-coude':['allonge','retour'],'ex-rattrape-planche':['allonge'],'ex-rattrape-resp':['allonge','respiration'],'ex-resp-225':['respiration'],'ex-resp-357':['respiration'],'ex-resp-eau-libre':['respiration'],'ex-resp2':['respiration'],'ex-resp3':['respiration'],'ex-resp4':['respiration'],'ex-resp5':['respiration'],'ex-rot-tete':['battements','roulis','respiration'],'ex-semi-rattrape':['allonge'],'ex-superman-3t':['roulis','respiration'],'ex-superman-glisse':['battements','allonge','roulis'],'ex-superman-palmes':['battements','roulis'],'ex-sw-tractions':['catch'],'ex-swolf':['allonge'],'ex-tape-dos-main':['poussee'],'ex-tape-epaule':['retour'],'ex-touche-tete':['retour'],'ex-tuba-crawl':['respiration'],'ex-unbras':['allonge','roulis'],'ex-unbras-corps':['allonge','roulis'],'ex-unbras-resp-opp':['roulis','respiration'],'ex-vrille':['battements','roulis'],'ex-waterpolo':['retour','respiration','aisance'],'ex-zip':['retour'],'ex-zip-pause':['retour']};
 const SW_TH_RX = {battements:/battement|jambes|ondul|dauphin|palmes|ciseau/, allonge:/allong|glisse|rattrap|alignement|gain/, roulis:/roulis|rotation|bascul|superman|sur le cote|epaule hors|6 temps/,
   catch:/catch|feuille|requin|godill|appui|ballon|coude haut|avant-bras|poing|sculling|accroch/, poussee:/pouss|gicl|cuisse|tape dos|fin de mouvement|accelere/, retour:/retour aerien|retour du bras|retour de bras|doigts trainants|fermeture|zip|main sur la tete/, respiration:/respir|expir|inspir|apnee|bulle/};
 function swThemes(e){
   if (e._th) return e._th;
+  if (SW_TH_MAP[e.id]) return (e._th = SW_TH_MAP[e.id].slice());
+  if (e.sport === 'swim' && e.id && !e.ownerId && !/^u/.test(e.id)) return (e._th = ['aisance']);
   const c = e.cat, T = noAcc(e.title + ' ' + (e.desc || '') + ' ' + (e.muscles || '')), th = new Set();
   if (c === 'Allonge') th.add('allonge'); if (c === 'Retour aérien') th.add('retour'); if (c === 'Respiration') th.add('respiration');
   if (c === 'Catch et poussée'){ if (SW_TH_RX.poussee.test(T)) th.add('poussee'); if (SW_TH_RX.catch.test(T) || !th.size) th.add('catch'); }
@@ -9052,7 +9226,7 @@ function openNewChooser(step){
     return `<input id="pksearch" class="pksearch" placeholder="🔎 Rechercher" autocomplete="off">
     <div class="filt pkcats" ${noCats ? 'style="display:none"' : ''}>${[['all', 'Toutes'], ...cats.map(c => [c, c])].map(([k, l]) => `<button class="${ui.pkcat === k ? 'on' : ''}" data-a="pkcat" data-v="${esc(k)}">${esc(l)} <small>${k === 'all' ? list.length : list.filter(e => e.cat === k).length}</small></button>`).join('')}</div>
     <div class="pkexlist">${cats.map(c => `<div class="pkexcat">${list.filter(e => e.cat === c).map(e => `<div class="pkex" data-cat="${esc(e.cat)}" ${ui.pkcat !== 'all' && e.cat !== ui.pkcat ? 'style="display:none"' : ''} data-q="${esc((e.title + ' ' + e.cat + ' ' + (e.desc || '')).toLowerCase())}">
-      <button class="pkexb ${sel.includes(e.title) ? 'on' : ''} ${e.sport === 'strength' ? 'hasbody' : ''}" data-a="${act}" data-v="${esc(e.title)}" title="Choisir ou retirer"><span class="pkck">${sel.includes(e.title) ? '✓' : '+'}</span>${e.sport === 'strength' ? bodySVG(e) : ''}<span><b>${esc(e.title)}</b>${e.vid ? ' <span class="vidtag">🎬 vidéo</span>' : ''} <small>${LVL_LABEL[e.lvl] || ''}</small><span class="pkexd">${esc(e.desc || '')}</span></span></button>
+      <button class="pkexb ${sel.includes(e.title) ? 'on' : ''} ${e.sport === 'strength' ? 'hasbody' : ''}" data-a="${act}" data-v="${esc(e.title)}" title="Choisir ou retirer"><span class="pkck">${sel.includes(e.title) ? '✓' : '+'}</span>${e.sport === 'strength' ? exPoseSVG(e) + bodySVG(e) : ''}<span><b>${esc(e.title)}</b>${e.vid ? ' <span class="vidtag">🎬 vidéo</span>' : ''} <small>${LVL_LABEL[e.lvl] || ''}</small><span class="pkexd">${esc(e.desc || '')}</span></span></button>
       ${animOk(e) && exHasMedia(e) ? `<button class="lk pkanim" data-a="exanim" data-id="${e.id}">${e.vid ? '🎬 voir la vidéo' : '▶ voir l\'animation'}</button><div class="pkexanim" id="ea-${e.id}"></div>` : ''}</div>`).join('')}</div>`).join('')}</div>`; };
   // thèmes des éducatifs (plusieurs choix)
   if (ui.newStep === 'sfeduthemes'){ const N = ui.nsf, sel = N.themes = N.themes || [], all = EXERCISES.filter(e => e.sport === 'swim' && exVisible(e));
@@ -9083,6 +9257,7 @@ function openNewChooser(step){
     const dI = k => `<input data-nsf="${k}" value="${esc(k.split('.').reduce((o, x) => o && o[x], N) || '')}" inputmode="numeric" autocomplete="off" style="width:70px!important"> <small>m</small>`;
     const exT = t => EXERCISES.find(x => x.sport === 'swim' && x.vid && (noAcc(x.title) === noAcc(t) || noAcc(x.vid.aka || '') === noAcc(t)));
     const card = (e, i) => `<div class="nsfcard"><div class="educhead"><b>Éducatif ${i + 1} · ${esc(e.t)}</b>${exT(e.t) ? ' <span class="vidtag">🎬 vidéo</span>' : ''}<button class="btn sm educhg" data-a="educhg" data-i="${i}">🔄 Changer d'éducatif</button></div>${exT(e.t) ? `<button class="lk pkanim" data-a="exanim" data-id="${exT(e.t).id}">🎬 voir la vidéo</button><div class="pkexanim" id="ea-${exT(e.t).id}"></div>` : ''}
+      <div class="eduseq" data-eduseq="${i}">${esc(eduSeq(e))}</div>
       <div class="nsfrow"><span class="nsfl">Éducatif</span>${segE(i, 'mode', e.mode)}${e.mode === 'dist' ? dI(`edus.${i}.dist`) : tI(`edus.${i}.dur`)}</div>
       <div class="nsfrow"><span class="nsfl">Repos</span>${segE(i, 'recMode', e.recMode)}${e.recMode === 'dist' ? dI(`edus.${i}.recDist`) : tI(`edus.${i}.rec`)}</div>
       <div class="nsfrow nsfmini"><span class="nsfl">Séries</span><input data-nsf="edus.${i}.sets" value="${esc(e.sets)}" inputmode="numeric" style="width:52px!important"><span class="nsfl" style="margin-left:8px">Matériel</span><div class="matchips">${MAT.map(x => `<button class="${(e.mat || []).includes(x) ? 'on' : ''}" data-a="nsfmat" data-i="${i}" data-v="${x}">${x}</button>`).join('')}</div></div></div>`;
@@ -9097,6 +9272,7 @@ function openNewChooser(step){
     const dIn = k => `<input data-nsf="${k}" value="${esc(N[k])}" inputmode="numeric" autocomplete="off" style="width:80px!important"> <small>m</small>`;
     const noE = sw && ((SF_TYPES.swim || {})[ui.newSfType] || {}).noEdus;
     return openModal(`${head(true, sw && !noE ? 'sfedu' : 'sftype')}<div class="pkhead" style="color:${sp.color}">${icon(ui.newSport, 30)} ${sw ? (noE ? 'Natation · bloc d\'allure' : 'Natation · éducatifs et allure') : esc(sfLab(ui.newSport, ui.newSfType))}</div>
+    <div class="nsfseq" id="nsfseq" title="Ce titre sera celui de la séance (modifiable à l'étape suivante)">${esc(seqTitle(Object.assign({type:ui.newSfType}, N)))}</div>
     ${(() => { const mix = ((SF_TYPES[ui.newSport] || {})[ui.newSfType] || {}).mix;
       // un bloc d'allure = 4 cadres empilés ; pre = '' (bloc 1) ou 'b2.' (bloc 2 d'une séance mixte)
       const frames = (P, pre, num) => { const k = x => pre + x, segP = (w, cur) => `<div class="seg sfmode"><button class="${cur !== 'dist' ? 'on' : ''}" data-a="nsfmode" data-w="${k(w)}" data-v="dur">⏱ Temps</button><button class="${cur === 'dist' ? 'on' : ''}" data-a="nsfmode" data-w="${k(w)}" data-v="dist">📏 Distance</button></div>`;
@@ -9172,7 +9348,9 @@ function openNewChooser(step){
     ${has('exercises') ? '' : '<p class="ztxt" style="margin:0 0 6px">Offre Basic : 3 exercices proposés. Tous les exercices sont dans l\'offre Premium.</p>'}${pickList(list, R.sel, 'rftog')}
     <div class="mfoot" style="justify-content:space-between"><span class="ztxt" id="pkcount">${R.sel.length} exercice${R.sel.length > 1 ? 's' : ''}</span><button class="btn primary" data-a="rfnext" ${R.sel.length ? '' : 'disabled'}>Suivant : séries et répétitions →</button></div>`, true); }
   if (ui.newStep === 'rflist'){ const R = ui.rf, endu = !!R.circuit, salle = R.kind === 'salle', kl = (RF_KINDS.find(x => x[0] === R.kind) || [, 'Renforcement'])[1];
+    const exOf = t => EXERCISES.find(x => x.sport === 'strength' && x.title === t) || {title:t, cat:'', muscles:''};
     const card = (e, i) => `<div class="nsfcard"><div class="educhead"><b>Exercice ${i + 1} · ${esc(e.t)}</b><button class="btn sm educhg" data-a="rfchg" data-i="${i}">🔄 Changer</button><button class="ib" data-a="rfdel" data-i="${i}" title="Retirer">✕</button></div>
+      <div class="rffig">${exPoseSVG(exOf(e.t))}${bodySVG(exOf(e.t))}</div>
       ${endu ? '' : `<div class="nsfrow"><span class="nsfl">Séries</span><input data-rf="ex.${i}.sets" value="${esc(e.sets)}" inputmode="numeric" style="width:56px!important"></div>
       <div class="nsfrow"><span class="nsfl">Effort</span><div class="seg sfmode"><button class="${e.mode !== 'dur' ? 'on' : ''}" data-a="rfmode" data-i="${i}" data-v="reps">Répétitions</button><button class="${e.mode === 'dur' ? 'on' : ''}" data-a="rfmode" data-i="${i}" data-v="dur">⏱ Durée</button></div>
       ${e.mode === 'dur' ? `<input data-rf="ex.${i}.dur" value="${esc(e.dur)}" placeholder="h:mm:ss" style="width:84px!important">` : `<input data-rf="ex.${i}.reps" value="${esc(e.reps)}" inputmode="numeric" style="width:56px!important"> <small>rép.</small>`}</div>
@@ -9359,14 +9537,14 @@ function libPlansView(aid){
         ${isUserPlan(p) && (!p.ownerId || p.ownerId === me.id) ? `<button class="ib red" title="Supprimer ce plan" data-a="plandel" data-id="${p.id}">✕</button>` : ''}</div>
     </div>`; }).join('');
   const iaWarn = PW_IA;
-  const kindBar = `<div class="pkind"><div class="seg">${[['tous','Tous'],['ia','🤖 Plans IA'],['perso','👤 Perso']].map(([k, l]) => `<button class="${K === k ? 'on' : ''}" data-a="pkind" data-v="${k}">${l} <small>${state.library.plans.filter(p => k === 'tous' || (k === 'perso') === isUserPlan(p)).length}</small></button>`).join('')}</div>${K !== 'perso' ? iaWarn : ''}</div>`;
-  const persoZone = `<section class="zone zrecap"><div class="zhead"><span class="ztitle">${K === 'perso' ? 'Mes plans persos' : K === 'ia' ? 'Plans IA prêts à l\'emploi' : 'Plans enregistrés'}</span></div><div class="zbody">
+  const kindBar = `<div class="pkind"><div class="seg">${[['tous','Tous'],['ia','🤖 Plans'],['perso','👤 Perso']].map(([k, l]) => `<button class="${K === k ? 'on' : ''}" data-a="pkind" data-v="${k}">${l} <small>${state.library.plans.filter(p => k === 'tous' || (k === 'perso') === isUserPlan(p)).length}</small></button>`).join('')}</div>${K !== 'perso' ? iaWarn : ''}</div>`;
+  const persoZone = `<section class="zone zrecap"><div class="zhead"><span class="ztitle">${K === 'perso' ? 'Mes plans persos' : K === 'ia' ? 'Plans prêts à l\'emploi' : 'Plans enregistrés'}</span></div><div class="zbody">
       <div class="ztxt" style="margin:2px 0 4px">${K === 'perso' ? 'Plans que vous avez créés depuis un agenda (le vôtre ou, pour un coach, celui d\'un adhérent). Ils sont rattachés à votre compte : un coach les retrouve quel que soit l\'adhérent sélectionné et peut les appliquer à chacun.' : K === 'ia' ? 'Plans types proposés par l\'application.' : 'Plans types proposés par l\'application (🤖 IA) et vos propres plans (👤 perso), copiés depuis l\'agenda. Vos plans persos ne sont visibles que par vous.'}</div>
       <div class="pcards">${plans || `<div class="empty">${K === 'perso' ? 'Aucun plan perso enregistré.' : 'Aucun plan.'}</div>`}</div>
       ${K !== 'ia' ? `<div class="hint">Pour créer un plan perso : onglet Semaine → « ★ Enregistrer comme plan type »${me.role === 'developpeur' ? ' (depuis l\'agenda d\'un athlète)' : ''}.</div>` : ''}
     </div></section>`;
   if (K === 'perso') return kindBar + persoZone;
-  return `${kindBar}<section class="zone zweek"><div class="zhead"><span class="ztitle">🤖 Plans IA sur mesure</span></div><div class="zbody">
+  return `${kindBar}<section class="zone zweek"><div class="zhead"><span class="ztitle">🤖 Plans sur mesure</span></div><div class="zbody">
       <div class="ztxt" style="margin:2px 0 4px">${nAll} plans : choisissez la discipline, puis la distance et le niveau.</div>
       ${isDevUser() ? `<div class="modbar"><b>Modération des plans</b><span class="modleg"><i class="mod-valide"></i>validé <i class="mod-pend"></i>à valider <i class="mod-supprime"></i>supprimé</span>
         <button class="btn sm" data-a="modbulkplans" data-d="${D}">✓ Valider tous les plans « ${esc(PLAN_DISC.find(x => x[0] === D)[1])} » à valider</button><span class="ztxt">Ouvrez un plan pour le valider ou le supprimer.</span></div>` : ''}
@@ -9381,7 +9559,8 @@ function libPlansView(aid){
 // ===== Plans : écrans intermédiaires (IA / persos → type → durée et niveau → aperçu)
 const PW_TYPES = [['tri','Triathlon','🏊🚴🏃'],['duathlon','Duathlon','🏃🚴🏃'],['swimrun','Swimrun','🏊🏃'],['run','Course à pied','🏃'],['trail','Trail','⛰️'],['bike','Vélo','🚴'],['swim','Natation','🏊'],['renfo','Renforcement','💪'],['indef','Backyard','🔁'],['challenge','Challenges','🏅']];
 const PW_W = [4, 8, 12, 16], PW_LV = ['deb', 'int', 'av'];
-const PW_IA = '<div class="iawarn">🤖 <b>Plans générés par IA à adapter.</b> L\'application est une aide à la programmation : vous restez responsable de l\'adaptation du plan à votre niveau et à votre état de santé.</div>';
+const PW_IA_TXT = '<div class="iawarn">🤖 <b>Plans générés par IA.</b> L\'application est une aide à la programmation : vous restez responsable de l\'adaptation du plan à votre niveau et à votre état de santé.</div>';
+const PW_IA = '';   // v117 : la phrase n'est affichée qu'à l'entrée des plans (PW_IA_TXT)
 const SWIM_CYCLES = [
   {id:'resp', label:'Respiration', d:'expirer dans l\'eau, respirer des deux côtés', th:['resp-v','resp-a']},
   {id:'glisse', label:'Glisse et relâchement', d:'nager souple et long, épaules détendues', th:['rel-v','pos-a','rel-a']},
@@ -9429,7 +9608,7 @@ function pwView(aid){
   const tl = t => (PW_TYPES.find(x => x[0] === t) || ['', t])[1], lvl = l => (LEVELS.find(x => x[0] === l) || ['', l])[1];
   const persos = state.library.plans.filter(isUserPlan);
   if (p.step === 'expert') return back('kind', 'Retour au choix des plans') + libPlansView(aid);
-  if (p.step === 'type') return back('kind', 'Plans IA ou persos') + `<div class="pwhead"><h3>🤖 Plans IA · quel sport ?</h3></div>
+  if (p.step === 'type') return back('kind', 'Plans ou plans persos') + `<div class="pwhead"><h3>🤖 Plans · quel sport ?</h3></div>
     <div class="pwgrid">${PW_TYPES.map(([t, l, ic]) => `<button class="pwcard" data-a="pwtype" data-v="${t}"><span class="pwic">${ic}</span><b>${l}</b><small>${pwCount(t)} plans</small></button>`).join('')}</div>${PW_IA}`;
   const i = Math.max(0, LEVELS.findIndex(l => l[0] === p.level));
   const chips = (lab, act, list, cur, f) => `<div class="pwchips"><span class="pwcl">${lab}</span>${list.map(v => `<button class="${String(v) === String(cur) ? 'on' : ''}" data-a="${act}" data-v="${v}">${f(v)}</button>`).join('')}</div>`;
@@ -9451,7 +9630,7 @@ function pwView(aid){
     return back('dist', 'Choix de la distance') + `<div class="pwhead"><h3>🤖 ${esc(tl(p.type))} · ${esc(lvl(p.level))} · ${esc(P.label)}</h3><div class="ztxt">Plans proposés : choisissez la durée.</div></div>
       <div class="pwlist">${cards}</div>${PW_IA}`;
   }
-  if (p.step === 'plist') return back('kind', 'Plans IA ou persos') + `<div class="pwhead"><h3>👤 Mes plans persos</h3></div>
+  if (p.step === 'plist') return back('kind', 'Plans ou plans persos') + `<div class="pwhead"><h3>👤 Mes plans persos</h3></div>
     <div class="pwlist">${persos.map(pl => `<button class="pwplan" data-a="pwperso" data-v="${pl.id}"><b>${esc(pl.title)}</b><small>${esc(pl.desc || '')}</small><span class="pwmeta">${pl.weeks.length} sem. · ⌀ ${fmtC(savedPlanLoad(pl).avg)} / sem.</span></button>`).join('') || '<div class="empty">Aucun plan perso. Pour en créer un : onglet Semaine → « ★ Enregistrer comme plan type ».</div>'}</div>`;
   if (p.step === 'prev'){
     const weeks = pwPlan(), n = weeks.reduce((a, w) => a + w.sessions.length, 0), avg = weeks.reduce((a, w) => a + weekSecs(w.sessions), 0) / (weeks.length || 1);
@@ -9472,9 +9651,9 @@ function pwView(aid){
   }
   const nIA = PW_TYPES.reduce((a, [t]) => a + pwCount(t), 0);
   return `<div class="pwhead"><h3>Plans d'entraînement</h3><div class="ztxt">Quel type de plan ?</div></div>
-    <div class="pwgrid two"><button class="pwcard big" data-a="pwkind" data-v="ia"><span class="pwic">🤖</span><b>Plans IA</b><small>${nIA} plans prêts à l'emploi, de 4 à 16 semaines</small></button>
+    <div class="pwgrid two"><button class="pwcard big" data-a="pwkind" data-v="ia"><span class="pwic">🤖</span><b>Plans</b><small>${nIA} plans prêts à l'emploi, de 4 à 16 semaines</small></button>
     <button class="pwcard big" data-a="pwkind" data-v="perso"><span class="pwic">👤</span><b>Mes plans persos</b><small>${persos.length} plan${persos.length > 1 ? 's' : ''} enregistré${persos.length > 1 ? 's' : ''}</small></button></div>
-    ${PW_IA}<div class="pwmore"><button class="btn sm" data-a="pwgo" data-v="expert">Tableau complet${has('customPlans') ? ' et plan sur mesure' : ''} ›</button></div>`;
+    ${PW_IA_TXT}<div class="pwmore"><button class="btn sm" data-a="pwgo" data-v="expert">Tableau complet${has('customPlans') ? ' et plan sur mesure' : ''} ›</button></div>`;
 }
 function libHomeView(){
   const c = (v, ic, t, d) => `<button class="pwcard big" data-a="sub" data-k="bsub" data-v="${v}"><span class="pwic">${ic}</span><b>${t}</b><small>${d}</small></button>`;
@@ -10513,7 +10692,7 @@ document.addEventListener('click', e => {
       const c = document.getElementById('pkcount'); if (c) c.textContent = a === 'edutog' ? `${L.length} / 3 choisi${L.length > 1 ? 's' : ''}` : `${L.length} exercice${L.length > 1 ? 's' : ''}`;
       const nx = document.querySelector(`[data-a="${a === 'edutog' ? 'edunext' : 'rfnext'}"]`); if (nx) nx.disabled = !L.length; break; }
     case 'edunext': { const N = ui.nsf, old = N.edus || [];
-      N.edus = N.edusSel.map(t => old.find(e => e.t === t) || {t, mode:'dist', dist:'150', dur:'0:03:00', recMode:'dur', rec:'0:00:20', recDist:'50', sets:'2', mat:[]});
+      N.edus = N.edusSel.map(t => old.find(e => e.t === t) || {t, mode:'dist', dist:'150', dur:'0:03:00', recMode:'dist', rec:'0:00:20', recDist:'50', sets:'2', mat:[]});
       openNewChooser('sfedu'); break; }
     case 'eduth': case 'eduth2': { const L = ui.nsf.themes = ui.nsf.themes || [], v = el.dataset.v, i = L.indexOf(v); if (i >= 0) L.splice(i, 1); else L.push(v);
       openNewChooser(a === 'eduth' ? 'sfeduthemes' : 'sfedupick'); break; }
