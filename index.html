@@ -19,7 +19,7 @@
 <meta name="twitter:title" content="CC2S Kit Triathlon">
 <meta name="twitter:description" content="Kit Triathlon de CC2S : suivi d'entraînement natation, vélo, course à pied et renforcement. Séances, bilans, plans d'entraînement, coach et club, sur téléphone et ordinateur.">
 <meta name="twitter:image" content="https://kit-triathlon.vercel.app/icons/og-image.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-4OD/BVB73Bzl3wbuEkVeL8wB7saIlXQClP/FwYLbA1E='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-MXHanSL9XW/Hp4nW6WM1oJER2X9r2H6UX9mEEbw/Z1k='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit Triathlon — suivi coach & athlètes</title>
@@ -2535,11 +2535,32 @@ function setMods(pairs){
   Promise.all([up.length ? sb.from('catalogue_moderation').upsert(up) : Promise.resolve({}), del.length ? sb.from('catalogue_moderation').delete().in('cle', del) : Promise.resolve({})])
     .then(rs => { const e = rs.find(r => r && r.error); if (e) toast('Échec : ' + e.error.message); });
 }
+// v121 — Premium : 1 séance par type (sport + type de la bibliothèque) et 1 plan par discipline, tirés au hasard une fois pour le compte
+const libLim = () => has('library') && !has('libFull') && !isDevUser();
+function libHash(k){ let h = 2166136261; for (const ch of String(k)) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); return h >>> 0; }
+const libSeed = () => ((typeof realMe !== 'undefined' && realMe) || me || {}).id || 'x';
+let _libPick = null;
+function libAllowedTpl(t){
+  const L = state.library.sessions, k = libSeed() + '|' + L.length;
+  if (!_libPick || _libPick.k !== k){ const G = {};
+    for (const x of L) if (x.builtin && catalogVisible(tplKey(x))){ const g = x.sport + '|' + tplGroup(x, x.sport); (G[g] = G[g] || []).push(x); }
+    const ids = new Set(Object.entries(G).map(([g, A]) => { A.sort((a, b) => String(a.id).localeCompare(String(b.id))); return A[libHash(libSeed() + '|tpl|' + g) % A.length].id; }));
+    _libPick = {k, ids}; }
+  return _libPick.ids.has(t.id);
+}
+function libPlanPick(t){
+  const P = PLAN_SPECS[t]; if (!P) return null;
+  const all = []; for (const o of Object.keys(P).sort()) for (const lv of PW_LV) if (catalogVisible(planKey(t, o, lv))) for (const w of PW_W) all.push({obj:o, level:lv, weeks:w});
+  return all.length ? all[libHash(libSeed() + '|plan|' + t) % all.length] : null;
+}
+const libPlanOk = (t, o, lv, w) => { if (!libLim()) return true; const c = libPlanPick(t); return !!c && c.obj === o && c.level === lv && (w == null || +c.weeks === +w); };
+const LIB_LIM_TXT = '⭐ Offre Premium : 1 séance par type et 1 plan par discipline, tirés au hasard pour votre compte. Toute la bibliothèque avec l\'offre Coach.';
 function filterTpls(f){
   const q = noAcc(f.q || '');
   return state.library.sessions.filter(t => {
     if (!has('library') && t.builtin) return false;
     if (t.builtin && !isDevUser() && !catalogVisible(tplKey(t))) return false;
+    if (t.builtin && libLim() && !libAllowedTpl(t)) return false;
     if (t.builtin && isDevUser() && f === ui.lf && ui.modf && ui.modf !== 'all' && (modOf(tplKey(t)) || 'pend') !== ui.modf) return false;
     if (t.builtin && isDevUser() && f !== ui.lf && modOf(tplKey(t)) === 'supprime') return false;
     if (f.perso && t.builtin) return false;
@@ -4435,7 +4456,7 @@ document.addEventListener('click', e => {
 function aproposView(){
   return `<div class="pane dense"><h4>ℹ️ À propos</h4>
     <div class="aprop"><div class="aplogo">CC2S<br><small>Kit Triathlon</small></div><div>
-      <div><b>Version ${APP_NUM}</b> <span class="ztxt">(application ${APP_VERSION}, mise en ligne le ${APP_BUILD})</span></div>
+      <div><b>Version ${APP_NUM}</b> <span class="ztxt">(mise en ligne le ${APP_BUILD})</span></div>
       <div class="ztxt">Développé par CC2S — Coach Consultant Santé &amp; Sport pour tous. L'application est une aide à la programmation : chacun reste responsable de sa pratique.</div>
       <div class="ztxt">Contenus (séances, plans, exercices) générés par IA, à adapter à votre niveau et à votre santé.</div>
       <div style="margin-top:6px"><button class="btn sm" data-a="cgu">📄 Conditions d'utilisation</button> <button class="btn sm" data-a="tab" data-v="tuto">🎓 Tutoriel</button></div></div></div></div>
@@ -4531,9 +4552,9 @@ function render(){
 
 const pendingCount = () => state ? state.users.filter(u => u.role === 'utilisateur' && !u.approved).length : 0;
 // Date et heure de la version (mise à jour à chaque livraison)
-const APP_VERSION = '1.0';
-const APP_NUM = 'v120';   // numéro de version affiché dans « À propos »
-const APP_BUILD = '27/12/2026 à 16:45';
+const APP_VERSION = '1.00';   // numérotation repartie de 1.00 le 27/12/2026 (ancienne v121) ; ensuite 1.01, 1.02…
+const APP_NUM = APP_VERSION;   // numéro de version affiché dans « À propos »
+const APP_BUILD = '27/12/2026 à 18:15';
 function loginView(){
   const m = ui.authMode || 'login';
   const f = m === 'signup' ? `
@@ -4618,7 +4639,7 @@ const PRICE = '15 €';  // tarifs (non affichés dans l'interface)
 const FEATURES = {
   agenda:'Agenda et séances', simple:'Création de séances simples', bilan:'Bilans séance, semaine et mois', stats:'Statistiques et évolution', fileImport:'Import GPX / TCX', profil:'Profil et zones',
   coachShare:'Partage avec un coach (abonné Coach)',
-  detail:'Séances détaillées (blocs, intensités, graphique)', library:'Bibliothèque de séances types', plans:'Tous les plans types (triathlon, CAP, trail, vélo, natation…)', plansTri:'Plans triathlon XS, S, M, L, XXL',
+  detail:'Séances détaillées (blocs, intensités, graphique)', library:'Bibliothèque de séances types (Premium : 1 séance par type, tirée au hasard)', plans:'Plans types : triathlon, CAP, trail, vélo, natation… (Premium : 1 plan par discipline, tiré au hasard)', plansTri:'Plans triathlon XS, S, M, L, XXL',
   customLib:'Enregistrer ses propres séances types', exercises:'Tous les exercices animés', watch:'Export des séances vers montre GPS (.fit)', stravaAuto:'Connexion Strava automatique',
   customPlans:'Générer, personnaliser et enregistrer ses plans',
   duplicate:'Dupliquer et copier des séances',
@@ -4627,12 +4648,13 @@ const FEATURES = {
   mentalBase:'Coaching mental de base : respiration guidée, phrase du jour, 8 phrases clés et 6 fiches aléas types',
   mental:'Coaching mental complet : routines personnalisées, toutes les phrases clés et fiches aléas, création, visualisation et simulation de course',
   coaching:'Être le coach d\'autres utilisateurs',
-  mentalCoach:'Coaching mental de ses sportifs : voir leur travail mental, leur proposer phrases clés et aléas'
+  mentalCoach:'Coaching mental de ses sportifs : voir leur travail mental, leur proposer phrases clés et aléas',
+  libFull:'Toute la bibliothèque : toutes les séances types, tous les plans et le tableau complet des plans'
 };
 const TIER_FEATURES = {
   // Basic = Premium sans la bibliothèque (séances types, plans, exercices), sans la duplication de séances ni l'enregistrement de plans types
-  gratuit: Object.keys(FEATURES).filter(f => !['duplicate','createLib','library','plans','plansTri','customLib','customPlans','exercises','mental','coaching','mentalCoach'].includes(f)),
-  standard: Object.keys(FEATURES).filter(f => f !== 'coaching' && f !== 'mentalCoach'),
+  gratuit: Object.keys(FEATURES).filter(f => !['duplicate','createLib','library','plans','plansTri','customLib','customPlans','exercises','mental','coaching','mentalCoach','libFull'].includes(f)),
+  standard: Object.keys(FEATURES).filter(f => !['coaching','mentalCoach','libFull'].includes(f)),
   coach: Object.keys(FEATURES)
 };
 const FREE_FEATURES = TIER_FEATURES.gratuit;
@@ -4712,8 +4734,8 @@ function aboView(aid){
 }
 const TARIFS = [
   ['basique', 'Basic', 'Gratuit', 'Agenda, séances simples et détaillées, bilans, statistiques, Strava, partage avec un coach. Coaching mental de base : respiration guidée, phrase du jour, phrases clés et fiches aléas types.'],
-  ['standard', 'Premium', '80 € / an', 'Tout Basic, plus les bibliothèques de séances, de plans et d\'exercices, la duplication et les plans types. Coaching mental complet : routines personnalisées, toutes les phrases clés et fiches aléas, création, visualisation et simulation de course.'],
-  ['coach', 'Coach', '180 € / an', 'Tout Premium, plus le suivi et la programmation des séances d\'autres sportifs, et le coaching mental de ses sportifs (voir leur travail mental, leur proposer phrases clés et aléas).'],
+  ['standard', 'Premium', '80 € / an', 'Tout Basic, plus la bibliothèque : 1 séance par type et 1 plan par discipline (tirés au hasard), tous les exercices, la duplication et les plans persos. Coaching mental complet : routines personnalisées, toutes les phrases clés et fiches aléas, création, visualisation et simulation de course.'],
+  ['coach', 'Coach', '180 € / an', 'Tout Premium, plus toute la bibliothèque (toutes les séances types et tous les plans), le suivi et la programmation des séances d\'autres sportifs, et le coaching mental de ses sportifs (voir leur travail mental, leur proposer phrases clés et aléas).'],
   ['club', 'Club', '300 € / an', '2 licences Coach, et les licences Dirigeant : gestion de l\'agenda club (séances proposées à tous les membres, qu\'ils ajoutent à leur agenda en un clic), paramétrage des défis, classements du club (semaine, défis, année), événements sur l\'agenda de tous les membres, messages du club. Les adhérents gardent l\'offre Basic, sauf ceux qui ont pris un abonnement Premium de leur côté.']];
 function tarifsHTML(){
   return `<div class="pane dense" style="margin-top:8px"><h4>Offres et tarifs</h4>
@@ -9607,8 +9629,8 @@ function genCycle(c, level){
   }
   return weeks;
 }
-const pwVisible = (t, o, lv) => isDevUser() || catalogVisible(planKey(t, o, lv));
-const pwCount = t => Object.keys(PLAN_SPECS[t]).length * PW_W.length * PW_LV.length + (t === 'swim' ? SWIM_CYCLES.length * PW_LV.length : 0);
+const pwVisible = (t, o, lv) => isDevUser() || (catalogVisible(planKey(t, o, lv)) && libPlanOk(t, o, lv));
+const pwCount = t => libLim() ? (libPlanPick(t) ? 1 : 0) : Object.keys(PLAN_SPECS[t]).length * PW_W.length * PW_LV.length + (t === 'swim' ? SWIM_CYCLES.length * PW_LV.length : 0);
 function pwG(){ const p = ui.pw, P = PLAN_SPECS[p.type][p.obj], i = Math.max(0, LEVELS.findIndex(l => l[0] === p.level)); return {type:p.type, obj:p.obj, level:p.level, weeks:p.weeks, per:P.per[i]}; }
 function pwPlan(){
   const p = ui.pw;
@@ -9628,9 +9650,9 @@ function pwView(aid){
   const back = (v, l) => `<div class="pwnav"><button class="btn sm" data-a="pwgo" data-v="${v}">◀ ${l}</button></div>`;
   const tl = t => (PW_TYPES.find(x => x[0] === t) || ['', t])[1], lvl = l => (LEVELS.find(x => x[0] === l) || ['', l])[1];
   const persos = state.library.plans.filter(isUserPlan);
-  if (p.step === 'expert') return back('kind', 'Retour au choix des plans') + libPlansView(aid);
+  if (p.step === 'expert') return back('kind', 'Retour au choix des plans') + (libLim() ? lockBox('libFull') : libPlansView(aid));
   if (p.step === 'type') return back('kind', 'Plans ou plans persos') + `<div class="pwhead"><h3>🤖 Plans · quel sport ?</h3></div>
-    <div class="pwgrid">${PW_TYPES.map(([t, l, ic]) => `<button class="pwcard" data-a="pwtype" data-v="${t}"><span class="pwic">${ic}</span><b>${l}</b><small>${pwCount(t)} plans</small></button>`).join('')}</div>${PW_IA}`;
+    ${libLim() ? `<p class="iawarn">${LIB_LIM_TXT}</p>` : ''}<div class="pwgrid">${PW_TYPES.map(([t, l, ic]) => `<button class="pwcard" data-a="pwtype" data-v="${t}"><span class="pwic">${ic}</span><b>${l}</b><small>${pwCount(t)} plan${pwCount(t) > 1 ? 's' : ''}</small></button>`).join('')}</div>${PW_IA}`;
   const i = Math.max(0, LEVELS.findIndex(l => l[0] === p.level));
   const chips = (lab, act, list, cur, f) => `<div class="pwchips"><span class="pwcl">${lab}</span>${list.map(v => `<button class="${String(v) === String(cur) ? 'on' : ''}" data-a="${act}" data-v="${v}">${f(v)}</button>`).join('')}</div>`;
   const objs = t => Object.entries(PLAN_SPECS[t] || {}).filter(([o]) => PW_LV.some(lv => pwVisible(t, o, lv)));
@@ -9660,9 +9682,9 @@ function pwView(aid){
     else if (p.cyc){ const c = SWIM_CYCLES.find(x => x.id === p.cyc); title = `Natation · cycle ${c.label.toLowerCase()} · 4 sem. · ${lvl(p.level)}`; sub = c.d; }
     else { const P = PLAN_SPECS[p.type][p.obj]; title = `${tl(p.type)} · ${P.label} · ${p.weeks} sem. · ${lvl(p.level)}`; sub = P.d; }
     const ok = p.kind === 'perso' || planFull(p.cyc ? 'swim' : p.type);
-    const filt = p.kind === 'perso' ? '' : `<div class="pwfilters">${chips('Sport', 'pwftype', PW_TYPES.map(x => x[0]).filter(t => PLAN_SPECS[t]), p.type, tl)}${chips('Niveau', 'pwlevel', PW_LV, p.level, lvl)}
+    const filt = p.kind === 'perso' ? '' : libLim() ? `<p class="iawarn">${LIB_LIM_TXT}</p>` : `<div class="pwfilters">${chips('Sport', 'pwftype', PW_TYPES.map(x => x[0]).filter(t => PLAN_SPECS[t]), p.type, tl)}${chips('Niveau', 'pwlevel', PW_LV, p.level, lvl)}
       ${p.cyc ? chips('Cycle', 'pwcyc', SWIM_CYCLES.map(c => c.id), p.cyc, id => SWIM_CYCLES.find(c => c.id === id).label) : chips('Distance', 'pwfobj', objs(p.type).map(x => x[0]), p.obj, o => PLAN_SPECS[p.type][o].label) + chips('Durée', 'pwweeks', PW_W, p.weeks, v => v + ' sem.')}</div>`;
-    return back(p.kind === 'perso' ? 'plist' : p.cyc ? 'dist' : 'list', 'Retour à la liste') + `<div class="pwhead"><h3>${p.kind === 'perso' ? '👤' : '🤖'} ${esc(title)}</h3>${sub ? `<div class="ztxt">${esc(sub)}</div>` : ''}</div>${filt}
+    return back(p.kind === 'perso' ? 'plist' : libLim() ? 'type' : p.cyc ? 'dist' : 'list', libLim() && p.kind !== 'perso' ? 'Choix du sport' : 'Retour à la liste') + `<div class="pwhead"><h3>${p.kind === 'perso' ? '👤' : '🤖'} ${esc(title)}</h3>${sub ? `<div class="ztxt">${esc(sub)}</div>` : ''}</div>${filt}
       <div class="pwsum"><span><b>${weeks.length}</b> semaines</span><span><b>${n}</b> séances</span><span>⌀ <b>${fmtC(avg)}</b> / semaine</span></div>
       ${p.kind === 'perso' ? '' : PW_IA}
       <div class="pwapply"><label>Début <input type="date" id="pw-start" value="${nextMonday()}"></label>
@@ -9674,11 +9696,11 @@ function pwView(aid){
   return `<div class="pwhead"><h3>Plans d'entraînement</h3><div class="ztxt">Quel type de plan ?</div></div>
     <div class="pwgrid two"><button class="pwcard big" data-a="pwkind" data-v="ia"><span class="pwic">🤖</span><b>Plans</b><small>${nIA} plans prêts à l'emploi, de 4 à 16 semaines</small></button>
     <button class="pwcard big" data-a="pwkind" data-v="perso"><span class="pwic">👤</span><b>Mes plans persos</b><small>${persos.length} plan${persos.length > 1 ? 's' : ''} enregistré${persos.length > 1 ? 's' : ''}</small></button></div>
-    ${PW_IA_TXT}<div class="pwmore"><button class="btn sm" data-a="pwgo" data-v="expert">Tableau complet${has('customPlans') ? ' et plan sur mesure' : ''} ›</button></div>`;
+    ${PW_IA_TXT}${libLim() ? `<p class="iawarn">${LIB_LIM_TXT}</p>` : `<div class="pwmore"><button class="btn sm" data-a="pwgo" data-v="expert">Tableau complet${has('customPlans') ? ' et plan sur mesure' : ''} ›</button></div>`}`;
 }
 function libHomeView(){
   const c = (v, ic, t, d) => `<button class="pwcard big" data-a="sub" data-k="bsub" data-v="${v}"><span class="pwic">${ic}</span><b>${t}</b><small>${d}</small></button>`;
-  return `<div class="pwhead"><h3>Bibliothèque</h3><div class="ztxt">Que cherchez-vous ?</div></div>
+  return `<div class="pwhead"><h3>Bibliothèque</h3><div class="ztxt">Que cherchez-vous ?</div></div>${libLim() ? `<p class="iawarn">${LIB_LIM_TXT}</p>` : ''}
     <div class="pwgrid two"><button class="pwcard big" data-a="libguide"><span class="pwic">⏱️</span><b>Séances types</b><small>sport, temps, type… puis les séances proposées</small></button>${c('plans', '🗓️', 'Plans d\'entraînement', 'plans IA et plans persos, de 4 à 16 semaines')}<button class="pwcard big" data-a="exguide"><span class="pwic">🏋️</span><b>Exercices</b><small>sport, groupe… puis les exercices</small></button>${c('astuces', '💡', 'Astuces', 'conseils d\'entraînement')}</div>`;
 }
 // v116 : bibliothèque guidée — choix du sport (et de la date), puis les mêmes écrans que l'ajout depuis l'agenda
@@ -10674,7 +10696,9 @@ document.addEventListener('click', e => {
       document.querySelectorAll('#pkSports button').forEach(x => x.classList.toggle('on', x.dataset.v === ui.newSport)); if (document.getElementById('tpllist')) refreshPicker(); break;
     case 'pwgo': ui.pw = Object.assign(ui.pw || {}, {step:el.dataset.v}); render(); window.scrollTo(0, 0); break;
     case 'pwkind': ui.pw = Object.assign(ui.pw || {}, {kind:el.dataset.v, step:el.dataset.v === 'ia' ? 'type' : 'plist'}); render(); window.scrollTo(0, 0); break;
-    case 'pwtype': Object.assign(ui.pw, {type:el.dataset.v, step:'level', obj:null, cyc:null}); render(); window.scrollTo(0, 0); break;
+    case 'pwtype': { const t = el.dataset.v;
+      if (libLim()){ const c = libPlanPick(t); if (!c){ toast('Aucun plan disponible pour ce sport.'); break; } Object.assign(ui.pw, {type:t, obj:c.obj, level:c.level, weeks:c.weeks, cyc:null, step:'prev'}); render(); window.scrollTo(0, 0); break; }
+      Object.assign(ui.pw, {type:t, step:'level', obj:null, cyc:null}); render(); window.scrollTo(0, 0); break; }
     case 'pwlv': Object.assign(ui.pw, {level:el.dataset.v, step:'dist'}); render(); window.scrollTo(0, 0); break;
     case 'pwdist': Object.assign(ui.pw, {obj:el.dataset.v, cyc:null, step:'list'}); render(); window.scrollTo(0, 0); break;
     case 'pwpick': Object.assign(ui.pw, {weeks:+el.dataset.v, step:'prev'}); render(); window.scrollTo(0, 0); break;
@@ -10685,7 +10709,8 @@ document.addEventListener('click', e => {
     case 'pwobj': Object.assign(ui.pw, {obj:el.dataset.v, cyc:null, step:'prev'}); render(); window.scrollTo(0, 0); break;
     case 'pwcyc': Object.assign(ui.pw, {cyc:el.dataset.v, step:'prev'}); render(); window.scrollTo(0, 0); break;
     case 'pwperso': Object.assign(ui.pw, {pid:el.dataset.v, step:'prev'}); render(); window.scrollTo(0, 0); break;
-    case 'pwapply': {
+    case 'pwapply': if (ui.pw && ui.pw.kind !== 'perso' && libLim() && (ui.pw.cyc || !libPlanOk(ui.pw.type, ui.pw.obj, ui.pw.level, ui.pw.weeks))){ toast('Offre Premium : 1 plan par discipline. Tous les plans avec l\'offre Coach.'); break; }
+    {
       const p = ui.pw;
       if (p.kind !== 'perso' && !planFull(p.cyc ? 'swim' : p.type)){ lockedModal(p.type === 'tri' && !p.cyc ? 'plansTri' : 'plans'); break; }
       const weeks = pwPlan(), sel = pickedAthletes('pw'), aids = sel.length ? sel : [curAid()];
