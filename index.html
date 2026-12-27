@@ -19,7 +19,7 @@
 <meta name="twitter:title" content="CC2S Kit Triathlon">
 <meta name="twitter:description" content="Kit Triathlon de CC2S : suivi d'entraînement natation, vélo, course à pied et renforcement. Séances, bilans, plans d'entraînement, coach et club, sur téléphone et ordinateur.">
 <meta name="twitter:image" content="https://kit-triathlon.vercel.app/icons/og-image.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-REWSjAbzTcJGeW2Phu+/hrFMshilXgYyV5LrcDk6C5g='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-MEtmL/vdsag6mNTQoaS2aXvY19RiPPuPjZA1AiLxqZQ='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit Triathlon — suivi coach & athlètes</title>
@@ -1560,6 +1560,7 @@ body.mtopen{overflow:hidden}
 .tutobox ol{margin:0 0 10px;padding-left:22px;display:grid;gap:8px}
 .tutobox li b{display:block}.tutobox li span{color:#3b4754}
 @media (min-width:700px){.lpres{max-width:640px}}@media (min-width:1100px){.lpres{margin-left:24px}}
+.fclub{box-shadow:inset 0 0 0 3px #d0021b!important;outline:none}.c2.fclub,.mchip.fclub{border-radius:8px}
 .lschema{display:block;width:100%;height:auto;margin:10px 0 6px;border:1px solid #e1e8ef;border-radius:10px;background:#fff}
 .tutoimg{display:block;width:100%;height:auto;border:1px solid #e1e8ef;border-radius:10px}#faqq{width:100%;margin:0 0 6px}
 .faq details{border-bottom:1px solid #e8edf2;padding:10px 2px}.faq summary{font-weight:700;cursor:pointer;list-style:none}.faq summary::before{content:'＋ ';color:#1677b8}.faq details[open] summary::before{content:'－ '}.faq p{margin:6px 0 0;color:#3b4754}
@@ -2606,8 +2607,8 @@ const J = o => JSON.stringify(o);
 
 const userFrom = r => ({id:r.id, clubId:r.club_id || null, clubRole:r.club_role === 'coach' ? 'coach' : 'membre', clubDir:!!r.club_dirigeant || r.club_role === 'dirigeant', name:r.name || 'Sans nom', role:r.role, approved:r.approved, strava:!!r.strava_id, hr:{z1:r.hr_z1, z2:r.hr_z2}, params:r.params || {}, lastSync:r.last_sync, license:r.license || 'basique', licenseUntil:r.license_until || null, trialUntil:r.trial_until || null, developer:r.role === 'developpeur', login:r.login || '', consentAt:r.consent_at || null, consentVersion:r.consent_version || null, pwTemp:!!r.pw_temp});
 const userTo = u => ({id:u.id, name:u.name, approved:u.approved, hr_z1:u.hr.z1, hr_z2:u.hr.z2, params:u.params || {}, license:u.license || 'basique', license_until:u.licenseUntil || null, trial_until:u.trialUntil || null});
-const sessFrom = r => ({route:(r.opts && r.opts.route) || undefined, id:r.id, athleteId:r.athlete_id, date:r.date, sport:r.sport, title:r.title, blocks:r.blocks || [], bilan:(r.bilan && r.bilan.zones) ? r.bilan : emptyBilan(), stravaId:r.strava_activity_id, optional:!!(r.opts && r.opts.optional), chain:!!(r.opts && r.opts.chain), note:(r.opts && r.opts.note) || '', terrain:(r.opts && r.opts.terrain) || null, mat:(r.opts && r.opts.mat) || [], simpleForm:(r.opts && r.opts.simpleForm) || undefined, autoT:(r.opts && r.opts.autoT) || undefined, ord:(r.opts && r.opts.ord != null) ? r.opts.ord : undefined, stravaOpt:!!(r.opts && r.opts.strava), prevu:(r.opts && r.opts.prevu) || undefined});
-const sessTo = s => ({id:s.id, athlete_id:s.athleteId, date:s.date, sport:s.sport, title:s.title, blocks:s.blocks, bilan:s.bilan, opts:{optional:!!s.optional, chain:!!s.chain, ord:s.ord ?? null, note:s.note || '', terrain:s.terrain || null, mat:s.mat && s.mat.length ? s.mat : undefined, simpleForm:s.simpleForm || undefined, autoT:s.autoT || undefined, strava:s.stravaOpt || undefined, prevu:s.prevu || undefined, route:s.route || undefined}});
+const sessFrom = r => ({route:(r.opts && r.opts.route) || undefined, id:r.id, athleteId:r.athlete_id, date:r.date, sport:r.sport, title:r.title, blocks:r.blocks || [], bilan:(r.bilan && r.bilan.zones) ? r.bilan : emptyBilan(), stravaId:r.strava_activity_id, optional:!!(r.opts && r.opts.optional), chain:!!(r.opts && r.opts.chain), note:(r.opts && r.opts.note) || '', terrain:(r.opts && r.opts.terrain) || null, mat:(r.opts && r.opts.mat) || [], simpleForm:(r.opts && r.opts.simpleForm) || undefined, autoT:(r.opts && r.opts.autoT) || undefined, ord:(r.opts && r.opts.ord != null) ? r.opts.ord : undefined, stravaOpt:!!(r.opts && r.opts.strava), prevu:(r.opts && r.opts.prevu) || undefined, fromClub:(r.opts && r.opts.fromClub) || undefined});
+const sessTo = s => ({id:s.id, athlete_id:s.athleteId, date:s.date, sport:s.sport, title:s.title, blocks:s.blocks, bilan:s.bilan, opts:{optional:!!s.optional, chain:!!s.chain, ord:s.ord ?? null, note:s.note || '', terrain:s.terrain || null, mat:s.mat && s.mat.length ? s.mat : undefined, simpleForm:s.simpleForm || undefined, autoT:s.autoT || undefined, strava:s.stravaOpt || undefined, prevu:s.prevu || undefined, route:s.route || undefined, fromClub:s.fromClub || undefined}});
 const libSFrom = r => ({ownerId:r.owner_id, id:r.id, sport:r.sport, title:r.title, desc:r.descr, blocks:r.blocks, custom:r.custom, cat:r.cat || undefined, lvl:r.lvl || undefined, route:r.route || undefined});
 const libSTo = t => Object.assign({id:t.id, sport:t.sport, title:t.title, descr:t.desc || '', blocks:t.blocks, custom:!!t.custom, cat:t.cat || null, lvl:t.lvl || null}, t.route ? {route:t.route} : {});
 const libPFrom = r => ({ownerId:r.owner_id, id:r.id, title:r.title, desc:r.descr, weeks:r.weeks});
@@ -2787,7 +2788,7 @@ function autoTitle(s){
     if (F.type === 'Renfo'){ const n = (F.ex || []).filter(e => e.t && parseInt(e.sets)).length; return 'Renfo · ' + n + ' exercice' + (n > 1 ? 's' : ''); }
     if (sfIsEF(s)) return sfLab(s.sport, F.type) + ' · ' + (F.efMode === 'dist' && F.efDist ? String(F.efDist).replace('.', ',') + (s.sport === 'swim' ? ' m' : ' km') : tDur(F.ef || '45:00'));
     const w = F.mode === 'dist' && F.dist ? tDist(F.dist) : tDur(F.dur), n = parseInt(F.sets) || 1, r = parseInt(F.reps) || 1;
-    if (['run', 'bike', 'swim'].includes(s.sport)){ const q = seqTitle(F); if (q) return q; if (s.sport === 'swim' && F.type === 'Educs') return 'Éducatifs'; }
+    if (['run', 'bike', 'swim'].includes(s.sport)){ const q = seqTitle(F, s.sport); if (q) return q; if (s.sport === 'swim' && F.type === 'Educs') return 'Éducatifs'; }
     const sum0 = sfSummary(s), lab0 = s.sport === 'swim' ? ({Blocs:'Natation', Educs:'Éducatifs'})[F.type] || sfLab(s.sport, F.type) : sfLab(s.sport, F.type);
     return lab0 + (sum0 ? ' · ' + sum0 : '');
   }
@@ -2865,10 +2866,14 @@ function runSeqTitle(F){
 // v117 : écritures courtes des séries — éducatifs « 2x(150/r=50) », blocs « 2 séries 5 x (2'/récup=1') »
 const eduSeq = e => { if (!e) return ''; const w = e.mode === 'dist' ? (parseFloat(e.dist) ? Math.round(parseFloat(e.dist)) : '') : runShort(e.dur), r = e.recMode === 'dist' ? (parseFloat(e.recDist) ? Math.round(parseFloat(e.recDist)) : '') : runShort(e.rec);
   return w ? `${parseInt(e.sets) || 1}x(${w}${r ? '/r=' + r : ''})` : ''; };
-function seqTitle(F){
+function seqTitle(F, sport){
+  // F peut être le formulaire enregistré (mode / recMode) ou l'écran de saisie (em / rm)
+  const sw = sport === 'swim' || !!F.edus || !!F.edusSel;
   const one = G => { if (!G) return ''; const r = parseInt(G.reps) || 1, n = parseInt(G.sets) || 1; if (r < 2 && n < 2) return '';
-    const w = G.mode === 'dist' && parseFloat(G.dist) ? Math.round(parseFloat(G.dist)) + 'm' : runShort(G.dur), rc = G.recMode === 'dist' ? (parseFloat(G.recDist) ? Math.round(parseFloat(G.recDist)) + 'm' : '') : runShort(G.rec);
-    return w ? (n > 1 ? n + ' séries ' : '') + r + ' x (' + w + (rc ? '/récup=' + rc : '') + ')' : ''; };
+    const md = G.mode || G.em, rmd = G.recMode || G.rm;
+    const w = md === 'dist' && parseFloat(G.dist) ? Math.round(parseFloat(G.dist)) + 'm' : runShort(G.dur), rc = rmd === 'dist' ? (parseFloat(G.recDist) ? Math.round(parseFloat(G.recDist)) + 'm' : '') : runShort(G.rec);
+    if (!w) return '';
+    return sw ? (n > 1 ? n + ' séries ' : '') + r + 'x(' + w + (rc ? '/r=' + rc : '') + ')' : (n > 1 ? n + ' séries ' : '') + r + ' x (' + w + (rc ? '/récup=' + rc : '') + ')'; };
   const nE = (F.edus || []).filter(e => e && e.t).length, eT = nE + ' éducatif' + (nE > 1 ? 's' : '');
   if (F.type === 'Educs') return nE ? eT : '';
   const q = [one(F), F.b2 ? one(F.b2) : ''].filter(Boolean).join(' + ');
@@ -3130,7 +3135,7 @@ function nsfRefresh(){
   document.querySelectorAll('[data-nsfr]').forEach(e => { const v = tSec(e.dataset.nsfr.split('.').reduce((o, x) => o && o[x], ui.nsf)); e.textContent = v === null ? '⚠ format' : '= ' + secLong(v); e.classList.toggle('warn', v === null || v > 3 * 3600); });
   document.querySelectorAll('[data-nsfpace]').forEach(e => { e.textContent = nsfPace(e.dataset.nsfpace ? ui.nsf.b2 : ui.nsf); });
   document.querySelectorAll('[data-eduseq]').forEach(e => { e.textContent = eduSeq((ui.nsf.edus || [])[+e.dataset.eduseq]); });
-  { const q = document.getElementById('nsfseq'); if (q) q.textContent = seqTitle(Object.assign({type:ui.newSfType}, ui.nsf)); }
+  { const q = document.getElementById('nsfseq'); if (q) q.textContent = seqTitle(Object.assign({type:ui.newSfType}, ui.nsf), ui.newSport); }
   const s = nsfBuild(), T = sum(plannedZones(s)), D = estDistM(s), F = s.simpleForm, over = ui.nsfTot && !ui.nsfTpl && T > ui.nsfTot + 240;
   nsfTitleSync(s, ui.nsf);
   const P = sfPct(s), eff = (F.mode === 'dist' ? F.dist + ' m' : secLong(parseMS(F.dur))) + ' à ' + (P ? P + ' ' + (PCT_LAB[s.sport] || '%') : sfWorkInt(s)), rc = F.recMode === 'dist' ? F.recDist + ' m' : secLong(parseMS(F.rec));
@@ -4117,7 +4122,7 @@ async function loadClubSeances(){
 }
 // copie d'une séance du club dans l'agenda perso
 function clubCopy(s){
-  const ns = JSON.parse(JSON.stringify(s)); ns.id = newId(); ns.athleteId = me.id; delete ns.club; ns.bilan = emptyBilan(); delete ns.stravaId; delete ns.prevu; ns.ord = undefined;
+  const ns = JSON.parse(JSON.stringify(s)); ns.id = newId(); ns.athleteId = me.id; delete ns.club; ns.bilan = emptyBilan(); delete ns.stravaId; delete ns.prevu; ns.ord = undefined; ns.fromClub = s.club || true;
   state.sessions.push(ns); save(); return ns;
 }
 const clubCopyBar = s => `<div class="clcopy"><span>🏟️ Séance de l'agenda du club</span>${me && me.clubId === s.club && !realMe ? `<button class="btn primary sm" data-a="clubcopy" data-id="${s.id}">➕ Ajouter à mon agenda</button>` : ''}</div>`;
@@ -4253,7 +4258,7 @@ function dayPage(aid){
   const P = list.reduce((a, x) => a + sum(plannedZones(x)), 0), R = list.filter(isDone).reduce((a, x) => a + sum(realZones(x)), 0);
   const ro = isClubAid(aid) && !clubLead();
   const card = x => { const S = SPORTS[x.sport], done = isDone(x);
-    return `<button class="dcard ${done ? 'done' : ''}" style="--c:${S.color};--b:${S.bg}" data-a="open" data-id="${x.id}">
+    return `<button class="dcard ${done ? 'done' : ''} ${x.fromClub ? 'fclub' : ''}" style="--c:${S.color};--b:${S.bg}" data-a="open" data-id="${x.id}">
       <span class="dci">${icon(x.sport, 26)}</span><span class="dct"><b>${esc(x.title || S.label)}</b><small>${S.label}${x.optional ? ' · facultative' : ''}${msgsOf(x.id).length ? ' · 💬' : ''}</small><span class="dcg">${sessionGraph(x, 26)}</span></span>
       <span class="dcd"><b>${fmtC(sum(plannedZones(x)))}</b>${done ? `<small>✓ ${fmtC(sum(realZones(x)))}</small>` : ''}</span></button>`; };
   return `${isClubAid(aid) ? '' : infoBarHTML()}<section class="zone zweek"><div class="zhead"><span class="ztitle">Jour</span></div><div class="zbody">
@@ -4388,7 +4393,7 @@ function homeView(aid){
   const phrase = `<section class="hframe hphrase" style="--mc:${(dm && dm.m.couleur) || '#0f5c8c'}"><h4>💬 Phrase du jour</h4>${dm ? `<p class="hq">« ${esc(dm.m.t)} »</p><button class="btn sm" data-a="hmj">↻ Une autre</button>` : '<p class="ztxt">—</p>'}</section>`;
   const astuce = `<section class="hframe"><h4>${tip.kind === 'info' ? '📣 À l\'honneur' : '💡 Astuce du jour'}</h4>${tip.ttl ? `<b>${esc(tip.ttl)}</b>` : ''}<p class="ztxt" style="margin:4px 0 8px">${esc(tip.body)}</p>${tip.kind === 'tip' ? '<button class="btn sm" data-a="tipnext">↻ Une autre</button> ' : ''}<button class="btn sm ghost" data-a="tipsgo">Toutes les astuces ›</button></section>`;
   const card = x => { const S = SPORTS[x.sport], done = isDone(x);
-    return `<button class="dcard ${done ? 'done' : ''}" style="--c:${S.color};--b:${S.bg}" data-a="hopen" data-id="${x.id}"><span class="dci">${icon(x.sport, 26)}</span><span class="dct"><b>${esc(x.title || S.label)}</b><small>${S.label}${done ? ' · ✓ faite' : ''}</small></span><span class="dcd"><b>${fmtC(sum(plannedZones(x)))}</b></span></button>`; };
+    return `<button class="dcard ${done ? 'done' : ''} ${x.fromClub ? 'fclub' : ''}" style="--c:${S.color};--b:${S.bg}" data-a="hopen" data-id="${x.id}"><span class="dci">${icon(x.sport, 26)}</span><span class="dct"><b>${esc(x.title || S.label)}</b><small>${S.label}${done ? ' · ✓ faite' : ''}</small></span><span class="dcd"><b>${fmtC(sum(plannedZones(x)))}</b></span></button>`; };
   const train = `<section class="hframe"><h4>📅 Entraînement du jour <small>${esc(longDate(t))}</small></h4>${today.length ? `<div class="dday">${today.map(card).join('')}</div>` : `<p class="ztxt">😌 Pas de séance prévue aujourd'hui.</p><button class="btn sm primary" data-a="hnew">➕ Ajouter une séance</button>`}</section>`;
   let club = '';
   const c = me.clubId && !realMe ? clubOf(me) : null;
@@ -4518,8 +4523,8 @@ function render(){
 const pendingCount = () => state ? state.users.filter(u => u.role === 'utilisateur' && !u.approved).length : 0;
 // Date et heure de la version (mise à jour à chaque livraison)
 const APP_VERSION = '1.0';
-const APP_NUM = 'v118';   // numéro de version affiché dans « À propos »
-const APP_BUILD = '27/12/2026 à 14:45';
+const APP_NUM = 'v119';   // numéro de version affiché dans « À propos »
+const APP_BUILD = '27/12/2026 à 16:00';
 function loginView(){
   const m = ui.authMode || 'login';
   const f = m === 'signup' ? `
@@ -5564,7 +5569,7 @@ function weekPage(aid){
     const d = addDays(ui.week, i), ds = list.filter(s => s.date === d), dd = parseYmd(d);
     cols += `<div class="d2 ${d===today?'today':''} ${indOn(aid, d) ? 'indday' : ''}" data-day="${d}">
       <div class="h"><span>${DAYS[i]} ${dd.getDate()}</span><button class="dadd" aria-label="Ajouter une séance le ${DAYS[i]} ${dd.getDate()}" data-tip="Ajouter une séance le ${DAYS[i]} ${dd.getDate()}" data-a="new" data-d="${d}">+</button></div>
-      <div class="b">${indChipHTML(aid, d)}${ds.length ? chainGroups(ds).map(g => { const chip = s => `<div id="chip-${s.id}" tabindex="0" role="button" ${canEdit(s)?'draggable="true"':''} data-drag="${s.id}" class="c2 ${s.id===ui.sessionId?'sel':''} ${!s.optional && !isDone(s) && s.date < todayStr() ? 'todo' : ''} ${s.optional ? 'opt' : ''} ${isChained(s) ? 'chn' : ''} ${prevInDay(s) && prevInDay(s).chain ? 'chd' : ''}" style="background:${SPORTS[s.sport].bg};border-left-color:${SPORTS[s.sport].color}" data-a="open" data-id="${s.id}">${chipInner(s)}</div>`; return g.length > 1 ? `<div class="chgrp" title="Enchaînement">${g.map(chip).join('<div class="chlink">⛓ enchaîné</div>')}</div>` : chip(g[0]); }).join('') : (indOn(aid, d) ? '' : `<button class="addbig" data-a="new" data-d="${d}" title="Ajouter une séance" aria-label="Ajouter une séance le ${DAYS[i]} ${dd.getDate()}">+</button>`)}</div>
+      <div class="b">${indChipHTML(aid, d)}${ds.length ? chainGroups(ds).map(g => { const chip = s => `<div id="chip-${s.id}" tabindex="0" role="button" ${canEdit(s)?'draggable="true"':''} data-drag="${s.id}" class="c2 ${s.id===ui.sessionId?'sel':''} ${!s.optional && !isDone(s) && s.date < todayStr() ? 'todo' : ''} ${s.optional ? 'opt' : ''} ${isChained(s) ? 'chn' : ''} ${prevInDay(s) && prevInDay(s).chain ? 'chd' : ''} ${s.fromClub ? 'fclub' : ''}" ${s.fromClub ? 'title="🏟️ Séance du club"' : ''} style="background:${SPORTS[s.sport].bg};border-left-color:${SPORTS[s.sport].color}" data-a="open" data-id="${s.id}">${chipInner(s)}</div>`; return g.length > 1 ? `<div class="chgrp" title="Enchaînement">${g.map(chip).join('<div class="chlink">⛓ enchaîné</div>')}</div>` : chip(g[0]); }).join('') : (indOn(aid, d) ? '' : `<button class="addbig" data-a="new" data-d="${d}" title="Ajouter une séance" aria-label="Ajouter une séance le ${DAYS[i]} ${dd.getDate()}">+</button>`)}</div>
     </div>`;
   }
   const s = ui.sessionId ? getSession(ui.sessionId) : null;
@@ -5593,7 +5598,7 @@ function todayHTML(aid){
     const pace = x.sport !== 'strength' && i.pace && i.pace !== '—' ? i.pace : '', note = String(st.autre || '').replace(/^(Effort|Récupération)\b.*$/i, '').trim();
     return `<span class="tdst">${q ? `<b>${esc(q)}</b> ` : ''}${it ? `<span class="ilab" style="background:${it.c};${st.int >= 'I6' ? 'color:#fff' : ''}" title="${esc(it.n || '')}">${st.int}</span>` : ''}${pc ? ` <small>${esc(pc)}</small>` : ''}${pace ? ` <span class="tdp">${esc(pace)}</span>` : ''}${note ? ` <span class="tda">${esc(note)}</span>` : ''}</span>`; };
   const card = x => { const sp = SPORTS[x.sport], D = dur(x), done = isDone(x);
-    return `<article class="tdcard ${done ? 'done' : ''}" style="--c:${sp.color};--b:${sp.bg}" data-a="open" data-id="${x.id}" role="button" tabindex="0" title="Ouvrir la séance">
+    return `<article class="tdcard ${done ? 'done' : ''} ${x.fromClub ? 'fclub' : ''}" style="--c:${sp.color};--b:${sp.bg}" data-a="open" data-id="${x.id}" role="button" tabindex="0" title="Ouvrir la séance">
       <header><span class="tdsp">${icon(x.sport, 20)}</span><div class="tdt"><b>${esc(x.title || sp.label)}</b><small>${sp.label}${D ? ' · ' + fmtC(D) : ''}</small></div>${done ? '<span class="tdok">✓</span>' : ''}</header>
       ${x.blocks.length ? `<div class="sgraph">${sessionGraph(x, 40, false)}</div>` : ''}
     </article>`; };
@@ -5615,7 +5620,7 @@ function monthPage(aid){
       const wp = weekTable(aid, ws, 'prevu'), wr = weekTable(aid, ws, 'realise'), P = tTotal(wp.t), R = tTotal(wr.t);
       rows += `<div class="mrow">${Array.from({length:7}, (_, i) => { const d = addDays(ws, i), out = d.slice(0, 7) !== m.slice(0, 7), list = state.sessions.filter(x => x.athleteId === aid && x.date === d).sort(byOrd);
         return `<div class="mcell ${out ? 'out' : ''} ${d === today ? 'today' : ''} ${indOn(aid, d) ? 'indday' : ''}" data-day="${d}"><div class="mch"><span>${parseYmd(d).getDate()}</span>${out ? '' : `<button class="dadd" aria-label="Ajouter une séance le ${longDate(d)}" data-tip="Ajouter une séance le ${longDate(d)}" data-a="new" data-d="${d}">+</button>`}</div>${out ? '' : indChipHTML(aid, d)}
-          ${list.map(x => `<div class="mchip ${x.id === ui.sessionId ? 'sel' : ''} ${isDone(x) ? 'done' : ''} ${x.optional ? 'opt' : ''}" style="--c:${SPORTS[x.sport].color};--b:${SPORTS[x.sport].bg}" data-a="open" data-id="${x.id}" ${canEdit(x) ? 'draggable="true"' : ''} data-drag="${x.id}" title="${esc(x.title || SPORTS[x.sport].label)}">${icon(x.sport, 11)}<span>${esc(x.title || SPORTS[x.sport].label)}</span>${isDone(x) ? '✓' : ''}</div>`).join('')}${!out && !list.length && !indOn(aid, d) ? `<button class="addbig sm" data-a="new" data-d="${d}" title="Ajouter une séance" aria-label="Ajouter une séance le ${parseYmd(d).getDate()}">+</button>` : ''}</div>`; }).join('')}
+          ${list.map(x => `<div class="mchip ${x.id === ui.sessionId ? 'sel' : ''} ${isDone(x) ? 'done' : ''} ${x.optional ? 'opt' : ''} ${x.fromClub ? 'fclub' : ''}" style="--c:${SPORTS[x.sport].color};--b:${SPORTS[x.sport].bg}" data-a="open" data-id="${x.id}" ${canEdit(x) ? 'draggable="true"' : ''} data-drag="${x.id}" title="${esc(x.title || SPORTS[x.sport].label)}">${icon(x.sport, 11)}<span>${esc(x.title || SPORTS[x.sport].label)}</span>${isDone(x) ? '✓' : ''}</div>`).join('')}${!out && !list.length && !indOn(aid, d) ? `<button class="addbig sm" data-a="new" data-d="${d}" title="Ajouter une séance" aria-label="Ajouter une séance le ${parseYmd(d).getDate()}">+</button>` : ''}</div>`; }).join('')}
         <button class="mtot" data-a="gowk" data-v="${ws}" title="Voir la semaine"><b>${fmtC(R) || '–'}</b><small>/ ${fmtC(P) || '–'}</small></button></div>`;
       ws = addDays(ws, 7);
     }
@@ -9277,7 +9282,7 @@ function openNewChooser(step){
     const dIn = k => `<input data-nsf="${k}" value="${esc(N[k])}" inputmode="numeric" autocomplete="off" style="width:80px!important"> <small>m</small>`;
     const noE = sw && ((SF_TYPES.swim || {})[ui.newSfType] || {}).noEdus;
     return openModal(`${head(true, sw && !noE ? 'sfedu' : 'sftype')}<div class="pkhead" style="color:${sp.color}">${icon(ui.newSport, 30)} ${sw ? (noE ? 'Natation · bloc d\'allure' : 'Natation · éducatifs et allure') : esc(sfLab(ui.newSport, ui.newSfType))}</div>
-    <div class="nsfseq" id="nsfseq" title="Ce titre sera celui de la séance (modifiable à l'étape suivante)">${esc(seqTitle(Object.assign({type:ui.newSfType}, N)))}</div>
+    <div class="nsfseq" id="nsfseq" title="Ce titre sera celui de la séance (modifiable à l'étape suivante)">${esc(seqTitle(Object.assign({type:ui.newSfType}, N), ui.newSport))}</div>
     ${(() => { const mix = ((SF_TYPES[ui.newSport] || {})[ui.newSfType] || {}).mix;
       // un bloc d'allure = 4 cadres empilés ; pre = '' (bloc 1) ou 'b2.' (bloc 2 d'une séance mixte)
       const frames = (P, pre, num) => { const k = x => pre + x, segP = (w, cur) => `<div class="seg sfmode"><button class="${cur !== 'dist' ? 'on' : ''}" data-a="nsfmode" data-w="${k(w)}" data-v="dur">⏱ Temps</button><button class="${cur === 'dist' ? 'on' : ''}" data-a="nsfmode" data-w="${k(w)}" data-v="dist">📏 Distance</button></div>`;
@@ -10277,6 +10282,8 @@ function accountsView(){
 /* ===================== Modales ===================== */
 let _mbig = null;
 const mbigOn = () => { if (_mbig === null){ try { _mbig = localStorage.getItem('cc2s-mbig') === '1'; } catch(e){ _mbig = false; } } return _mbig; };
+let _downBg = false;
+document.addEventListener('pointerdown', e => { _downBg = !!(e.target && e.target.classList && e.target.classList.contains('modal-bg')); }, true);
 function openModal(html, wide){
   const big = wide && (mbigOn() || /class="rted"/.test(html));
   $modal.innerHTML = `<div class="modal-bg ${big ? 'bigbg' : ''}" data-a="mclose"><div class="modal ${wide ? 'wide' : ''} ${big ? 'big' : ''}">${html}</div></div>`;
@@ -10440,7 +10447,12 @@ document.addEventListener('click', e => {
     case 'usagerefresh': loadUsage().then(render); break;
     case 'accounts': ui.view = 'accounts'; ui.sessionId = null; render(); break;
     case 'openath': ui.view = 'athlete'; ui.athleteId = el.dataset.id; ui.tab = 'agenda'; render(); break;
-    case 'tab': if (el.dataset.v === 'biblio' && ui.tab !== 'biblio') ui.bsub = 'accueil'; if (el.dataset.v === 'club' && ui.tab !== 'club'){ ui.sessionId = null; ui.sfull = false; Object.keys(ui).filter(k => k === 'clR' || k.startsWith('clD_')).forEach(k => delete ui[k]); if (canManageClub()) loadClubAdh().then(() => { if (ui.tab === 'club') render(); }); }
+    case 'tab': if (el.dataset.v === ui.tab){ const t = ui.tab; ui.sessionId = null; ui.sfull = false;
+        if (t === 'agenda'){ ui.agv = 'week'; ui.week = mondayOf(todayStr()); ui.day = null; }
+        if (t === 'stats') ui.ssub = null; if (t === 'biblio'){ ui.bsub = 'accueil'; ui.pw = {step:'kind'}; } if (t === 'mental') ui.mt = {};
+        if (t === 'club') ui.clsub = null; if (t === 'param') ui.psub = null; if (t === 'tuto') ui.tuto = null;
+        closeModal(); render(); window.scrollTo(0, 0); break; }
+      if (el.dataset.v === 'biblio' && ui.tab !== 'biblio') ui.bsub = 'accueil'; if (el.dataset.v === 'club' && ui.tab !== 'club'){ ui.sessionId = null; ui.sfull = false; Object.keys(ui).filter(k => k === 'clR' || k.startsWith('clD_')).forEach(k => delete ui[k]); if (canManageClub()) loadClubAdh().then(() => { if (ui.tab === 'club') render(); }); }
       if (ui.tab === 'club' && el.dataset.v !== 'club'){ ui.sessionId = null; ui.sfull = false; } ui.tab = el.dataset.v; closeModal(); render(); break;
     case 'mode': ui.mode = el.dataset.v; render(); break;
     case 'agv': ui.agv = el.dataset.v; if (ui.agv === 'day') ui.day = ui.week <= todayStr() && todayStr() <= addDays(ui.week, 6) ? todayStr() : ui.week; if (ui.agv !== 'week' && ui.agv !== 'day') ui.mstart = ui.week.slice(0, 7) + '-01'; render(); break;
@@ -10682,7 +10694,7 @@ document.addEventListener('click', e => {
         openNewChooser('sftime'); break; }
       const F = sfDefault(sp, ui.newSfType), h = v => hms3(parseMS(v || '0'));
       const W = sfWorkInt({sport:sp, simpleForm:F});
-      ui.nsf = {crit: D.pct ? 'pct' : 'int', int: W, pct: String(D.pct || PCT_DEF[W] || 90), note: '', em: sp === 'swim' || F.mode === 'dist' ? 'dist' : 'dur', dur: h(F.dur || '1:00'), dist: String(F.dist || '400'), rm: 'dur', rec: h(F.rec || '1:00'), recDist: sp === 'swim' ? '50' : '200',
+      ui.nsf = {crit: D.pct ? 'pct' : 'int', int: W, pct: String(D.pct || PCT_DEF[W] || 90), note: '', em: sp === 'swim' || F.mode === 'dist' ? 'dist' : 'dur', dur: h(F.dur || '1:00'), dist: sp === 'swim' ? '150' : String(F.dist || '400'), rm: sp === 'swim' ? 'dist' : 'dur', rec: h(F.rec || '1:00'), recDist: sp === 'swim' ? '50' : '200',
         reps: String(F.reps || 5), sets: String(F.sets || 1), setRec: h(F.setRec || '3:00')};
       if (sp === 'swim'){ ui.nsf.crit = 'pct'; ui.nsf.edusSel = []; ui.nsf.edus = []; }
       if (D.mix){ const G = D.b2 || {}; ui.nsf.b2 = {crit:G.crit || 'pct', pct:String(G.pctSet || 100), int:G.int || 'I5', em:G.mode === 'dist' ? 'dist' : 'dur', dur:G.dur || '0:00:30', dist:String(G.dist || 200),
@@ -11082,7 +11094,7 @@ document.addEventListener('click', e => {
         save(); ui.week = start; ui.tab = 'agenda'; ui.sessionId = null; render(); toast(`Plan ajouté : ${n} séances`);
       });
       break; }
-    case 'mclose': if (el.classList.contains('modal-bg') && e.target !== el) break; closeModal(); break;
+    case 'mclose': if (el.classList.contains('modal-bg') && (e.target !== el || !_downBg)) break; closeModal(); break;
     case 'myes': { const fn = pendingConfirm; pendingConfirm = null; closeModal(); if (fn) fn(); break; }
     case 'clearweek': {
       const aid = curAid(), wk = ui.week, list = sessionsOf(aid, wk).filter(x => canEdit(x));
