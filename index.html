@@ -19,7 +19,7 @@
 <meta name="twitter:title" content="CC2S Kit Triathlon">
 <meta name="twitter:description" content="Kit Triathlon de CC2S : suivi d'entraînement natation, vélo, course à pied et renforcement. Séances, bilans, plans d'entraînement, coach et club, sur téléphone et ordinateur.">
 <meta name="twitter:image" content="https://kit-triathlon.vercel.app/icons/og-image.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-MEtmL/vdsag6mNTQoaS2aXvY19RiPPuPjZA1AiLxqZQ='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-4OD/BVB73Bzl3wbuEkVeL8wB7saIlXQClP/FwYLbA1E='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit Triathlon — suivi coach & athlètes</title>
@@ -1534,6 +1534,7 @@ body.mtopen{overflow:hidden}
 .hframe{background:#fff;border:1px solid #e1e8ef;border-radius:16px;padding:12px 14px;margin:0 0 12px;box-shadow:0 1px 2px rgba(16,40,60,.05)}
 .hframe h4{margin:0 0 8px;font-size:1rem;color:#0f3b5c}.hframe h4 small{font-weight:500;color:var(--muted);font-size:.82rem}
 .hrow2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.hrow2 .hframe{margin:0 0 12px}
+.hagc{border-color:#f0b4bc;background:#fffafa}.hagc h4{color:#a0001b}.hcrow{display:flex;flex-direction:column;gap:6px;margin:0 0 8px}.hcrow .dcard{box-shadow:inset 0 0 0 3px #d0021b}.hcrow .btn{align-self:flex-start}.hcin{font-size:.8rem;color:#2f8f46;font-weight:600}.hagc .btn.ghost{margin-top:4px}
 @media (max-width:640px){.hrow2{grid-template-columns:1fr;gap:0}}
 .hphrase{border-left:6px solid var(--mc)}.hq{font-size:1.2rem;font-weight:800;margin:2px 0 8px;line-height:1.3}
 .hrank{display:flex;gap:14px;align-items:center;margin:0 0 8px}.hemo{font-size:2.6rem;line-height:1}.hrank b{font-size:1.1rem}.hmed{margin-top:4px;font-size:.9rem}.hmedi{font-size:1.2rem;letter-spacing:2px}
@@ -4394,9 +4395,16 @@ function homeView(aid){
   const astuce = `<section class="hframe"><h4>${tip.kind === 'info' ? '📣 À l\'honneur' : '💡 Astuce du jour'}</h4>${tip.ttl ? `<b>${esc(tip.ttl)}</b>` : ''}<p class="ztxt" style="margin:4px 0 8px">${esc(tip.body)}</p>${tip.kind === 'tip' ? '<button class="btn sm" data-a="tipnext">↻ Une autre</button> ' : ''}<button class="btn sm ghost" data-a="tipsgo">Toutes les astuces ›</button></section>`;
   const card = x => { const S = SPORTS[x.sport], done = isDone(x);
     return `<button class="dcard ${done ? 'done' : ''} ${x.fromClub ? 'fclub' : ''}" style="--c:${S.color};--b:${S.bg}" data-a="hopen" data-id="${x.id}"><span class="dci">${icon(x.sport, 26)}</span><span class="dct"><b>${esc(x.title || S.label)}</b><small>${S.label}${done ? ' · ✓ faite' : ''}</small></span><span class="dcd"><b>${fmtC(sum(plannedZones(x)))}</b></span></button>`; };
-  const train = `<section class="hframe"><h4>📅 Entraînement du jour <small>${esc(longDate(t))}</small></h4>${today.length ? `<div class="dday">${today.map(card).join('')}</div>` : `<p class="ztxt">😌 Pas de séance prévue aujourd'hui.</p><button class="btn sm primary" data-a="hnew">➕ Ajouter une séance</button>`}</section>`;
-  let club = '';
   const c = me.clubId && !realMe ? clubOf(me) : null;
+  const train0 = `<section class="hframe hagp"><h4>📅 Mon entraînement du jour <small>${esc(longDate(t))}</small></h4>${today.length ? `<div class="dday">${today.map(card).join('')}</div>` : `<p class="ztxt">😌 Pas de séance prévue aujourd'hui.</p><button class="btn sm primary" data-a="hnew">➕ Ajouter une séance</button>`}</section>`;
+  let train = train0;
+  if (c){ const cs = state.sessions.filter(x => x.club === c.id && x.date === t).sort(byOrd);
+    const inMine = x => state.sessions.some(y => y.athleteId === me.id && y.fromClub && y.date === x.date && y.sport === x.sport && (y.title || '') === (x.title || ''));
+    const ccard = x => { const S = SPORTS[x.sport];
+      return `<div class="hcrow"><button class="dcard" style="--c:${S.color};--b:${S.bg}" data-a="hcopen" data-id="${x.id}"><span class="dci">${icon(x.sport, 26)}</span><span class="dct"><b>${esc(x.title || S.label)}</b><small>${S.label}</small></span><span class="dcd"><b>${fmtC(sum(plannedZones(x)))}</b></span></button>${inMine(x) ? '<span class="hcin">✓ dans mon agenda</span>' : `<button class="btn sm primary" data-a="clubcopy" data-id="${x.id}">➕ Ajouter à mon agenda</button>`}</div>`; };
+    const train1 = `<section class="hframe hagc"><h4>🏟️ Séances du club aujourd'hui <small>${esc(c.nom)}</small></h4>${cs.length ? `<div class="dday">${cs.map(ccard).join('')}</div>` : `<p class="ztxt">Pas de séance proposée par le club aujourd'hui.</p>`}<button class="btn sm ghost" data-a="hcagenda">Voir l'agenda du club ›</button></section>`;
+    train = `<div class="hrow2 hag">${train0}${train1}</div>`; }
+  let club = '';
   if (c){
     const ws = mondayOf(t), key = JSON.stringify(['home', c.id, ws]), R = ui.clHome && ui.clHome.key === key ? ui.clHome : null;
     if (!R) clubRankLoad(c, key, ws, addDays(ws, 6), null, 'temps', null, 'clHome');
@@ -4417,7 +4425,8 @@ function homeView(aid){
 }
 document.addEventListener('click', e => {
   const el = e.target.closest && e.target.closest('[data-a]'); if (!el) return;
-  const a = el.dataset.a; if (!['hmj', 'hopen', 'hnew'].includes(a)) return;
+  const a = el.dataset.a; if (!['hmj', 'hopen', 'hnew', 'hcopen', 'hcagenda'].includes(a)) return;
+  if (a === 'hcopen' || a === 'hcagenda'){ const s = a === 'hcopen' ? getSession(el.dataset.id) : null; ui.tab = 'club'; ui.clsub = 'agenda'; ui.agv = 'week'; ui.week = mondayOf(s ? s.date : todayStr()); ui.sessionId = s ? s.id : null; ui.sfull = s ? 'read' : false; ui.dpart = 'prevu'; render(); window.scrollTo(0, 0); return; }
   if (a === 'hmj'){ ui.mt = ui.mt || {}; ui.mt.mjo = (ui.mt.mjo || 0) + 1; render(); }
   else if (a === 'hopen'){ const s = getSession(el.dataset.id); if (!s) return; ui.tab = 'agenda'; ui.agv = 'week'; ui.week = mondayOf(s.date); ui.sessionId = s.id; ui.sfull = 'read'; ui.dpart = 'prevu'; render(); }
   else if (a === 'hnew'){ ui.tab = 'agenda'; ui.week = mondayOf(todayStr()); render(); pendingDate = todayStr(); openNewChooser(); }
@@ -4523,8 +4532,8 @@ function render(){
 const pendingCount = () => state ? state.users.filter(u => u.role === 'utilisateur' && !u.approved).length : 0;
 // Date et heure de la version (mise à jour à chaque livraison)
 const APP_VERSION = '1.0';
-const APP_NUM = 'v119';   // numéro de version affiché dans « À propos »
-const APP_BUILD = '27/12/2026 à 16:00';
+const APP_NUM = 'v120';   // numéro de version affiché dans « À propos »
+const APP_BUILD = '27/12/2026 à 16:45';
 function loginView(){
   const m = ui.authMode || 'login';
   const f = m === 'signup' ? `
@@ -4615,13 +4624,15 @@ const FEATURES = {
   duplicate:'Dupliquer et copier des séances',
   createLib:'Créer une séance à partir de la bibliothèque',
   createImport:'Créer une séance en important un fichier GPX / TCX',
-  mental:'Coaching mental complet (routines, tous les mantras et aléas, création, simulateur)',
-  coaching:'Être le coach d\'autres utilisateurs'
+  mentalBase:'Coaching mental de base : respiration guidée, phrase du jour, 8 phrases clés et 6 fiches aléas types',
+  mental:'Coaching mental complet : routines personnalisées, toutes les phrases clés et fiches aléas, création, visualisation et simulation de course',
+  coaching:'Être le coach d\'autres utilisateurs',
+  mentalCoach:'Coaching mental de ses sportifs : voir leur travail mental, leur proposer phrases clés et aléas'
 };
 const TIER_FEATURES = {
   // Basic = Premium sans la bibliothèque (séances types, plans, exercices), sans la duplication de séances ni l'enregistrement de plans types
-  gratuit: Object.keys(FEATURES).filter(f => !['duplicate','createLib','library','plans','plansTri','customLib','customPlans','exercises','mental','coaching'].includes(f)),
-  standard: Object.keys(FEATURES).filter(f => f !== 'coaching'),
+  gratuit: Object.keys(FEATURES).filter(f => !['duplicate','createLib','library','plans','plansTri','customLib','customPlans','exercises','mental','coaching','mentalCoach'].includes(f)),
+  standard: Object.keys(FEATURES).filter(f => f !== 'coaching' && f !== 'mentalCoach'),
   coach: Object.keys(FEATURES)
 };
 const FREE_FEATURES = TIER_FEATURES.gratuit;
@@ -4700,14 +4711,14 @@ function aboView(aid){
   </div>${tarifsHTML()}`;
 }
 const TARIFS = [
-  ['basique', 'Basic', 'Gratuit', 'Agenda, séances simples et détaillées, bilans, statistiques, Strava, partage avec un coach.'],
-  ['standard', 'Premium', '80 € / an', 'Tout Basic, plus les bibliothèques de séances, de plans et d\'exercices, la duplication et les plans types.'],
-  ['coach', 'Coach', '180 € / an', 'Tout Premium, plus le suivi et la programmation des séances d\'autres sportifs.'],
-  ['club', 'Club', '300 € / an', '2 licences Coach, et les licences Dirigeant (événements sur l\'agenda de tous les membres, messages du club). Les adhérents gardent l\'offre Basic, sauf ceux qui ont pris un abonnement Premium de leur côté.']];
+  ['basique', 'Basic', 'Gratuit', 'Agenda, séances simples et détaillées, bilans, statistiques, Strava, partage avec un coach. Coaching mental de base : respiration guidée, phrase du jour, phrases clés et fiches aléas types.'],
+  ['standard', 'Premium', '80 € / an', 'Tout Basic, plus les bibliothèques de séances, de plans et d\'exercices, la duplication et les plans types. Coaching mental complet : routines personnalisées, toutes les phrases clés et fiches aléas, création, visualisation et simulation de course.'],
+  ['coach', 'Coach', '180 € / an', 'Tout Premium, plus le suivi et la programmation des séances d\'autres sportifs, et le coaching mental de ses sportifs (voir leur travail mental, leur proposer phrases clés et aléas).'],
+  ['club', 'Club', '300 € / an', '2 licences Coach, et les licences Dirigeant : gestion de l\'agenda club (séances proposées à tous les membres, qu\'ils ajoutent à leur agenda en un clic), paramétrage des défis, classements du club (semaine, défis, année), événements sur l\'agenda de tous les membres, messages du club. Les adhérents gardent l\'offre Basic, sauf ceux qui ont pris un abonnement Premium de leur côté.']];
 function tarifsHTML(){
   return `<div class="pane dense" style="margin-top:8px"><h4>Offres et tarifs</h4>
     <div class="tarifs">${TARIFS.map(([k, l, p, d]) => `<div class="tarif ${k}"><b>${l}</b><span class="tprix">${p}</span><small>${d}</small>${k === 'basique' ? '' : `<button class="btn sm" data-a="devis" data-v="${k}">Demander un devis</button>`}</div>`).join('')}</div>
-    <p class="ztxt" style="margin:6px 0 0">Dirigeant : inclus dans la licence Club. Les tarifs sont sur devis ; la licence est activée par l'administrateur pour la durée prévue.</p></div>`;
+    <p class="ztxt" style="margin:6px 0 0">Dirigeant : inclus dans la licence Club (gestion de l'agenda club, des défis, des événements et des messages). Les tarifs sont sur devis ; la licence est activée par l'administrateur pour la durée prévue.</p></div>`;
 }
 function openDevis(offre){
   const mail = CFG.contactDevis || CFG.contactRgpd || '';
@@ -4768,7 +4779,7 @@ function clubsAdminHTML(){
   if (!isDevUser()) return '';
   if (state.clubsErr) return `<div class="pane dense" style="margin-top:8px"><h4>🏟️ Clubs</h4><p class="warn" style="margin:0">Tables des clubs indisponibles (${esc(state.clubsErr)}) : appliquez la mise à jour SQL du lot 3.</p></div>`;
   const C = state.clubs || [], nb = (c, r) => state.users.filter(u => u.clubId === c.id && (!r || (r === 'dirigeant' ? u.clubDir : u.clubRole === r))).length;
-  return `<details class="pane dense" style="margin-top:8px" ${ui.clubsOpen ? 'open' : ''}><summary><b>🏟️ Clubs</b> <span class="ztxt">${C.length} club${C.length > 1 ? 's' : ''} — licence Club : 2 coachs en offre Coach, dirigeants ; les adhérents restent en Basic</span></summary>
+  return `<details class="pane dense" style="margin-top:8px" ${ui.clubsOpen ? 'open' : ''}><summary><b>🏟️ Clubs</b> <span class="ztxt">${C.length} club${C.length > 1 ? 's' : ''} — licence Club : 2 coachs en offre Coach, dirigeants (agenda club, défis, événements, messages) ; les adhérents restent en Basic</span></summary>
     <table class="rep" style="margin-top:6px"><thead><tr><th>N°</th><th>Club</th><th>Licence valable jusqu'au</th><th>Coachs max.</th><th>Membres</th><th></th></tr></thead><tbody>
     ${C.map(c => `<tr><td>${esc(c.numero)}</td><td><b>${esc(c.nom)}</b>${clubOk(c) ? '' : ' <span class="warn">expirée</span>'}</td>
       <td><input type="date" data-clubu="${c.id}" data-k="valide_jusqu" value="${c.valide_jusqu || ''}" style="width:auto!important"> <button class="ib" data-a="club1y" data-id="${c.id}" title="Prolonger d'un an">+1 an</button></td>
