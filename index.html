@@ -19,7 +19,7 @@
 <meta name="twitter:title" content="CC2S Kit Triathlon">
 <meta name="twitter:description" content="Kit Triathlon de CC2S : suivi d'entraînement natation, vélo, course à pied et renforcement. Séances, bilans, plans d'entraînement, coach et club, sur téléphone et ordinateur.">
 <meta name="twitter:image" content="https://kit-triathlon.vercel.app/icons/og-image.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-JNIc+0TUi5xXPfRlK+qd7Y+GOdvw1LaGGml/lMU/mmk='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-REWSjAbzTcJGeW2Phu+/hrFMshilXgYyV5LrcDk6C5g='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit Triathlon — suivi coach & athlètes</title>
@@ -1375,7 +1375,7 @@ input.inval-soft{border-color:#e9a23b!important}
 .mt-frame h4{margin:0 0 10px;font-size:1rem;color:#0f3b5c}.mt-frame .mt-count,.mt-frame .mt-bigs{margin:0}
 .mt-simf{display:flex;justify-content:center;background:none;border:0;box-shadow:none;padding:0}
 .mt-simf .mt-simbig{width:auto;min-width:min(380px,100%);max-width:440px;margin:0}
-.mt-title{margin:0 0 10px;font-size:1.2rem}.mt-back{display:flex;align-items:center;gap:10px;margin:0 0 12px}.mt-back b{font-size:1.1rem}
+.mt-title{margin:0 0 10px;font-size:1.2rem}.mt-tag{display:block;font-size:.85rem;font-weight:600;color:#2a9d8f;margin-top:2px}.mt-back{display:flex;align-items:center;gap:10px;margin:0 0 12px}.mt-back b{font-size:1.1rem}
 .mt-simbig{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;margin:0 0 12px;border:0;border-radius:16px;background:linear-gradient(135deg,#0f3b5c,#17669c);color:#fff;padding:16px;cursor:pointer;font-size:1.15rem}
 .mt-simbig span{font-size:1.8rem}.mt-simbig small{opacity:.85;font-size:.82rem;text-align:center}
 .mt-bigs.b3{grid-template-columns:repeat(3,1fr)}
@@ -1559,6 +1559,8 @@ body.mtopen{overflow:hidden}
 .tutobox h5{margin:0 0 8px;font-size:1.05rem}
 .tutobox ol{margin:0 0 10px;padding-left:22px;display:grid;gap:8px}
 .tutobox li b{display:block}.tutobox li span{color:#3b4754}
+@media (min-width:700px){.lpres{max-width:640px}}@media (min-width:1100px){.lpres{margin-left:24px}}
+.lschema{display:block;width:100%;height:auto;margin:10px 0 6px;border:1px solid #e1e8ef;border-radius:10px;background:#fff}
 .tutoimg{display:block;width:100%;height:auto;border:1px solid #e1e8ef;border-radius:10px}#faqq{width:100%;margin:0 0 6px}
 .faq details{border-bottom:1px solid #e8edf2;padding:10px 2px}.faq summary{font-weight:700;cursor:pointer;list-style:none}.faq summary::before{content:'＋ ';color:#1677b8}.faq details[open] summary::before{content:'－ '}.faq p{margin:6px 0 0;color:#3b4754}
 
@@ -1651,7 +1653,7 @@ body.mtopen{overflow:hidden}
 <div id="app"><main class="static-intro" style="font-family:sans-serif;max-width:640px;margin:40px auto;padding:0 16px;color:#1f2937">
 <h1>CC2S Kit Triathlon</h1>
 <p>Suivi d'entraînement natation, vélo, course à pied et renforcement, proposé par l'association CC2S — Coach Consultant Santé &amp; Sport pour tous.</p>
-<ul><li>Séances de natation, vélo, course à pied et renforcement, en mode simple ou détaillé.</li><li>Bibliothèque de séances, d'exercices et de plans de 4 à 16 semaines générés par IA.</li><li>Un outil pour vous aider à planifier votre entraînement : devenez votre propre coach.</li></ul>
+<ul><li>Séances de natation, vélo, course à pied et renforcement, en mode simple ou détaillé.</li><li>Bibliothèque de séances, d'exercices et de plans.</li><li>Un outil pour vous aider à planifier votre entraînement : devenez votre propre coach.</li></ul>
 <p>Chargement de l'application… Si rien ne s'affiche, activez JavaScript.</p></main></div>
 <div id="modal"></div>
 <script>
@@ -2785,7 +2787,7 @@ function autoTitle(s){
     if (F.type === 'Renfo'){ const n = (F.ex || []).filter(e => e.t && parseInt(e.sets)).length; return 'Renfo · ' + n + ' exercice' + (n > 1 ? 's' : ''); }
     if (sfIsEF(s)) return sfLab(s.sport, F.type) + ' · ' + (F.efMode === 'dist' && F.efDist ? String(F.efDist).replace('.', ',') + (s.sport === 'swim' ? ' m' : ' km') : tDur(F.ef || '45:00'));
     const w = F.mode === 'dist' && F.dist ? tDist(F.dist) : tDur(F.dur), n = parseInt(F.sets) || 1, r = parseInt(F.reps) || 1;
-    if (['run', 'bike', 'swim'].includes(s.sport)){ const q = seqTitle(F); if (q) return q; }
+    if (['run', 'bike', 'swim'].includes(s.sport)){ const q = seqTitle(F); if (q) return q; if (s.sport === 'swim' && F.type === 'Educs') return 'Éducatifs'; }
     const sum0 = sfSummary(s), lab0 = s.sport === 'swim' ? ({Blocs:'Natation', Educs:'Éducatifs'})[F.type] || sfLab(s.sport, F.type) : sfLab(s.sport, F.type);
     return lab0 + (sum0 ? ' · ' + sum0 : '');
   }
@@ -2867,8 +2869,10 @@ function seqTitle(F){
   const one = G => { if (!G) return ''; const r = parseInt(G.reps) || 1, n = parseInt(G.sets) || 1; if (r < 2 && n < 2) return '';
     const w = G.mode === 'dist' && parseFloat(G.dist) ? Math.round(parseFloat(G.dist)) + 'm' : runShort(G.dur), rc = G.recMode === 'dist' ? (parseFloat(G.recDist) ? Math.round(parseFloat(G.recDist)) + 'm' : '') : runShort(G.rec);
     return w ? (n > 1 ? n + ' séries ' : '') + r + ' x (' + w + (rc ? '/récup=' + rc : '') + ')' : ''; };
+  const nE = (F.edus || []).filter(e => e && e.t).length, eT = nE + ' éducatif' + (nE > 1 ? 's' : '');
+  if (F.type === 'Educs') return nE ? eT : '';
   const q = [one(F), F.b2 ? one(F.b2) : ''].filter(Boolean).join(' + ');
-  return q && F.type === 'Blocs' && (F.edus || []).length ? 'Éducatifs + ' + q : q;
+  return q && F.type === 'Blocs' && nE ? eT + ' + ' + q : q;
 }
 function nsfTitleSync(s, N){
   if (!N || N.titleEd) return; const t = autoTitle(s); N.title = t;
@@ -3574,7 +3578,7 @@ function monthBounds(m){ const [y,mo] = m.split('-').map(Number); return [ymd(ne
 function shiftMonth(m, n){ const [y,mo] = m.split('-').map(Number); const d = new Date(y, mo-1+n, 1); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'); }
 const currentMonth = () => todayStr().slice(0,7);
 const getSession = id => state.sessions.find(s => s.id === id);
-// ===================== v112 : COACHING MENTAL (onglet 🧠 Mental) =====================
+// ===================== v112 : COACHING MENTAL (onglet 🚀 Mental) =====================
 // Données : table mental_items (routine, mantra, alea, calme, reglage). Basic : respiration complète,
 // quelques mantras et aléas types, mantra du jour, favoris. Premium et plus : tout (création, routines, simulateur).
 // Coach : lecture du travail mental de ses athlètes + propositions de mantras et d'aléas.
@@ -3708,7 +3712,7 @@ function mentalView(aid){
   const head = mtCoachView(aid) ? `<div class="mt-coachbar">👀 Travail mental de <b>${esc(u ? u.name : '')}</b> — lecture seule. Vous pouvez lui <b>proposer</b> des mantras et des aléas.</div>` : '';
   const err = state.mentalErr ? `<div class="lockbox sm"><b>⚠️ Coaching mental indisponible</b><span>${esc(state.mentalErr)}</span></div>` : '';
   const T = {routines:'📋 Routines', phrases:'💬 Phrases clés', aleas:'⚡ Visualisation aléas', resp:'🌬️ Respiration'};
-  const nav = sub === 'accueil' ? '<h3 class="mt-title">🧠 Coaching mental</h3>' : `<div class="mt-back"><button class="btn sm" data-a="mtsub" data-v="accueil">← Coaching mental</button><b>${T[sub] || ''}</b></div>`;
+  const nav = sub === 'accueil' ? '<h3 class="mt-title">🚀 Coaching mental <small class="mt-tag">Libérez votre potentiel</small></h3>' : `<div class="mt-back"><button class="btn sm" data-a="mtsub" data-v="accueil">← Coaching mental</button><b>${T[sub] || ''}</b></div>`;
   const body = sub === 'routines' ? mtRoutinesView(aid) : sub === 'phrases' ? mtMantrasView(aid) : sub === 'aleas' ? mtAleasView(aid) : sub === 'resp' ? mtRespView(aid) : mtHomeView(aid);
   return `<div class="mt">${head}${err}${nav}${body}</div>`;
 }
@@ -3718,7 +3722,7 @@ function mtHomeView(aid){
   const cd = race ? `<div class="mt-count"><div class="mt-j">${race.j === 0 ? 'Jour J' : 'J-' + race.j}</div><div><b>${esc(race.nom)}</b><small>${esc(longDate(race.date))}${race.format ? ' · format ' + esc(race.format) : ''}</small></div></div>`
     : `<div class="mt-count mt-none"><div class="mt-j">—</div><div><b>Pas de course à venir</b><small>Ajoutez-la dans la Semaine : ➕ puis « Course ».</small></div></div>`;
   return `<section class="mt-frame"><h4>🏁 Prochaine course</h4>${cd}</section>
-    <section class="mt-frame"><h4>🧠 Mon travail mental</h4><div class="mt-bigs b4">
+    <section class="mt-frame"><h4>🚀 Mon travail mental</h4><div class="mt-bigs b4">
       <button class="mt-big" data-a="mtsub" data-v="routines"><span>📋</span>Routine<small>${full ? (nR ? nR + ' routine' + (nR > 1 ? 's' : '') + ' perso' : '8 modèles à personnaliser') : '🔒 Premium'}</small></button>
       <button class="mt-big" data-a="mtsub" data-v="phrases"><span>💬</span>Phrases clés<small>${nM} phrases · générateur</small></button>
       <button class="mt-big" data-a="mtsub" data-v="aleas"><span>⚡</span>Visualisation aléas<small>${nA} fiches Si… Alors…</small></button>
@@ -4284,7 +4288,7 @@ const TUTO = [
     ['Séances types','Choisissez le temps total, le type, puis les filtres : la liste propose les séances adaptées.'],
     ['Plans','Plans proposés ou plans persos sur 4 à 16 semaines, à poser dans l\'agenda en un clic.'],
     ['Vos modèles','★ dans une séance : « Enregistrer comme séance type » pour la réutiliser.']]],
-  ['mental','🧠','Mental',[
+  ['mental','🚀','Mental',[
     ['Respiration','Cohérence cardiaque, respiration carrée, soupir physiologique… avec guidage visuel, son et vibrations.'],
     ['Phrases clés et aléas','Vos phrases de course et les fiches « Si… Alors… » à visualiser avant le jour J.'],
     ['Simulateur','Une séance guidée de 5 à 15 min qui enchaîne respiration, routine T1, aléas et mantra final.']]],
@@ -4401,7 +4405,7 @@ function homeView(aid){
         <div class="hmed">${medals ? `Médailles ${Y} : <span class="hmedi">${medals}</span>` : `<span class="ztxt">Pas encore de médaille en ${Y}</span>`} · <b>${pts}</b> pt${pts > 1 ? 's' : ''} au classement de l'année</div></div></div>
       <button class="btn sm" data-a="tab" data-v="club">Voir les classements ›</button></section>`;
   }
-  const B = [['agenda','📅','Semaine'],['stats','📈','Stats'],['biblio','📚','Bibliothèque'],['mental','🧠','Coaching mental'], ...(c ? [['club','🏟️','Club']] : []),['param','⚙️','Paramétrage']];
+  const B = [['agenda','📅','Semaine'],['stats','📈','Stats'],['biblio','📚','Bibliothèque'],['mental','🚀','Coaching mental'], ...(c ? [['club','🏟️','Club']] : []),['param','⚙️','Paramétrage']];
   return `<div class="home"><h3 class="hhello">Bonjour ${esc(String(me.name || '').trim().split(/\s+/)[0] || '')} 👋</h3>
     <div class="hrow2">${phrase}${astuce}</div>${train}${club}
     <div class="hbtns">${B.map(([k, ic, l]) => `<button class="hbtn" data-a="tab" data-v="${k}"><span>${ic}</span>${l}</button>`).join('')}</div></div>`;
@@ -4514,8 +4518,8 @@ function render(){
 const pendingCount = () => state ? state.users.filter(u => u.role === 'utilisateur' && !u.approved).length : 0;
 // Date et heure de la version (mise à jour à chaque livraison)
 const APP_VERSION = '1.0';
-const APP_NUM = 'v117';   // numéro de version affiché dans « À propos »
-const APP_BUILD = '27/12/2026 à 11:30';
+const APP_NUM = 'v118';   // numéro de version affiché dans « À propos »
+const APP_BUILD = '27/12/2026 à 14:45';
 function loginView(){
   const m = ui.authMode || 'login';
   const f = m === 'signup' ? `
@@ -4552,8 +4556,9 @@ function loginView(){
   </form>
   <section class="lpres"><h2>Kit Triathlon, l'entraînement suivi simplement</h2>
     <ul><li>🏊 🚴 🏃 💪 Séances de natation, vélo, course à pied et renforcement, en mode simple ou détaillé.</li>
-      <li>📚 Bibliothèque de séances, d'exercices et de plans de 4 à 16 semaines générés par IA.</li>
+      <li>📚 Bibliothèque de séances, d'exercices et de plans.</li>
       <li>🎯 Un outil pour vous aider à planifier votre entraînement : <b>devenez votre propre coach</b>.</li></ul>
+    <a href="tutoriel/schema-1.jpg" target="_blank" rel="noopener"><img class="lschema" src="tutoriel/schema-1.jpg" alt="Les principales fonctionnalités : Semaine, Bibliothèque, Statistiques, Coaching mental, Club, Ajouter son coach, Strava, Profil et zones" loading="lazy"></a>
     <p class="ztxt">Développé par CC2S — Coach Consultant Santé &amp; Sport pour tous. L'application est une aide à la programmation : chacun reste responsable de sa pratique.</p></section></div>`;
 }
 function pendingView(){
@@ -5277,7 +5282,7 @@ function sideNav(){
   } else h += '<div class="ssec">Mon espace</div>';
   const ca = isClubAccount(me) && !realMe, nd = (state && state.clubDemandes || []).length;
   const nclub = (me.clubId && !realMe && !coach) || ca;
-  if (inAth) h += (ca ? [['club','🏟️','Mon club'],['param','⚙️','Mon compte']] : [['home','🏠','Accueil'],['agenda','📅','Semaine'],['stats','📈','Statistiques'],['biblio','📚','Bibliothèque'],['mental','🧠','Coaching mental'], ...(nclub ? [['club','🏟️','Club']] : []),['param','⚙️','Paramétrage']])
+  if (inAth) h += (ca ? [['club','🏟️','Mon club'],['param','⚙️','Mon compte']] : [['home','🏠','Accueil'],['agenda','📅','Semaine'],['stats','📈','Statistiques'],['biblio','📚','Bibliothèque'],['mental','🚀','Coaching mental'], ...(nclub ? [['club','🏟️','Club']] : []),['param','⚙️','Paramétrage']])
     .map(([k, ic, l]) => item('tab', k, ic, l, ui.tab === k, k === 'club' && (nd || defisUnread().length) ? `<span class="badge">${nd + defisUnread().length}</span>` : '')).join('');
   if (inAth) h += '<div class="ssec stuto"></div>' + item('tab', 'tuto', '🎓', 'Tutoriel', ui.tab === 'tuto') + item('tab', 'apropos', 'ℹ️', 'À propos', ui.tab === 'apropos');
   return h + (isClubAccount(me) && !realMe ? '' : sideTipHTML());
@@ -5368,7 +5373,7 @@ function athleteView(){
   } else body = weekPage(aid);
   return `${head}
     ${body}
-    <nav class="botnav">${(clubAcc ? [['club','🏟️','Mon club'],['param','⚙️','Réglages']] : [['home','🏠','Accueil'],['agenda','📅','Semaine'],['stats','📈','Stats'],['biblio','📚','Biblio'],['mental','🧠','Mental'], ...(hasClub ? [['club','🏟️','Club']] : []),['param','⚙️','Réglages']]).map(([k, ic, l]) =>
+    <nav class="botnav">${(clubAcc ? [['club','🏟️','Mon club'],['param','⚙️','Réglages']] : [['home','🏠','Accueil'],['agenda','📅','Semaine'],['stats','📈','Stats'],['biblio','📚','Biblio'],['mental','🚀','Mental'], ...(hasClub ? [['club','🏟️','Club']] : []),['param','⚙️','Réglages']]).map(([k, ic, l]) =>
       `<button class="${ui.tab === k ? 'on' : ''}" data-a="tab" data-v="${k}"><span class="bi">${ic}</span><span class="bl">${l}</span></button>`).join('')}</nav>`;
 }
 

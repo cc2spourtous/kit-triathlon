@@ -36,15 +36,15 @@ def send_back(sl, shp):
 # ---------- Schéma 1 : les principales fonctionnalités
 s1 = P.slides.add_slide(BL)
 text(s1, 0.5, 0.25, 12.3, 0.7, 'CC2S Kit Triathlon — les principales fonctionnalités', 28)
-text(s1, 0.5, 0.85, 12.3, 0.4, 'Une application pour planifier, réaliser, analyser et partager son entraînement de triathlon', 14, False, GREY)
+text(s1, 0.5, 0.85, 12.3, 0.4, 'Une application pour planifier, réaliser, analyser son entraînement de triathlon', 14, False, GREY)
 C = box(s1, 5.2, 3.0, 2.95, 1.55, 'CC2S', ['Kit Triathlon', 'aide à la programmation'], RED, MSO_SHAPE.OVAL, size=24, lsize=12)
-F = [ (0.45, 1.55, '📅 Semaine', ['planifier jour / semaine / mois', 'valider, bilan, PDF, montre'], RGBColor(0x1d,0x7f,0xb8)),
+F = [ (0.45, 1.55, '📅 Semaine', ['planifier ses séances d\'entraînement,', 'valider', '=> export PDF des séances', '=> création de circuits vélo'], RGBColor(0x1d,0x7f,0xb8)),
       (3.75, 1.45, '📚 Bibliothèque', ['séances types, plans', 'exercices (vidéos, schémas)'], RGBColor(0x2f,0x8f,0x46)),
       (7.05, 1.45, '📈 Statistiques', ['volume, TSS, forme (TSB)', 'polarisé, records'], RGBColor(0x6d,0x4b,0xb3)),
-      (10.0, 1.55, '🧠 Coaching mental', ['routines, phrases clés', 'aléas, respiration, simulation'], RGBColor(0x2a,0x9d,0x8f)),
+      (10.0, 1.55, '🚀 Coaching mental', ['libérez votre potentiel :', 'routines, phrases clés, respiration,', 'simulation aléas et course'], RGBColor(0x2a,0x9d,0x8f)),
       (0.45, 5.0, '🏟️ Club', ['classements, défis', 'agenda club, année'], RGBColor(0xd9,0x64,0x2b)),
-      (3.75, 5.45, '🤝 Coach et partage', ['suivi des athlètes', 'messages par séance'], RGBColor(0x8a,0x5a,0x2b)),
-      (7.05, 5.45, '⌚ Strava et montres', ['activités importées', 'fichiers FIT, GPX'], RGBColor(0xc0,0x8a,0x00)),
+      (3.75, 5.45, '🤝 Ajouter son Coach', ['un athlète peut permettre à un', 'coach de générer sa', 'programmation'], RGBColor(0x8a,0x5a,0x2b)),
+      (7.05, 5.45, 'Strava', ['activités importées', 'fichiers FIT, GPX'], RGBColor(0xc0,0x8a,0x00)),
       (10.0, 5.0, '⚙️ Profil et zones', ['VMA, FTP, temps au 400 m', 'allures et watts calculés'], NAVY)]
 for x, y, t, L, col in F:
     b = box(s1, x, y, 2.85, 1.35, t, L, col); l = link(s1, C, b); send_back(s1, l)
@@ -58,10 +58,10 @@ A = box(s2, 0.45, 2.75, 2.1, 1.3, '🔑 Connexion', ['identifiant', 'mot de pass
 H = box(s2, 3.05, 2.3, 2.6, 2.2, '🏠 Accueil', ['phrase du jour', 'astuce du jour', 'entraînement du jour', 'classement du club', 'boutons des rubriques'], RED)
 l = link(s2, A, H, NAVY, 2.5, True, 'h'); send_back(s2, l)
 R = [ ('📅 Semaine', '+ d\'une journée → séance', RGBColor(0x1d,0x7f,0xb8)), ('📈 Stats', 'charge, forme, records', RGBColor(0x6d,0x4b,0xb3)),
-      ('📚 Bibliothèque', 'séances, plans, exercices', RGBColor(0x2f,0x8f,0x46)), ('🧠 Coaching mental', '4 boutons + simulation', RGBColor(0x2a,0x9d,0x8f)),
+      ('📚 Bibliothèque', 'séances, plans, exercices', RGBColor(0x2f,0x8f,0x46)), ('🚀 Coaching mental', 'routines, phrases clés, respiration · simulation aléas et course', RGBColor(0x2a,0x9d,0x8f)),
       ('🏟️ Club', 'classements, agenda, défis', RGBColor(0xd9,0x64,0x2b)), ('⚙️ Paramétrage', 'profil, Strava, abonnement', NAVY)]
 for i, (t, d, col) in enumerate(R):
-    b = box(s2, 6.35, 1.4 + i * 0.86, 2.85, 0.74, t, [d], col, size=13, lsize=10.5); l = link(s2, H, b, RGBColor(0x9e,0xb3,0xc6), 1.75, True, 'h'); send_back(s2, l)
+    b = box(s2, 6.35, 1.4 + i * 0.86, 2.85, 0.78, t, [d], col, size=13, lsize=10); l = link(s2, H, b, RGBColor(0x9e,0xb3,0xc6), 1.75, True, 'h'); send_back(s2, l)
 text(s2, 9.6, 1.35, 3.4, 0.4, 'Ajouter une séance', 15, True, NAVY)
 steps = ['1. « + » d\'une journée', '2. Manuelle ou Bibliothèque', '3. Sport puis temps total', '4. Type de séance', '5. Réglages (allure, séries…)', '6. Titre et résumé → agenda']
 prev = None
@@ -69,6 +69,6 @@ for i, t in enumerate(steps):
     b = box(s2, 9.6, 1.8 + i * 0.78, 3.3, 0.6, t, [], RGBColor(0xee,0xf3,0xf7), tcol=NAVY, size=11.5)
     if prev is not None: l = link(s2, prev, b, NAVY, 1.5, True, 'v'); send_back(s2, l)
     prev = b
-box(s2, 3.05, 5.2, 2.6, 1.2, '🎓 Tutoriel · ℹ️ À propos', ['en bas du menu', 'questions / réponses, version'], RGBColor(0x5b,0x65,0x73), size=12, lsize=10.5)
+box(s2, 3.05, 5.2, 2.6, 1.2, '🎓 Tutoriel · À propos', ['en bas du menu', 'questions / réponses, version'], RGBColor(0x5b,0x65,0x73), size=12, lsize=10.5)
 text(s2, 0.5, 6.95, 12.3, 0.4, 'Astuce : depuis l\'Accueil, l\'entraînement du jour s\'ouvre d\'un toucher', 11, False, GREY, PP_ALIGN.CENTER)
 P.save('/home/claude/schemas/schemas-tutoriel.pptx'); print('pptx ok')
