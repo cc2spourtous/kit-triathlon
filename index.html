@@ -19,7 +19,7 @@
 <meta name="twitter:title" content="CC2S Kit Triathlon">
 <meta name="twitter:description" content="Kit Triathlon de CC2S : suivi d'entraînement natation, vélo, course à pied et renforcement. Séances, bilans, plans d'entraînement, coach et club, sur téléphone et ordinateur.">
 <meta name="twitter:image" content="https://kit-triathlon.vercel.app/icons/og-image.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-RYjgb1/RHluxfwgCgyoQzgIM7000gXjUy6TGk9VXjPc='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-t0iopwDSikGJtr5B/thjD2g49gSEuyEs3oI+zi1+yKk='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit Triathlon — suivi coach & athlètes</title>
@@ -244,8 +244,8 @@ h2{font-size:1.25rem}
 .d2 .h button{border:0;background:none;color:var(--muted);font-size:1rem;line-height:1;padding:0 4px;border-radius:4px}
 .d2 .h button:hover{background:#eef2f5;color:var(--accent)}
 /* v114 : « + » d'ajout d'une journée */
-.d2 .h button.dadd,.mch button.dadd{position:relative;width:26px;height:26px;padding:0;border-radius:50%;border:2px solid var(--accent,#1677b8);color:var(--accent,#1677b8);background:#fff;font-size:1.2rem;font-weight:800;line-height:1;display:inline-flex;align-items:center;justify-content:center;transition:transform .15s,background .15s,color .15s;cursor:pointer}
-.d2 .h button.dadd:hover,.d2 .h button.dadd:focus-visible,.mch button.dadd:hover,.mch button.dadd:focus-visible{transform:scale(1.3);background:var(--accent,#1677b8);color:#fff;z-index:5}
+.d2 .h button.dadd,.mch button.dadd{position:relative;width:26px;height:26px;padding:0;border-radius:0;border:0;color:#3b4754;background:none;font-size:1.2rem;font-weight:800;line-height:1;display:inline-flex;align-items:center;justify-content:center;transition:transform .15s,background .15s,color .15s;cursor:pointer}
+.d2 .h button.dadd:hover,.d2 .h button.dadd:focus-visible,.mch button.dadd:hover,.mch button.dadd:focus-visible{transform:scale(1.4);background:none;color:#1d2733;z-index:5}
 .dadd[data-tip]:hover::after,.dadd[data-tip]:focus-visible::after{content:attr(data-tip);position:absolute;top:calc(100% + 6px);right:-4px;transform:scale(.77);transform-origin:top right;white-space:nowrap;background:#1f2a36;color:#fff;font-size:.8rem;font-weight:600;padding:5px 9px;border-radius:6px;box-shadow:0 4px 12px rgba(0,0,0,.2);pointer-events:none}
 .mch button.dadd{width:22px;height:22px;font-size:1rem}
 .d2 .b{padding:4px;display:flex;flex-direction:column;gap:3px}
@@ -266,7 +266,7 @@ h2{font-size:1.25rem}
 .pre{font-size:.7rem;color:#b26a00;margin:0 0 4px}
 .d2 .off{font-size:.72rem;margin:6px 0}
 .addbig{flex:1;width:100%;min-height:58px;display:flex;align-items:center;justify-content:center;border:1.5px dashed #c9d3dc;border-radius:8px;background:none;color:var(--muted);font-size:2rem;font-weight:300;line-height:1;cursor:pointer;padding:0}
-.addbig:hover,.addbig:focus-visible{color:var(--accent);border-color:var(--accent);background:#f3f8fc}
+.addbig:hover,.addbig:focus-visible{color:#1d2733;border-color:#8a97a5;background:#f4f6f8}
 .addbig.sm{min-height:34px;font-size:1.5rem;border-radius:6px;margin-top:1px}
 @media (max-width:760px){.addbig.sm{min-height:26px;font-size:1.15rem}}
 .detail{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:8px;margin-top:8px;align-items:start}
@@ -1530,7 +1530,7 @@ body.mtopen{overflow:hidden}
 .dadd2 span{display:inline-flex;width:30px;height:30px;border-radius:50%;border:2px solid currentColor;align-items:center;justify-content:center;font-size:1.3rem;transition:transform .15s}
 .dadd2:hover span{transform:scale(1.25)}
 .dtot{text-align:center;color:var(--muted)}
-.home{max-width:980px;margin:0 auto}.hhello{margin:2px 0 12px;font-size:1.3rem}
+.home{margin:0 auto}.home .hframe,.home .hrow2,.home .hbtns,.home .hhello{max-width:none}.hagenda{margin:0 0 12px}.hhello{margin:2px 0 12px;font-size:1.3rem}
 .hframe{background:#fff;border:1px solid #e1e8ef;border-radius:16px;padding:12px 14px;margin:0 0 12px;box-shadow:0 1px 2px rgba(16,40,60,.05)}
 .hframe h4{margin:0 0 8px;font-size:1rem;color:#0f3b5c}.hframe h4 small{font-weight:500;color:var(--muted);font-size:.82rem}
 .hrow2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.hrow2 .hframe{margin:0 0 12px}
@@ -4457,7 +4457,7 @@ function homeView(aid){
   }
   const B = [['agenda','📅','Semaine'],['stats','📈','Stats'],['biblio','📚','Bibliothèque'],['mental','🚀','Coaching mental'], ...(c ? [['club','🏟️','Club']] : []),['param','⚙️','Paramétrage']];
   return `<div class="home"><h3 class="hhello">Bonjour ${esc(String(me.name || '').trim().split(/\s+/)[0] || '')} 👋</h3>
-    ${week}${train}<div class="hrow2">${phrase}${astuce}</div>${club}
+    <div class="hagenda">${weekPage(aid)}</div>${train}<div class="hrow2">${phrase}${astuce}</div>${club}
     <div class="hbtns">${B.map(([k, ic, l]) => `<button class="hbtn" data-a="tab" data-v="${k}"><span>${ic}</span>${l}</button>`).join('')}</div></div>`;
 }
 document.addEventListener('click', e => {
@@ -4569,14 +4569,14 @@ function render(){
 
 const pendingCount = () => state ? state.users.filter(u => u.role === 'utilisateur' && !u.approved).length : 0;
 // Date et heure de la version (mise à jour à chaque livraison)
-const APP_VERSION = '1.02';
+const APP_VERSION = '1.03';
 // messages d'erreur de création de compte, en français
 const creaErr = err => { const m = String(err && err.message || err || '');
   if (/already (been )?registered|already exists|duplicate key/i.test(m)) return 'cet identifiant ou cette adresse e-mail est déjà utilisé par un autre compte. Choisissez-en un autre.';
   if (/password/i.test(m)) return 'mot de passe refusé (' + m + ')';
   return m; };   // numérotation repartie de 1.00 le 27/12/2026 (ancienne v121) ; ensuite 1.01, 1.02…
 const APP_NUM = APP_VERSION;   // numéro de version affiché dans « À propos »
-const APP_BUILD = '27/12/2026 à 19:30';
+const APP_BUILD = '27/12/2026 à 19:50';
 function loginView(){
   const m = ui.authMode || 'login';
   const f = m === 'signup' ? `
@@ -5634,7 +5634,7 @@ function weekPage(aid){
       ${clubA ? '' : `<div id="wkcheck">${weekCheckHTML(aid, ui.week)}</div>`}
       <div class="hint">Glissez une séance sur un autre jour pour la déplacer (Ctrl ou Alt enfoncé pour la copier).</div>
     </div></section>
-    ${ui.sfull || isClubAid(aid) ? '' : todayHTML(aid)}
+    ${ui.sfull || isClubAid(aid) || ui.tab === 'home' ? '' : todayHTML(aid)}
     ${s && !ui.sfull ? `<section class="zone zsess"><div class="zhead"><span class="ztitle">Séance</span><button class="btn sm" data-a="sesspdf" title="Enregistrer ou imprimer la séance en PDF">📄 PDF</button>${canEdit(s) ? '<button class="btn sm sfbtn" data-a="sfopen" title="Modifier la séance">✏️ Modifier</button>' : ''}<button class="mx" data-a="unsel" title="Fermer">✕</button></div><div class="zbody">
       ${routeCardHTML(s)}${detailHTML(s, 'read')}
     </div></section>` : ''}
@@ -5685,7 +5685,7 @@ function monthPage(aid){
       <div class="agmgrid ${n === 2 ? 'two' : ''}">${months.map(grid).join('')}</div>
       <div class="hint">Cliquez sur une séance pour l'afficher, sur le total d'une semaine pour l'ouvrir en vue semaine. Glissez une séance pour la déplacer.</div>
     </div></section>
-    ${ui.sfull || isClubAid(aid) ? '' : todayHTML(aid)}
+    ${ui.sfull || isClubAid(aid) || ui.tab === 'home' ? '' : todayHTML(aid)}
     ${s && !ui.sfull ? `<section class="zone zsess"><div class="zhead"><span class="ztitle">Séance</span><button class="btn sm" data-a="sesspdf" title="Enregistrer ou imprimer la séance en PDF">📄 PDF</button>${canEdit(s) ? '<button class="btn sm sfbtn" data-a="sfopen" title="Modifier la séance">✏️ Modifier</button>' : ''}<button class="mx" data-a="unsel" title="Fermer">✕</button></div><div class="zbody">${detailHTML(s, 'read')}</div></section>` : ''}
     ${s && ui.sfull ? sessFullHTML(s) : ''}`;
 }
