@@ -19,7 +19,7 @@
 <meta name="twitter:title" content="CC2S Kit Triathlon">
 <meta name="twitter:description" content="Kit Triathlon de CC2S : suivi d'entraînement natation, vélo, course à pied et renforcement. Séances, bilans, plans d'entraînement, coach et club, sur téléphone et ordinateur.">
 <meta name="twitter:image" content="https://kit-triathlon.vercel.app/icons/og-image.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-Vib0TPLZ+7UduYHfn4UVLxZ/IoNGgmcfx6DiF5fiTcg='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-RYjgb1/RHluxfwgCgyoQzgIM7000gXjUy6TGk9VXjPc='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit Triathlon — suivi coach & athlètes</title>
@@ -1534,6 +1534,12 @@ body.mtopen{overflow:hidden}
 .hframe{background:#fff;border:1px solid #e1e8ef;border-radius:16px;padding:12px 14px;margin:0 0 12px;box-shadow:0 1px 2px rgba(16,40,60,.05)}
 .hframe h4{margin:0 0 8px;font-size:1rem;color:#0f3b5c}.hframe h4 small{font-weight:500;color:var(--muted);font-size:.82rem}
 .hrow2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.hrow2 .hframe{margin:0 0 12px}
+.hwgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:4px 0 8px}.hwday{background:#f6f9fc;border:1px solid #e1e8ef;border-radius:10px;padding:6px;min-height:74px;display:flex;flex-direction:column;gap:4px}
+.hwday.today{border-color:#1d7fb8;box-shadow:inset 0 0 0 1px #1d7fb8;background:#eef6fc}.hwday.past{opacity:.8}.hwhd{font-size:.8rem;color:#3b4754}.hwday.today .hwhd b{color:#1d7fb8}
+.hwchip{display:flex;align-items:center;gap:4px;width:100%;border:0;border-left:4px solid var(--c);background:var(--b);border-radius:6px;padding:4px 5px;font:inherit;font-size:.72rem;cursor:pointer;text-align:left;color:#1d2733}
+.hwchip span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hwchip b{font-size:.7rem;white-space:nowrap}.hwchip.done{opacity:.75}.hwchip svg{flex:none}
+.hwadd{margin:auto;border:1px dashed #9eb3c6;background:#fff;color:#5b6573;border-radius:50%;width:28px;height:28px;font-size:1.1rem;cursor:pointer}.hwadd:hover{background:#eef6fc;color:#1d7fb8}
+@media (max-width:640px){.hwgrid{grid-template-columns:1fr}.hwday{min-height:0;flex-direction:row;flex-wrap:wrap;align-items:center}.hwhd{width:52px}.hwchip{width:auto;flex:1 1 60%}.hwadd{margin:0 0 0 auto}}
 .hagc{border-color:#f0b4bc;background:#fffafa}.hagc h4{color:#a0001b}.hcrow{display:flex;flex-direction:column;gap:6px;margin:0 0 8px}.hcrow .dcard{box-shadow:inset 0 0 0 3px #d0021b}.hcrow .btn{align-self:flex-start}.hcin{font-size:.8rem;color:#2f8f46;font-weight:600}.hagc .btn.ghost{margin-top:4px}
 @media (max-width:640px){.hrow2{grid-template-columns:1fr;gap:0}}
 .hphrase{border-left:6px solid var(--mc)}.hq{font-size:1.2rem;font-weight:800;margin:2px 0 8px;line-height:1.3}
@@ -4417,6 +4423,16 @@ function homeView(aid){
   const card = x => { const S = SPORTS[x.sport], done = isDone(x);
     return `<button class="dcard ${done ? 'done' : ''} ${x.fromClub ? 'fclub' : ''}" style="--c:${S.color};--b:${S.bg}" data-a="hopen" data-id="${x.id}"><span class="dci">${icon(x.sport, 26)}</span><span class="dct"><b>${esc(x.title || S.label)}</b><small>${S.label}${done ? ' · ✓ faite' : ''}</small></span><span class="dcd"><b>${fmtC(sum(plannedZones(x)))}</b></span></button>`; };
   const c = me.clubId && !realMe ? clubOf(me) : null;
+  // 1.02 : la semaine en cours, en premier
+  const w0 = mondayOf(t), JN = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
+  const wS = state.sessions.filter(x => x.athleteId === aid && x.date >= w0 && x.date <= addDays(w0, 6));
+  const wTot = wS.reduce((a, x) => a + sum(plannedZones(x)), 0), wDone = wS.filter(isDone).length;
+  const chip = x => { const S = SPORTS[x.sport], done = isDone(x);
+    return `<button class="hwchip ${done ? 'done' : ''} ${x.fromClub ? 'fclub' : ''}" style="--c:${S.color};--b:${S.bg}" data-a="hopen" data-id="${x.id}" title="${esc((x.title || S.label) + ' · ' + fmtC(sum(plannedZones(x))))}">${icon(x.sport, 16)}<span>${esc(x.title || S.label)}</span><b>${fmtC(sum(plannedZones(x)))}${done ? ' ✓' : ''}</b></button>`; };
+  const week = `<section class="hframe hweek"><h4>🗓️ Ma semaine <small>du ${w0.slice(8)}/${w0.slice(5,7)} au ${addDays(w0, 6).slice(8)}/${addDays(w0, 6).slice(5,7)} · ${wS.length} séance${wS.length > 1 ? 's' : ''} · ${fmtC(wTot)}${wS.length ? ` · ${wDone} faite${wDone > 1 ? 's' : ''}` : ''}</small></h4>
+    <div class="hwgrid">${JN.map((j, k) => { const d = addDays(w0, k), L = wS.filter(x => x.date === d).sort(byOrd);
+      return `<div class="hwday ${d === t ? 'today' : ''} ${d < t ? 'past' : ''}"><div class="hwhd"><b>${j}</b> ${+d.slice(8)}</div>${L.map(chip).join('') || `<button class="hwadd" data-a="hnew" data-d="${d}" title="Ajouter une séance le ${esc(longDate(d))}">+</button>`}</div>`; }).join('')}</div>
+    <button class="btn sm ghost" data-a="hweek">Ouvrir l'agenda de la semaine ›</button></section>`;
   const train0 = `<section class="hframe hagp"><h4>📅 Mon entraînement du jour <small>${esc(longDate(t))}</small></h4>${today.length ? `<div class="dday">${today.map(card).join('')}</div>` : `<p class="ztxt">😌 Pas de séance prévue aujourd'hui.</p><button class="btn sm primary" data-a="hnew">➕ Ajouter une séance</button>`}</section>`;
   let train = train0;
   if (c){ const cs = state.sessions.filter(x => x.club === c.id && x.date === t).sort(byOrd);
@@ -4441,16 +4457,17 @@ function homeView(aid){
   }
   const B = [['agenda','📅','Semaine'],['stats','📈','Stats'],['biblio','📚','Bibliothèque'],['mental','🚀','Coaching mental'], ...(c ? [['club','🏟️','Club']] : []),['param','⚙️','Paramétrage']];
   return `<div class="home"><h3 class="hhello">Bonjour ${esc(String(me.name || '').trim().split(/\s+/)[0] || '')} 👋</h3>
-    ${train}<div class="hrow2">${phrase}${astuce}</div>${club}
+    ${week}${train}<div class="hrow2">${phrase}${astuce}</div>${club}
     <div class="hbtns">${B.map(([k, ic, l]) => `<button class="hbtn" data-a="tab" data-v="${k}"><span>${ic}</span>${l}</button>`).join('')}</div></div>`;
 }
 document.addEventListener('click', e => {
   const el = e.target.closest && e.target.closest('[data-a]'); if (!el) return;
-  const a = el.dataset.a; if (!['hmj', 'hopen', 'hnew', 'hcopen', 'hcagenda'].includes(a)) return;
+  const a = el.dataset.a; if (!['hmj', 'hopen', 'hnew', 'hcopen', 'hcagenda', 'hweek'].includes(a)) return;
+  if (a === 'hweek'){ ui.tab = 'agenda'; ui.agv = 'week'; ui.week = mondayOf(todayStr()); ui.sessionId = null; ui.sfull = false; render(); window.scrollTo(0, 0); return; }
   if (a === 'hcopen' || a === 'hcagenda'){ const s = a === 'hcopen' ? getSession(el.dataset.id) : null; ui.tab = 'club'; ui.clsub = 'agenda'; ui.agv = 'week'; ui.week = mondayOf(s ? s.date : todayStr()); ui.sessionId = s ? s.id : null; ui.sfull = s ? 'read' : false; ui.dpart = 'prevu'; render(); window.scrollTo(0, 0); return; }
   if (a === 'hmj'){ ui.mt = ui.mt || {}; ui.mt.mjo = (ui.mt.mjo || 0) + 1; render(); }
   else if (a === 'hopen'){ const s = getSession(el.dataset.id); if (!s) return; ui.tab = 'agenda'; ui.agv = 'week'; ui.week = mondayOf(s.date); ui.sessionId = s.id; ui.sfull = 'read'; ui.dpart = 'prevu'; render(); }
-  else if (a === 'hnew'){ ui.tab = 'agenda'; ui.week = mondayOf(todayStr()); render(); pendingDate = todayStr(); openNewChooser(); }
+  else if (a === 'hnew'){ const d = el.dataset.d || todayStr(); ui.tab = 'agenda'; ui.agv = 'week'; ui.week = mondayOf(d); render(); pendingDate = d; openNewChooser(); }
 });
 // v117 : rubrique « À propos » (version, offres, changement d'abonnement)
 function aproposView(){
@@ -4552,14 +4569,14 @@ function render(){
 
 const pendingCount = () => state ? state.users.filter(u => u.role === 'utilisateur' && !u.approved).length : 0;
 // Date et heure de la version (mise à jour à chaque livraison)
-const APP_VERSION = '1.01';
+const APP_VERSION = '1.02';
 // messages d'erreur de création de compte, en français
 const creaErr = err => { const m = String(err && err.message || err || '');
   if (/already (been )?registered|already exists|duplicate key/i.test(m)) return 'cet identifiant ou cette adresse e-mail est déjà utilisé par un autre compte. Choisissez-en un autre.';
   if (/password/i.test(m)) return 'mot de passe refusé (' + m + ')';
   return m; };   // numérotation repartie de 1.00 le 27/12/2026 (ancienne v121) ; ensuite 1.01, 1.02…
 const APP_NUM = APP_VERSION;   // numéro de version affiché dans « À propos »
-const APP_BUILD = '27/12/2026 à 19:15';
+const APP_BUILD = '27/12/2026 à 19:30';
 function loginView(){
   const m = ui.authMode || 'login';
   const f = m === 'signup' ? `
