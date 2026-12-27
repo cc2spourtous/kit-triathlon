@@ -19,7 +19,7 @@
 <meta name="twitter:title" content="CC2S Kit Triathlon">
 <meta name="twitter:description" content="Kit Triathlon de CC2S : suivi d'entraînement natation, vélo, course à pied et renforcement. Séances, bilans, plans d'entraînement, coach et club, sur téléphone et ordinateur.">
 <meta name="twitter:image" content="https://kit-triathlon.vercel.app/icons/og-image.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-MXHanSL9XW/Hp4nW6WM1oJER2X9r2H6UX9mEEbw/Z1k='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-Vib0TPLZ+7UduYHfn4UVLxZ/IoNGgmcfx6DiF5fiTcg='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit Triathlon — suivi coach & athlètes</title>
@@ -4441,7 +4441,7 @@ function homeView(aid){
   }
   const B = [['agenda','📅','Semaine'],['stats','📈','Stats'],['biblio','📚','Bibliothèque'],['mental','🚀','Coaching mental'], ...(c ? [['club','🏟️','Club']] : []),['param','⚙️','Paramétrage']];
   return `<div class="home"><h3 class="hhello">Bonjour ${esc(String(me.name || '').trim().split(/\s+/)[0] || '')} 👋</h3>
-    <div class="hrow2">${phrase}${astuce}</div>${train}${club}
+    ${train}<div class="hrow2">${phrase}${astuce}</div>${club}
     <div class="hbtns">${B.map(([k, ic, l]) => `<button class="hbtn" data-a="tab" data-v="${k}"><span>${ic}</span>${l}</button>`).join('')}</div></div>`;
 }
 document.addEventListener('click', e => {
@@ -4552,9 +4552,14 @@ function render(){
 
 const pendingCount = () => state ? state.users.filter(u => u.role === 'utilisateur' && !u.approved).length : 0;
 // Date et heure de la version (mise à jour à chaque livraison)
-const APP_VERSION = '1.00';   // numérotation repartie de 1.00 le 27/12/2026 (ancienne v121) ; ensuite 1.01, 1.02…
+const APP_VERSION = '1.01';
+// messages d'erreur de création de compte, en français
+const creaErr = err => { const m = String(err && err.message || err || '');
+  if (/already (been )?registered|already exists|duplicate key/i.test(m)) return 'cet identifiant ou cette adresse e-mail est déjà utilisé par un autre compte. Choisissez-en un autre.';
+  if (/password/i.test(m)) return 'mot de passe refusé (' + m + ')';
+  return m; };   // numérotation repartie de 1.00 le 27/12/2026 (ancienne v121) ; ensuite 1.01, 1.02…
 const APP_NUM = APP_VERSION;   // numéro de version affiché dans « À propos »
-const APP_BUILD = '27/12/2026 à 18:15';
+const APP_BUILD = '27/12/2026 à 19:15';
 function loginView(){
   const m = ui.authMode || 'login';
   const f = m === 'signup' ? `
@@ -10593,7 +10598,7 @@ document.addEventListener('click', e => {
         if (e2) throw new Error('compte et club créés, mais rattachement impossible : ' + e2.message);
         return club;
       })().then(async club => { ui.devBusy = false; await loadAll(); render(); toast(`Compte club créé : ${club.nom} (n° ${club.numero}), identifiant « ${login} »${mois ? ', licence jusqu\'au ' + frDate(club.valide_jusqu) : ', licence pas encore active'}`); })
-        .catch(err => { ui.devBusy = false; render(); toast('Création impossible : ' + (err && err.message || err)); });
+        .catch(err => { ui.devBusy = false; render(); toast('Création impossible : ' + creaErr(err)); });
       break; }
     case 'clubadd': {
       const v = id => ((document.getElementById(id) || {}).value || '').trim(), row = {numero:v('cl-num'), nom:v('cl-nom'), valide_jusqu:v('cl-until') || null};
@@ -11039,7 +11044,7 @@ document.addEventListener('click', e => {
       if (body.password !== document.getElementById('dv-pw2').value){ toast('Les deux mots de passe sont différents'); break; }
       ui.devBusy = true; render();
       devCall(body).then(async () => { ui.devBusy = false; await loadAll(); render(); toast(`Compte créé : identifiant « ${body.login.toLowerCase()} »`); })
-        .catch(err => { ui.devBusy = false; render(); ['dv-name','dv-login','dv-pw','dv-pw2','dv-lic'].forEach(k => { const el = document.getElementById(k); if (el) el.value = k === 'dv-lic' ? body.license : (k === 'dv-pw' || k === 'dv-pw2') ? body.password : body[k.slice(3)]; }); toast('Création impossible : ' + (err.message || err)); });
+        .catch(err => { ui.devBusy = false; render(); ['dv-name','dv-login','dv-pw','dv-pw2','dv-lic'].forEach(k => { const el = document.getElementById(k); if (el) el.value = k === 'dv-lic' ? body.license : (k === 'dv-pw' || k === 'dv-pw2') ? body.password : body[k.slice(3)]; }); toast('Création impossible : ' + creaErr(err)); });
       break; }
     case 'devlogin': { const u = getUser(el.dataset.id); if (!u || !isDevUser()) break;
       const w = String(u.name || '').trim().split(/\s+/), sug = (w.slice(1).join('') + (w[0] || '')).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 30);
@@ -11228,7 +11233,8 @@ document.addEventListener('click', e => {
     case 'deluser': {
       const u = getUser(el.dataset.id);
       confirmBox(`Supprimer le compte de ${u.name} et toutes ses séances ? Cette action est définitive.`, async () => {
-        const r = await sb.from('profiles').delete().eq('id', u.id);
+        // 1.01 : efface le compte de connexion (identifiant / e-mail) ; profil, séances et données liées suivent en cascade
+        const r = await sb.rpc('dev_supprimer_compte', {p_id:u.id});
         if (r.error){ toast('Suppression impossible : ' + r.error.message); return; }
         state.users = state.users.filter(x => x !== u); state.sessions = state.sessions.filter(x => x.athleteId !== u.id); takeSnapshot(); render(); });
       break; }
