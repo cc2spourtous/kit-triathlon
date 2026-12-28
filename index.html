@@ -19,7 +19,7 @@
 <meta name="twitter:title" content="CC2S Kit Triathlon">
 <meta name="twitter:description" content="Kit Triathlon de CC2S : suivi d'entraînement natation, vélo, course à pied et renforcement. Séances, bilans, plans d'entraînement, coach et club, sur téléphone et ordinateur.">
 <meta name="twitter:image" content="https://kit-triathlon.vercel.app/icons/og-image.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-DUQZeeO4WOUUADYrCfjZY6Ss1BMwTsQigOnVGKLFzdM='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-N4wUOpTzwwEvO5dE+uR1DKKKo1M2aFvdneOK714SvpM='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit Triathlon — suivi coach & athlètes</title>
@@ -2679,20 +2679,33 @@ async function loadClubs(){
     try { const dv = await sb.from('devis_demandes').select('*').order('created_at', {ascending:false}).limit(200); state.devis = dv.error ? [] : (dv.data || []); } catch(e){}
   }
 }
+// Supabase ne renvoie jamais plus de 1 000 lignes par demande : on lit les grandes tables par paquets
+// (tri sur la clé pour que les paquets ne se chevauchent pas). f(q) permet d'ajouter un filtre.
+async function selAll(table, key = 'id', f = null){
+  const N = 1000; let out = [];
+  for (let from = 0; from < 200000; from += N){
+    let q = sb.from(table).select('*'); if (f) q = f(q);
+    const r = await q.order(key, {ascending:true}).range(from, from + N - 1);
+    if (r.error) return {data:null, error:r.error};
+    const d = r.data || []; out = out.concat(d); if (d.length < N) break;
+  }
+  return {data:out, error:null};
+}
 async function loadAll(){
   const [p, s, ls, lp] = await Promise.all([
-    sb.from('profiles').select('*').order('name'),
-    sb.from('sessions').select('*'),
-    sb.from('library_sessions').select('*').order('id'),
-    sb.from('library_plans').select('*').order('id')]);
+    selAll('profiles'),
+    selAll('sessions'),
+    selAll('library_sessions'),
+    selAll('library_plans')]);
+  if (p.data) p.data.sort((a, b) => String(a.name || '').localeCompare(String(b.name || ''), 'fr'));
   const err = p.error || s.error || ls.error || lp.error; if (err) throw err;
   state = {users:p.data.map(userFrom), sessions:s.data.map(sessFrom), library:{sessions:ls.data.map(libSFrom), plans:lp.data.map(libPFrom)}};
   try { let md = await sb.from('catalogue_moderation').select('cle,statut,contenu'); if (md.error) md = await sb.from('catalogue_moderation').select('cle,statut');
     state.moder = md.error ? {} : Object.fromEntries((md.data || []).map(r => [r.cle, r.statut])); state.modc = md.error ? {} : Object.fromEntries((md.data || []).filter(r => r.contenu).map(r => [r.cle, r.contenu])); applyCatOverrides(); } catch(e){ state.moder = {}; }
   try { const rl = await sb.from('regles_metier').select('*'); state.rules = rl.error ? null : rl.data; } catch(e){ state.rules = null; }
-  try { const tp = await sb.from('tips').select('*').order('id'); state.tips = tp.error ? null : tp.data; } catch(e){ state.tips = null; }
+  try { const tp = await selAll('tips'); state.tips = tp.error ? null : tp.data; } catch(e){ state.tips = null; }
   try { const inf = await sb.from('infos').select('*').eq('id', 'main').maybeSingle(); state.info = inf.error ? null : inf.data; } catch(e){ state.info = null; }
-  try { const mg = await sb.from('messages').select('*'); state.messages = mg.error ? [] : (mg.data || []).map(msgFrom); } catch(e){ state.messages = []; }
+  try { const mg = await selAll('messages'); state.messages = mg.error ? [] : (mg.data || []).map(msgFrom); } catch(e){ state.messages = []; }
   await mtLoad();
   if ((realMe || me) && (realMe || me).role === 'developpeur'){ await loadUsage(); await loadBackups(); state.audience = await loadAudience(null); }
   await loadCourses();
@@ -3690,7 +3703,7 @@ const MT_PROTOS = [
 // ---------- données
 function mtItems(aid, kind){ return ((state && state.mental) || []).filter(x => x.athleteId === aid && (!kind || x.kind === kind)); }
 function mtFrom(r){ return {id:r.id, athleteId:r.athlete_id, authorId:r.author_id, kind:r.kind, data:r.data || {}, at:r.updated_at || r.created_at}; }
-async function mtLoad(){ try { const r = await sb.from('mental_items').select('*').limit(5000); state.mental = r.error ? [] : (r.data || []).map(mtFrom); state.mentalErr = r.error ? r.error.message : ''; } catch(e){ state.mental = []; } }
+async function mtLoad(){ try { const r = await selAll('mental_items'); state.mental = r.error ? [] : (r.data || []).map(mtFrom); state.mentalErr = r.error ? r.error.message : ''; } catch(e){ state.mental = []; } }
 function mtCanWrite(){ if (realMe){ toast('Coaching mental : pas d\'enregistrement quand un compte de test est ouvert.'); return false; } return true; }
 async function mtPut(it){
   if (!mtCanWrite()) return false;
@@ -4148,7 +4161,7 @@ async function loadClubSeances(){
   const m = realMe ? null : me; if (!m || !m.clubId) return;
   try { await sb.rpc('club_defis_cloturer'); } catch(e){}
   try {
-    const [cs, cd] = await Promise.all([sb.from('club_seances').select('*').eq('club_id', m.clubId), sb.from('club_defis').select('*').eq('club_id', m.clubId).order('du', {ascending:false})]);
+    const [cs, cd] = await Promise.all([selAll('club_seances', 'id', q => q.eq('club_id', m.clubId)), sb.from('club_defis').select('*').eq('club_id', m.clubId).order('du', {ascending:false})]);
     const L = cs.error ? [] : (cs.data || []).map(r => Object.assign(sessFrom(Object.assign({}, r, {athlete_id:clubAidOf(r.club_id), bilan:null})), {club:r.club_id}));
     state.sessions.push(...L); snap.clubS = new Map(L.map(s => [s.id, J(clubSessTo(s))]));
     state.clubDefis = cd.error ? [] : (cd.data || []); state.clubErr = cs.error ? cs.error.message : '';
@@ -4575,14 +4588,14 @@ function render(){
 
 const pendingCount = () => state ? state.users.filter(u => u.role === 'utilisateur' && !u.approved).length : 0;
 // Date et heure de la version (mise à jour à chaque livraison)
-const APP_VERSION = '1.05';
+const APP_VERSION = '1.06';
 // messages d'erreur de création de compte, en français
 const creaErr = err => { const m = String(err && err.message || err || '');
   if (/already (been )?registered|already exists|duplicate key/i.test(m)) return 'cet identifiant ou cette adresse e-mail est déjà utilisé par un autre compte. Choisissez-en un autre.';
   if (/password/i.test(m)) return 'mot de passe refusé (' + m + ')';
   return m; };   // numérotation repartie de 1.00 le 27/12/2026 (ancienne v121) ; ensuite 1.01, 1.02…
 const APP_NUM = APP_VERSION;   // numéro de version affiché dans « À propos »
-const APP_BUILD = '28/12/2026 à 10:45';
+const APP_BUILD = '28/12/2026 à 11:15';
 function loginView(){
   const m = ui.authMode || 'login';
   const f = m === 'signup' ? `
@@ -5219,7 +5232,7 @@ function markSeen(sid){
 }
 // relève des nouveaux messages toutes les minutes
 async function refreshMsgs(){
-  const r = await sb.from('messages').select('*'); if (r.error) return;
+  const r = await selAll('messages'); if (r.error) return;
   state.messages = r.data.map(msgFrom);
   const b = document.getElementById('bell'); if (b) b.innerHTML = bellHTML();
 }
