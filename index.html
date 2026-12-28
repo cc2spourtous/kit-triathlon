@@ -19,7 +19,7 @@
 <meta name="twitter:title" content="CC2S Kit Triathlon">
 <meta name="twitter:description" content="Kit Triathlon de CC2S : suivi d'entraînement natation, vélo, course à pied et renforcement. Séances, bilans, plans d'entraînement, coach et club, sur téléphone et ordinateur.">
 <meta name="twitter:image" content="https://kit-triathlon.vercel.app/icons/og-image.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-t0iopwDSikGJtr5B/thjD2g49gSEuyEs3oI+zi1+yKk='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-DUQZeeO4WOUUADYrCfjZY6Ss1BMwTsQigOnVGKLFzdM='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit Triathlon — suivi coach & athlètes</title>
@@ -76,6 +76,8 @@ input,select,textarea{font:inherit;color:inherit}
 .tab.on{color:var(--ink);border-bottom-color:var(--accent)}
 .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .weeknav{display:flex;align-items:center;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.weeknav [data-a="wtoday"],.weeknav [data-a="mtoday"],.weeknav [data-a="dnav"][data-v="0"]{order:99;margin-left:auto}
+@media (min-width:761px){.weeknav [data-a="saveplan"],.weeknav [data-a="clearweek"]{order:101} .weeknav:has([data-a="saveplan"])::after{content:"";order:100;flex-basis:100%;height:0}}
 .weeknav .label{font-weight:600;min-width:220px;text-align:center}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
 .crumb{display:flex;align-items:center;gap:8px;margin-top:6px;color:var(--muted)}
@@ -1225,7 +1227,7 @@ tr.streal td{padding:2px 6px 6px!important}
 @media (max-width:760px){ .cwt{display:none} .spt{display:none} .ag .d2{min-height:96px}
   .weeknav{display:flex!important;flex-wrap:wrap;gap:6px;align-items:center} .weeknav::before{content:'';order:4;flex-basis:100%;height:0}
   .weeknav .agvseg{order:1;margin-right:auto} .weeknav [data-a="saveplan"]{order:2;margin-left:0!important} .weeknav [data-a="clearweek"]{order:3}
-  .weeknav [data-a="wprev"]{order:5} .weeknav .label{order:6;flex:1 1 0;min-width:0;font-size:.86rem;text-align:center;line-height:1.2} .weeknav [data-a="wnext"]{order:7} .weeknav [data-a="wtoday"]{order:8}
+  .weeknav [data-a="wprev"]{order:5} .weeknav .label{order:6;flex:1 1 0;min-width:0;font-size:.86rem;text-align:center;line-height:1.2} .weeknav [data-a="wnext"]{order:7} .weeknav [data-a="wtoday"]{order:8;margin-left:0}
   [data-a="wtoday"] .spt{display:inline!important;font-size:0} [data-a="wtoday"] .spt::after{content:'.';font-size:.8rem}
   .infobar:not(.open) .itx{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .infobar:not(.open) .imore{display:none} .infobar{cursor:pointer;padding-top:6px;padding-bottom:6px} }
@@ -1568,6 +1570,10 @@ body.mtopen{overflow:hidden}
 .tutobox li b{display:block}.tutobox li span{color:#3b4754}
 @media (min-width:700px){.lpres{max-width:640px}}@media (min-width:1100px){.lpres{margin-left:24px}}
 .fclub{box-shadow:inset 0 0 0 3px #d0021b!important;outline:none}.c2.fclub,.mchip.fclub{border-radius:8px}
+.c2{position:relative}.ordctl{position:absolute;right:3px;bottom:3px;display:flex;gap:2px;z-index:3}.dcard{position:relative}.dcard .ordctl{right:6px;bottom:6px}
+.ordb{display:inline-flex;align-items:center;justify-content:center;width:22px;height:20px;border-radius:5px;background:#fff;border:1px solid #c9d3dc;color:#3b4754;font-size:.62rem;line-height:1;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.ordb:hover,.ordb:focus-visible{background:#1d2733;color:#fff;border-color:#1d2733}
+@media (hover:hover){.c2 .ordctl{opacity:0;transition:opacity .15s}.c2:hover .ordctl,.c2:focus-within .ordctl,.c2.sel .ordctl{opacity:1}}
 .lschema{display:block;width:100%;height:auto;margin:10px 0 6px;border:1px solid #e1e8ef;border-radius:10px;background:#fff}
 .tutoimg{display:block;width:100%;height:auto;border:1px solid #e1e8ef;border-radius:10px}#faqq{width:100%;margin:0 0 6px}
 .faq details{border-bottom:1px solid #e8edf2;padding:10px 2px}.faq summary{font-weight:700;cursor:pointer;list-style:none}.faq summary::before{content:'＋ ';color:#1677b8}.faq details[open] summary::before{content:'－ '}.faq p{margin:6px 0 0;color:#3b4754}
@@ -4288,7 +4294,7 @@ function dayPage(aid){
   const card = x => { const S = SPORTS[x.sport], done = isDone(x);
     return `<button class="dcard ${done ? 'done' : ''} ${x.fromClub ? 'fclub' : ''}" style="--c:${S.color};--b:${S.bg}" data-a="open" data-id="${x.id}">
       <span class="dci">${icon(x.sport, 26)}</span><span class="dct"><b>${esc(x.title || S.label)}</b><small>${S.label}${x.optional ? ' · facultative' : ''}${msgsOf(x.id).length ? ' · 💬' : ''}</small><span class="dcg">${sessionGraph(x, 26)}</span></span>
-      <span class="dcd"><b>${fmtC(sum(plannedZones(x)))}</b>${done ? `<small>✓ ${fmtC(sum(realZones(x)))}</small>` : ''}</span></button>`; };
+      <span class="dcd"><b>${fmtC(sum(plannedZones(x)))}</b>${done ? `<small>✓ ${fmtC(sum(realZones(x)))}</small>` : ''}</span>${ordCtl(x)}</button>`; };
   return `${isClubAid(aid) ? '' : infoBarHTML()}<section class="zone zweek"><div class="zhead"><span class="ztitle">Jour</span></div><div class="zbody">
       <div class="weeknav">${agvSeg()}<button class="btn sm" data-a="dnav" data-v="-1">◀</button><div class="label">${longDate(d)}${d === todayStr() ? ' · aujourd\'hui' : ''}</div><button class="btn sm" data-a="dnav" data-v="1">▶</button><button class="btn sm ghost" data-a="dnav" data-v="0">Aujourd'hui</button></div>
       <div class="dday">${indChipHTML(aid, d)}
@@ -4569,14 +4575,14 @@ function render(){
 
 const pendingCount = () => state ? state.users.filter(u => u.role === 'utilisateur' && !u.approved).length : 0;
 // Date et heure de la version (mise à jour à chaque livraison)
-const APP_VERSION = '1.03';
+const APP_VERSION = '1.05';
 // messages d'erreur de création de compte, en français
 const creaErr = err => { const m = String(err && err.message || err || '');
   if (/already (been )?registered|already exists|duplicate key/i.test(m)) return 'cet identifiant ou cette adresse e-mail est déjà utilisé par un autre compte. Choisissez-en un autre.';
   if (/password/i.test(m)) return 'mot de passe refusé (' + m + ')';
   return m; };   // numérotation repartie de 1.00 le 27/12/2026 (ancienne v121) ; ensuite 1.01, 1.02…
 const APP_NUM = APP_VERSION;   // numéro de version affiché dans « À propos »
-const APP_BUILD = '27/12/2026 à 19:50';
+const APP_BUILD = '28/12/2026 à 10:45';
 function loginView(){
   const m = ui.authMode || 'login';
   const f = m === 'signup' ? `
@@ -5502,6 +5508,9 @@ function monthBilanView(aid){
 /* ---------- Séance obligatoire / facultative, enchaînements ---------- */
 const dayList = (aid, d) => state.sessions.filter(x => x.athleteId === aid && x.date === d).sort(byOrd);
 function byOrd(a, b){ return (a.ord ?? 1e9) - (b.ord ?? 1e9); }
+// 1.05 : monter / descendre une séance dans sa journée, directement depuis l'agenda
+function ordCtl(x){ if (!canEdit(x)) return ''; const l = dayList(x.athleteId, x.date); if (l.length < 2) return ''; const i = l.indexOf(x);
+  return `<span class="ordctl">${i > 0 ? `<span role="button" tabindex="0" class="ordb" data-a="ordchip" data-v="up" data-id="${x.id}" title="Monter (plus tôt dans la journée)" aria-label="Monter la séance">▲</span>` : ''}${i < l.length - 1 ? `<span role="button" tabindex="0" class="ordb" data-a="ordchip" data-v="down" data-id="${x.id}" title="Descendre (plus tard dans la journée)" aria-label="Descendre la séance">▼</span>` : ''}</span>`; }
 const nextInDay = s => { const l = dayList(s.athleteId, s.date), i = l.indexOf(s); return i >= 0 ? l[i + 1] : null; };
 const prevInDay = s => { const l = dayList(s.athleteId, s.date), i = l.indexOf(s); return i > 0 ? l[i - 1] : null; };
 const isChained = s => !!s.chain && !!nextInDay(s);
@@ -5624,7 +5633,7 @@ function weekPage(aid){
     const d = addDays(ui.week, i), ds = list.filter(s => s.date === d), dd = parseYmd(d);
     cols += `<div class="d2 ${d===today?'today':''} ${indOn(aid, d) ? 'indday' : ''}" data-day="${d}">
       <div class="h"><span>${DAYS[i]} ${dd.getDate()}</span><button class="dadd" aria-label="Ajouter une séance le ${DAYS[i]} ${dd.getDate()}" data-tip="Ajouter une séance le ${DAYS[i]} ${dd.getDate()}" data-a="new" data-d="${d}">+</button></div>
-      <div class="b">${indChipHTML(aid, d)}${ds.length ? chainGroups(ds).map(g => { const chip = s => `<div id="chip-${s.id}" tabindex="0" role="button" ${canEdit(s)?'draggable="true"':''} data-drag="${s.id}" class="c2 ${s.id===ui.sessionId?'sel':''} ${!s.optional && !isDone(s) && s.date < todayStr() ? 'todo' : ''} ${s.optional ? 'opt' : ''} ${isChained(s) ? 'chn' : ''} ${prevInDay(s) && prevInDay(s).chain ? 'chd' : ''} ${s.fromClub ? 'fclub' : ''}" ${s.fromClub ? 'title="🏟️ Séance du club"' : ''} style="background:${SPORTS[s.sport].bg};border-left-color:${SPORTS[s.sport].color}" data-a="open" data-id="${s.id}">${chipInner(s)}</div>`; return g.length > 1 ? `<div class="chgrp" title="Enchaînement">${g.map(chip).join('<div class="chlink">⛓ enchaîné</div>')}</div>` : chip(g[0]); }).join('') : (indOn(aid, d) ? '' : `<button class="addbig" data-a="new" data-d="${d}" title="Ajouter une séance" aria-label="Ajouter une séance le ${DAYS[i]} ${dd.getDate()}">+</button>`)}</div>
+      <div class="b">${indChipHTML(aid, d)}${ds.length ? chainGroups(ds).map(g => { const chip = s => `<div id="chip-${s.id}" tabindex="0" role="button" ${canEdit(s)?'draggable="true"':''} data-drag="${s.id}" class="c2 ${s.id===ui.sessionId?'sel':''} ${!s.optional && !isDone(s) && s.date < todayStr() ? 'todo' : ''} ${s.optional ? 'opt' : ''} ${isChained(s) ? 'chn' : ''} ${prevInDay(s) && prevInDay(s).chain ? 'chd' : ''} ${s.fromClub ? 'fclub' : ''}" ${s.fromClub ? 'title="🏟️ Séance du club"' : ''} style="background:${SPORTS[s.sport].bg};border-left-color:${SPORTS[s.sport].color}" data-a="open" data-id="${s.id}">${chipInner(s)}${ordCtl(s)}</div>`; return g.length > 1 ? `<div class="chgrp" title="Enchaînement">${g.map(chip).join('<div class="chlink">⛓ enchaîné</div>')}</div>` : chip(g[0]); }).join('') : (indOn(aid, d) ? '' : `<button class="addbig" data-a="new" data-d="${d}" title="Ajouter une séance" aria-label="Ajouter une séance le ${DAYS[i]} ${dd.getDate()}">+</button>`)}</div>
     </div>`;
   }
   const s = ui.sessionId ? getSession(ui.sessionId) : null;
@@ -11045,6 +11054,9 @@ document.addEventListener('click', e => {
     case 'sub': ui[el.dataset.k] = el.dataset.v; render(); break;
     case 'smat': if (s && canEdit(s)){ const m = el.dataset.v, l = s.mat || []; s.mat = l.includes(m) ? l.filter(x => x !== m) : [...l, m]; save(); render(); } break;
     case 'sopt': if (s && canEdit(s)){ s.optional = el.dataset.v === '1'; save(); render(); } break;
+    case 'ordchip': { const t = getSession(el.dataset.id); if (!t || !canEdit(t)) break;
+      fixOrd(t.athleteId, t.date); const l = dayList(t.athleteId, t.date), i = l.indexOf(t), j = el.dataset.v === 'up' ? i - 1 : i + 1;
+      if (j >= 0 && j < l.length){ if (t.chain || l[j].chain){ t.chain = false; l[j].chain = false; } const o = l[j].ord; l[j].ord = t.ord; t.ord = o; save(); render(); } break; }
     case 'ordup': case 'orddown': if (s && canEdit(s)){
       fixOrd(s.athleteId, s.date); const l = dayList(s.athleteId, s.date), i = l.indexOf(s), j = a === 'ordup' ? i - 1 : i + 1;
       if (j >= 0 && j < l.length){ const o = l[j].ord; l[j].ord = s.ord; s.ord = o; save(); render(); } } break;
