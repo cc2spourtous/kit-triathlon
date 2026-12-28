@@ -19,7 +19,7 @@
 <meta name="twitter:title" content="CC2S Kit Triathlon">
 <meta name="twitter:description" content="Kit Triathlon de CC2S : suivi d'entraînement natation, vélo, course à pied et renforcement. Séances, bilans, plans d'entraînement, coach et club, sur téléphone et ordinateur.">
 <meta name="twitter:image" content="https://kit-triathlon.vercel.app/icons/og-image.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-N4wUOpTzwwEvO5dE+uR1DKKKo1M2aFvdneOK714SvpM='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-FNvgLh1GnIEXNs6T96Ka1nNP35itj64VUY48diy1sHM='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit Triathlon — suivi coach & athlètes</title>
@@ -77,7 +77,10 @@ input,select,textarea{font:inherit;color:inherit}
 .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .weeknav{display:flex;align-items:center;gap:8px;margin-bottom:14px;flex-wrap:wrap}
 .weeknav [data-a="wtoday"],.weeknav [data-a="mtoday"],.weeknav [data-a="dnav"][data-v="0"]{order:99;margin-left:auto}
-@media (min-width:761px){.weeknav [data-a="saveplan"],.weeknav [data-a="clearweek"]{order:101} .weeknav:has([data-a="saveplan"])::after{content:"";order:100;flex-basis:100%;height:0}}
+@media (min-width:761px){.weeknav{flex-wrap:nowrap!important} .weeknav .label{flex:0 0 250px;min-width:0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .weeknav [data-a="saveplan"],.weeknav [data-a="clearweek"]{order:98;white-space:nowrap} .weeknav:has([data-a="saveplan"]) [data-a="wtoday"]{margin-left:0} .weeknav [data-a="saveplan"] .spt,.weeknav .cwt2{display:none}}
+@media (min-width:1500px){.weeknav [data-a="saveplan"] .spt,.weeknav .cwt2{display:inline}}
+@media (min-width:761px){.weeknav .agvseg{flex:none}} @media (min-width:761px) and (max-width:1199px){.weeknav .spt2,.weeknav .cwt,.weeknav .wlp{display:none} .weeknav .label{flex-basis:165px;font-size:.84rem} .weeknav [data-a="wtoday"] .spt{display:inline!important;font-size:0} .weeknav [data-a="wtoday"] .spt::after{content:".";font-size:.8rem} .weeknav{gap:5px}}
+@media (min-width:761px) and (max-width:979px){.weeknav .agvseg{margin-right:0} .weeknav .agvseg button{padding:3px 6px;font-size:.8rem} .weeknav .label{flex-basis:150px;font-size:.8rem} .weeknav .btn.sm{padding-left:7px;padding-right:7px}} @media (min-width:761px) and (max-width:829px){.weeknav{flex-wrap:wrap!important}}
 .weeknav .label{font-weight:600;min-width:220px;text-align:center}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
 .crumb{display:flex;align-items:center;gap:8px;margin-top:6px;color:var(--muted)}
@@ -1570,10 +1573,12 @@ body.mtopen{overflow:hidden}
 .tutobox li b{display:block}.tutobox li span{color:#3b4754}
 @media (min-width:700px){.lpres{max-width:640px}}@media (min-width:1100px){.lpres{margin-left:24px}}
 .fclub{box-shadow:inset 0 0 0 3px #d0021b!important;outline:none}.c2.fclub,.mchip.fclub{border-radius:8px}
-.c2{position:relative}.ordctl{position:absolute;right:3px;bottom:3px;display:flex;gap:2px;z-index:3}.dcard{position:relative}.dcard .ordctl{right:6px;bottom:6px}
+.c2{position:relative}.ordctl{position:absolute;right:3px;bottom:3px;display:flex;gap:2px;z-index:3}.c2 .ordctl{right:26px;bottom:2px}.c2 .ordb{width:18px;height:17px}.dcard{position:relative}.dcard .ordctl{right:6px;bottom:6px}
 .ordb{display:inline-flex;align-items:center;justify-content:center;width:22px;height:20px;border-radius:5px;background:#fff;border:1px solid #c9d3dc;color:#3b4754;font-size:.62rem;line-height:1;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.08)}
 .ordb:hover,.ordb:focus-visible{background:#1d2733;color:#fff;border-color:#1d2733}
 @media (hover:hover){.c2 .ordctl{opacity:0;transition:opacity .15s}.c2:hover .ordctl,.c2:focus-within .ordctl,.c2.sel .ordctl{opacity:1}}
+.pwprow{display:flex;gap:8px;align-items:stretch}.pwprow .pwplan{flex:1;min-width:0}.pwpdel{align-self:center;white-space:nowrap}
+@media (max-width:560px){.pwprow{flex-direction:column}.pwpdel{align-self:flex-end}}
 .lschema{display:block;width:100%;height:auto;margin:10px 0 6px;border:1px solid #e1e8ef;border-radius:10px;background:#fff}
 .tutoimg{display:block;width:100%;height:auto;border:1px solid #e1e8ef;border-radius:10px}#faqq{width:100%;margin:0 0 6px}
 .faq details{border-bottom:1px solid #e8edf2;padding:10px 2px}.faq summary{font-weight:700;cursor:pointer;list-style:none}.faq summary::before{content:'＋ ';color:#1677b8}.faq details[open] summary::before{content:'－ '}.faq p{margin:6px 0 0;color:#3b4754}
@@ -4588,14 +4593,14 @@ function render(){
 
 const pendingCount = () => state ? state.users.filter(u => u.role === 'utilisateur' && !u.approved).length : 0;
 // Date et heure de la version (mise à jour à chaque livraison)
-const APP_VERSION = '1.06';
+const APP_VERSION = '1.07';
 // messages d'erreur de création de compte, en français
 const creaErr = err => { const m = String(err && err.message || err || '');
   if (/already (been )?registered|already exists|duplicate key/i.test(m)) return 'cet identifiant ou cette adresse e-mail est déjà utilisé par un autre compte. Choisissez-en un autre.';
   if (/password/i.test(m)) return 'mot de passe refusé (' + m + ')';
   return m; };   // numérotation repartie de 1.00 le 27/12/2026 (ancienne v121) ; ensuite 1.01, 1.02…
 const APP_NUM = APP_VERSION;   // numéro de version affiché dans « À propos »
-const APP_BUILD = '28/12/2026 à 11:15';
+const APP_BUILD = '28/12/2026 à 11:30';
 function loginView(){
   const m = ui.authMode || 'login';
   const f = m === 'signup' ? `
@@ -4657,11 +4662,11 @@ function weekNav(){
   return `<div class="weeknav">
     ${agvSeg()}
     <button class="btn sm" data-a="wprev">◀</button>
-    <div class="label">${weekLabel(ui.week)}</div>
+    <div class="label" title="${weekLabel(ui.week)}">${weekLabel(ui.week).replace(/^Semaine du /, '<span class="wlp">Semaine du </span>')}</div>
     <button class="btn sm" data-a="wnext">▶</button>
     <button class="btn sm ghost" data-a="wtoday">Auj<span class="spt">ourd'hui</span></button>
-    ${me && (me.role !== 'developpeur' || ui.view === 'athlete') && ui.tab === 'agenda' ? '<button class="btn sm" style="margin-left:auto" data-a="saveplan">★ <span class="spt">Enregistrer comme </span>plan type</button>' : ''}
-    ${me && (me.role !== 'developpeur' || ui.view === 'athlete') && ui.tab === 'agenda' ? '<button class="btn sm danger-ghost" data-a="clearweek" title="Supprimer toutes les séances de cette semaine">🗑<span class="cwt"> Vider la semaine</span></button>' : ''}
+    ${me && (me.role !== 'developpeur' || ui.view === 'athlete') && ui.tab === 'agenda' ? '<button class="btn sm" style="margin-left:auto" data-a="saveplan" title="Enregistrer cette semaine comme plan type">★ <span class="spt">Enregistrer comme </span><span class="spt2">plan type</span></button>' : ''}
+    ${me && (me.role !== 'developpeur' || ui.view === 'athlete') && ui.tab === 'agenda' ? '<button class="btn sm danger-ghost" data-a="clearweek" title="Supprimer toutes les séances de cette semaine">🗑<span class="cwt"> Vider<span class="cwt2"> la semaine</span></span></button>' : ''}
   </div>`;
 }
 
@@ -9578,6 +9583,7 @@ function planItems(w){
   }).filter(Boolean);
 }
 const isUserPlan = p => String(p.id).startsWith('up-');
+const planDelOk = p => isUserPlan(p) && (!p.ownerId || p.ownerId === me.id || isDevUser());
 // Basic : la bibliothèque n'affiche aucun contenu, seulement sa composition et la proposition de passer en Premium
 function libPromoView(){
   const vis = k => isDevUser() || catalogVisible(k);
@@ -9718,17 +9724,17 @@ function pwView(aid){
       <div class="pwlist">${cards}</div>${PW_IA}`;
   }
   if (p.step === 'plist') return back('kind', 'Plans ou plans persos') + `<div class="pwhead"><h3>👤 Mes plans persos</h3></div>
-    <div class="pwlist">${persos.map(pl => `<button class="pwplan" data-a="pwperso" data-v="${pl.id}"><b>${esc(pl.title)}</b><small>${esc(pl.desc || '')}</small><span class="pwmeta">${pl.weeks.length} sem. · ⌀ ${fmtC(savedPlanLoad(pl).avg)} / sem.</span></button>`).join('') || '<div class="empty">Aucun plan perso. Pour en créer un : onglet Semaine → « ★ Enregistrer comme plan type ».</div>'}</div>`;
+    <div class="pwlist">${persos.map(pl => `<div class="pwprow"><button class="pwplan" data-a="pwperso" data-v="${pl.id}"><b>${esc(pl.title)}</b><small>${esc(pl.desc || '')}</small><span class="pwmeta">${pl.weeks.length} sem. · ⌀ ${fmtC(savedPlanLoad(pl).avg)} / sem.</span></button>${planDelOk(pl) ? `<button class="btn sm danger-ghost pwpdel" data-a="plandel" data-id="${pl.id}" title="Supprimer ce plan perso" aria-label="Supprimer le plan ${esc(pl.title)}">🗑 Supprimer</button>` : ''}</div>`).join('') || '<div class="empty">Aucun plan perso. Pour en créer un : onglet Semaine → « ★ Enregistrer comme plan type ».</div>'}</div>`;
   if (p.step === 'prev'){
     const weeks = pwPlan(), n = weeks.reduce((a, w) => a + w.sessions.length, 0), avg = weeks.reduce((a, w) => a + weekSecs(w.sessions), 0) / (weeks.length || 1);
-    let title, sub = '';
-    if (p.kind === 'perso'){ const pl = state.library.plans.find(x => x.id === p.pid) || {}; title = pl.title || 'Plan'; sub = pl.desc || ''; }
+    let title, sub = '', pdel = '';
+    if (p.kind === 'perso'){ const pl = state.library.plans.find(x => x.id === p.pid) || {}; title = pl.title || 'Plan'; sub = pl.desc || ''; if (planDelOk(pl)) pdel = `<div class="pwpdelr"><button class="btn sm danger-ghost" data-a="plandel" data-id="${pl.id}" title="Supprimer ce plan perso">🗑 Supprimer ce plan</button></div>`; }
     else if (p.cyc){ const c = SWIM_CYCLES.find(x => x.id === p.cyc); title = `Natation · cycle ${c.label.toLowerCase()} · 4 sem. · ${lvl(p.level)}`; sub = c.d; }
     else { const P = PLAN_SPECS[p.type][p.obj]; title = `${tl(p.type)} · ${P.label} · ${p.weeks} sem. · ${lvl(p.level)}`; sub = P.d; }
     const ok = p.kind === 'perso' || planFull(p.cyc ? 'swim' : p.type);
     const filt = p.kind === 'perso' ? '' : libLim() ? `<p class="iawarn">${LIB_LIM_TXT}</p>` : `<div class="pwfilters">${chips('Sport', 'pwftype', PW_TYPES.map(x => x[0]).filter(t => PLAN_SPECS[t]), p.type, tl)}${chips('Niveau', 'pwlevel', PW_LV, p.level, lvl)}
       ${p.cyc ? chips('Cycle', 'pwcyc', SWIM_CYCLES.map(c => c.id), p.cyc, id => SWIM_CYCLES.find(c => c.id === id).label) : chips('Distance', 'pwfobj', objs(p.type).map(x => x[0]), p.obj, o => PLAN_SPECS[p.type][o].label) + chips('Durée', 'pwweeks', PW_W, p.weeks, v => v + ' sem.')}</div>`;
-    return back(p.kind === 'perso' ? 'plist' : libLim() ? 'type' : p.cyc ? 'dist' : 'list', libLim() && p.kind !== 'perso' ? 'Choix du sport' : 'Retour à la liste') + `<div class="pwhead"><h3>${p.kind === 'perso' ? '👤' : '🤖'} ${esc(title)}</h3>${sub ? `<div class="ztxt">${esc(sub)}</div>` : ''}</div>${filt}
+    return back(p.kind === 'perso' ? 'plist' : libLim() ? 'type' : p.cyc ? 'dist' : 'list', libLim() && p.kind !== 'perso' ? 'Choix du sport' : 'Retour à la liste') + `<div class="pwhead"><h3>${p.kind === 'perso' ? '👤' : '🤖'} ${esc(title)}</h3>${sub ? `<div class="ztxt">${esc(sub)}</div>` : ''}${pdel}</div>${filt}
       <div class="pwsum"><span><b>${weeks.length}</b> semaines</span><span><b>${n}</b> séances</span><span>⌀ <b>${fmtC(avg)}</b> / semaine</span></div>
       ${p.kind === 'perso' ? '' : PW_IA}
       <div class="pwapply"><label>Début <input type="date" id="pw-start" value="${nextMonday()}"></label>
@@ -10932,7 +10938,9 @@ document.addEventListener('click', e => {
       state.library.plans.push({ownerId:me.id, id:'up-'+uid(), title:v('sp-title').trim(), desc:v('sp-desc').trim(), weeks});
       save(); closeModal(); toast('Plan type enregistré dans la bibliothèque'); break; }
     case 'plandel': { const pl = state.library.plans.find(x => x.id === el.dataset.id);
-      confirmBox(`Supprimer le plan « ${pl.title} » ?`, () => { state.library.plans = state.library.plans.filter(x => x !== pl); save(); render(); }); break; }
+      if (!pl || !planDelOk(pl)) break;
+      confirmBox(`Supprimer le plan « ${pl.title} » ? Les séances déjà ajoutées à l'agenda ne sont pas touchées.`, () => { state.library.plans = state.library.plans.filter(x => x !== pl);
+        if (ui.pw && ui.pw.pid === pl.id) Object.assign(ui.pw, {step:'plist', pid:null}); save(); render(); toast('Plan supprimé'); }); break; }
     case 'pdisc': ui.pdisc = el.dataset.v; render(); break;
     case 'preset': {
       const t = el.dataset.t, P = PLAN_SPECS[t][el.dataset.o], lv = el.dataset.l, i = LEVELS.findIndex(l => l[0] === lv);
